@@ -90,7 +90,7 @@ export const largeHomeProperties: Whistler28Property[] = [
     name: "Falcon | Whistler Village Chalet | Hot tub + Sauna",
     description:
       "A spacious 7-bedroom Blueberry Hill chalet with a dining table seating 14, mountain views, central A/C, a private hot tub, outdoor sauna and a Route 6 bus stop steps from the door.",
-    image: "/photos/properties/Falcon/Falcon_new_living_room_cover_cleaned.jpg",
+    image: "/photos/properties/Falcon/Falcon new best cover fire.jpeg",
     listingHref: "/listings/falcon-blueberry-drive",
     bookUrl:
       "https://www.airbnb.ca/rooms/18060329?preview_for_ml=true&source_impression_id=p3_1684112119_tL0LL7QnYLFGOCBI",

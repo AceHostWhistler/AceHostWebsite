@@ -288,7 +288,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Falcon/Falcon_new_living_room_cover_cleaned.jpg"
+                  src="/photos/properties/Falcon/Falcon new best cover fire.jpeg"
                   alt="Falcon living room on Blueberry Drive"
                   fill
                   className="object-cover"
@@ -495,7 +495,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Falcon/Falcon_new_living_room_cover_cleaned.jpg"
+                    src="/photos/properties/Falcon/Falcon new best cover fire.jpeg"
                     alt="Summer mountain views from Whistler luxury property"
                     fill
                     className="object-cover"

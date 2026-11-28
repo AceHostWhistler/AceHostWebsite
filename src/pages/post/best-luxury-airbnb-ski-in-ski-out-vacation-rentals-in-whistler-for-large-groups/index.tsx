@@ -17,7 +17,7 @@ import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
 
 const SLUG = "best-luxury-airbnb-ski-in-ski-out-vacation-rentals-in-whistler-for-large-groups";
 const HERO =
-  "/photos/properties/Falcon/Falcon_new_living_room_cover_cleaned.jpg";
+  "/photos/properties/Falcon/Falcon new best cover fire.jpeg";
 const HERO_URL = "https://www.acehost.ca" + HERO;
 const PUBLISH_DATE = "April 23, 2026";
 const ISO_MOD = "2026-04-23T12:00:00-07:00";
@@ -646,7 +646,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Falcon/Falcon_new_living_room_cover_cleaned.jpg"
+                    src="/photos/properties/Falcon/Falcon new best cover fire.jpeg"
                     alt="Falcon living room on Blueberry Drive"
                     fill
                     className="object-cover"
@@ -662,7 +662,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Falcon/08 - 20250827 A7M4 01 DSC00273.webp"
+                    src="/photos/properties/Falcon/Falcon mirror edit.jpeg"
                     alt="Falcon living room with fireplace"
                     fill
                     className="object-cover"
@@ -670,7 +670,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Falcon/Falcon Main floor bedroom.webp"
+                    src="/photos/properties/Falcon/24.04 - Falcon - 3595 Falcon Crescent, Whistler - 32 - 20261114 A7M4 01 A1_00717.jpg"
                     alt="Falcon main-floor bedroom"
                     fill
                     className="object-cover"

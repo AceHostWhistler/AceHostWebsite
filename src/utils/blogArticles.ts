@@ -272,7 +272,7 @@ export const allArticles: Article[] = [
     readTime: "20 min read",
     link: "/post/where-to-stay-in-whistler-winter",
     coverImage:
-      "/photos/properties/Falcon/Falcon Master snow.webp",
+      "/photos/properties/Falcon/Falcon new best cover fire.jpeg",
     publishedAt: "2026-07-28T19:00:00.000Z",
     headline: "Where to Stay in Whistler in Winter: The Best Neighbourhood for Every Type of Ski Trip",
   },
@@ -340,7 +340,7 @@ export const allArticles: Article[] = [
     readTime: "16 min read",
     link: "/post/best-luxury-airbnb-ski-in-ski-out-vacation-rentals-in-whistler-for-large-groups",
     coverImage:
-      "/photos/properties/Falcon/Falcon_new_living_room_cover_cleaned.jpg",
+      "/photos/properties/Falcon/Falcon new best cover fire.jpeg",
     publishedAt: "2026-04-23T19:00:00.000Z",
   },
   {

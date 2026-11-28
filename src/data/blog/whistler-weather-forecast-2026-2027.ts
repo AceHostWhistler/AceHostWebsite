@@ -26,7 +26,7 @@ export const OG_IMAGE =
 
 export const IMAGES = {
   alpineTerrain: {
-    src: "/photos/properties/Falcon/Falcon_new_living_room_cover_cleaned.jpg",
+    src: "/photos/properties/Falcon/Falcon new best cover fire.jpeg",
     alt: "Snow-covered alpine terrain at Whistler Blackcomb",
     caption:
       "With terrain stretching from the valley to more than 2,280 metres, weather can be dramatically different across Whistler Blackcomb's elevation range.",
@@ -40,7 +40,7 @@ export const IMAGES = {
     alt: "Pacific storm clouds over the Coast Mountains near Whistler",
   },
   alpineValley: {
-    src: "/photos/properties/Falcon/Falcon Master snow.webp",
+    src: "/photos/properties/Falcon/Falcon Newest edit snow 1.jpg",
     alt: "Whistler alpine terrain overlooking the valley in winter",
   },
   worldComparison: {

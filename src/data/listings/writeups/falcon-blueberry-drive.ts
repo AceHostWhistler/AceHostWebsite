@@ -28,7 +28,7 @@ const falconBlueberryDriveWriteup: ListingWriteupContent = {
     title: "The Residence",
     imageSide: "left",
     image: {
-      photoIndex: 1,
+      photoIndex: 0,
       alt: "Falcon Blueberry Drive interior",
     },
     paragraphs: [
