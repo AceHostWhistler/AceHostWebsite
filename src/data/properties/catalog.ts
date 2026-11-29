@@ -2065,43 +2065,6 @@ export const propertyCategories: PropertyCategory[] = [
           },
 
           {
-            id: "hotel-booking-assistance",
-            name: "Hotel Booking Assistance & Concierge Services | Four Seasons, Fairmont, The Westin",
-            images: [
-              "/thumbnails/Four Seasons Resort and Residences Whistler_885.webp",
-              "/thumbnails/Fairmont Image.webp",
-              "/thumbnails/The-Westin-Resort-And-Spa-small_0006_Westin-Whistler-7-660x440.webp",
-            ],
-            guests: "2-25+",
-            bedrooms: null,
-            bathrooms: null,
-            location: "Whistler",
-            description:
-              "Expert hotel booking assistance with exclusive perks and optional concierge services. Access priority reservations, room upgrades, dining credits, and more at no extra cost. Our local partnerships with premium hotels ensure you get the best possible experience.",
-            features: [
-              "Priority Room Upgrades",
-              "Dining Credits",
-              "Early/Late Checkout",
-              "Included Breakfast",
-              "VIP Status",
-              "Optional Concierge",
-              "Restaurant Reservations",
-              "Transportation Services",
-            ],
-            highlights: [
-              "No Extra Cost for Booking",
-              "Exclusive Hotel Perks",
-              "Optional Premium Concierge",
-              "Local Expert Assistance",
-            ],
-            priceRange: "Subject to request, 5-night minimum stays, 2+ bedrooms",
-            holidayPrice: "No charge for booking, only for optional concierge services",
-            isPetFriendly: false,
-            isSkiInSkiOut: false,
-            link: "/listings/hotel-booking-assistance"
-          },
-
-          {
             id: "greyhawk-2-bedroom-whistler-village",
             name: "Mountain Views | Whistler Village | Hot Tub",
             images: [
@@ -2141,6 +2104,43 @@ export const propertyCategories: PropertyCategory[] = [
               "https://www.airbnb.ca/rooms/1829220321861568525?adults=1&s=67&unique_share_id=b16895db-b9c7-4ba1-8d9f-d0e0c861ce0b",
             isPetFriendly: true,
             isSkiInSkiOut: false,
+          },
+
+          {
+            id: "hotel-booking-assistance",
+            name: "Hotel Booking Assistance & Concierge Services | Four Seasons, Fairmont, The Westin",
+            images: [
+              "/thumbnails/Four Seasons Resort and Residences Whistler_885.webp",
+              "/thumbnails/Fairmont Image.webp",
+              "/thumbnails/The-Westin-Resort-And-Spa-small_0006_Westin-Whistler-7-660x440.webp",
+            ],
+            guests: "2-25+",
+            bedrooms: null,
+            bathrooms: null,
+            location: "Whistler",
+            description:
+              "Expert hotel booking assistance with exclusive perks and optional concierge services. Access priority reservations, room upgrades, dining credits, and more at no extra cost. Our local partnerships with premium hotels ensure you get the best possible experience.",
+            features: [
+              "Priority Room Upgrades",
+              "Dining Credits",
+              "Early/Late Checkout",
+              "Included Breakfast",
+              "VIP Status",
+              "Optional Concierge",
+              "Restaurant Reservations",
+              "Transportation Services",
+            ],
+            highlights: [
+              "No Extra Cost for Booking",
+              "Exclusive Hotel Perks",
+              "Optional Premium Concierge",
+              "Local Expert Assistance",
+            ],
+            priceRange: "Subject to request, 5-night minimum stays, 2+ bedrooms",
+            holidayPrice: "No charge for booking, only for optional concierge services",
+            isPetFriendly: false,
+            isSkiInSkiOut: false,
+            link: "/listings/hotel-booking-assistance"
           },
         ],
       },
