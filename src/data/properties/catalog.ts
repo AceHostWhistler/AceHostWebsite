@@ -1412,7 +1412,7 @@ export const propertyCategories: PropertyCategory[] = [
 
           {
             id: "whistler-village-views-luxury-2-5-bedroom",
-            name: "Tyndall - Luxe 2 bedroom, Main Whistler Village",
+            name: "Tyndall - Luxury 2 bedroom, Main Whistler Village",
             images: [
               "/photos/properties/whistler-village-views-luxury-2-5-bedroom/Whistler Village Views Cover.jpg",
               "/photos/properties/whistler-village-views-luxury-2-5-bedroom/Gemini_Generated_Image_uyx2lkuyx2lkuyx2 (1).jpeg",
@@ -1425,10 +1425,11 @@ export const propertyCategories: PropertyCategory[] = [
             beds: 4,
             location: "Main Whistler Village",
             description:
-              "Freshly renovated 2.5-bedroom Tyndall Stone Lodge retreat overlooking Olympic Plaza. King bed in the master, bunk bed in bedroom 2, A/C, in-suite laundry, pool and hot tub, guaranteed underground parking, and walk to gondolas.",
+              "Freshly renovated 2.5-bedroom Tyndall Stone Lodge retreat overlooking Olympic Plaza. King bed in the master, queen bottom bunk and single top bunk in bedroom 2, A/C, in-suite laundry, pool and hot tub, guaranteed underground parking, and walk to gondolas.",
             features: [
               "Olympic Plaza Views",
               "King Bed in the Master",
+              "Queen Bottom Bunk, Single on Top",
               "Heart of Whistler Village",
               "Walk to Gondolas",
               "A/C & In-Suite Laundry",

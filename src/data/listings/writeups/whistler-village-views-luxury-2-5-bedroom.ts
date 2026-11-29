@@ -16,7 +16,7 @@ const tyndallStoneWriteup: ListingWriteupContent = {
     highlights: [
       "Olympic Plaza views",
       "King bed in the master",
-      "Bunk bed in bedroom 2",
+      "Queen bottom bunk, single on top",
       "Freshly renovated",
       "Shared pool and hot tub",
       "A/C",
@@ -70,7 +70,7 @@ const tyndallStoneWriteup: ListingWriteupContent = {
           {
             name: "Bedroom 2",
             details:
-              "Bunk bed with a double on the bottom and a twin on top, ideal for children, friends or individual sleepers.",
+              "Bunk bed. Queen bottom bunk, single top bunk.",
           },
           {
             name: "Additional sleeping area",

@@ -19,11 +19,11 @@ const listing: ListingData = {
     `${P}/11 - 20250707 A7M3 01 A1_07098.jpg`,
   ],
   seo: {
-    title: "Tyndall - Luxe 2 bedroom, Main Whistler Village - AceHost",
-    description: "Freshly renovated 2.5-bedroom Tyndall Stone Lodge retreat overlooking Olympic Plaza. King bed in the master, bunk bed in bedroom 2, A/C, in-suite laundry, pool and hot tub, guaranteed underground parking, and walk to gondolas.",
+    title: "Tyndall - Luxury 2 bedroom, Main Whistler Village - AceHost",
+    description: "Freshly renovated 2.5-bedroom Tyndall Stone Lodge retreat overlooking Olympic Plaza. King bed in the master, queen bottom bunk and single top bunk in bedroom 2, A/C, in-suite laundry, pool and hot tub, guaranteed underground parking, and walk to gondolas.",
   },
   header:   {
-      "title": "Tyndall - Luxe 2 bedroom, Main Whistler Village",
+      "title": "Tyndall - Luxury 2 bedroom, Main Whistler Village",
       "guests": 6,
       "bedrooms": 2.5,
       "bathrooms": 2,

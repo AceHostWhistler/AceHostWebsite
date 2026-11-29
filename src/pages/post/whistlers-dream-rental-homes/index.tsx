@@ -619,8 +619,9 @@ export default function BlogPost() {
               </p>
 
               <p className="mt-4">
-                The master bedroom has a king bed, the second bedroom has 2
-                single beds and a queen sofa bed. The kitchen is fully equipped
+                The master bedroom has a king bed, the second bedroom has a bunk
+                with a queen on the bottom and a single on top, and there is a
+                queen sofa bed in the living room. The kitchen is fully equipped
                 and there is a washing machine and dryer in the suite. The
                 complex also has a dip pool and hot tub. The property has
                 recently been renovated and has all the comforts of home. Guests
