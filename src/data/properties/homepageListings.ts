@@ -79,6 +79,7 @@ export const HOMEPAGE_PROPERTY_ORDER: readonly string[] = [
   "cascade-lodge-615",
   "cascade-lodge-514",
   "hotel-booking-assistance",
+  "greyhawk-2-bedroom-whistler-village",
 ];
 
 /** Sort property cards to match homepage / properties page display order. */

@@ -122,6 +122,17 @@ export const listingAmenities: Record<string, string[]> = {
     "Chef's kitchen, dining for 13+",
     "Boot and glove dryer",
   ],
+  "greyhawk-2-bedroom-whistler-village": [
+    "Blueberry Hill location",
+    "Sleeps 8 guests",
+    "Shared mountain-view hot tub",
+    "Shared sauna",
+    "King ensuite and bunk room",
+    "Queen pullout sofa",
+    "1 parking spot included",
+    "Seasonal AC May 1 to November 1",
+    "Pets allowed",
+  ],
   "golf-course-views-luxury-4-bed-whistler-village": [
     "Nicklaus North golf course frontage",
     "Private hot tub",

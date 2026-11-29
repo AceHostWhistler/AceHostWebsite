@@ -111,6 +111,7 @@ export const blueberryPropertyRefs: WinterNeighbourhoodPropertyRef[] = [
   { slug: "falcon-blueberry-drive" },
   { slug: "luxury-6-bedroom-whistler-village-blueberry" },
   { slug: "heron-views-whistler-village" },
+  { slug: "greyhawk-2-bedroom-whistler-village" },
 ];
 
 export const nicklausNorthPropertyRefs: WinterNeighbourhoodPropertyRef[] = [

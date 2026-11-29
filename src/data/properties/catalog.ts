@@ -28,6 +28,10 @@ import {
   FALCON_COVER,
   FALCON_PHOTOS,
 } from "../listings/meta/falcon-blueberry-drive";
+import {
+  GREYHAWK_COVER,
+  GREYHAWK_PHOTOS,
+} from "../listings/meta/greyhawk-2-bedroom-whistler-village";
 
 export interface PropertyFeature {
   id: string;
@@ -83,6 +87,7 @@ export const CONDO_IDS = new Set([
   "cascade-lodge-615",
   "cascade-lodge-514",
   "eagle-lodge-main-village-condo",
+  "greyhawk-2-bedroom-whistler-village",
   "whistler-village-penthouse",
   "whistler-village-penthouse-3-bdr",
   "blackcomb-greens",
@@ -2094,7 +2099,50 @@ export const propertyCategories: PropertyCategory[] = [
             isPetFriendly: false,
             isSkiInSkiOut: false,
             link: "/listings/hotel-booking-assistance"
-          }],
+          },
+
+          {
+            id: "greyhawk-2-bedroom-whistler-village",
+            name: "Mountain Views | Whistler Village | Hot Tub",
+            images: [
+              GREYHAWK_COVER,
+              ...GREYHAWK_PHOTOS.filter((src) => src !== GREYHAWK_COVER),
+            ],
+            guests: 8,
+            bedrooms: 2,
+            beds: 6,
+            bathrooms: 2,
+            location: "Blueberry Hill, Whistler",
+            description:
+              "Soak in Greyhawk's shared hot tub with views of Whistler and Blackcomb, or warm up in the shared sauna after skiing. This 2-bedroom, 2-bathroom Blueberry Hill condo sleeps 8 with a king bed, 4 single bunk beds and a queen pullout sofa. Whistler Village is a short drive or a scenic 25 to 30 minute walk, and the bus stops just outside. A well-stocked kitchen, toiletries, seasonal AC and 1 parking spot are included.",
+            features: [
+              "Shared Mountain-View Hot Tub",
+              "Shared Sauna",
+              "King Ensuite Bedroom",
+              "4 Single Bunk Beds",
+              "Queen Pullout Sofa",
+              "Indoor Fireplace",
+              "1 Parking Spot Included",
+              "Seasonal Air Conditioning",
+              "Pets Allowed",
+              "Bus Stop Outside",
+            ],
+            highlights: [
+              "Blueberry Hill Location",
+              "Sleeps 8 Guests",
+              "Hot Tub & Sauna",
+              "Walk or Bus to Village",
+            ],
+            priceRange: "Nightly Price Range: $320-$1,170",
+            winterPrice: "",
+            holidayPrice: "",
+            link: "/listings/greyhawk-2-bedroom-whistler-village",
+            airbnbLink:
+              "https://www.airbnb.ca/rooms/1829220321861568525?adults=1&s=67&unique_share_id=b16895db-b9c7-4ba1-8d9f-d0e0c861ce0b",
+            isPetFriendly: true,
+            isSkiInSkiOut: false,
+          },
+        ],
       },
       {
         id: "worldwide",

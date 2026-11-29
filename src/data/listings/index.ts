@@ -22,6 +22,8 @@ import FalconBlueberryDriveDetails from "./details/falcon-blueberry-drive";
 import falcon_blueberry_driveMeta from "./meta/falcon-blueberry-drive";
 import GolfCourseViewsLuxury4BedWhistlerVillageDetails from "./details/golf-course-views-luxury-4-bed-whistler-village";
 import golf_course_views_luxury_4_bed_whistler_villageMeta from "./meta/golf-course-views-luxury-4-bed-whistler-village";
+import Greyhawk2BedroomWhistlerVillageDetails from "./details/greyhawk-2-bedroom-whistler-village";
+import greyhawk_2_bedroom_whistler_villageMeta from "./meta/greyhawk-2-bedroom-whistler-village";
 import HeronViewsWhistlerVillageDetails from "./details/heron-views-whistler-village";
 import heron_views_whistler_villageMeta from "./meta/heron-views-whistler-village";
 import Luxe5BedScandinaveRetreatDetails from "./details/luxe-5-bed-scandinave-retreat";
@@ -94,6 +96,7 @@ export const listingSlugs = [
   "eagle-lodge-main-village-condo",
   "falcon-blueberry-drive",
   "golf-course-views-luxury-4-bed-whistler-village",
+  "greyhawk-2-bedroom-whistler-village",
   "heron-views-whistler-village",
   "luxe-5-bed-scandinave-retreat",
   "luxe-cozy-3-bed-whistler-village",
@@ -138,6 +141,7 @@ export const listings: Record<string, ListingEntry> = {
   "eagle-lodge-main-village-condo": { ...eagle_lodge_main_village_condoMeta, Details: EagleLodgeMainVillageCondoDetails },
   "falcon-blueberry-drive": { ...falcon_blueberry_driveMeta, Details: FalconBlueberryDriveDetails },
   "golf-course-views-luxury-4-bed-whistler-village": { ...golf_course_views_luxury_4_bed_whistler_villageMeta, Details: GolfCourseViewsLuxury4BedWhistlerVillageDetails },
+  "greyhawk-2-bedroom-whistler-village": { ...greyhawk_2_bedroom_whistler_villageMeta, Details: Greyhawk2BedroomWhistlerVillageDetails },
   "heron-views-whistler-village": { ...heron_views_whistler_villageMeta, Details: HeronViewsWhistlerVillageDetails },
   "luxe-5-bed-scandinave-retreat": { ...luxe_5_bed_scandinave_retreatMeta, Details: Luxe5BedScandinaveRetreatDetails },
   "luxe-cozy-3-bed-whistler-village": { ...luxe_cozy_3_bed_whistler_villageMeta, Details: LuxeCozy3BedWhistlerVillageDetails },
