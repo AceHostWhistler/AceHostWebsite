@@ -25,7 +25,7 @@ export const OG_COVER_BY_SOURCE: Record<string, string> = {
   "/photos/properties/The Aspens/4800-Spearhead-Drive-1.JPG": "/og-covers/4800-Spearhead-Drive-1-2abf8029.jpg",
   "/photos/properties/Marquise 2-bed/Marquise-15.jpg": "/og-covers/Marquise-15-0cf9a277.jpg",
   "/photos/properties/Wolverine Crescent/01 - 20251220 A7M4 01 A1_01116-Edit.jpg": "/og-covers/01-20251220-A7M4-01-A1-01116-Edit-216fd957.jpg",
-  "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois.jpg": "/og-covers/Le-chamois-57770e63.jpg",
+  "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-5.jpg": "/og-covers/Le-chamois-5-340abf0d.jpg",
   "/photos/properties/whistler-village-views-luxury-2-5-bedroom/Whistler Village Views Cover.jpg": "/og-covers/Whistler-Village-Views-Cover-547e8559.jpg",
   "/photos/properties/Nick North 2-Bed/02 - 20251006 A7M4 03 A1_03248-Edit-Edit.jpg": "/og-covers/02-20251006-A7M4-03-A1-03248-Edit-Edit-1bdb12a3.jpg",
   "/photos/properties/scandinavian-mountainside-retreat-pemberton-meadows-50-acres/_KJ14319-Edit-2.jpg": "/og-covers/KJ14319-Edit-2-841b567d.jpg",

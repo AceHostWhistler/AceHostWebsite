@@ -1384,7 +1384,7 @@ export const propertyCategories: PropertyCategory[] = [
             id: "ski-in-ski-out-walk-to-lifts-2-bed",
             name: "Le Chamois | Ski-In/Out | 2 Bed | Blackcomb",
             images: [
-              "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois.jpg",
+              "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-5.jpg",
             ],
             guests: 4,
             bedrooms: 1,

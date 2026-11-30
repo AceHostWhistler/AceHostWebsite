@@ -815,7 +815,7 @@ export default function BlogPost() {
 
               <div className="relative aspect-[16/9] my-10 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois.jpg"
+                  src="/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-5.jpg"
                   alt="Le Chamois Luxury 2 Bedroom Condo"
                   fill
                   className="object-cover"

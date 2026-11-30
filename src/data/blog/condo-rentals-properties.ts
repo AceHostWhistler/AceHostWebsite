@@ -154,7 +154,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     airbnbHref:
       "https://www.airbnb.ca/rooms/1015303987589924725?guests=1&adults=1&s=67&unique_share_id=1d282b7d-e5fc-4539-b272-d5d4809bf789",
     listingHref: "/listings/ski-in-ski-out-walk-to-lifts-2-bed",
-    imageSrc: "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois.jpg",
+    imageSrc: "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-5.jpg",
     imageAlt: "Le Chamois ski-in ski-out condo at Blackcomb base",
   },
   {

@@ -27,7 +27,7 @@ const leChamoisWriteup: ListingWriteupContent = {
     title: "The Residence",
     imageSide: "right",
     image: {
-      photoIndex: 2,
+      photoIndex: 3,
       alt: "Le Chamois interior",
     },
     paragraphs: [
@@ -40,7 +40,7 @@ const leChamoisWriteup: ListingWriteupContent = {
     title: "Location & Village Access",
     imageSide: "left",
     image: {
-      photoIndex: 2,
+      photoIndex: 3,
       alt: "Le Chamois at the base of Blackcomb",
     },
     paragraphs: [

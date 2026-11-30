@@ -207,7 +207,7 @@ export const townhomeProperties: Whistler28Property[] = [
     name: "Le Chamois | Ski-In/Out | 2 Bed | Blackcomb",
     description:
       "Upper Village ski base with a 2-minute walk to the Blackcomb Gondola, king suite, Murphy bedroom, free parking, pool, hot tub and gym.",
-    image: "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois.jpg",
+    image: "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-5.jpg",
     listingHref: "/listings/ski-in-ski-out-walk-to-lifts-2-bed",
     bookUrl:
       "https://www.airbnb.ca/rooms/1015303987589924725?guests=1&adults=1&s=67&unique_share_id=1d282b7d-e5fc-4539-b272-d5d4809bf789",
