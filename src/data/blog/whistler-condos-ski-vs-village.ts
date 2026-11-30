@@ -117,7 +117,7 @@ export const FEATURED_PROPERTIES = [
     building: "Le Chamois, Upper Village",
     href: "/listings/ski-in-ski-out-walk-to-lifts-2-bed",
     image:
-      "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-4.jpg",
+      "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois.jpg",
     imageAlt:
       "Le Chamois condo at the base of Blackcomb Mountain in Upper Village",
     caption:

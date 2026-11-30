@@ -641,7 +641,7 @@ export default function BlogPost() {
                 turns into a peaceful, snow-covered residential retreat.
               </p>
               <SectionImage
-                src="/photos/properties/Nick North 2-Bed/01 - 20251006 A7M4 03 A1_03279-Edit.jpg"
+                src="/photos/properties/Nick North 2-Bed/02 - 20251006 A7M4 03 A1_03248-Edit-Edit.jpg"
                 alt="Nicklaus North lakefront condo with mountain views in winter"
               />
               <p>

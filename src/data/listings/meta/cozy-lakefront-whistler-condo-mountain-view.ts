@@ -3,7 +3,6 @@ import type { ListingData } from "../types";
 const listing: ListingData = {
   slug: "cozy-lakefront-whistler-condo-mountain-view",
   photos: [
-  "/photos/properties/Nick North 2-Bed/01 - 20251006 A7M4 03 A1_03279-Edit.jpg",
   "/photos/properties/Nick North 2-Bed/02 - 20251006 A7M4 03 A1_03248-Edit-Edit.jpg",
   "/photos/properties/Nick North 2-Bed/03 - 20251006 A7M4 03 A1_03258-Edit.jpg",
   "/photos/properties/Nick North 2-Bed/04 - 20251006 A7M4 03 A1_03260-Edit.jpg",

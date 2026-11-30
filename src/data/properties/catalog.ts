@@ -1384,7 +1384,7 @@ export const propertyCategories: PropertyCategory[] = [
             id: "ski-in-ski-out-walk-to-lifts-2-bed",
             name: "Le Chamois | Ski-In/Out | 2 Bed | Blackcomb",
             images: [
-              "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-4.jpg",
+              "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois.jpg",
             ],
             guests: 4,
             bedrooms: 1,
@@ -1455,7 +1455,6 @@ export const propertyCategories: PropertyCategory[] = [
             id: "cozy-lakefront-whistler-condo",
             name: "Cozy Lakefront Whistler Condo | Mountain View",
             images: [
-              "/photos/properties/Nick North 2-Bed/01 - 20251006 A7M4 03 A1_03279-Edit.jpg",
               "/photos/properties/Nick North 2-Bed/02 - 20251006 A7M4 03 A1_03248-Edit-Edit.jpg",
               "/photos/properties/Nick North 2-Bed/03 - 20251006 A7M4 03 A1_03258-Edit.jpg"
             ],

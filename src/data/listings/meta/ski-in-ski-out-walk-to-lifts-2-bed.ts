@@ -6,7 +6,6 @@ const listing: ListingData = {
   "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois.jpg",
   "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-2.jpg",
   "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-3.jpg",
-  "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-4.jpg",
   "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-5.jpg",
   "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-6.jpg",
   "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-7.jpg",

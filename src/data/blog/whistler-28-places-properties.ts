@@ -207,7 +207,7 @@ export const townhomeProperties: Whistler28Property[] = [
     name: "Le Chamois | Ski-In/Out | 2 Bed | Blackcomb",
     description:
       "Upper Village ski base with a 2-minute walk to the Blackcomb Gondola, king suite, Murphy bedroom, free parking, pool, hot tub and gym.",
-    image: "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-4.jpg",
+    image: "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois.jpg",
     listingHref: "/listings/ski-in-ski-out-walk-to-lifts-2-bed",
     bookUrl:
       "https://www.airbnb.ca/rooms/1015303987589924725?guests=1&adults=1&s=67&unique_share_id=1d282b7d-e5fc-4539-b272-d5d4809bf789",
@@ -249,7 +249,7 @@ export const townhomeProperties: Whistler28Property[] = [
     name: "Cozy Lakefront Whistler Condo | Mountain View",
     description:
       "A top-floor 2-bedroom Nicklaus North condo on Green Lake, with a 200 sq. ft. patio, fireplace, Table Nineteen downstairs, free underground parking, and a 5 to 7-minute drive to Whistler Village.",
-    image: "/photos/properties/Nick North 2-Bed/01 - 20251006 A7M4 03 A1_03279-Edit.jpg",
+    image: "/photos/properties/Nick North 2-Bed/02 - 20251006 A7M4 03 A1_03248-Edit-Edit.jpg",
     listingHref: "/listings/cozy-lakefront-whistler-condo-mountain-view",
     bookUrl:
       "https://www.airbnb.ca/rooms/1305524887656641858?guests=1&adults=1&s=67&unique_share_id=23663c37-e33a-445b-a53c-6f927f30d084",

@@ -206,7 +206,6 @@ const condoTownhomeOptions: FeaturedProperty[] = [
       "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois.jpg",
       "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-2.jpg",
       "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-3.jpg",
-      "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-4.jpg",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/1015303987589924725?guests=1&adults=1&s=67&unique_share_id=1d282b7d-e5fc-4539-b272-d5d4809bf789",

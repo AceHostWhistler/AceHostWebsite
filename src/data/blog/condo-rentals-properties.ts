@@ -154,7 +154,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     airbnbHref:
       "https://www.airbnb.ca/rooms/1015303987589924725?guests=1&adults=1&s=67&unique_share_id=1d282b7d-e5fc-4539-b272-d5d4809bf789",
     listingHref: "/listings/ski-in-ski-out-walk-to-lifts-2-bed",
-    imageSrc: "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-4.jpg",
+    imageSrc: "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois.jpg",
     imageAlt: "Le Chamois ski-in ski-out condo at Blackcomb base",
   },
   {
@@ -302,7 +302,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
       "https://www.airbnb.ca/rooms/1305524887656641858?guests=1&adults=1&s=67&unique_share_id=23663c37-e33a-445b-a53c-6f927f30d084",
     listingHref: "/listings/cozy-lakefront-whistler-condo-mountain-view",
     imageSrc:
-      "/photos/properties/Nick North 2-Bed/01 - 20251006 A7M4 03 A1_03279-Edit.jpg",
+      "/photos/properties/Nick North 2-Bed/02 - 20251006 A7M4 03 A1_03248-Edit-Edit.jpg",
     imageAlt: "Cozy lakefront Whistler condo at Nicklaus North with mountain views",
   },
   {
