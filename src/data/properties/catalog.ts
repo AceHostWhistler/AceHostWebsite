@@ -731,7 +731,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 6,
             beds: 10,
             bathrooms: 5.5,
-            location: "Blackcomb, Whistler",
+            location: "Pinnacle Ridge, Whistler Village",
             description:
               "Stay in one of Whistler's best ski-in/ski-out neighbourhoods at Pinnacle Ridge 23, a beautifully renovated 6-bedroom mountain home. Pinnacle Ridge sits slopeside on the main ski run, giving your group exceptional access to Blackcomb Mountain without driving, shuttles or hauling equipment through the Village. After skiing, return home to your private outdoor hot tub, gas fireplace, and spacious living areas. Both Upper Village and the main Whistler Village are walking distance.",
             features: [
@@ -894,7 +894,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 2,
             beds: 4,
             bathrooms: 2,
-            location: "Blackcomb, Whistler",
+            location: "Woodrun, Upper Village, Whistler",
             description:
               "Stay in the Woodrun Penthouse, a renovated luxury ski-in/ski-out retreat on Blackcomb Mountain with exposed log beams, vaulted ceilings, mountain views, a private balcony and gas fireplace. Enjoy Sonos throughout the home, cable TV and high-speed Wi-Fi, plus a shared year-round heated pool, hot tub, gym and sauna. Sleeps 7 with a King bed, Queen/Twin bunk and Queen sofa bed. Includes 2 free underground parking spots, 2 ski lockers, boot dryer, AC, Pack 'n Play and high chair.",
             features: [
@@ -934,7 +934,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 3,
             bathrooms: 2,
             beds: 5,
-            location: "Whistler Village, Whistler",
+            location: "The Gables, Whistler Village",
             description:
               "Stay in one of Whistler's rarest locations, perfectly positioned between Whistler Village and the Upper Village, with ski-in/ski-out access and both gondolas less than a 5-minute walk away. This charming 3-bedroom, 2-bath chalet-style retreat features vaulted ceilings, a wood-burning fireplace, 2 King bedrooms, a bunk room, a spacious dining area and secure underground parking. Ski, dine, shop and enjoy après without needing your car.",
             features: [
@@ -973,7 +973,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 3,
             bathrooms: 3,
             beds: 5,
-            location: "Whistler Village, Whistler",
+            location: "Valhalla, Whistler Village",
             description:
               "Stay in the centre of main Whistler Village at Valhalla, a rare 3-bedroom townhouse with your own private hot tub. Steps from Marketplace, Olympic Plaza and the Village Stroll, you can walk to the ski hill, restaurants, groceries and après without a car.",
             features: [
@@ -1014,7 +1014,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 3,
             bathrooms: 2,
             beds: 5,
-            location: "Whistler Village, Whistler",
+            location: "Tyndall, Whistler Village",
             description:
               "Penthouse in Tyndall Lodge in the heart of Whistler Village. 3 sleeping areas, 5 beds, loft bunk room, pool and hot tub access, and complimentary underground parking steps from Olympic Plaza.",
             features: [
@@ -1053,7 +1053,7 @@ export const propertyCategories: PropertyCategory[] = [
             guests: 7,
             bedrooms: 2,
             bathrooms: 2,
-            location: "Whistler Village",
+            location: "Hearthstone, Marketplace, Whistler Village",
             description:
               "Experience classic alpine charm in this two-level Whistler Village penthouse at Hearthstone Lodge, just a short walk from the gondolas, with a private balcony hot tub, wood-burning fireplace and complimentary parking.",
             features: [
@@ -1093,7 +1093,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 3,
             bathrooms: 3,
             beds: 4,
-            location: "Whistler Village, Whistler",
+            location: "Granite Court, Whistler Village",
             description:
               "A rare Whistler Village chalet with the space and privacy of a home, just steps from restaurants, shops and the mountain. Spread across two levels, this 3-bedroom retreat features oversized wraparound balconies, mountain views, a private hot tub and cozy fireplace. One of its standout features is two guaranteed designated underground parking spaces, exceptionally rare for a central Village property, so groups arriving in multiple vehicles can park with ease and walk almost everywhere. Sleeps 8 across a king in the primary, a queen in bedroom 2, a king in bedroom 3, and a queen pullout sofa in the living room.",
             features: [
@@ -1174,7 +1174,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 4,
             beds: 4,
             bathrooms: 3.5,
-            location: "Tantalus, Whistler",
+            location: "Tantalus, Whistler Village",
             description:
               "Welcome to Raven's Nest, a beautifully renovated Whistler chalet with breathtaking mountain views, 3 King bedrooms and an additional King-bed den. Enjoy ski-in/ski-out access via a short walk to the run, then return to your private hot tub on the upper deck off the living room. A sauna, gas fireplace, premium kitchen and Sonos sound complete the mountain retreat, with Whistler Village close by for dining, shopping and après.",
             features: [
@@ -1284,7 +1284,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 2,
             bathrooms: 2,
             beds: 4,
-            location: "Upper Village, Whistler",
+            location: "Aspens, Upper Village, Whistler",
             description:
               "Ground-floor ski-in/ski-out at The Aspens on Blackcomb Mountain. Sleeps 6 guests across 2 bedrooms, 4 beds and 2 bathrooms, including a living-room pullout sofa. Closest unit to the pool and three hot tubs, with a king primary suite, twin bedroom, patio BBQ and easy walk to Upper Village and Whistler Village.",
             features: [
@@ -1319,7 +1319,7 @@ export const propertyCategories: PropertyCategory[] = [
             guests: 4,
             bedrooms: 1,
             bathrooms: 1,
-            location: "Upper Village, Whistler",
+            location: "Marquise, Upper Village, Whistler",
             description:
               "Main-floor ski-in/ski-out Marquise condo on Blackcomb Mountain with a brand-new Puffy Royal King bed, Queen pullout, fireplace, in-unit washer and dryer, free parking, pool, hot tub and gym. Upper Village is about a 5-minute walk away.",
             features: [
@@ -1390,7 +1390,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 1,
             bathrooms: 2,
             beds: 2,
-            location: "Upper Village, Whistler",
+            location: "Le Chamois, Upper Village, Whistler",
             description:
               "Le Chamois at the base of Blackcomb Mountain with a 2-minute walk to the gondola and ski-out. King suite, Murphy bedroom, free parking, pool, hot tub and gym.",
             features: [
@@ -1423,7 +1423,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 2.5,
             bathrooms: 2,
             beds: 4,
-            location: "Main Whistler Village",
+            location: "Tyndall, Whistler Village",
             description:
               "Freshly renovated 2.5-bedroom Tyndall Stone Lodge retreat overlooking Olympic Plaza. King bed in the master, queen bottom bunk and single top bunk in bedroom 2, A/C, in-suite laundry, pool and hot tub, guaranteed underground parking, and walk to gondolas.",
             features: [
@@ -1792,7 +1792,7 @@ export const propertyCategories: PropertyCategory[] = [
             guests: 6,
             bedrooms: 2,
             bathrooms: 2,
-            location: "Blackcomb Benchlands, Whistler",
+            location: "Marquise, Upper Village, Whistler",
             description:
               "Welcome to Marquise 507, a spacious 2-bedroom, 3-bed penthouse-style retreat on Blackcomb Mountain with excellent ski-in/ski-out access just across the street. Step outside, reach the ski trail within moments, and ski down to the Blackcomb Gondola in minutes. After skiing, enjoy mountain views, a fireplace, full kitchen, A/C, free underground parking, plus access to the heated outdoor pool, glass-domed hot tub, sauna and gym.",
             features: [
@@ -1911,7 +1911,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 1,
             beds: 2,
             bathrooms: 1,
-            location: "Whistler Village, Whistler",
+            location: "Eagle Lodge, Whistler Village",
             description:
               "Stay in the centre of Whistler Village at this renovated 1-bedroom Eagle Lodge condo. Walk about 7 minutes to the gondolas, then unwind in the building's brand-new shared hot tub or gym. King bed, sofa bed, full kitchen, gas fireplace, private balcony and free underground parking.",
             features: [
@@ -1953,7 +1953,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 2,
             bathrooms: 3,
             beds: 4,
-            location: "Whistler Village, Whistler",
+            location: "Symphony, Whistler Village",
             description:
               "Unique 3-level townhome-style retreat in the Symphony Building with 2 bedrooms, 4 beds, 3 full bathrooms, shared hot tub, private exterior entrance, and free underground parking in Whistler Village.",
             features: [
@@ -1994,7 +1994,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 1,
             beds: 2,
             bathrooms: 1,
-            location: "Whistler Village, Whistler",
+            location: "Cascade Lodge, Whistler Village",
             description:
               "Sixth-floor Cascade Lodge condo at the gateway to Whistler Village with premium forest and mountain views, private balcony, gas fireplace, full kitchen, in-unit washer and dryer, and shared pool, hot tubs, saunas and fitness room.",
             features: [
@@ -2036,7 +2036,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 1,
             beds: 2,
             bathrooms: 1,
-            location: "Whistler Village, Whistler",
+            location: "Cascade Lodge, Whistler Village",
             description:
               "Newly renovated luxe mountain-view studio at Cascade Lodge with queen bed, sofa bed, kitchenette, Smart TV, and shared pool, hot tubs, saunas and fitness room at the gateway to Whistler Village.",
             features: [
@@ -2076,7 +2076,7 @@ export const propertyCategories: PropertyCategory[] = [
             bedrooms: 2,
             beds: 6,
             bathrooms: 2,
-            location: "Blueberry Hill, Whistler",
+            location: "Greyhawk, Blueberry Hill, Whistler",
             description:
               "Soak in Greyhawk's shared hot tub with views of Whistler and Blackcomb, or warm up in the shared sauna after skiing. This 2-bedroom, 2-bathroom Blueberry Hill condo sleeps 8 with a king bed, 4 single bunk beds and a queen pullout sofa. Whistler Village is a short drive or a scenic 25 to 30 minute walk, and the bus stops just outside. A well-stocked kitchen, toiletries, seasonal AC and 1 parking spot are included.",
             features: [

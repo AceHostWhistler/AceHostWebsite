@@ -15,7 +15,7 @@ import VimeoEmbed from "@/components/VimeoEmbed";
 import { GetStaticProps } from "next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { FaUser, FaBed, FaBath } from "react-icons/fa";
-import { Users, Bed, Bath } from "lucide-react";
+import { Users, Bed, Bath, MapPin } from "lucide-react";
 import {
   getPropertyAirbnbLink,
   getPropertyContactLink,
@@ -161,9 +161,16 @@ const Home = () => {
           </div>
 
           {/* Property name */}
-          <h3 className={`mb-2 text-xl font-semibold leading-snug text-gray-900 ${property.id === "hotel-booking-assistance" ? "" : "line-clamp-2"} ${property.id === "hotel-booking-assistance" ? "h-auto" : "min-h-[2.75rem]"}`}>
+          <h3 className={`mb-1.5 text-xl font-semibold leading-snug text-gray-900 ${property.id === "hotel-booking-assistance" ? "" : "line-clamp-2"} ${property.id === "hotel-booking-assistance" ? "h-auto" : "min-h-[2.75rem]"}`}>
             {property.name}
           </h3>
+
+          {property.location && (
+            <p className="flex items-center text-sm text-gray-600 mb-2">
+              <MapPin className="w-4 h-4 mr-1 flex-shrink-0" />
+              <span className="line-clamp-1">{property.location}</span>
+            </p>
+          )}
 
           {/* Pricing information */}
           <div className="space-y-1 mb-3">

@@ -20,6 +20,8 @@ export interface HomepageListing {
   priceRange?: string;
   winterPrice?: string;
   holidayPrice?: string;
+  /** Neighbourhood or building label shown on property cards. */
+  location: string;
   /** Filter bucket for homepage tabs (`whistler` vs worldwide). */
   locationFilter: string;
   link: string;
@@ -120,6 +122,7 @@ function toHomepageListing(property: PropertyFeature): HomepageListing {
     priceRange: property.priceRange,
     winterPrice: property.winterPrice,
     holidayPrice: property.holidayPrice,
+    location: property.location,
     locationFilter: isWhistlerAreaLocation(property.location)
       ? "whistler"
       : property.location,
