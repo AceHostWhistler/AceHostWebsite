@@ -3,21 +3,20 @@ import Head from "next/head";
 import Image from "next/image";
 import { GetStaticProps } from "next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import PropertyHeaderEditorial from "@/components/PropertyHeaderEditorial";
+import ListingPhotoMosaic from "@/components/ListingPhotoMosaic";
+import { ListingWriteup } from "@/components/listingWriteup";
+import puntaMitaWriteup from "@/data/worldwideWriteups/punta-mita-casa-juntos";
 import {
   editorialGalleryGridClass,
   editorialGalleryImageSizes,
   editorialGalleryModalTileClass,
   editorialGalleryModalWrapperClass,
-  editorialGalleryWrapperClass,
-  editorialGalleryTileClass,
   editorialMainClass,
 } from "@/lib/editorialPropertyLayout";
 import { getWorldwideAmenities } from "@/data/worldwideAmenities";
 import {
-  GALLERY_PREVIEW_LIMIT,
   getGalleryPhotoOrder,
 } from "@/lib/galleryPhotoOrder";
 import { getFullPhotoSrc, getGalleryPhotoSrc } from "@/lib/optimizedPropertyPhotos";
@@ -27,7 +26,7 @@ import {
 } from "@/lib/seo/propertyCardCovers";
 import Footer from "@/components/Footer";
 import VimeoEmbed from "@/components/VimeoEmbed";
-import { X, MapPin, Users, Bed, Bath, Check } from "lucide-react";
+import { X } from "lucide-react";
 
 const PuntaMitaCasaJuntos = () => {
   const [showAllPhotos, setShowAllPhotos] = useState(false);
@@ -95,21 +94,6 @@ const PuntaMitaCasaJuntos = () => {
     "punta-mita---casa-juntos"
   );
 
-  const amenities = [
-    "Beachfront",
-    "Private Pool",
-    "Ocean Views",
-    "Gourmet Kitchen",
-    "Full Staff",
-    "Daily Housekeeping",
-    "Concierge Service",
-    "Private Chef",
-    "Air Conditioning",
-    "WiFi",
-    "Outdoor Dining",
-    "BBQ Area",
-    "Jacuzzi",
-  ];
 
   const handlePhotoClick = (index: number) => {
     setIsImageLoading(false);
@@ -187,82 +171,15 @@ const PuntaMitaCasaJuntos = () => {
             />
           </div>
 
-          {/* Photo Grid */}
-          <div className={editorialGalleryWrapperClass} id="photos">
-            <div className={editorialGalleryGridClass}>
-              {galleryPhotos.slice(0, GALLERY_PREVIEW_LIMIT).map((photo, index) => (
-                <div
-                  key={index}
-                  className={editorialGalleryTileClass}
-                  onClick={() => handlePhotoClick(index)}
-                >
-                  <Image
-                    src={getGalleryPhotoSrc(photo)}
-                    alt={`Punta Mita - Casa Juntos ${index + 1}`}
-                    fill
-                    sizes={editorialGalleryImageSizes}
-                    className="object-cover hover:scale-105 transition-transform duration-300"
-                    priority={index < 2}
-                    quality={index < 4 ? 85 : 75}
-                    placeholder="blur"
-                    blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZCIgeDI9IjAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzIyMiIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzMzMiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmFkKSIgLz48L3N2Zz4="
-                  />
-                </div>
-              ))}
-            </div>
-            {galleryPhotos.length > GALLERY_PREVIEW_LIMIT && (
-              <div className="text-center mt-6">
-                <button
-                  onClick={() => setShowAllPhotos(true)}
-                  className="inline-flex items-center px-6 py-2 bg-black hover:bg-gray-900 text-white rounded-full text-sm font-medium"
-                >
-                  View all {galleryPhotos.length} photos
-                </button>
-              </div>
-            )}
-          </div>
+          <ListingPhotoMosaic
+            photos={galleryPhotos.map((photo) => getGalleryPhotoSrc(photo))}
+            altPrefix="Punta Mita - Casa Juntos"
+            onPhotoClick={handlePhotoClick}
+            onViewAll={openGallery}
+          />
 
-          {/* Property Description */}
-          <div className="max-w-6xl mx-auto px-4 mb-16" id="details">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div>
-                <h2 className="text-2xl font-bold mb-4 text-gray-900">About This Property</h2>
-                <div className="prose prose-lg text-gray-700">
-                  <p>
-                    Punta Mita Casa Juntos is a stunning beachfront luxury villa located within the exclusive Punta Mita resort community. This magnificent property offers panoramic views of the Pacific Ocean and direct beach access, creating the ultimate Mexican Riviera experience.
-                  </p>
-                  <p className="mt-4">
-                    With 8 bedrooms accommodating up to 16 guests, Casa Juntos features a gorgeous infinity pool overlooking the ocean, spacious indoor and outdoor living areas, and comes with full staff including a private chef to elevate your stay to the highest level of luxury and comfort.
-                  </p>
-                  <p className="mt-4">
-                    The villa's prime location within the gated Punta Mita community gives guests access to world-class golf courses, beach clubs, and restaurants, while offering complete privacy and security.
-                  </p>
-                </div>
-              </div>
 
-              <div>
-                <h2 className="text-2xl font-bold mb-4 text-gray-900">Amenities</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2">
-                  {amenities.map((amenity, index) => (
-                    <div key={index} className="flex items-center">
-                      <Check className="w-5 h-5 text-green-600 mr-2 flex-shrink-0" />
-                      <span>{amenity}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-8">
-                  <h2 className="text-2xl font-bold mb-4 text-gray-900">Pricing</h2>
-                  <div className="bg-gray-100 p-4 rounded-lg">
-                    <p className="font-medium mb-2">$3,500-$5,000 USD per night</p>
-                    <p className="text-sm text-gray-600">
-                      Rates vary by season and length of stay. Please contact us for specific dates.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <ListingWriteup photos={galleryPhotos} content={puntaMitaWriteup} />
         </main>
 
         {/* Photo Gallery Modal */}

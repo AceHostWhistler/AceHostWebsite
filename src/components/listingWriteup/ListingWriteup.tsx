@@ -1,4 +1,5 @@
 import LazyInstagramEmbed from "@/components/LazyInstagramEmbed";
+import ListingWriteupCompact from "./ListingWriteupCompact";
 import WriteupBedroomLayout from "./WriteupBedroomLayout";
 import WriteupHeading from "./WriteupHeading";
 import WriteupHighlights from "./WriteupHighlights";
@@ -11,6 +12,7 @@ import type { ListingWriteupContent } from "./types";
 type ListingWriteupProps = {
   photos: string[];
   content: ListingWriteupContent;
+  variant?: "default" | "compact";
 };
 
 function photoAt(photos: string[], index: number): string {
@@ -20,7 +22,12 @@ function photoAt(photos: string[], index: number): string {
 export default function ListingWriteup({
   photos,
   content,
+  variant = "compact",
 }: ListingWriteupProps) {
+  if (variant === "compact") {
+    return <ListingWriteupCompact photos={photos} content={content} />;
+  }
+
   return (
     <div id="details" className="scroll-mt-24 bg-white text-stone-900">
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6 sm:pb-20 sm:pt-8">
@@ -52,7 +59,7 @@ export default function ListingWriteup({
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
             <WriteupSplit
               section={content.residence}
-              photoSrc={photoAt(photos, content.residence.image.photoIndex)}
+              photoSrc={photoAt(photos, content.residence.image?.photoIndex ?? 0)}
             />
           </div>
         </section>
@@ -63,7 +70,7 @@ export default function ListingWriteup({
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
             <WriteupSplit
               section={content.location}
-              photoSrc={photoAt(photos, content.location.image.photoIndex)}
+              photoSrc={photoAt(photos, content.location.image?.photoIndex ?? 0)}
             />
           </div>
         </section>

@@ -3,20 +3,19 @@ import Head from "next/head";
 import Image from "next/image";
 import { GetStaticProps } from "next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import PropertyHeaderEditorial from "@/components/PropertyHeaderEditorial";
+import ListingPhotoMosaic from "@/components/ListingPhotoMosaic";
+import { ListingWriteup } from "@/components/listingWriteup";
+import hoodRiverWriteup from "@/data/worldwideWriteups/hood-river-luxury-home";
 import {
   editorialGalleryGridClass,
   editorialGalleryImageSizes,
   editorialGalleryModalTileClass,
-  editorialGalleryWrapperClass,
-  editorialGalleryTileClass,
   editorialMainClass,
 } from "@/lib/editorialPropertyLayout";
 import { getWorldwideAmenities } from "@/data/worldwideAmenities";
 import {
-  GALLERY_PREVIEW_LIMIT,
   getGalleryPhotoOrder,
 } from "@/lib/galleryPhotoOrder";
 import { getFullPhotoSrc, getGalleryPhotoSrc } from "@/lib/optimizedPropertyPhotos";
@@ -152,113 +151,15 @@ const HoodRiverLuxuryHome = () => {
             schemaImages={coverImage ? [coverImage] : undefined}
           />
 
-          {/* Photo Grid */}
-          <div className={editorialGalleryWrapperClass} id="photos">
-            <div className={editorialGalleryGridClass}>
-              {galleryPhotos.slice(0, GALLERY_PREVIEW_LIMIT).map((photo, index) => (
-                <div
-                  key={index}
-                  className={editorialGalleryTileClass}
-                  onClick={() => handlePhotoClick(index)}
-                >
-                  <Image
-                    src={getGalleryPhotoSrc(photo)}
-                    alt={`Hood River Luxury Home ${index + 1}`}
-                    fill
-                    sizes={editorialGalleryImageSizes}
-                    className="object-cover hover:scale-105 transition-transform duration-300"
-                    priority={index < 2}
-                    quality={index < 4 ? 85 : 75}
-                    placeholder="blur"
-                    blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZCIgeDI9IjAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzIyMiIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzMzMiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmFkKSIgLz48L3N2Zz4="
-                  />
-                </div>
-              ))}
-            </div>
-            {galleryPhotos.length > GALLERY_PREVIEW_LIMIT && (
-              <div className="text-center mt-6">
-                <button
-                  onClick={() => setShowAllPhotos(true)}
-                  className="inline-flex items-center px-6 py-2 bg-black hover:bg-gray-900 text-white rounded-full text-sm font-medium"
-                >
-                  View all {galleryPhotos.length} photos
-                </button>
-              </div>
-            )}
-          </div>
+          <ListingPhotoMosaic
+            photos={galleryPhotos.map((photo) => getGalleryPhotoSrc(photo))}
+            altPrefix="Hood River Luxury Home"
+            onPhotoClick={handlePhotoClick}
+            onViewAll={openGallery}
+          />
 
-          {/* Property Description */}
-          <div className="max-w-6xl mx-auto px-4" id="details">
-            <p className="text-gray-800 mb-16 max-w-4xl">
-              Beautiful views of Hood River in a Luxurious 4-floor apartment. Perfect location located 1 block away from downtown. Home is recently renovated and includes 2 bidet toilets. Living room windows are slide doors, which include a bug screen, so you can open them for fresh air. Perfect for a cozy family getaway.
-            </p>
 
-            {/* The Space Section */}
-            <div className="flex flex-col md:flex-row mb-20">
-              <div className="md:w-1/2 pr-0 md:pr-12 mb-8 md:mb-0">
-                <div className="relative aspect-[4/3] mb-2">
-                  <Image
-                    src={getGalleryPhotoSrc(photos[12])}
-                    alt="Hood River Luxury Home Interior"
-                    fill
-                    className="object-cover hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-              </div>
-              <div className="md:w-1/2">
-                <div className="flex items-center mb-6">
-                  <div className="bg-black text-white p-4 rounded-full mr-4">
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z"
-                        fill="white"
-                      />
-                    </svg>
-                  </div>
-                  <h2 className="text-2xl font-bold">The Space</h2>
-                </div>
-                <p className="text-gray-800 mb-6">
-                  Beautiful views of Hood River in a luxurious 4-floor apartment. Perfect location located 1 block away from downtown. Home is recently renovated and includes 2 bidet toilets. Living room windows are slide doors, which include a bug screen, so you can open them for fresh air. Perfect for a cozy family getaway.
-                </p>
-                <p className="text-gray-800 mb-6">
-                  Spanning across 4 floors, this contemporary property boasts 5 bedrooms, sleeping 10 guests with 7 comfortable beds and 2.5 bathrooms. The living room has sliding doors that let you enjoy the fresh air and stunning views of downtown/the Columbia River. amazing patio. This house is ideal for a family or group getaway, looking for a luxurious experience.
-                </p>
-                <p className="text-gray-800">
-                  Enjoy comfort and modernity in this recently renovated home featuring new luxury furniture. The open-concept living and dining area boasts floor-to-ceiling windows, flooding the room with natural light. The living room includes sliding patio doors that not only provide natural light and beautiful views but also feature bug screens, allowing you to enjoy the fresh air while keeping bugs out.
-                </p>
-              </div>
-            </div>
-
-            {/* Location Section */}
-            <div className="mb-16">
-              <div className="flex items-center mb-6">
-                <div className="bg-black text-white p-4 rounded-full mr-4">
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z"
-                      fill="white"
-                    />
-                  </svg>
-                </div>
-                <h2 className="text-2xl font-bold">Location</h2>
-              </div>
-              <p className="text-gray-800 max-w-4xl">
-                Hood River, Oregon, United States. It's a very prestigious neighborhood. Walls are soundproof so inside is very quiet. For getting around you can walk straight into downtown without a vehicle. "The event site" is just a 2-3 minute drive.
-              </p>
-            </div>
-          </div>
+          <ListingWriteup photos={galleryPhotos} content={hoodRiverWriteup} />
         </main>
 
         {/* Photo Gallery Modal */}

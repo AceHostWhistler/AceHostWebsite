@@ -40,6 +40,8 @@ export interface ListingData {
   galleryPreserveOrder?: boolean;
   /** Photo paths excluded from the first preview grid and shown at the end. */
   galleryDeferPhotos?: string[];
+  /** Compact 3x3 preview with a View all photos overlay. Tested on Forja first. */
+  galleryPreview?: "mosaic";
 }
 
 export interface ListingDetailsProps {

@@ -40,6 +40,8 @@ interface PropertyHeaderEditorialProps {
   schemaImages?: string[];
   /** Keep the full title string in the H1 instead of splitting on | */
   keepFullTitleInH1?: boolean;
+  /** Tighter vertical padding, same type size and width. */
+  compact?: boolean;
 }
 
 function scrollToId(id: string) {
@@ -93,9 +95,10 @@ interface PriceRowProps {
   season: string;
   value: string;
   highlight?: boolean;
+  compact?: boolean;
 }
 
-function PriceRow({ season, value, highlight }: PriceRowProps) {
+function PriceRow({ season, value, highlight, compact }: PriceRowProps) {
   const { amount, note } = parsePriceAmount(formatDisplayedPrice(value));
   const detail = stripLabelFromNote(note, [
     season,
@@ -112,7 +115,9 @@ function PriceRow({ season, value, highlight }: PriceRowProps) {
 
   return (
     <div
-      className={`flex flex-col gap-0.5 border-b border-stone-200/90 py-2 last:border-b-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 ${
+      className={`flex flex-col gap-0.5 border-b border-stone-200/90 last:border-b-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 ${
+        compact ? "py-1" : "py-2"
+      } ${
         highlight ? "bg-amber-50/60 -mx-4 px-4 sm:mx-0 sm:px-0 sm:bg-transparent" : ""
       }`}
     >
@@ -154,6 +159,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
   geo: geoProp,
   schemaImages,
   keepFullTitleInH1 = false,
+  compact = true,
 }) => {
   const router = useRouter();
   const [cleanPath] = (router.asPath || "/").split("?");
@@ -280,13 +286,21 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
 
       <header className="bg-[#f6f3ed] font-sans text-stone-900">
         {/* Title band */}
-        <div className="border-b border-stone-300/50 bg-[#1c1917] px-4 py-5 text-stone-100 sm:px-6 sm:py-7">
+        <div
+          className={`border-b border-stone-300/50 bg-[#1c1917] px-4 text-stone-100 sm:px-6 ${
+            compact ? "py-2.5 sm:py-3.5" : "py-5 sm:py-7"
+          }`}
+        >
           <div className="mx-auto max-w-6xl">
             <h1 className="text-[1.5rem] font-medium leading-[1.1] tracking-tight sm:text-[2.05rem] md:text-[2.45rem]">
               {h1Text}
             </h1>
             {subtitle && (
-              <p className="mt-1.5 max-w-xl text-[12px] font-normal tracking-wide text-stone-300 sm:text-[13.5px]">
+              <p
+                className={`max-w-xl text-[12px] font-normal tracking-wide text-stone-300 sm:text-[13.5px] ${
+                  compact ? "mt-1" : "mt-1.5"
+                }`}
+              >
                 {subtitle}
               </p>
             )}
@@ -299,7 +313,9 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
             {specs.map((spec) => (
               <div
                 key={spec.label}
-                className="flex min-w-[25%] flex-1 flex-col items-center px-3 py-3 sm:min-w-0 sm:py-3.5"
+                className={`flex min-w-[25%] flex-1 flex-col items-center px-3 sm:min-w-0 ${
+                  compact ? "py-1.5 sm:py-2" : "py-3 sm:py-3.5"
+                }`}
               >
                 <span className="text-[1.6875rem] font-medium leading-none text-stone-900 sm:text-[1.875rem]">
                   {spec.value}
@@ -315,11 +331,19 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
         {/* Amenities */}
         {amenities.length > 0 && (
           <div className="border-b border-stone-300/50 bg-[#f6f3ed]">
-            <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-5">
+            <div
+              className={`mx-auto max-w-6xl px-4 sm:px-6 ${
+                compact ? "py-2 sm:py-2.5" : "py-4 sm:py-5"
+              }`}
+            >
               <h2 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-stone-500">
                 Amenities
               </h2>
-              <ul className="mt-2 grid gap-x-6 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-3">
+              <ul
+                className={`grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3 ${
+                  compact ? "mt-1.5 gap-y-1" : "mt-2 gap-y-1.5"
+                }`}
+              >
                 {amenities.map((item) => (
                   <li
                     key={item}
@@ -338,23 +362,39 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
         )}
 
         {/* Pricing + actions */}
-        <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
-          <div className="grid gap-5 lg:grid-cols-[1fr_minmax(195px,240px)] lg:gap-8">
+        <div
+          className={`mx-auto max-w-6xl px-4 sm:px-6 ${
+            compact ? "py-2.5 sm:py-3" : "py-5 sm:py-6"
+          }`}
+        >
+          <div
+            className={`grid lg:grid-cols-[1fr_minmax(195px,240px)] ${
+              compact ? "gap-3 lg:gap-6" : "gap-5 lg:gap-8"
+            }`}
+          >
             <div>
               <h2 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-stone-500">
                 Rates
               </h2>
-              <div className="mt-1">
+              <div className={compact ? "mt-0.5" : "mt-1"}>
                 <PriceRow
                   season={getPrimaryPricePeriodLabel(priceRange)}
                   value={priceRange}
+                  compact={compact}
                 />
-                {winterPrice && <PriceRow season="Winter" value={winterPrice} />}
+                {winterPrice && (
+                  <PriceRow
+                    season="Winter"
+                    value={winterPrice}
+                    compact={compact}
+                  />
+                )}
                 {holidayPrice && (
                   <PriceRow
                     season="Holidays"
                     value={holidayPrice}
                     highlight={holidayHasBooked}
+                    compact={compact}
                   />
                 )}
               </div>
@@ -390,7 +430,11 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
                 </Link>
               )}
 
-              <div className="mt-3 flex flex-col gap-1.5 border-t border-stone-300/60 pt-3">
+              <div
+                className={`flex flex-col gap-1.5 border-t border-stone-300/60 ${
+                  compact ? "mt-2 pt-2" : "mt-3 pt-3"
+                }`}
+              >
                 <button
                   type="button"
                   onClick={() =>

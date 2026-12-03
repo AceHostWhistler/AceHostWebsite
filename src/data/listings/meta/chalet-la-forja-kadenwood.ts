@@ -86,6 +86,7 @@ const listing: ListingData = {
   },
   galleryTitle: "Chalet La Forja",
   photoAltPrefix: "Chalet La Forja",
+  galleryPreview: "mosaic",
   vimeoVideoId: "922794848",
   vimeoTitle: "Chalet La Forja Property Walkthrough",
 };

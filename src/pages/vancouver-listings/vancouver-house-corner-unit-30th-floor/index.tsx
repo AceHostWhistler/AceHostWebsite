@@ -5,21 +5,20 @@ import { GetStaticProps } from "next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import Navigation from "@/components/Navigation";
 import PropertyHeaderEditorial from "@/components/PropertyHeaderEditorial";
+import ListingPhotoMosaic from "@/components/ListingPhotoMosaic";
+import { ListingWriteup } from "@/components/listingWriteup";
+import vancouverHouseWriteup from "@/data/worldwideWriteups/vancouver-house";
 import {
   editorialGalleryGridClass,
   editorialGalleryImageSizes,
   editorialGalleryModalTileClass,
-  editorialGalleryWrapperClass,
-  editorialGalleryTileClass,
   editorialMainClass,
 } from "@/lib/editorialPropertyLayout";
 import { getWorldwideAmenities } from "@/data/worldwideAmenities";
 import Footer from "@/components/Footer";
 import { X } from "lucide-react";
-import { FaBed, FaBath } from "react-icons/fa";
 import { blockGalleryTouchPropagation, usePhotoSwipeNavigation } from "@/hooks/usePhotoSwipeNavigation";
 import {
-  GALLERY_PREVIEW_LIMIT,
   getGalleryPhotoOrder,
 } from "@/lib/galleryPhotoOrder";
 import {
@@ -172,170 +171,26 @@ const VancouverHouseCornerUnit = () => {
             schemaImages={coverImage ? [coverImage] : undefined}
           />
 
-          {/* Photo Grid */}
-          <div className={editorialGalleryWrapperClass} id="photos">
-            <div className={editorialGalleryGridClass}>
-              {galleryPhotos.slice(0, GALLERY_PREVIEW_LIMIT).map((photo, index) => (
-                <div
-                  key={index}
-                  className={editorialGalleryTileClass}
-                  onClick={() => handlePhotoClick(index)}
-                >
-                  <Image
-                    src={photo}
-                    alt={`Vancouver House interior ${index + 1}`}
-                    fill
-                    sizes={editorialGalleryImageSizes}
-                    className="object-cover hover:scale-105 transition-transform duration-300"
-                    priority={index < 2}
-                    quality={index < 4 ? 85 : 75}
-                    placeholder="blur"
-                    blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZCIgeDI9IjAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzIyMiIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzMzMiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmFkKSIgLz48L3N2Zz4="
-                  />
-                </div>
-              ))}
-            </div>
-            {galleryPhotos.length > GALLERY_PREVIEW_LIMIT && (
-              <div className="text-center mt-6">
-                <button
-                  onClick={() => setShowAllPhotos(true)}
-                  className="inline-flex items-center px-6 py-2 bg-black hover:bg-gray-900 text-white rounded-full text-sm font-medium"
-                >
-                  View all {galleryPhotos.length} photos
-                </button>
-              </div>
-            )}
-          </div>
+          <ListingPhotoMosaic
+            photos={galleryPhotos}
+            altPrefix="Vancouver House"
+            onPhotoClick={handlePhotoClick}
+            onViewAll={openGallery}
+          />
 
-          {/* Property Details */}
-          <div id="details" className="max-w-7xl mx-auto px-4 mb-16 sm:mb-20">
-            <div className="mb-12 sm:mb-16">
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">
-                The Space
-              </h2>
-              <div className={editorialGalleryGridClass}>
-                <div>
-                  <p className="text-gray-700 mb-6">
-                    Stylish tower suite with breathtaking city and mountain views. This bright 800 sq ft, 2-bedroom, 2-bathroom home sits in the centre of Yaletown, an easy walk from BC Place, Rogers Arena, the Seawall, restaurants, shopping, and SkyTrain.
-                  </p>
-                  <p className="text-gray-700 mb-6">
-                    Enjoy a huge 200 sq ft patio, king and queen beds, a full kitchen, dedicated workspace, free parking, and access to the building&apos;s pool, hot tub, sauna, and gym.
-                  </p>
-                  <p className="text-gray-700 mb-6">
-                    Yes, we have AC. Two portable air-conditioning units are available from May 1 through September 30, one in the primary bedroom and one in the living room.
-                  </p>
-                </div>
-                <div>
-                  <p className="text-gray-700 mb-6">
-                    Check-in is straightforward: a buzzer code to enter the building, a front-door code for the unit, and two fobs left on the counter for your stay.
-                  </p>
-                  <p className="text-gray-700 mb-6">
-                    The swimming pool, hot tub, sauna, and fitness centre are shared building amenities and follow building hours and rules. This is a fully licensed short-term rental.
-                  </p>
-                  <div className="flex items-center space-x-8 mt-6">
-                    <div className="flex items-center">
-                      <FaBed className="text-gray-700 mr-2 text-xl" />
-                      <span className="text-gray-700">2 Bedrooms, 2 Beds</span>
-                    </div>
-                    <div className="flex items-center">
-                      <FaBath className="text-gray-700 mr-2 text-xl" />
-                      <span className="text-gray-700">2 Bathrooms</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
 
-            {/* Room Details */}
-            <div className="mb-12 sm:mb-16">
-              <h2 className="text-2xl font-bold mb-6 text-gray-900">
-                Room Layout
-              </h2>
-              <div className={editorialGalleryGridClass}>
-                <div>
-                  <h3 className="text-xl font-semibold mb-3 text-gray-900">
-                    Bedroom 1
-                  </h3>
-                  <p className="text-gray-700 mb-6">
-                    Primary bedroom with a king bed.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-3 text-gray-900">
-                    Bedroom 2
-                  </h3>
-                  <p className="text-gray-700 mb-6">
-                    Second bedroom with a queen bed.
-                  </p>
-                </div>
-              </div>
-            </div>
+          <ListingWriteup photos={galleryPhotos} content={vancouverHouseWriteup} />
 
-            {/* Amenities */}
-            <div className="mb-12 sm:mb-16">
-              <h2 className="text-2xl font-bold mb-6 text-gray-900">
-                Amenities
-              </h2>
-              <div className={editorialGalleryGridClass}>
-                {[
-                  "Full kitchen",
-                  "Dedicated workspace",
-                  "Free parking garage",
-                  "200 sq ft patio",
-                  "Wifi and TV",
-                  "In-suite washer and dryer",
-                  "Portable air conditioning",
-                  "Shared pool",
-                  "Shared hot tub",
-                  "Shared sauna",
-                  "Shared gym",
-                  "Elevator",
-                ].map((item) => (
-                  <div key={item} className="flex items-start">
-                    <svg
-                      className="h-5 w-5 text-gray-900 mt-0.5 mr-2"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M5 13l4 4L19 7"
-                      ></path>
-                    </svg>
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Location */}
-            <div className="mb-12 sm:mb-16">
-              <h2 className="text-2xl font-bold mb-6 text-gray-900">
-                Location
-              </h2>
-              <p className="text-gray-700 mb-6">
-                In the centre of Yaletown, Vancouver. An easy walk to BC Place, Rogers Arena, the Seawall, restaurants, shopping, and SkyTrain.
-              </p>
-              <p className="text-gray-700 mb-6">
-                Check-in after 4:00 p.m. Checkout before 10:00 a.m. Quiet hours from 11:00 p.m. to 6:00 a.m. No pets, no smoking, and no parties or events.
-              </p>
-            </div>
-
-            <div className="max-w-4xl mx-auto text-center mb-8">
-              <a
-                href={AIRBNB_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                referrerPolicy="no-referrer-when-downgrade"
-                className={airbnbButtonLg}
-              >
-                Book on Airbnb
-              </a>
-            </div>
+          <div className="max-w-4xl mx-auto text-center mb-8">
+            <a
+              href={AIRBNB_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              referrerPolicy="no-referrer-when-downgrade"
+              className={airbnbButtonLg}
+            >
+              Book on Airbnb
+            </a>
           </div>
         </main>
 

@@ -8,6 +8,7 @@ import Image from "next/image";
 import { X } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import PropertyHeaderEditorial from "@/components/PropertyHeaderEditorial";
+import ListingPhotoMosaic from "@/components/ListingPhotoMosaic";
 import Footer from "@/components/Footer";
 import VimeoEmbed from "@/components/VimeoEmbed";
 import type { ListingData } from "@/data/listings/types";
@@ -16,8 +17,6 @@ import {
   editorialGalleryImageSizes,
   editorialGalleryModalTileClass,
   editorialGalleryModalWrapperClass,
-  editorialGalleryTileClass,
-  editorialGalleryWrapperClass,
   editorialMainClass,
 } from "@/lib/editorialPropertyLayout";
 import { getListingAmenities } from "@/data/listings/amenities";
@@ -34,10 +33,7 @@ import {
   pinCoverPhoto,
 } from "@/lib/seo/propertyCardCovers";
 import { toAbsoluteImageUrl } from "@/lib/seo/socialShare";
-import {
-  GALLERY_PREVIEW_LIMIT,
-  getGalleryPhotoOrder,
-} from "@/lib/galleryPhotoOrder";
+import { getGalleryPhotoOrder } from "@/lib/galleryPhotoOrder";
 
 const BLUR_DATA_URL =
   "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZCIgeDI9IjAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzIyMiIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzMzMiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmFkKSIgLz48L3N2Zz4=";
@@ -242,41 +238,12 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
             </div>
           )}
 
-          <div className={editorialGalleryWrapperClass} id="photos">
-            <div className={editorialGalleryGridClass}>
-              {galleryPhotos
-                .slice(0, GALLERY_PREVIEW_LIMIT)
-                .map((photo, index) => (
-                <div
-                  key={`${photo}-${index}`}
-                  className={editorialGalleryTileClass}
-                  onClick={() => handlePhotoClick(index)}
-                >
-                  <Image
-                    src={getGalleryPhotoSrc(photo)}
-                    alt={`${photoAltPrefix} ${index + 1}`}
-                    fill
-                    sizes={editorialGalleryImageSizes}
-                    className="object-cover hover:scale-105 transition-transform duration-300"
-                    priority={index < 2}
-                    quality={index < 4 ? 85 : 75}
-                    placeholder="blur"
-                    blurDataURL={BLUR_DATA_URL}
-                  />
-                </div>
-                ))}
-            </div>
-            {galleryPhotos.length > GALLERY_PREVIEW_LIMIT && (
-              <div className="text-center mt-6">
-                <button
-                  onClick={() => setShowAllPhotos(true)}
-                  className="inline-flex items-center px-6 py-2 bg-black hover:bg-gray-900 text-white rounded-full text-sm font-medium"
-                >
-                  View all {galleryPhotos.length} photos
-                </button>
-              </div>
-            )}
-          </div>
+          <ListingPhotoMosaic
+            photos={galleryPhotos.map((photo) => getGalleryPhotoSrc(photo))}
+            altPrefix={photoAltPrefix}
+            onPhotoClick={handlePhotoClick}
+            onViewAll={openGallery}
+          />
 
           {videoUrl && !vimeoVideoId && (
             <div className="max-w-6xl mx-auto px-4 mb-16">

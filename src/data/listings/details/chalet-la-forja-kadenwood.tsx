@@ -6,5 +6,11 @@ import type { ListingDetailsProps } from "../types";
 export default function ChaletLaForjaKadenwoodDetails({
   photos,
 }: ListingDetailsProps) {
-  return <ListingWriteup photos={photos} content={chaletLaForjaWriteup} />;
+  return (
+    <ListingWriteup
+      photos={photos}
+      content={chaletLaForjaWriteup}
+      variant="compact"
+    />
+  );
 }

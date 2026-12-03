@@ -6,7 +6,8 @@ export type WriteupImage = {
 export type WriteupSplitSection = {
   title: string;
   paragraphs: string[];
-  image: WriteupImage;
+  image?: WriteupImage;
+  extraImages?: WriteupImage[];
   /** Desktop image side. Copy stays first on mobile. */
   imageSide?: "left" | "right";
 };
@@ -33,13 +34,17 @@ export type ListingWriteupContent = {
   intro: {
     paragraphs: string[];
     highlights: string[];
+    photos?: WriteupImage[];
   };
   walkthrough?: WriteupWalkthrough;
   residence?: WriteupSplitSection;
   location?: WriteupSplitSection;
+  /** Optional scan cards for location. Used by the compact write-up only. */
+  locationGroups?: { title: string; paragraphs: string[] }[];
   bedrooms?: {
     title: string;
     summary?: string;
+    photos?: WriteupImage[];
     floors: WriteupFloor[];
     footnote?: string;
   };
@@ -47,6 +52,7 @@ export type ListingWriteupContent = {
     title: string;
     lead: string[];
     body: string[];
+    photo?: WriteupImage;
   };
   stay?: {
     title: string;
