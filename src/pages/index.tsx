@@ -362,13 +362,11 @@ const Home = () => {
                 </p>
                 <p className="mb-8 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
                   AceHost is a leading Whistler luxury Airbnb property management
-                  company. We proudly offer an array of magnificent vacation
-                  rental homes in Whistler, British Columbia. Offering a seamless
-                  experience for property owners looking to rent out their homes
-                  and earn, while offering guests the perfect vacation in a
-                  luxurious property. Explore our exclusive collection of luxury
-                  ski chalets, and ask us how we can make your next stay
-                  exceptional!
+                  company. We help owners rent out their homes and earn rental
+                  income, while offering guests an exclusive collection of
+                  vacation rental homes and luxury ski chalets in Whistler,
+                  British Columbia. Explore our properties and plan your next
+                  stay.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-3">
