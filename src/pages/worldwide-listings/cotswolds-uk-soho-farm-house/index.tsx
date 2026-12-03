@@ -140,7 +140,7 @@ const CotswoldsUKSohoFarmHouse = ({
         <title>Luxury Retreat Near Soho Farmhouse | Pool &amp; Tennis · Brandy&apos;s Farmhouse</title>
         <meta
           name="description"
-          content="Brandy's Farmhouse is a 6-bedroom stone country house in the Cotswolds, just 4 minutes by car from Soho Farmhouse. Heated pool, tennis court, outdoor spa. Sleeps 12."
+          content="Brandy's Farmhouse sits among grand country estates in the most desirable corner of the Cotswolds, just 4 minutes by car from Soho Farmhouse. Heated pool, tennis court, outdoor spa, and a step-free annex. Sleeps 15 across 8 bedrooms."
         />
         {/* Preload hero gallery image for faster first paint */}
         <link rel="preload" href={COVER} as="image" type="image/webp" />
@@ -153,10 +153,10 @@ const CotswoldsUKSohoFarmHouse = ({
           {/* Header with Property Info */}
           <PropertyHeaderEditorial
             title="Brandy's Farmhouse | Luxury Retreat Near Soho Farmhouse | Pool & Tennis"
-            guests={12}
-            bedrooms={6}
-            beds={6}
-            bathrooms={4}
+            guests={15}
+            bedrooms={8}
+            beds={8}
+            bathrooms={5}
             priceRange="2-3 night minimum. £1,200-£3,100 per night | Dependent on season, day of week, holidays, etc."
             contactLink="/contact"
             airbnbLink={AIRBNB_LINK}
@@ -204,7 +204,7 @@ const CotswoldsUKSohoFarmHouse = ({
           <div className="max-w-5xl mx-auto px-6 md:px-10 lg:px-8" id="details">
             <div className="text-gray-800 space-y-6 leading-relaxed text-base md:text-lg">
               <p>
-                Brandy&apos;s Farmhouse is a 6-bedroom stone country house in the Cotswolds, just 4 minutes by car from Soho Farmhouse. Start the day with a swim in the private heated pool, play a few sets on your own tennis court, then unwind in the outdoor hot tub, sauna or cold plunge. Cook together in the deVOL kitchen with its AGA, or settle in by the fire in one of two sitting rooms.
+                Brandy&apos;s Farmhouse sits among grand country estates in the most desirable corner of the Cotswolds, just 4 minutes by car from Soho Farmhouse. Start the day with a swim in your private heated pool, play a few sets on your own tennis court, then head to the outdoor spa for a sauna, cold plunge or soak in the hot tub. Gather around the AGA in the deVOL kitchen before an evening by the fire. The stone farmhouse and step-free annex sleep up to 15 across 8 bedrooms, with 5 bathrooms.
               </p>
 
               <h3 className="text-2xl font-bold text-gray-900 pt-2">The space</h3>
@@ -218,7 +218,7 @@ const CotswoldsUKSohoFarmHouse = ({
                 Step inside the heart of the estate, featuring 6 beautifully appointed bedrooms designed for comfort and relaxation.
               </p>
               <ul className="list-disc pl-6 space-y-2">
-                <li><strong>Master King Bedroom 1:</strong> A luxurious retreat with a spacious Emperor-size bed. Private full bathroom ensuite attached.</li>
+                <li><strong>King Bedroom 1:</strong> A luxurious retreat with a spacious Emperor-size bed. Private full bathroom ensuite attached.</li>
                 <li><strong>King Bedroom 2:</strong> Offers a supremely comfortable Super King-size bed. Private full bathroom ensuite attached.</li>
                 <li><strong>King Bedroom 3:</strong> Another haven with a Super King-size bed.</li>
                 <li><strong>Double Bedroom 4:</strong> Features a cosy double bed.</li>
@@ -227,7 +227,22 @@ const CotswoldsUKSohoFarmHouse = ({
               </ul>
 
               <p>
-                Two bedrooms boast spa-like ensuite bathrooms (Bedroom 1 + 2), while the remaining bedrooms share a large bathroom with a separate tub and a walk-in shower. A charming powder room is also conveniently located on the main floor.
+                Two bedrooms boast spa-like ensuite bathrooms, while the remaining bedrooms share a large bathroom with a separate tub and a walk-in shower. A charming powder room is also conveniently located on the main floor.
+              </p>
+
+              <p>
+                <strong>Annex House | 2 Bedrooms</strong>
+              </p>
+              <p>
+                Discover a private sanctuary in the annex, nestled behind the tennis court. It&apos;s perfect for a family or anyone looking for their own space and privacy. It&apos;s also a great option for guests looking for step-free access to 2 bedrooms and a bathroom.
+              </p>
+              <ul className="list-disc pl-6 space-y-2">
+                <li><strong>Super King Bedroom 7:</strong> A comfortable room with a King-size bed.</li>
+                <li><strong>Flexible Bedroom:</strong> Can be configured with either two single beds or a King-size bed.</li>
+                <li><strong>Single Bed Bedroom 8:</strong> A comfortable room with a single bed.</li>
+              </ul>
+              <p>
+                The annex also features a full bathroom with a shower and a compact kitchenette, ideal for preparing light meals and snacks.
               </p>
 
               <p>
@@ -257,10 +272,10 @@ const CotswoldsUKSohoFarmHouse = ({
                 <strong>Air conditioning &amp; cooling</strong>
               </p>
               <p>
-                The home is equipped with powerful split A/C units in the main living room and Bedroom 1. These units help cool the main house during the summer, and fans are provided in every bedroom and throughout the main living spaces for added comfort.
+                The home is equipped with powerful split A/C units in the main living room, Bedroom 1 and the annex. These units help cool the main house and annex during the summer, and fans are provided in every bedroom and throughout the main living spaces for added comfort.
               </p>
               <p>
-                The home&apos;s thick, castle-like stone walls help keep the interior naturally cool, and the Cotswolds cool down considerably in the evenings, especially compared to London.
+                The home&apos;s thick, castle-like stone walls help keep the interior naturally cool, and the Cotswolds cool down considerably in the evenings, especially compared to London. The annex is tucked away in the trees and shade, which helps keep it comfortable even on hot summer days.
               </p>
 
               <p>
@@ -268,7 +283,7 @@ const CotswoldsUKSohoFarmHouse = ({
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong>Aesop toiletries</strong> are thoughtfully placed in every bedroom, adding a touch of luxury to your stay.</li>
-                <li><strong>High-speed Wi-Fi</strong> is available throughout the 6-bedroom main house.</li>
+                <li><strong>High-speed Wi-Fi</strong> is available throughout the 6-bedroom main house and the 2-bedroom annex.</li>
                 <li><strong>Laundry:</strong> A brand-new washer and separate dryer.</li>
                 <li><strong>Parking:</strong> Space for up to 6 vehicles, with an electric car charger included.</li>
               </ul>
@@ -282,21 +297,24 @@ const CotswoldsUKSohoFarmHouse = ({
 
               <h3 className="text-2xl font-bold text-gray-900 pt-2">Guest access</h3>
               <p>
-                The 6-bedroom stone farmhouse and gardens are yours for your stay. Start the morning with breakfast around the AGA in the deVOL kitchen, head outside for a game on your private tennis court, or spend the afternoon by the heated outdoor pool. The hot tub, sauna and cold plunge are all yours to enjoy, and the fire pit is a lovely place to gather in the evening.
+                The entire estate is yours for your stay, including the 6-bedroom stone farmhouse, the separate 2-bedroom annex and the gardens. Start the morning with breakfast around the AGA in the deVOL kitchen, head outside for a game on your private tennis court, or spend the afternoon by the heated outdoor pool. The hot tub, sauna and cold plunge are all yours to enjoy, and the fire pit is a lovely place to gather in the evening.
               </p>
               <p>
-                One step leads up to the main living level, where you&apos;ll find a queen bedroom with a bathroom right beside it. With everyone gathered in the same house for meals and two separate sitting rooms for quieter moments, there&apos;s plenty of space to spend the holiday together at your own pace.
+                The layout works especially well for families travelling with grandparents or anyone who prefers step-free accommodation. The annex sits just behind the tennis court and has its own entrance, with step-free access to both bedrooms, a bathroom with a shower and a kitchenette. It gives part of your group the freedom to make an early coffee or turn in for the night while everyone else carries on in the main house.
+              </p>
+              <p>
+                For guests who prefer to stay in the main farmhouse, one step leads up to the main living level, where you&apos;ll find a queen bedroom with a bathroom right beside it. With everyone gathered in the same house for meals, two separate sitting rooms for quieter moments and the annex close by, there&apos;s plenty of space to spend the holiday together at your own pace.
               </p>
 
               <h3 className="text-2xl font-bold text-gray-900 pt-2">Other things to note</h3>
               <p>
-                Brandy&apos;s Farmhouse is especially lovely for a multigenerational stay. The deVOL kitchen and its AGA are at the heart of the main house, with room to gather over breakfast and two sitting rooms for anyone who wants a quieter corner afterwards. The estate works beautifully for 6 to 12 guests. The farmhouse has 6 bedrooms, including a ground-floor queen bedroom with one step to reach it.
+                Brandy&apos;s Farmhouse is especially lovely for a multigenerational stay. The deVOL kitchen and its AGA are at the heart of the main house, with room to gather over breakfast and two sitting rooms for anyone who wants a quieter corner afterwards. The estate works beautifully for 6 to 12 guests and sleeps up to 15 across 8 bedrooms. Six are in the main house, including a ground-floor queen bedroom with one step to reach it. The other 2 are in the step-free annex beside the tennis court, where guests have their own shower room and kitchenette.
               </p>
               <p>
                 The outdoor pool is heated year-round, with heating included in your stay. In summer, take dinner outside to the barbecue after a game of tennis. In the colder months, follow a swim with a soak in the hot tub and an evening by the fire. The barbecue and outdoor dining area are available from 1 April to 30 October. Quiet hours are 10 pm to 8 am, and the outdoor spa and tennis court are yours to enjoy between 8 am and 10 pm.
               </p>
               <p>
-                For warmer days, air-conditioning units serve the main sitting room and primary bedroom, and every bedroom has a fan. Up to 2 dogs are welcome for a fee, so the family dog can come along for those country walks too. Please include any dogs when booking.
+                For warmer days, air-conditioning units serve the main sitting room, primary bedroom and annex, and every bedroom has a fan. Up to 2 dogs are welcome for a fee, so the family dog can come along for those country walks too. Please include any dogs when booking.
               </p>
 
               <h3 className="text-2xl font-bold text-gray-900 pt-2">Where you&apos;ll be</h3>
@@ -380,7 +398,7 @@ const CotswoldsUKSohoFarmHouse = ({
                     "Luxury linens and towels",
                     "En-suite bathrooms with premium fixtures",
                     "Two dedicated office spaces",
-                    "Split A/C in living room and Bedroom 1",
+                    "Split A/C in living room, Master Bedroom 1, and Annex",
                   ],
                 },
                 {
@@ -509,12 +527,56 @@ const CotswoldsUKSohoFarmHouse = ({
               </div>
             </div>
 
+            <div className="mb-10">
+              <h3 className="text-2xl font-bold mb-3">Annex House (40m²)</h3>
+              <p className="text-gray-700 mb-8">
+                Tucked away behind the newly surfaced private tennis court, the annex is a peaceful escape of its own, perfect for families or guests who want their own quarters, privacy, or step-free access to two bedrooms and a bathroom. It features a full bathroom and a compact kitchenette, ideal for early risers or night owls who want their own space.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {[
+                  {
+                    title: "Bedroom 7",
+                    type: "Super King (King-size bed)",
+                    features: "Private bathroom access, secluded annex retreat",
+                    location: "Annex House",
+                    image: `${PHOTO_DIR}/224A8480.jpg`,
+                  },
+                  {
+                    title: "Bedroom 8",
+                    type: "Single",
+                    features: "Shared bathroom in annex, comfortable single bed",
+                    location: "Annex House",
+                    image: `${PHOTO_DIR}/224A8473.jpg`,
+                  },
+                ].map((bedroom) => (
+                  <div key={bedroom.title} className="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div className="relative h-44 bg-gray-200">
+                      <Image
+                        src={getCotswoldsGallerySrc(bedroom.image)}
+                        alt={`${bedroom.title} - Cotswolds Estate`}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <h4 className="text-3xl font-medium text-[#3F5F2A] mb-2">{bedroom.title}</h4>
+                      <p className="text-gray-800 mb-1"><span className="font-semibold">Type:</span> {bedroom.type}</p>
+                      <p className="text-gray-800 mb-2"><span className="font-semibold">Features:</span> {bedroom.features}</p>
+                      <p className="text-gray-500 italic text-sm">{bedroom.location}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="max-w-4xl mx-auto px-6 md:px-10 lg:px-8 text-center mb-24">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6">Experience countryside luxury at its finest</h2>
             <p className="text-gray-700 max-w-3xl mx-auto mb-8 leading-relaxed text-lg">
-              Brandy&apos;s Farmhouse is a 6-bedroom stone country house in the Cotswolds, just 4 minutes by car from Soho Farmhouse. Sleeps 12, with a heated pool, private tennis court, and outdoor spa.
+              Brandy&apos;s Farmhouse sits among grand country estates in the most desirable corner of the Cotswolds, just 4 minutes by car from Soho Farmhouse. The stone farmhouse and step-free annex sleep up to 15, with a heated pool, private tennis court, and outdoor spa.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
