@@ -7,6 +7,7 @@ import PageCoverBackground from "@/components/PageCoverBackground";
 import Footer from "@/components/Footer";
 import { ArrowRight } from "lucide-react";
 import { TRUST_STATS } from "@/data/listPropertyContent";
+import { BLUEBERRY_306_COVER } from "@/data/listings/meta/luxury-6-bedroom-whistler-village-blueberry";
 
 interface TeamMember {
   name: string;
@@ -169,7 +170,7 @@ const OurStory = () => {
       {/* About */}
       <section className="py-20 sm:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-[minmax(0,1fr)_36rem] gap-8 lg:gap-12 items-start">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-stone-500 mb-3">
                 Our mission
@@ -215,12 +216,13 @@ const OurStory = () => {
                 </Link>
               </div>
             </div>
-            <div className="relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] rounded-2xl overflow-hidden shadow-lg ring-1 ring-stone-200">
+            <div className="relative mx-auto w-full max-w-[36rem] aspect-[4/3] rounded-xl overflow-hidden ring-1 ring-stone-200">
               <Image
-                src="/photos/homepage/ViewOurCollection.jpg"
-                alt="AceHost luxury Whistler vacation rental"
+                src={BLUEBERRY_306_COVER}
+                alt="Blueberry 306, Whistler Village"
                 fill
                 className="object-cover"
+                sizes="576px"
               />
             </div>
           </div>
