@@ -81,21 +81,36 @@ export const HOW_IT_WORKS_STEPS = [
   },
 ];
 
-export const REVENUE_VALUE_COLUMNS = [
+export const SERVICE_CATEGORIES = [
   {
-    title: "Higher Nightly Rates",
-    description:
-      "Professional presentation, strategic revenue management, strong reviews, and luxury positioning can allow exceptional homes to command premium nightly rates.",
+    title: "Marketing & bookings",
+    intro: "Your home is sold across more than one platform, with pricing adjusted as demand changes.",
+    items: [
+      "Airbnb, Vrbo, Booking.com, Expedia, and AceHost.ca",
+      "Direct bookings, returning guests, and luxury travel agents",
+      "Google, social media, and local referrals",
+      "Daily pricing based on demand, season, and events",
+    ],
   },
   {
-    title: "More Booking Channels",
-    description:
-      "We combine Airbnb, Vrbo, Booking.com, Expedia, AceHost.ca, direct bookings, repeat guests, Google visibility, social media, and travel-agent relationships.",
+    title: "The home and the stay",
+    intro: "The house has to be ready, and guests need a real person in Whistler.",
+    items: [
+      "Inspections before arrival and after checkout",
+      "Professional housekeeping and inventory",
+      "Maintenance coordinated with local trades",
+      "Guest support plus concierge for chefs, transport, ski, and dining",
+    ],
   },
   {
-    title: "Long-Term Property Value",
-    description:
-      "We help owners identify furnishing, amenity, renovation, and presentation improvements that can increase rental performance and strengthen the property's appeal to future buyers.",
+    title: "Working with you",
+    intro: "Owners stay in the loop without running the rental day to day.",
+    items: [
+      "Clear monthly payouts and reporting",
+      "Owner stays year-round, seasonally, or on select dates",
+      "A local team you can actually reach",
+      "Straight advice on furnishings, amenities, and presentation",
+    ],
   },
 ];
 
@@ -126,13 +141,6 @@ export const BOOKING_PLATFORMS = [
   "AceHost.ca",
 ];
 
-export const MARKETING_CHANNELS = [
-  "Direct Guests",
-  "Returning Guests",
-  "Luxury Travel Agents",
-  "Google Search",
-  "Social Media",
-];
 
 export const LIST_PROPERTY_TESTIMONIALS: TestimonialItem[] = [
   {
@@ -257,51 +265,3 @@ export const LIST_PROPERTY_FAQS: FaqItem[] = [
   },
 ];
 
-/** Supplemental SEO content preserved from the previous page */
-export const SEO_SUPPLEMENT_SECTIONS = [
-  {
-    title: "The AceHost Team",
-    description:
-      "Our boutique and professional team has over 15 years of experience in luxury hospitality. AceHost's refined industry knowledge and high guest and homeowner retention rates set us apart from our competitors. After just under 4 years of business, we can confidently say that we are the fastest growing luxury vacation rental management company in Whistler.",
-  },
-  {
-    title: "Listing & Marketing Strategies",
-    description:
-      "We are not your average Airbnb management company. Our elevated marketing strategies give homeowners access to additional exposure across Airbnb Superhost status, Vrbo Premier Host status, high-end travel-agent relationships, strong Google search visibility, returning guests, paid advertising at no cost to owners, social media, and referrals from locals and local businesses.",
-  },
-  {
-    title: "Returning Guest Satisfaction",
-    description:
-      "Homeowners benefit from AceHost's portfolio of returning guests. Our services go above and beyond at no cost to travellers, ensuring that trusted customer base has consistently had their expectations exceeded. Referrals from past guests who have experienced AceHost hospitality contribute to our growing network of new customers.",
-  },
-  {
-    title: "Hands-Off Homeowner Experience",
-    description:
-      "We reduce homeowner responsibilities by creating a hands-off rental experience where we take care of all aspects of guest accommodation. AceHost takes an individual approach with property check-ins, check-outs, sweeps for damage, and familiarizing guests with each home to ensure that their stay is comfortable.",
-  },
-  {
-    title: "Rental Flexibility",
-    description:
-      "We understand that rental flexibility is important to homeowners. Depending on homeowner preference, AceHost can adapt to homeowner calendars on a year-round basis, seasonally, or for select dates.",
-  },
-  {
-    title: "Property Care",
-    description:
-      "Property care is of utmost priority at AceHost. We carefully inspect all properties before guest arrival and after their departure. Under our supervision, our teams of professional housekeepers are committed to providing a high-quality standard of cleanliness.",
-  },
-  {
-    title: "VIP Concierge Services",
-    description:
-      "Our luxury hospitality services offer a well curated stay for all guests, ensuring that their Whistler experience is comfortable and entertaining. Included concierge services help increase bookings and the likelihood of recurring bookings from past guests.",
-  },
-  {
-    title: "Luxury Is Our Focus",
-    description:
-      "We specialize in managing luxury homes in Whistler, from beautifully appointed condos to multi-million-dollar villas. Through full-service guest management, professional cleaning, and VIP Concierge services, we give homeowners confidence that their home and guests receive exceptional care. We also help homeowners transform promising properties into elevated luxury rentals through furnishings, design updates, amenities, and guest-experience improvements.",
-  },
-  {
-    title: "Our Relationships",
-    description:
-      "Exceptional property management begins with trust. At AceHost, we build lasting relationships with Whistler homeowners through clear communication, complete transparency, and meticulous care for every property. Our experienced local team manages every detail, from pricing and guest services to maintenance and property care.",
-  },
-];

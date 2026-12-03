@@ -22,10 +22,8 @@ import {
   HOW_IT_WORKS_STEPS,
   LIST_PROPERTY_CANONICAL,
   LIST_PROPERTY_FAQS,
-  MARKETING_CHANNELS,
   OWNER_BENEFIT_CARDS,
-  REVENUE_VALUE_COLUMNS,
-  SEO_SUPPLEMENT_SECTIONS,
+  SERVICE_CATEGORIES,
   SHOWCASE_PROPERTY_IDS,
   SHOWCASE_CONDO_PROPERTY_IDS,
   TRUST_STATS,
@@ -330,6 +328,16 @@ const ListProperty = () => {
                 </a>
               </div>
             </div>
+            <div className="mt-10 flex flex-wrap gap-2">
+              {BOOKING_PLATFORMS.map((platform) => (
+                <span
+                  key={platform}
+                  className="rounded-full border border-stone-200 bg-stone-50 px-4 py-1.5 text-sm text-stone-700"
+                >
+                  {platform}
+                </span>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -375,70 +383,48 @@ const ListProperty = () => {
           </div>
         </section>
 
-        {/* 7. Revenue / value */}
+        {/* What's included */}
         <section className="py-20 sm:py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-14 text-center max-w-3xl mx-auto">
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-4">
-                Maximizing the Value of Your Whistler Property
+                What management includes
               </h2>
+              <p className="text-lg text-stone-600 leading-relaxed">
+                One local team covering listings, the house, the guests, and the
+                owner relationship.
+              </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {REVENUE_VALUE_COLUMNS.map((column) => (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+              {SERVICE_CATEGORIES.map((category) => (
                 <div
-                  key={column.title}
+                  key={category.title}
                   className="rounded-2xl bg-stone-50 p-8 ring-1 ring-stone-200/80"
                 >
-                  <h3 className="mb-4 text-xl font-semibold tracking-tight text-stone-950">
-                    {column.title}
+                  <h3 className="mb-3 text-xl font-semibold tracking-tight text-stone-950">
+                    {category.title}
                   </h3>
-                  <p className="leading-relaxed text-stone-600">
-                    {column.description}
+                  <p className="mb-6 text-sm leading-relaxed text-stone-600">
+                    {category.intro}
                   </p>
+                  <ul className="space-y-3">
+                    {category.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start text-sm text-stone-700"
+                      >
+                        <Check className="mt-0.5 mr-3 h-4 w-4 flex-shrink-0 text-stone-950" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 8. Marketing reach */}
-        <section className="py-20 sm:py-24 bg-white border-t border-stone-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-12 text-center max-w-3xl mx-auto">
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-4">
-                More Than Just Airbnb
-              </h2>
-              <p className="text-lg text-stone-600 leading-relaxed">
-                We don&apos;t rely on a single booking platform. AceHost combines
-                the world&apos;s leading vacation-rental marketplaces with our own
-                direct-booking website, repeat guests, travel-agent relationships,
-                digital marketing, and luxury concierge network.
-              </p>
-            </div>
-            <div className="flex flex-wrap justify-center gap-3 mb-10">
-              {BOOKING_PLATFORMS.map((platform) => (
-                <span
-                  key={platform}
-                  className="px-5 py-2.5 rounded-full border border-stone-200 bg-stone-50 text-sm font-medium text-stone-800"
-                >
-                  {platform}
-                </span>
-              ))}
-            </div>
-            <div className="flex flex-wrap justify-center gap-3">
-              {MARKETING_CHANNELS.map((channel) => (
-                <span
-                  key={channel}
-                  className="px-4 py-2 rounded-md bg-stone-950 text-white text-sm font-medium"
-                >
-                  {channel}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 9. Investment consultation */}
+        {/* Investment consultation */}
         <section className="py-20 sm:py-24 bg-stone-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -478,35 +464,32 @@ const ListProperty = () => {
                   AceHost does not provide legal, tax, or regulated investment
                   advice.
                 </p>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center justify-center rounded-lg bg-stone-950 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-stone-800"
-                >
-                  Send Us a Property You&apos;re Considering
-                </a>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center justify-center rounded-lg bg-stone-950 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-stone-800"
+                  >
+                    Send Us a Property You&apos;re Considering
+                  </a>
+                  <Link
+                    href="/post/is-owning-a-vacation-rental-in-whistler-worth-it-2026"
+                    className="inline-flex items-center text-sm font-medium text-stone-700 hover:text-stone-950"
+                  >
+                    Whistler property investment guide
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Investment blog link */}
-        <section className="py-12 bg-white border-y border-stone-200">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="rounded-2xl bg-stone-50 p-8 sm:p-10 text-center ring-1 ring-stone-200/80">
-              <p className="text-stone-800 text-lg leading-relaxed mb-6 max-w-2xl mx-auto">
-                Thinking about buying in Whistler? Our guide covers rental
-                ownership, zoning, and what to expect before you invest.
-              </p>
-              <Link
-                href="/post/is-owning-a-vacation-rental-in-whistler-worth-it-2026"
-                className="inline-flex items-center justify-center rounded-lg border border-stone-900 px-6 py-3 text-sm font-medium text-stone-900 transition-colors hover:bg-stone-950 hover:text-white"
-              >
-                Whistler property investment guide
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
+        <ListPropertyTestimonialsSection />
+
+        <ListPropertyPortfolioSection
+          homes={showcaseProperties}
+          condos={showcaseCondos}
+        />
 
         {/* Contact form */}
         <section id="contact" className="py-20 sm:py-28 bg-stone-950 text-white">
@@ -656,7 +639,7 @@ const ListProperty = () => {
         </section>
 
         {/* FAQ */}
-        <section className="py-20 sm:py-24 bg-white">
+        <section id="faq" className="py-20 sm:py-24 bg-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-12 text-center">
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-4">
@@ -687,37 +670,6 @@ const ListProperty = () => {
             </div>
           </div>
         </section>
-
-        {/* Supplemental SEO content */}
-        <section className="py-14 bg-stone-50 border-t border-stone-200">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="sr-only">
-              Whistler vacation rental management services
-            </h2>
-            <div className="grid sm:grid-cols-2 gap-8">
-              {SEO_SUPPLEMENT_SECTIONS.map((section) => (
-                <div
-                  key={section.title}
-                  className="rounded-xl bg-white p-6 ring-1 ring-stone-200/80"
-                >
-                  <h3 className="text-base font-semibold tracking-tight text-stone-950 mb-2">
-                    {section.title}
-                  </h3>
-                  <p className="text-sm text-stone-600 leading-relaxed">
-                    {section.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <ListPropertyTestimonialsSection />
-
-        <ListPropertyPortfolioSection
-          homes={showcaseProperties}
-          condos={showcaseCondos}
-        />
 
         <Footer />
       </div>
