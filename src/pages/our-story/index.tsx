@@ -1,11 +1,11 @@
-import React, { useState } from "react";
+import React from "react";
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import PageCoverBackground from "@/components/PageCoverBackground";
 import Footer from "@/components/Footer";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { TRUST_STATS } from "@/data/listPropertyContent";
 
 interface TeamMember {
@@ -44,35 +44,32 @@ const teamMembers: TeamMember[] = [
 
 const values = [
   {
-    title: "Excellence",
+    title: "The home comes first",
     description:
-      "We strive for excellence in every aspect of our service, from property selection to guest experience.",
+      "We inspect before guests arrive and after they leave, catch small issues early, and coordinate repairs properly. A stay only works if the house is genuinely ready.",
   },
   {
-    title: "Integrity",
+    title: "You can reach us",
     description:
-      "Honesty and transparency are fundamental to our relationships with both property owners and guests.",
+      "Guests and owners deal with our team in Whistler, not a call centre. If you need a recommendation, a late checkout, or something fixed, someone who knows the property will get back to you.",
   },
   {
-    title: "Innovation",
+    title: "We tell you the truth",
     description:
-      "We continuously seek innovative ways to enhance the vacation rental experience in Whistler.",
+      "Revenue estimates, occupancy, and the condition of a home should be honest. We would rather turn down a listing than oversell it, and guests get straight answers about the property and the town.",
   },
   {
-    title: "Personal Touch",
+    title: "A small team, on purpose",
     description:
-      "Personalized service is what sets us apart in the luxury vacation rental market.",
+      "Ben, Max, Emma, and Scott stay involved in the details. That is how problems get noticed, recommendations stay useful, and a Whistler stay actually feels looked after. We work with many more people, including cleaners, cleaning managers, handymen, electricians, plumbers, HVAC techs, and other local specialists. This is the core team.",
   },
 ];
 
 function TeamMemberCard({ member }: { member: TeamMember }) {
-  const [expanded, setExpanded] = useState(false);
   const paragraphs = member.bio.split("\n\n");
-  const preview = paragraphs[0];
-  const rest = paragraphs.slice(1);
 
   return (
-    <article className="rounded-2xl bg-white ring-1 ring-stone-200 overflow-hidden transition-shadow hover:shadow-md">
+    <article className="rounded-2xl bg-white ring-1 ring-stone-200 overflow-hidden">
       <div className="p-6 sm:p-8">
         <div className="flex items-start gap-4 mb-5">
           <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-stone-950 text-sm font-bold text-white">
@@ -86,37 +83,14 @@ function TeamMemberCard({ member }: { member: TeamMember }) {
           </div>
         </div>
 
-        <p className="text-[15px] leading-relaxed text-stone-700">{preview}</p>
-
-        {rest.length > 0 && (
-          <>
-            <div
-              className={`overflow-hidden transition-all duration-300 ${
-                expanded ? "max-h-[2000px] opacity-100 mt-4" : "max-h-0 opacity-0"
-              }`}
-            >
-              {rest.map((paragraph, i) => (
-                <p
-                  key={i}
-                  className="text-[15px] leading-relaxed text-stone-700 mb-4 last:mb-0"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setExpanded((v) => !v)}
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-stone-950 hover:text-stone-600 transition-colors"
-            >
-              {expanded ? "Show less" : "Read more"}
-              <ChevronDown
-                className={`h-4 w-4 transition-transform ${expanded ? "rotate-180" : ""}`}
-              />
-            </button>
-          </>
-        )}
+        {paragraphs.map((paragraph, i) => (
+          <p
+            key={i}
+            className="text-[15px] leading-relaxed text-stone-700 mb-4 last:mb-0"
+          >
+            {paragraph}
+          </p>
+        ))}
       </div>
     </article>
   );
@@ -282,14 +256,14 @@ const OurStory = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-stone-500 mb-3">
-              What guides us
+              How we work
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-stone-950 mb-4">
-              Our values
+              What you can expect from us
             </h2>
             <p className="text-stone-600 leading-relaxed">
-              The principles behind every property we manage and every guest we
-              welcome.
+              Whether you are staying in one of our homes or thinking about
+              listing yours, this is how we operate.
             </p>
           </div>
 

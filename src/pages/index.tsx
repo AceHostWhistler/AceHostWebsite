@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import { ArrowRight } from "lucide-react";
 import Head from "next/head";
-import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import Navigation from "@/components/Navigation";
@@ -12,6 +11,7 @@ import PropertyCoverImage, {
   PROPERTY_CARD_FRAME_CLASS,
 } from "@/components/PropertyCoverImage";
 import VimeoEmbed from "@/components/VimeoEmbed";
+import HomepageServiceCard from "@/components/HomepageServiceCard";
 import { GetStaticProps } from "next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { FaUser, FaBed, FaBath } from "react-icons/fa";
@@ -272,23 +272,26 @@ const Home = () => {
     {
       title: "Luxury Vacation Properties",
       description:
-        "AceHost offers a variety of luxury Airbnb vacation rental properties to choose from in Whistler, designed to provide guests with high-end, tailored experiences. Our chalets include VIP Concierge Services, premium amenities, stunning views, prime locations, often located in ski in ski out neighbourhoods, or near the slopes.",
+        "Luxury Airbnb chalets and homes in Whistler, with VIP concierge, premium amenities, and prime locations, often ski-in ski-out or near the slopes. Each stay is designed as a high-end, tailored experience.",
       image: "/photos/homepage/ViewOurCollection.jpg",
       linkText: "Find Your Luxury Rental",
+      href: "/properties",
     },
     {
-      title: "Property Management Services",
+      title: "Property Management",
       description:
-        "AceHost offers vacation rental property management services in Whistler, specializing in, but not limited to, luxury homes. We handle everything from guest management to property maintenance, while leveraging our Airbnb SuperHost & Premier VRBO status, in addition to our unique and modern marketing strategies to increase your bookings.",
+        "Full-service vacation rental management in Whistler for luxury homes and beyond. We handle guest management and property maintenance, and use our Airbnb SuperHost and Premier VRBO status plus modern marketing to increase your bookings.",
       image: "/photos/properties/2919 Heritage/Mountaintop living snow 3.png",
       linkText: "Explore Our Management",
+      href: "/list-property",
     },
     {
       title: "Concierge Services",
       description:
-        "AceHost's VIP Concierge services provide personalized holiday experiences, ensuring guests receive priority access to Whistler's top restaurants, activities, and events. The service covers everything from restaurant bookings to private chefs, in-home spa treatments, and adventure planning like heli-skiing or snowmobile tours. AceHost's local expertise and strong connections in town make each stay seamless and memorable, with round-the-clock availability to cater to any request.",
+        "VIP concierge for a personalized Whistler stay, with priority access to restaurants, activities, and events. From restaurant bookings and private chefs to in-home spa treatments, heli-skiing, and snowmobile tours, our local team is available around the clock.",
       image: "/photos/homepage/WhistlerVipConcierge.jpg",
       linkText: "View Concierge Options",
+      href: "/concierge-service",
     },
   ];
 
@@ -408,59 +411,18 @@ const Home = () => {
         {/* Services Section */}
         <section className="bg-white pt-20 pb-10">
           <div className="max-w-[1440px] mx-auto grid grid-cols-1 items-stretch gap-5 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
-            {sections.map((section, index) => {
-              const href =
-                index === 0
-                  ? "/properties"
-                  : index === 1
-                    ? "/list-property"
-                    : "/concierge-service";
-
-              return (
-                <motion.div
-                  key={section.title}
-                  className="flex h-full flex-col"
-                  initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.7,
-                    delay: reduceMotion ? 0 : index * 0.08,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  <Link
-                    href={href}
-                    className="group relative flex min-h-[18rem] flex-1 flex-col justify-end overflow-hidden rounded-2xl"
-                  >
-                    <Image
-                      src={section.image}
-                      alt={section.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 440px"
-                      className="object-cover image-zoom brightness-[0.62]"
-                      quality={80}
-                    />
-                    <div
-                      className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30"
-                      aria-hidden="true"
-                    />
-                    <div className="relative z-10 p-6 sm:p-7">
-                      <h3 className="mb-3 text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                        {section.title}
-                      </h3>
-                      <p className="mb-4 text-base leading-relaxed text-white/80">
-                        {section.description}
-                      </p>
-                      <span className="inline-flex items-center text-base font-medium text-white">
-                        {section.linkText}
-                        <ArrowRight size={16} className="ml-2" />
-                      </span>
-                    </div>
-                  </Link>
-                </motion.div>
-              );
-            })}
+            {sections.map((section, index) => (
+              <HomepageServiceCard
+                key={section.title}
+                title={section.title}
+                description={section.description}
+                image={section.image}
+                href={section.href}
+                linkText={section.linkText}
+                index={index}
+                reduceMotion={reduceMotion}
+              />
+            ))}
           </div>
         </section>
 

@@ -3,7 +3,6 @@ import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
-import PageCoverBackground from "@/components/PageCoverBackground";
 import Footer from "@/components/Footer";
 import ListPropertyServiceCard from "@/components/listProperty/ListPropertyServiceCard";
 import ListPropertyTestimonialsSection from "@/components/listProperty/ListPropertyTestimonialsSection";
@@ -20,7 +19,6 @@ import { buildFaqPageSchema } from "@/lib/seo/schema";
 import {
   ACEHOST_AIRBNB_PROFILE_URL,
   BOOKING_PLATFORMS,
-  HERO_SERVICE_STRIP,
   HOW_IT_WORKS_STEPS,
   LIST_PROPERTY_CANONICAL,
   LIST_PROPERTY_FAQS,
@@ -161,23 +159,30 @@ const ListProperty = () => {
         />
       </Head>
 
-      <div className="min-h-screen bg-white text-gray-900">
-        <Navigation transparent currentPage="/list-property" />
+      <div className="min-h-screen bg-white text-stone-950">
+        <Navigation transparent={false} currentPage="/list-property" />
 
         {/* 1. Hero */}
         <section className="relative overflow-hidden bg-stone-950 text-white">
-          <PageCoverBackground src="/photos/page-covers/list-property.jpg" />
+          <div
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_80%_0%,rgba(255,255,255,0.07),transparent_55%)]"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-stone-900/50 via-stone-950 to-stone-950"
+            aria-hidden="true"
+          />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-8 sm:pb-10">
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
               <div className="lg:col-span-5 xl:col-span-5 order-2 lg:order-1">
-                <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.08] text-white mb-4">
+                <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight leading-[1.08] text-white mb-4">
                   Luxury Property Management in Whistler
                 </h1>
-                <p className="text-base sm:text-lg font-semibold text-white mb-4">
+                <p className="mb-4 text-sm font-medium tracking-wide text-white/70 sm:text-base">
                   Maximize your rental income while we take care of every detail.
                 </p>
-                <p className="text-base sm:text-lg text-stone-200 leading-relaxed max-w-xl mb-8">
+                <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-xl mb-8">
                   AceHost provides full-service Airbnb and vacation rental
                   property management in Whistler, combining daily revenue
                   management, luxury marketing, guest services, property care,
@@ -190,32 +195,24 @@ const ListProperty = () => {
                   performance.
                 </p>
 
-                <div className="flex flex-col sm:flex-row gap-3 mb-8">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <a
                     href="#contact"
-                    className="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3.5 text-sm font-semibold text-stone-950 transition-colors hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-stone-950"
+                    className="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3.5 text-sm font-medium text-stone-950 transition-colors hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-stone-950"
                   >
                     Get a Rental Revenue Estimate
                   </a>
                   <a
                     href="#how-it-works"
-                    className="inline-flex items-center justify-center rounded-lg border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="inline-flex items-center justify-center rounded-lg border border-white/40 bg-white/5 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-white/60 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     Explore Our Management
                   </a>
                 </div>
-
-                <p className="text-xs sm:text-sm text-stone-400 tracking-wide">
-                  {HERO_SERVICE_STRIP.join(" • ")}
-                </p>
               </div>
 
               <div className="lg:col-span-7 xl:col-span-7 order-1 lg:order-2">
                 <div className="relative w-full">
-                  <div
-                    className="pointer-events-none absolute -inset-4 rounded-3xl bg-amber-500/15 blur-3xl"
-                    aria-hidden="true"
-                  />
                   <div className="relative overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15 aspect-[4/3] lg:aspect-video">
                     <Image
                       src="/photos/homepage/WhistlerVacationRental.jpg"
@@ -232,23 +229,17 @@ const ListProperty = () => {
         </section>
 
         {/* 2. Trust strip */}
-        <section className="border-b border-gray-100 bg-white py-8 sm:py-10">
+        <section className="border-b border-stone-200 bg-stone-50 py-8 sm:py-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8">
               {TRUST_STATS.map((stat) => (
                 <li key={stat.label} className="text-center">
-                  <p
-                    className={`text-2xl sm:text-3xl font-bold tracking-tight ${
-                      stat.airbnbAccent
-                        ? "text-[#FF5A5F]"
-                        : stat.vrboAccent
-                          ? "text-[#245ABC]"
-                          : "text-gray-900"
-                    }`}
-                  >
+                  <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-stone-950">
                     {stat.value}
                   </p>
-                  <p className="mt-1 text-sm text-gray-600">{stat.label}</p>
+                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-stone-500">
+                    {stat.label}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -256,13 +247,13 @@ const ListProperty = () => {
         </section>
 
         {/* 3. Why owners choose AceHost */}
-        <section className="py-20 sm:py-24 bg-gray-50">
+        <section className="py-20 sm:py-24 bg-stone-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-14 text-center max-w-3xl mx-auto">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-4">
                 Why Whistler Homeowners Choose AceHost
               </h2>
-              <p className="text-lg text-gray-600 leading-relaxed">
+              <p className="text-lg text-stone-600 leading-relaxed">
                 Local expertise, premium presentation, and full-service vacation
                 rental management built for luxury homes across Whistler.
               </p>
@@ -282,15 +273,15 @@ const ListProperty = () => {
         {/* 4. Airbnb property management SEO */}
         <section
           id="airbnb-management"
-          className="py-20 sm:py-24 bg-white border-t border-gray-100"
+          className="py-20 sm:py-24 bg-white border-t border-stone-200"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
               <div>
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-6">
+                <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-6">
                   Airbnb Property Management in Whistler
                 </h2>
-                <div className="space-y-5 text-lg text-gray-600 leading-relaxed">
+                <div className="space-y-5 text-lg text-stone-600 leading-relaxed">
                   <p>
                     AceHost offers full-service Airbnb property management for
                     Whistler homeowners, but our marketing strategy extends far
@@ -318,7 +309,7 @@ const ListProperty = () => {
                   rel="noopener noreferrer"
                   className="block group"
                 >
-                  <div className="relative rounded-2xl overflow-hidden shadow-lg ring-1 ring-gray-200 bg-gray-50">
+                  <div className="relative rounded-2xl overflow-hidden shadow-lg ring-1 ring-stone-200 bg-stone-50">
                     <Image
                       src="/photos/homepage/list-property/airbnb-superhost-profile.png"
                       alt="AceHost Whistler Superhost profile, 4.92 rating and 1150+ reviews"
@@ -332,7 +323,7 @@ const ListProperty = () => {
                   href={ACEHOST_AIRBNB_PROFILE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center justify-center rounded-lg bg-[#FF5A5F] hover:bg-[#E0484D] px-6 py-3 text-sm font-semibold text-white transition-colors"
+                  className="mt-4 inline-flex items-center justify-center rounded-lg bg-stone-950 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-stone-800"
                 >
                   View AceHost Whistler Superhost Profile
                   <ArrowRight className="ml-2 h-4 w-4" />
@@ -343,13 +334,13 @@ const ListProperty = () => {
         </section>
 
         {/* 5. How it works */}
-        <section id="how-it-works" className="py-20 sm:py-24 bg-gray-50">
+        <section id="how-it-works" className="py-20 sm:py-24 bg-stone-50">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-14 text-center max-w-3xl mx-auto">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-4">
                 Getting Started Is Simple
               </h2>
-              <p className="text-lg text-gray-600">
+              <p className="text-lg text-stone-600">
                 Whether you already own a Whistler home or are evaluating an
                 investment property, AceHost makes the process straightforward.
               </p>
@@ -358,15 +349,15 @@ const ListProperty = () => {
               {HOW_IT_WORKS_STEPS.map((step) => (
                 <div
                   key={step.number}
-                  className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100"
+                  className="rounded-2xl bg-white p-8 ring-1 ring-stone-200/80"
                 >
-                  <p className="text-sm font-semibold text-gray-400 mb-2">
+                  <p className="mb-2 text-3xl font-semibold tracking-tight text-stone-200">
                     {step.number}
                   </p>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  <h3 className="mb-3 text-xl font-semibold tracking-tight text-stone-950">
                     {step.title}
                   </h3>
-                  <p className="text-gray-600 leading-relaxed">
+                  <p className="leading-relaxed text-stone-600">
                     {step.description}
                   </p>
                 </div>
@@ -375,7 +366,7 @@ const ListProperty = () => {
             <div className="mt-12 text-center">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center rounded-lg bg-black px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-gray-800"
+                className="inline-flex items-center justify-center rounded-lg bg-stone-950 px-8 py-4 text-base font-medium text-white transition-colors hover:bg-stone-800"
               >
                 Get My Revenue Estimate
                 <ArrowRight className="ml-2 h-5 w-5" />
@@ -388,7 +379,7 @@ const ListProperty = () => {
         <section className="py-20 sm:py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-14 text-center max-w-3xl mx-auto">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-4">
                 Maximizing the Value of Your Whistler Property
               </h2>
             </div>
@@ -396,12 +387,12 @@ const ListProperty = () => {
               {REVENUE_VALUE_COLUMNS.map((column) => (
                 <div
                   key={column.title}
-                  className="rounded-2xl border border-gray-100 bg-gray-50 p-8"
+                  className="rounded-2xl bg-stone-50 p-8 ring-1 ring-stone-200/80"
                 >
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">
+                  <h3 className="mb-4 text-xl font-semibold tracking-tight text-stone-950">
                     {column.title}
                   </h3>
-                  <p className="text-gray-600 leading-relaxed">
+                  <p className="leading-relaxed text-stone-600">
                     {column.description}
                   </p>
                 </div>
@@ -411,13 +402,13 @@ const ListProperty = () => {
         </section>
 
         {/* 8. Marketing reach */}
-        <section className="py-20 sm:py-24 bg-white border-t border-gray-100">
+        <section className="py-20 sm:py-24 bg-white border-t border-stone-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-12 text-center max-w-3xl mx-auto">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-4">
                 More Than Just Airbnb
               </h2>
-              <p className="text-lg text-gray-600 leading-relaxed">
+              <p className="text-lg text-stone-600 leading-relaxed">
                 We don&apos;t rely on a single booking platform. AceHost combines
                 the world&apos;s leading vacation-rental marketplaces with our own
                 direct-booking website, repeat guests, travel-agent relationships,
@@ -428,7 +419,7 @@ const ListProperty = () => {
               {BOOKING_PLATFORMS.map((platform) => (
                 <span
                   key={platform}
-                  className="px-5 py-2.5 rounded-full border border-gray-200 bg-gray-50 text-sm font-semibold text-gray-800"
+                  className="px-5 py-2.5 rounded-full border border-stone-200 bg-stone-50 text-sm font-medium text-stone-800"
                 >
                   {platform}
                 </span>
@@ -438,7 +429,7 @@ const ListProperty = () => {
               {MARKETING_CHANNELS.map((channel) => (
                 <span
                   key={channel}
-                  className="px-4 py-2 rounded-md bg-gray-900 text-white text-sm font-medium"
+                  className="px-4 py-2 rounded-md bg-stone-950 text-white text-sm font-medium"
                 >
                   {channel}
                 </span>
@@ -448,10 +439,10 @@ const ListProperty = () => {
         </section>
 
         {/* 9. Investment consultation */}
-        <section className="py-20 sm:py-24 bg-gray-50">
+        <section className="py-20 sm:py-24 bg-stone-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg order-2 lg:order-1">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg ring-1 ring-stone-200/80 order-2 lg:order-1">
                 <Image
                   src="/photos/homepage/ViewOurCollection.jpg"
                   alt="Whistler luxury vacation rental investment consultation with AceHost"
@@ -460,10 +451,10 @@ const ListProperty = () => {
                 />
               </div>
               <div className="order-1 lg:order-2">
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-6">
+                <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-6">
                   Looking for the Right Whistler Investment?
                 </h2>
-                <p className="text-lg text-gray-600 leading-relaxed mb-6">
+                <p className="text-lg text-stone-600 leading-relaxed mb-6">
                   You don&apos;t need to own a property yet. AceHost regularly
                   helps buyers evaluate potential Whistler investments before
                   they purchase.
@@ -477,19 +468,19 @@ const ListProperty = () => {
                     "Renovation and furnishing opportunities",
                     "Introductions to trusted local real-estate professionals",
                   ].map((item) => (
-                    <li key={item} className="flex items-start text-gray-700">
-                      <Check className="h-5 w-5 text-gray-900 mt-0.5 mr-3 flex-shrink-0" />
+                    <li key={item} className="flex items-start text-stone-700">
+                      <Check className="h-5 w-5 text-stone-950 mt-0.5 mr-3 flex-shrink-0" />
                       {item}
                     </li>
                   ))}
                 </ul>
-                <p className="text-sm text-gray-500 mb-6">
+                <p className="text-sm text-stone-500 mb-6">
                   AceHost does not provide legal, tax, or regulated investment
                   advice.
                 </p>
                 <a
                   href="#contact"
-                  className="inline-flex items-center justify-center rounded-lg bg-black px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-gray-800"
+                  className="inline-flex items-center justify-center rounded-lg bg-stone-950 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-stone-800"
                 >
                   Send Us a Property You&apos;re Considering
                 </a>
@@ -499,16 +490,16 @@ const ListProperty = () => {
         </section>
 
         {/* Investment blog link */}
-        <section className="py-12 bg-white border-y border-gray-100">
+        <section className="py-12 bg-white border-y border-stone-200">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="rounded-2xl bg-gradient-to-br from-stone-50 to-amber-50/40 p-8 sm:p-10 text-center ring-1 ring-stone-200/80">
-              <p className="text-gray-800 text-lg leading-relaxed mb-6 max-w-2xl mx-auto">
+            <div className="rounded-2xl bg-stone-50 p-8 sm:p-10 text-center ring-1 ring-stone-200/80">
+              <p className="text-stone-800 text-lg leading-relaxed mb-6 max-w-2xl mx-auto">
                 Thinking about buying in Whistler? Our guide covers rental
                 ownership, zoning, and what to expect before you invest.
               </p>
               <Link
                 href="/post/is-owning-a-vacation-rental-in-whistler-worth-it-2026"
-                className="inline-flex items-center justify-center rounded-full border border-stone-900 px-6 py-3 text-sm font-semibold text-stone-900 transition-colors hover:bg-stone-900 hover:text-white"
+                className="inline-flex items-center justify-center rounded-lg border border-stone-900 px-6 py-3 text-sm font-medium text-stone-900 transition-colors hover:bg-stone-950 hover:text-white"
               >
                 Whistler property investment guide
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -521,7 +512,7 @@ const ListProperty = () => {
         <section id="contact" className="py-20 sm:py-28 bg-stone-950 text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-14 text-center max-w-3xl mx-auto">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-4">
                 Curious What Your Whistler Property Could Earn?
               </h2>
               <p className="text-lg text-stone-300 leading-relaxed">
@@ -556,7 +547,7 @@ const ListProperty = () => {
                 </div>
               </div>
 
-              <div className="lg:col-span-3 bg-white text-gray-900 rounded-2xl p-8 sm:p-10 shadow-xl">
+              <div className="lg:col-span-3 bg-white text-stone-950 rounded-2xl p-8 sm:p-10 shadow-xl ring-1 ring-white/10">
                 <form className="space-y-6" onSubmit={handleSubmit}>
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium mb-2">
@@ -569,7 +560,7 @@ const ListProperty = () => {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-black"
+                      className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-950"
                     />
                   </div>
                   <div>
@@ -583,7 +574,7 @@ const ListProperty = () => {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-black"
+                      className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-950"
                     />
                   </div>
                   <div>
@@ -597,7 +588,7 @@ const ListProperty = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-black"
+                      className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-950"
                     />
                   </div>
                   <div>
@@ -613,7 +604,7 @@ const ListProperty = () => {
                       name="propertyAddress"
                       value={formData.propertyAddress}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-black"
+                      className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-950"
                     />
                   </div>
                   <div>
@@ -628,13 +619,13 @@ const ListProperty = () => {
                       onChange={handleChange}
                       required
                       placeholder="Tell us about your property or the home you're considering..."
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-black"
+                      className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-950"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-black text-white px-8 py-4 rounded-xl font-semibold hover:bg-gray-800 transition-colors flex items-center justify-center disabled:opacity-60"
+                    className="w-full bg-stone-950 text-white px-8 py-4 rounded-lg font-medium hover:bg-stone-800 transition-colors flex items-center justify-center disabled:opacity-60"
                   >
                     {isSubmitting ? (
                       "Sending..."
@@ -646,12 +637,12 @@ const ListProperty = () => {
                     )}
                   </button>
                   {submitSuccess && (
-                    <div className="p-4 bg-green-50 text-green-800 rounded-xl">
+                    <div className="p-4 bg-stone-100 text-stone-800 rounded-lg">
                       <p className="font-medium">{statusMessage}</p>
                     </div>
                   )}
                   {submitError && (
-                    <div className="p-4 bg-red-50 text-red-800 rounded-xl">
+                    <div className="p-4 bg-stone-100 text-stone-800 rounded-lg">
                       <p className="font-medium">
                         {statusMessage ||
                           "There was an error sending your message."}
@@ -668,10 +659,10 @@ const ListProperty = () => {
         <section className="py-20 sm:py-24 bg-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-12 text-center">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-4">
                 Frequently Asked Questions
               </h2>
-              <p className="text-lg text-gray-600">
+              <p className="text-lg text-stone-600">
                 Common questions about Whistler property management, Airbnb
                 management, and working with AceHost.
               </p>
@@ -680,15 +671,15 @@ const ListProperty = () => {
               {LIST_PROPERTY_FAQS.map((faq) => (
                 <details
                   key={faq.question}
-                  className="group bg-gray-50 rounded-2xl border border-gray-100 overflow-hidden"
+                  className="group overflow-hidden rounded-2xl bg-stone-50 ring-1 ring-stone-200/80"
                 >
-                  <summary className="cursor-pointer list-none px-6 py-5 font-semibold text-gray-900 flex justify-between items-center gap-4 [&::-webkit-details-marker]:hidden">
+                  <summary className="cursor-pointer list-none px-6 py-5 font-medium text-stone-950 flex justify-between items-center gap-4 [&::-webkit-details-marker]:hidden">
                     <span>{faq.question}</span>
-                    <span className="text-gray-400 group-open:rotate-180 transition-transform">
+                    <span className="text-stone-400 group-open:rotate-180 transition-transform">
                       ▾
                     </span>
                   </summary>
-                  <div className="px-6 pb-6 text-gray-600 leading-relaxed">
+                  <div className="px-6 pb-6 text-stone-600 leading-relaxed">
                     <p>{faq.answer}</p>
                   </div>
                 </details>
@@ -698,7 +689,7 @@ const ListProperty = () => {
         </section>
 
         {/* Supplemental SEO content */}
-        <section className="py-14 bg-gray-50 border-t border-gray-100">
+        <section className="py-14 bg-stone-50 border-t border-stone-200">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="sr-only">
               Whistler vacation rental management services
@@ -707,12 +698,12 @@ const ListProperty = () => {
               {SEO_SUPPLEMENT_SECTIONS.map((section) => (
                 <div
                   key={section.title}
-                  className="rounded-xl bg-white p-6 ring-1 ring-gray-100"
+                  className="rounded-xl bg-white p-6 ring-1 ring-stone-200/80"
                 >
-                  <h3 className="text-base font-bold text-gray-900 mb-2">
+                  <h3 className="text-base font-semibold tracking-tight text-stone-950 mb-2">
                     {section.title}
                   </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <p className="text-sm text-stone-600 leading-relaxed">
                     {section.description}
                   </p>
                 </div>

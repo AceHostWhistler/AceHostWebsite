@@ -23,7 +23,7 @@ function tabButtonClass(active: boolean): string {
   return `px-8 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
     active
       ? "bg-black text-white shadow-md"
-      : "bg-white text-gray-800 hover:bg-gray-100 hover:shadow-md shadow-sm ring-1 ring-gray-200"
+      : "bg-white text-stone-800 hover:bg-stone-100 hover:shadow-md shadow-sm ring-1 ring-stone-200"
   }`;
 }
 
@@ -43,7 +43,7 @@ function PropertyShowcaseCard({
   );
 
   return (
-    <div className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow flex flex-col h-full">
+    <div className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow flex flex-col h-full ring-1 ring-stone-200/70">
       <div className={PROPERTY_CARD_FRAME_CLASS}>
         <Link href={href} className="block relative h-full w-full">
           <PropertyCoverImage
@@ -58,7 +58,7 @@ function PropertyShowcaseCard({
           {useContact ? (
             <Link
               href={getPropertyContactLink(property.id, property.contactLink)}
-              className="bg-black text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-gray-800 transition-colors"
+              className="bg-stone-950 text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-stone-800 transition-colors"
               onClick={(e) => e.stopPropagation()}
             >
               Contact Us
@@ -69,14 +69,14 @@ function PropertyShowcaseCard({
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="bg-black text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-gray-800 transition-colors"
+              className="bg-stone-950 text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-stone-800 transition-colors"
             >
               Book Now
             </a>
           ) : (
             <Link
               href={href}
-              className="bg-black text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-gray-800 transition-colors"
+              className="bg-stone-950 text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-stone-800 transition-colors"
               onClick={(e) => e.stopPropagation()}
             >
               Book Now
@@ -88,32 +88,32 @@ function PropertyShowcaseCard({
       <div className="px-4 pt-3 pb-4 flex-grow flex flex-col">
         <div className="flex flex-wrap gap-2 mb-2.5">
           {property.guests != null && (
-            <span className="bg-gray-900 text-white px-3 py-1 text-sm font-medium rounded-md">
+            <span className="bg-stone-950 text-white px-3 py-1 text-sm font-medium rounded-md">
               {property.guests}{" "}
               {property.guests === 1 ? "Guest" : "Guests"}
             </span>
           )}
           {property.bedrooms != null && (
-            <span className="bg-gray-200 text-gray-900 px-3 py-1 text-sm font-medium rounded-md">
+            <span className="bg-stone-200 text-stone-950 px-3 py-1 text-sm font-medium rounded-md">
               {property.bedrooms}{" "}
               {property.bedrooms === 1 ? "Bedroom" : "Bedrooms"}
             </span>
           )}
           {property.beds != null && (
-            <span className="bg-gray-200 text-gray-900 px-3 py-1 text-sm font-medium rounded-md">
+            <span className="bg-stone-200 text-stone-950 px-3 py-1 text-sm font-medium rounded-md">
               {property.beds} {property.beds === 1 ? "Bed" : "Beds"}
             </span>
           )}
         </div>
 
-        <h3 className="text-xl font-medium text-gray-900 mb-1.5 leading-snug line-clamp-2">
+        <h3 className="text-xl font-medium text-stone-950 mb-1.5 leading-snug line-clamp-2">
           {property.name}
         </h3>
-        <p className="text-sm text-gray-500 mb-2.5">{property.location}</p>
+        <p className="text-sm text-stone-500 mb-2.5">{property.location}</p>
 
         <Link
           href={href}
-          className="mt-auto inline-flex items-center text-gray-900 font-medium hover:text-gray-600 transition-colors"
+          className="mt-auto inline-flex items-center text-stone-950 font-medium hover:text-stone-600 transition-colors"
         >
           View Property
           <ArrowRight size={18} className="ml-2" />
@@ -131,13 +131,13 @@ export default function ListPropertyPortfolioSection({
   const activeList = tab === "homes" ? homes : condos;
 
   return (
-    <section className="py-20 sm:py-24 bg-gray-50 border-t border-gray-100">
+    <section className="py-20 sm:py-24 bg-stone-50 border-t border-stone-200">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-10 text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-4">
             Properties Managed by AceHost
           </h2>
-          <p className="text-lg text-gray-600">
+          <p className="text-lg text-stone-600">
             A selection of premium Whistler homes and condos already entrusted to
             our local property management team.
           </p>
@@ -176,7 +176,7 @@ export default function ListPropertyPortfolioSection({
         <div className="mt-14 text-center">
           <Link
             href="/properties"
-            className="inline-flex items-center justify-center rounded-lg bg-black px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-gray-800"
+            className="inline-flex items-center justify-center rounded-lg bg-stone-950 px-8 py-4 text-base font-medium text-white transition-colors hover:bg-stone-800"
           >
             View full collection
             <ArrowRight className="ml-2 h-5 w-5" />

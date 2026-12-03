@@ -6,21 +6,11 @@ export const LIST_PROPERTY_CANONICAL = "https://www.acehost.ca/list-property";
 export const ACEHOST_AIRBNB_PROFILE_URL =
   "https://www.airbnb.ca/users/show/425922828";
 
-export const HERO_SERVICE_STRIP = [
-  "Daily Pricing",
-  "Luxury Marketing",
-  "Airbnb & Vrbo",
-  "Guest Management",
-  "Property Care",
-  "VIP Concierge",
-  "Owner Reporting",
-];
-
 export const TRUST_STATS = [
-  { value: "4.92", label: "Guest Rating on Airbnb", airbnbAccent: true },
-  { value: "1150+", label: "Guest Airbnb Reviews", airbnbAccent: true },
-  { value: "Superhost", label: "Airbnb Status", airbnbAccent: true },
-  { value: "Premier Host", label: "Vrbo Status", vrboAccent: true },
+  { value: "4.92", label: "Guest Rating on Airbnb" },
+  { value: "1150+", label: "Guest Airbnb Reviews" },
+  { value: "Superhost", label: "Airbnb Status" },
+  { value: "Premier Host", label: "Vrbo Status" },
   { value: "Local", label: "Whistler Team" },
 ];
 
