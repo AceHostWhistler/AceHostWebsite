@@ -1,48 +1,34 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState } from "react";
 import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
+import PageCoverBackground from "@/components/PageCoverBackground";
 import {
-  MessageSquare,
-  Home,
-  X,
-  ChevronLeft,
-  ChevronRight,
-  Users,
-  Bed,
   Phone,
   Mail,
   ArrowRight,
-  Star,
   MapPin,
-  User,
-  Calendar,
-  Check,
-  Building,
-  Bath,
-  Maximize,
 } from "lucide-react";
-import Image from "next/image";
 import Head from "next/head";
-import Footer from "@/components/Footer";
 import Link from "next/link";
 import { buildLocalBusinessSchema } from "@/lib/seo/schema";
 
-interface Feature {
-  title: string;
-  description: string;
-}
-
-interface PropertyFeature {
-  id: string;
-  name: string;
-  images: string[];
-  guests: number;
-  bedrooms: number;
-  bathrooms: number;
-  description: string;
-  features: Feature[];
-  location: string;
-  sqm?: number;
-}
+const SERVICE_LINKS = [
+  {
+    href: "/properties",
+    label: "Luxury vacation rentals",
+    note: "Homes and chalets in Whistler",
+  },
+  {
+    href: "/list-property",
+    label: "Property management",
+    note: "For Whistler homeowners",
+  },
+  {
+    href: "/concierge-service",
+    label: "VIP concierge",
+    note: "Chefs, transfers, and more",
+  },
+] as const;
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -148,14 +134,6 @@ const Contact = () => {
     }
   };
 
-  // Keyboard navigation for the gallery - removed
-  useEffect(() => {
-    // Clean up event listeners
-    return () => {
-      // No event listeners to clean up
-    };
-  }, []);
-
   return (
     <>
       <Head>
@@ -172,154 +150,189 @@ const Contact = () => {
         />
       </Head>
 
-      <Navigation currentPage="/contact" />
+      <div className="min-h-screen bg-white font-sans text-stone-950 antialiased">
+        <Navigation transparent currentPage="/contact" />
 
-      {/* Hero Section */}
-      <div className="relative w-full h-[60vh] md:h-[70vh] overflow-hidden">
-        <div className="absolute inset-0 z-10 bg-black/50"></div>
-        <Image
-          src="/photos/homepage/pm/cedars full res.jpg"
-          alt="AceHost Whistler Contact"
-          fill
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 z-20 flex flex-col justify-center items-center text-center text-white p-4">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 max-w-4xl">
-            Contact AceHost Whistler
-          </h1>
-          <p className="text-lg md:text-xl max-w-2xl mb-8">
-            Get in touch with our team for luxury property management services,
-            vacation rentals, and VIP concierge in Whistler.
-          </p>
-        </div>
-      </div>
+        <main>
+          <section className="relative overflow-hidden text-white">
+            <PageCoverBackground src="/photos/homepage/pm/cedars full res.jpg" />
 
-      {/* Contact Information Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <div>
-              <h2 className="text-3xl font-bold mb-8">Get In Touch</h2>
-              <div className="space-y-8 mb-12">
-                <div className="flex items-start">
-                  <Mail className="h-6 w-6 text-black mr-4 mt-1" />
-                  <div>
-                    <h3 className="text-lg font-semibold mb-1">Email Us</h3>
-                    <a
-                      href="mailto:ben@acehost.ca"
-                      className="text-lg text-gray-700 hover:text-black transition-colors"
-                    >
-                      ben@acehost.ca
-                    </a>
-                  </div>
-                </div>
+            <div className="relative z-10 w-full px-4 pb-10 pt-24 sm:px-6 sm:pb-12 lg:px-8">
+              <div className="mx-auto max-w-7xl">
+                <h1 className="mb-4 max-w-3xl text-3xl font-semibold tracking-tight leading-[1.1] sm:text-4xl lg:text-[2.75rem]">
+                  Contact us
+                </h1>
+                <p className="mb-6 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
+                  Get in touch with our team for luxury property management services,
+                  vacation rentals, and VIP concierge in Whistler.
+                </p>
 
-                <div className="flex items-start">
-                  <Phone className="h-6 w-6 text-black mr-4 mt-1" />
-                  <div>
-                    <h3 className="text-lg font-semibold mb-1">Call Us</h3>
-                    <a
-                      href="tel:+16047648919"
-                      className="text-lg text-gray-700 hover:text-black transition-colors"
-                    >
-                      +1 604 764 8919
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <MessageSquare className="h-6 w-6 text-black mr-4 mt-1" />
-                  <div>
-                    <h3 className="text-lg font-semibold mb-1">Company</h3>
-                    <p className="text-lg text-gray-700">AceHost Whistler</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-gray-50 p-8 rounded-lg mb-8">
-                <h3 className="text-xl font-bold mb-4">Our Services</h3>
-                <ul className="space-y-3">
-                  <li className="flex items-start">
-                    <Check className="h-5 w-5 text-green-500 mt-1 mr-2 flex-shrink-0" />
-                    <span>Luxury Property Management</span>
-                  </li>
-                  <li className="flex items-start">
-                    <Check className="h-5 w-5 text-green-500 mt-1 mr-2 flex-shrink-0" />
-                    <span>VIP Concierge Services</span>
-                  </li>
-                  <li className="flex items-start">
-                    <Check className="h-5 w-5 text-green-500 mt-1 mr-2 flex-shrink-0" />
-                    <span>Vacation Rental Marketing</span>
-                  </li>
-                  <li className="flex items-start">
-                    <Check className="h-5 w-5 text-green-500 mt-1 mr-2 flex-shrink-0" />
-                    <span>Investment Property Consultations</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold mb-4">Follow Us</h3>
-                <div className="flex space-x-4">
+                <div className="mb-6 flex flex-wrap gap-2">
                   <a
-                    href="https://www.instagram.com/acehost_whistler/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 bg-gray-800 text-white rounded-full hover:bg-black transition-colors"
+                    href="mailto:ben@acehost.ca"
+                    className="inline-flex items-center rounded-none border border-black/50 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white"
                   >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-5 w-5"
-                    >
-                      <rect
-                        x="2"
-                        y="2"
-                        width="20"
-                        height="20"
-                        rx="5"
-                        ry="5"
-                      ></rect>
-                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                    </svg>
+                    ben@acehost.ca
                   </a>
                   <a
-                    href="https://www.youtube.com/@acehost_Whistler/videos"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 bg-gray-800 text-white rounded-full hover:bg-black transition-colors"
+                    href="tel:+16047648919"
+                    className="inline-flex items-center rounded-none border border-black/50 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white"
                   >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-5 w-5"
-                    >
-                      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
-                      <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
-                    </svg>
+                    +1 604 764 8919
                   </a>
                 </div>
+
+                <a
+                  href="#contact-form"
+                  className="inline-flex items-center justify-center rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-stone-950 transition-colors hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-stone-950"
+                >
+                  Send a message
+                </a>
               </div>
             </div>
+          </section>
 
-            <div className="bg-gray-50 p-8 rounded-lg">
-              <h2 className="text-2xl font-bold mb-6">Send Us a Message</h2>
+          <section className="bg-white py-14 sm:py-16 lg:py-20">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+                <div className="lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
+                  <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-stone-500">
+                    AceHost Whistler
+                  </p>
+                  <h2 className="mb-8 text-3xl font-semibold tracking-tight sm:text-4xl">
+                    Get in touch
+                  </h2>
+
+                  <div className="mb-10">
+                    <a
+                      href="mailto:ben@acehost.ca"
+                      className="flex items-start gap-4 border-b border-stone-200 py-5 transition-colors hover:border-stone-900"
+                    >
+                      <Mail className="mt-1 h-4 w-4 shrink-0 text-stone-950" />
+                      <span>
+                        <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.28em] text-stone-500">
+                          Email
+                        </span>
+                        <span className="block text-lg font-medium tracking-tight text-stone-950">
+                          ben@acehost.ca
+                        </span>
+                      </span>
+                    </a>
+                    <a
+                      href="tel:+16047648919"
+                      className="flex items-start gap-4 border-b border-stone-200 py-5 transition-colors hover:border-stone-900"
+                    >
+                      <Phone className="mt-1 h-4 w-4 shrink-0 text-stone-950" />
+                      <span>
+                        <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.28em] text-stone-500">
+                          Call
+                        </span>
+                        <span className="block text-lg font-medium tracking-tight text-stone-950">
+                          +1 604 764 8919
+                        </span>
+                      </span>
+                    </a>
+                    <div className="flex items-start gap-4 border-b border-stone-200 py-5">
+                      <MapPin className="mt-1 h-4 w-4 shrink-0 text-stone-950" />
+                      <span>
+                        <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.28em] text-stone-500">
+                          Based in
+                        </span>
+                        <span className="block text-lg font-medium tracking-tight text-stone-950">
+                          Whistler, British Columbia
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mb-10 space-y-2">
+                    {SERVICE_LINKS.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="group flex items-center justify-between gap-4 border border-stone-200 px-4 py-3.5 transition-colors hover:border-stone-900"
+                      >
+                        <span>
+                          <span className="block text-sm font-semibold tracking-tight text-stone-950">
+                            {item.label}
+                          </span>
+                          <span className="mt-0.5 block text-[13px] text-stone-500">
+                            {item.note}
+                          </span>
+                        </span>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-stone-400 transition-colors group-hover:text-stone-950" />
+                      </Link>
+                    ))}
+                  </div>
+
+                  <div>
+                    <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-stone-500">
+                      Follow us
+                    </p>
+                    <div className="flex gap-2">
+                      <a
+                        href="https://www.instagram.com/acehost_whistler/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-10 w-10 items-center justify-center border border-stone-300 text-stone-950 transition-colors hover:border-stone-900 hover:bg-stone-950 hover:text-white"
+                        aria-label="AceHost on Instagram"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect
+                            x="2"
+                            y="2"
+                            width="20"
+                            height="20"
+                            rx="5"
+                            ry="5"
+                          ></rect>
+                          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                      </a>
+                      <a
+                        href="https://www.youtube.com/@acehost_Whistler/videos"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-10 w-10 items-center justify-center border border-stone-300 text-stone-950 transition-colors hover:border-stone-900 hover:bg-stone-950 hover:text-white"
+                        aria-label="AceHost on YouTube"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                          <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  id="contact-form"
+                  className="scroll-mt-24 border border-stone-200 bg-white p-6 sm:p-8 lg:col-span-7"
+                >
+              <h2 className="mb-6 text-2xl font-semibold tracking-tight">Send Us a Message</h2>
               
               {/* Form Type Selection */}
               <div className="flex mb-8 border border-gray-300 rounded-md overflow-hidden">
@@ -557,40 +570,41 @@ const Contact = () => {
                 )}
               </form>
               </div>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-black text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Ready to experience the AceHost difference?
-          </h2>
-          <p className="text-lg max-w-3xl mx-auto mb-8">
-            Whether you're a property owner looking for management services
-            or a traveler seeking a luxury stay in Whistler, we're here to
-            help.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/list-property"
-              className="bg-white text-black px-8 py-4 rounded-md text-lg font-medium hover:bg-gray-200 transition-colors"
-            >
-              List Your Property
-            </Link>
-            <Link
-              href="/properties"
-              className="bg-transparent border border-white text-white px-8 py-4 rounded-md text-lg font-medium hover:bg-white/10 transition-colors"
-            >
-              Browse Properties
-            </Link>
-          </div>
-        </div>
-      </section>
+          <section className="bg-stone-950 py-16 text-white sm:py-20">
+            <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+              <h2 className="mb-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+                Ready to experience the AceHost difference?
+              </h2>
+              <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
+                Whether you&apos;re a property owner looking for management services
+                or a traveler seeking a luxury stay in Whistler, we&apos;re here to
+                help.
+              </p>
+              <div className="flex flex-col justify-center gap-3 sm:flex-row">
+                <Link
+                  href="/list-property"
+                  className="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-stone-950 transition-colors hover:bg-stone-100"
+                >
+                  List Your Property
+                </Link>
+                <Link
+                  href="/properties"
+                  className="inline-flex items-center justify-center rounded-lg border border-white/40 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/10"
+                >
+                  Browse Properties
+                </Link>
+              </div>
+            </div>
+          </section>
+        </main>
 
-      <Footer />
+        <Footer />
+      </div>
     </>
   );
 };

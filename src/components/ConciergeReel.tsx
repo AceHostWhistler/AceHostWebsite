@@ -3,7 +3,7 @@ import AutoplayMutedVideo from "@/components/AutoplayMutedVideo";
 
 export default function ConciergeReel() {
   return (
-    <div className="relative w-full max-w-[280px] sm:max-w-[300px]" aria-hidden="true">
+    <div className="relative w-full max-w-[308px] sm:max-w-[330px]" aria-hidden="true">
       <div
         className="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-white/10 blur-3xl"
         aria-hidden="true"
@@ -18,13 +18,13 @@ export default function ConciergeReel() {
           <img
             src="/videos/concierge-reel-poster.jpg"
             alt=""
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-contain"
             aria-hidden="true"
           />
           <AutoplayMutedVideo
             src="/videos/concierge-reel.mp4"
             poster="/videos/concierge-reel-poster.jpg"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-contain"
             preload="metadata"
           />
         </div>

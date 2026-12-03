@@ -211,8 +211,8 @@ const ConciergeService = () => {
     const truncatedText = getFirstSentence(description);
     
     return (
-      <div className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
-        <div className="relative h-48">
+      <div className="overflow-hidden rounded-none border border-stone-200 bg-white transition-colors duration-300 hover:border-stone-900">
+        <div className="relative h-56">
           <Image
             src={imageSrc}
             alt={imageAlt}
@@ -222,14 +222,14 @@ const ConciergeService = () => {
             priority={index < 6} // Prioritize loading first 6 images
           />
         </div>
-        <div className="p-4">
-          <h3 className="text-[17px] font-medium tracking-tight text-gray-900 mb-1.5 leading-snug">
+        <div className="p-5">
+          <h3 className="mb-2 text-[17px] font-semibold tracking-tight leading-snug text-stone-950">
             <span className="service-icon mr-1.5 inline-flex items-center justify-center">
               {icon}
             </span>
             {title}
           </h3>
-          <div className="card-text-container text-[13px] leading-relaxed text-gray-600" style={{ 
+          <div className="card-text-container text-[13px] leading-relaxed text-stone-600" style={{ 
             maxHeight: isExpanded ? '1000px' : '68px',
             position: 'relative'
           }}>
@@ -241,7 +241,7 @@ const ConciergeService = () => {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block px-4 py-2 mt-3 bg-black text-white font-medium rounded hover:bg-gray-800 transition-colors duration-200"
+                className="inline-block px-4 py-2 mt-3 bg-black text-white font-medium rounded-none hover:bg-stone-800 transition-colors duration-200"
               >
                 {link.text}
               </a>
@@ -306,7 +306,7 @@ const ConciergeService = () => {
                     ].map((label) => (
                       <span
                         key={label}
-                        className="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white"
+                        className="inline-flex items-center rounded-none border border-black/50 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white"
                       >
                         {label}
                       </span>
@@ -353,7 +353,7 @@ const ConciergeService = () => {
           </section>
 
           {/* All Concierge Services */}
-          <section id="services" className="py-10 sm:py-12 bg-gray-50">
+          <section id="services" className="py-10 sm:py-12 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-gray-900 mb-3">
                 Our Concierge Services
@@ -885,11 +885,12 @@ const ConciergeService = () => {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          width: 28px;
-          height: 28px;
-          border-radius: 50%;
-          background-color: #f2f2f7;
-          color: #06c;
+          width: 22px;
+          height: 22px;
+          border-radius: 0;
+          background-color: transparent;
+          color: #1c1917;
+          border: 1px solid #d6d3d1;
           margin-right: 0.5rem;
         }
 
