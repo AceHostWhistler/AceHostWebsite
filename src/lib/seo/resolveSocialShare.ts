@@ -135,7 +135,7 @@ const WORLDWIDE_LISTING_TITLES: Record<string, Pick<StaticPageMeta, "title" | "d
     title:
       "Luxury Retreat Near Soho Farmhouse | Pool & Tennis · Brandy's Farmhouse",
     description:
-      "Brandy's Farmhouse sits among grand country estates in the most desirable corner of the Cotswolds, just 4 minutes by car from Soho Farmhouse. Heated pool, tennis court, outdoor spa, and a step-free annex. Sleeps 15 across 8 bedrooms.",
+      "Brandy's Farmhouse is a private stone estate in the Cotswolds, just 4 minutes by car from Soho Farmhouse. Heated pool, tennis court, outdoor spa, and a step-free separate suite. Sleeps 15 across 8 bedrooms.",
   },
   "vancouver-house-corner-unit-30th-floor": {
     title: "Yaletown Tower Suite | Views, Pool + Free Parking - AceHost",

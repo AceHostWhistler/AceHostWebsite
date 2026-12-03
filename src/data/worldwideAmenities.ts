@@ -23,7 +23,7 @@ export const worldwideListingAmenities: Record<string, string[]> = {
     "Air conditioning",
     "Hot tub, sauna & cold plunge",
     "Pets welcome (max 2 dogs)",
-    "Main house + annex",
+    "Main house + separate suite",
   ],
   "helios-estate-mykonos": [
     "Helios Estate Mykonos",

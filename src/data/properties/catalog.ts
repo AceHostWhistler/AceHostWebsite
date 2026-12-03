@@ -176,7 +176,7 @@ const COTSWOLDS_UK: PropertyFeature = {
     "2-3 night minimum. £1,200-£3,100 per night | Dependent on season, day of week, holidays, etc.",
   location: "Sandford Saint Martin, Cotswolds, United Kingdom",
   description:
-    "Brandy's Farmhouse sits among grand country estates in the most desirable corner of the Cotswolds, just 4 minutes by car from Soho Farmhouse. Start the day with a swim in your private heated pool, play a few sets on your own tennis court, then head to the outdoor spa for a sauna, cold plunge or soak in the hot tub. Gather around the AGA in the deVOL kitchen before an evening by the fire. The stone farmhouse and step-free annex sleep up to 15 across 8 bedrooms, with 5 bathrooms.",
+    "Brandy's Farmhouse is a private stone estate in the Cotswolds, just 4 minutes by car from Soho Farmhouse. Swim in the heated outdoor pool, play tennis on your private court, or unwind in the hot tub, sauna and cold plunge. Cook together in the deVOL kitchen or settle in by the fire. The estate sleeps up to 15 across 8 bedrooms, with 5 bathrooms. 6 bedrooms are in the main house and two are in a separate suite located between the main house and the tennis courts.",
   features: [
     "Private Tennis Court",
     "Infrared Sauna",
@@ -192,7 +192,7 @@ const COTSWOLDS_UK: PropertyFeature = {
   highlights: [
     "4 minutes from Soho Farmhouse",
     "320m² Luxury Living Space",
-    "Main House + Separate Annex",
+    "Main House + Separate Suite",
     "2-Acre Private Grounds",
   ],
   link: "/worldwide-listings/cotswolds-uk-soho-farm-house",
