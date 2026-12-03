@@ -83,7 +83,7 @@ const Home = () => {
     return (
       <div
         key={property.id}
-        className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow flex flex-col h-full"
+        className="flex h-full flex-col overflow-hidden rounded-none border border-stone-200 bg-white transition-colors duration-300 hover:border-stone-900"
       >
         <div className={PROPERTY_CARD_FRAME_CLASS}>
           <Link href={cardLink} className="block relative h-full w-full">
