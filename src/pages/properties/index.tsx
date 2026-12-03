@@ -195,33 +195,38 @@ export default function Properties() {
     );
 
     return (
-      <div className="h-full overflow-hidden rounded-none border border-stone-200 bg-white transition-colors duration-300 hover:border-stone-900">
-        <div className={PROPERTY_CARD_FRAME_CLASS}>
-          <Link href={propertyUrl} className="block relative h-full w-full">
-            <PropertyCoverImage
-              src={property.images[0]}
-              alt={`${property.name} - Luxury ${property.location === "whistler" ? "Whistler" : property.location === "vancouver" ? "Vancouver" : "Worldwide"} vacation rental with ${property.bedrooms} bedrooms, accommodating up to ${property.guests} guests`}
-              priority={imagePriority}
-              className="object-cover"
-            />
-          </Link>
+      <div className="group relative h-full cursor-pointer overflow-hidden rounded-none border border-stone-200 bg-white transition-colors duration-300 hover:border-stone-900">
+        <Link
+          href={propertyUrl}
+          className="absolute inset-0 z-0"
+          aria-label={`View ${property.name}`}
+        >
+          <span className="sr-only">View {property.name}</span>
+        </Link>
+        <div className={`${PROPERTY_CARD_FRAME_CLASS} pointer-events-none`}>
+          <PropertyCoverImage
+            src={property.images[0]}
+            alt={`${property.name} - Luxury ${property.location === "whistler" ? "Whistler" : property.location === "vancouver" ? "Vancouver" : "Worldwide"} vacation rental with ${property.bedrooms} bedrooms, accommodating up to ${property.guests} guests`}
+            priority={imagePriority}
+            className="object-cover"
+          />
 
           {/* Book Now Button in bottom-right corner */}
-          <div className="absolute bottom-4 right-4 z-10">
+          <div className="pointer-events-auto absolute bottom-4 right-4 z-20">
             {airbnbLink && !useContact ? (
               <a
                 href={airbnbLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="bg-black text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-gray-800 transition-colors"
+                className="relative z-20 bg-black text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-gray-800 transition-colors"
               >
                 Book Now
               </a>
             ) : useContact ? (
               <Link
                 href={getPropertyContactLink(property.id, property.contactLink)}
-                className="bg-black text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-gray-800 transition-colors"
+                className="relative z-20 bg-black text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-gray-800 transition-colors"
                 onClick={(e) => e.stopPropagation()}
               >
                 Contact Us
@@ -229,7 +234,7 @@ export default function Properties() {
             ) : (
               <Link
                 href={propertyUrl}
-                className="bg-black text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-gray-800 transition-colors"
+                className="relative z-20 bg-black text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-gray-800 transition-colors"
                 onClick={(e) => e.stopPropagation()}
               >
                 Book Now
@@ -238,7 +243,7 @@ export default function Properties() {
           </div>
         </div>
 
-        <div className="px-4 pt-3 pb-4">
+        <div className="pointer-events-none px-4 pb-4 pt-3">
           {/* Property details */}
           <div className="flex flex-wrap gap-2 mb-2.5">
             <div className="flex items-center text-xs bg-gray-900 text-white px-3 py-1 rounded-md">
@@ -283,13 +288,10 @@ export default function Properties() {
           </div>
 
           {/* View property link */}
-          <Link
-            href={propertyUrl}
-            className="inline-flex items-center text-gray-900 font-medium hover:text-gray-600 transition-colors"
-          >
+          <span className="inline-flex items-center font-medium text-gray-900 transition-colors group-hover:text-gray-600">
             <span>View Property</span>
             <ArrowRight size={18} className="ml-2" />
-          </Link>
+          </span>
         </div>
       </div>
     );
