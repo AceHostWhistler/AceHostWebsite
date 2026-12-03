@@ -29,7 +29,7 @@ const STATIC_PAGES: Record<string, StaticPageMeta> = {
   "/properties": {
     title: "Luxury Vacation Rentals in Whistler | AceHost",
     description:
-      "Browse our exclusive collection of luxury vacation rentals in Whistler, BC. Ski-in/ski-out chalets, premium condos, and spectacular mountain homes available.",
+      "Luxury ski-in/ski-out chalets in Whistler, 7+ bedroom villas, and VIP concierge. Explore AceHost Whistler's collection of luxury vacation rentals.",
     image: "/photos/page-covers/properties.jpg",
   },
   "/blogs": {

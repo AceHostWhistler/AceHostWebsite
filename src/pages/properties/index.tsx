@@ -330,7 +330,7 @@ export default function Properties() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="description"
-          content="Browse our exclusive collection of luxury vacation rentals in Whistler, BC. Ski-in/ski-out chalets, premium condos, and spectacular mountain homes available."
+          content="Luxury ski-in/ski-out chalets in Whistler, 7+ bedroom villas, and VIP concierge. Explore AceHost Whistler's collection of luxury vacation rentals."
         />
         <link rel="icon" type="image/png" sizes="48x48" href="/favicons/acehost-48.png?v=4" />
         <link rel="canonical" href={`${SITE_URL}/properties`} />
@@ -397,36 +397,48 @@ export default function Properties() {
 
         <section className="bg-[#f6f3ed] border-b border-stone-300/50 py-10 sm:py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-lg md:text-xl lg:text-2xl font-semibold text-stone-900 tracking-tight leading-snug mb-6 max-w-3xl">
-              Ski-in Ski-out Luxury Chalets in Whistler, 7 or 8+ Bedroom Villas, and Exclusive VIP Concierge Services
-            </h2>
-
-            <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10 lg:items-start">
-              <p className="text-base leading-relaxed text-stone-800 sm:text-lg lg:col-span-7 lg:row-start-1">
-                AceHost Whistler invites you to experience our curated collection of luxury vacation rentals including everything from ski-in/ski-out chalets to large 7- and 8-bedroom homes, ideal for group getaways, family holidays, or unforgettable corporate retreats. Whether you&apos;re visiting during Christmas, New Year&apos;s, peak winter ski season, or summer, we have stunning homes suited for you.
-              </p>
-
-              <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-3 lg:sticky lg:top-24">
-                <GuestySearchWidget />
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 lg:items-start">
+              <div className="lg:col-span-7">
+                <h2 className="text-lg md:text-xl lg:text-2xl font-semibold text-stone-900 tracking-tight leading-snug mb-6">
+                  Luxury Ski-In/Ski-Out Chalets in Whistler, 7+ Bedroom Villas
+                  and VIP Concierge
+                </h2>
+                <div className="space-y-6 text-base leading-relaxed text-stone-800 sm:text-lg">
+                  <p>
+                    Explore AceHost Whistler&apos;s collection of luxury vacation
+                    rentals, from ski-in/ski-out chalets to spacious villas with
+                    7, 8 or more bedrooms. Whether you&apos;re bringing the family
+                    together for Christmas, celebrating New Year&apos;s with
+                    friends, or planning a corporate retreat, we&apos;ll help you
+                    find the right home for your group. Come for the heart of ski
+                    season or spend a summer holiday in the mountains.
+                  </p>
+                  <p>
+                    All bookings at our top villas include VIP{" "}
+                    <Link
+                      href="/concierge-service"
+                      className="font-medium text-stone-900 underline decoration-stone-400 underline-offset-4 transition-colors hover:decoration-stone-900"
+                    >
+                      Concierge Services
+                    </Link>. Our local team can arrange a private chef for dinner at
+                    your chalet, book ski instructors and deliver your lift
+                    passes to the door at no extra charge. We can also arrange
+                    heli-skiing, snowmobile fondue tours, airport transfers and
+                    restaurant reservations, and share our favourite local spots.
+                  </p>
+                  <p>
+                    Book through the Airbnb links below, or contact us directly
+                    for exact pricing, more details about a property or help
+                    finding additional chalet options.
+                  </p>
+                  <p className="pt-2 text-sm text-stone-600">
+                    All prices are in Canadian Dollars (CAD) &amp; not in (USD).
+                  </p>
+                </div>
               </div>
 
-              <div className="space-y-6 text-base leading-relaxed text-stone-800 sm:text-lg lg:col-span-7 lg:row-start-2">
-                <p>
-                  All bookings at our top villas include our VIP{" "}
-                  <Link
-                    href="/concierge-service"
-                    className="font-medium text-stone-900 underline decoration-stone-400 underline-offset-4 transition-colors hover:decoration-stone-900"
-                  >
-                    Concierge Services
-                  </Link>
-                  , where we can help suggest and arrange private chefs, included ski lift pass delivery, ski instructors, heli-skiing, snowmobile fondue tours, airport transfers, and restaurant reservations, local contacts and expertise, all arranged seamlessly by our local experts.
-                </p>
-                <p>
-                  Travellers can book directly on Airbnb links below, or speak with us directly to find exact pricing, more information, &amp; more chalet options.
-                </p>
-                <p className="pt-2 text-sm text-stone-600">
-                  All prices are in Canadian Dollars (CAD) &amp; not in (USD).
-                </p>
+              <div className="lg:col-span-5 lg:sticky lg:top-24">
+                <GuestySearchWidget />
               </div>
             </div>
           </div>
