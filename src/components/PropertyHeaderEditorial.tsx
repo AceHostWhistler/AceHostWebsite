@@ -4,6 +4,7 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 import { ArrowUpRight } from "lucide-react";
 import { airbnbButtonPill } from "@/lib/airbnbButtonStyles";
+import { listingColumnClass } from "@/lib/editorialPropertyLayout";
 import type { PropertyGeo } from "@/data/seo/propertyGeo";
 import { getPropertyGeoByPath } from "@/data/seo/propertyGeo";
 import { getPropertyCardCoverImage } from "@/lib/seo/propertyCardCovers";
@@ -284,32 +285,31 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
         <Link href={canonicalPath || "/"}>{title}</Link>
       </nav>
 
-      <header className="bg-[#f6f3ed] font-sans text-stone-900">
+      <header className={`${listingColumnClass} mb-6 mt-4 font-sans text-stone-900 sm:mb-8 sm:mt-6`}>
+        <div className="overflow-hidden border border-black bg-[#f6f3ed]">
         {/* Title band */}
         <div
-          className={`border-b border-stone-300/50 bg-[#1c1917] px-4 text-stone-100 sm:px-6 ${
+          className={`border-b border-black bg-[#1c1917] px-4 text-stone-100 sm:px-6 ${
             compact ? "py-2.5 sm:py-3.5" : "py-5 sm:py-7"
           }`}
         >
-          <div className="mx-auto max-w-6xl">
-            <h1 className="text-[1.5rem] font-medium leading-[1.1] tracking-tight sm:text-[2.05rem] md:text-[2.45rem]">
-              {h1Text}
-            </h1>
-            {subtitle && (
-              <p
-                className={`max-w-xl text-[12px] font-normal tracking-wide text-stone-300 sm:text-[13.5px] ${
-                  compact ? "mt-1" : "mt-1.5"
-                }`}
-              >
-                {subtitle}
-              </p>
-            )}
-          </div>
+          <h1 className="text-[1.5rem] font-medium leading-[1.1] tracking-tight sm:text-[2.05rem] md:text-[2.45rem]">
+            {h1Text}
+          </h1>
+          {subtitle && (
+            <p
+              className={`max-w-xl text-[12px] font-normal tracking-wide text-stone-300 sm:text-[13.5px] ${
+                compact ? "mt-1" : "mt-1.5"
+              }`}
+            >
+              {subtitle}
+            </p>
+          )}
         </div>
 
         {/* Spec rail */}
-        <div className="border-b border-stone-300/50 bg-[#ebe6dc]">
-          <div className="mx-auto flex max-w-6xl flex-wrap divide-x divide-stone-400/40">
+        <div className="border-b border-black bg-[#ebe6dc]">
+          <div className="flex flex-wrap divide-x divide-black">
             {specs.map((spec) => (
               <div
                 key={spec.label}
@@ -330,9 +330,9 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
 
         {/* Amenities */}
         {amenities.length > 0 && (
-          <div className="border-b border-stone-300/50 bg-[#f6f3ed]">
+          <div className="border-b border-black bg-[#f6f3ed]">
             <div
-              className={`mx-auto max-w-6xl px-4 sm:px-6 ${
+              className={`px-4 sm:px-6 ${
                 compact ? "py-2 sm:py-2.5" : "py-4 sm:py-5"
               }`}
             >
@@ -347,10 +347,10 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
                 {amenities.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2 text-[12px] leading-snug text-stone-800"
+                    className="flex items-start gap-2.5 text-[12px] leading-snug text-stone-800"
                   >
                     <span
-                      className="mt-[0.35rem] h-1 w-1 shrink-0 rounded-full bg-stone-800"
+                      className="mt-[0.4rem] h-1.5 w-1.5 shrink-0 bg-black"
                       aria-hidden
                     />
                     {item}
@@ -363,7 +363,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
 
         {/* Pricing + actions */}
         <div
-          className={`mx-auto max-w-6xl px-4 sm:px-6 ${
+          className={`px-4 sm:px-6 ${
             compact ? "py-2.5 sm:py-3" : "py-5 sm:py-6"
           }`}
         >
@@ -456,6 +456,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
               </div>
             </div>
           </div>
+        </div>
         </div>
       </header>
     </>

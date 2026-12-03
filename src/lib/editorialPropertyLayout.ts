@@ -37,3 +37,6 @@ export const editorialGalleryTileClass = `${mobileGalleryTileClass} ${desktopGal
 export const editorialGalleryModalTileClass = `${mobileGalleryModalTileClass} ${desktopGalleryModalTileClass}`;
 
 export const editorialMainClass = "font-sans";
+
+/** Shared listing column: header, mosaic, video, and write-up all use this width. */
+export const listingColumnClass = "mx-auto max-w-6xl px-4 sm:px-6";

@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { Grid3x3 } from "lucide-react";
+import { listingColumnClass } from "@/lib/editorialPropertyLayout";
 
 export const MOSAIC_PREVIEW_COUNT = 9;
 export const MOSAIC_MOBILE_PREVIEW_COUNT = 6;
@@ -26,10 +27,10 @@ export default function ListingPhotoMosaic({
 
   return (
     <div
-      className="mx-auto mb-10 w-full max-w-[min(100%,1200px)] px-4 sm:mb-14 md:px-6 lg:px-8"
+      className={`${listingColumnClass} mb-10 w-full sm:mb-14`}
       id="photos"
     >
-      <div className="relative overflow-hidden border border-stone-200 bg-stone-200">
+      <div className="relative overflow-hidden border border-black bg-stone-200">
         <div className="grid grid-cols-2 gap-[3px] sm:grid-cols-3">
           {preview.map((photo, index) => {
             const isOverflowTile =

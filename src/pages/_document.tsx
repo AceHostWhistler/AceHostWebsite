@@ -1,5 +1,6 @@
 import { Html, Head, Main, NextScript } from "next/document";
 import { businessInfo } from "@/data/seo/business";
+import { instrumentSans } from "@/lib/fonts";
 import { buildLocalBusinessSchema, buildWebsiteSchema } from "@/lib/seo/schema";
 
 export default function Document() {
@@ -7,7 +8,7 @@ export default function Document() {
   const geoPosition = `${geo.latitude};${geo.longitude}`;
 
   return (
-    <Html lang="en">
+    <Html lang="en" className={instrumentSans.variable}>
       <Head>
         {/* Preload critical assets */}
         <link rel="preload" href="/logo.png" as="image" />
@@ -67,7 +68,7 @@ export default function Document() {
           }}
         />
       </Head>
-      <body className="font-sans">
+      <body className="antialiased">
         <Main />
         <NextScript />
       </body>

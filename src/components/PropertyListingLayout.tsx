@@ -227,7 +227,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
           />
 
           {vimeoVideoId && (
-            <div className="max-w-6xl mx-auto px-4 mb-10 sm:mb-14">
+            <div className="mx-auto mb-10 max-w-6xl px-4 sm:mb-14 sm:px-6">
               <div className="relative overflow-hidden rounded-2xl bg-black shadow-2xl ring-1 ring-black/10">
                 <VimeoEmbed
                   videoId={vimeoVideoId}
@@ -246,7 +246,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
           />
 
           {videoUrl && !vimeoVideoId && (
-            <div className="max-w-6xl mx-auto px-4 mb-16">
+            <div className="mx-auto mb-16 max-w-6xl px-4 sm:px-6">
               <video
                 className="w-full rounded-lg"
                 controls

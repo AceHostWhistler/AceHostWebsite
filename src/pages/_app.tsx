@@ -11,6 +11,7 @@ import {
   buildBlogBreadcrumbSchema,
 } from "@/lib/seo/schema";
 import { businessInfo, SITE_URL } from "@/data/seo/business";
+import { instrumentSans } from "@/lib/fonts";
 import { resolveSocialShare } from "@/lib/seo/resolveSocialShare";
 import {
   isLogoShareImage,
@@ -194,7 +195,9 @@ function App({ Component, pageProps }: AppProps) {
           />
         )}
       </Head>
-      <Component {...pageProps} />
+      <div className={`${instrumentSans.variable} ${instrumentSans.className}`}>
+        <Component {...pageProps} />
+      </div>
       <Analytics />
     </>
   );

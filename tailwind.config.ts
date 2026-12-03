@@ -11,10 +11,10 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Arial', 'Helvetica', 'sans-serif'],
-        serif: ['Arial', 'Helvetica', 'sans-serif'],
-        mono: ['Arial', 'Helvetica', 'sans-serif'],
-        futura: ['Arial', 'Helvetica', 'sans-serif'],
+        sans: ['var(--font-sans)', 'Arial', 'Helvetica', 'sans-serif'],
+        serif: ['var(--font-sans)', 'Arial', 'Helvetica', 'sans-serif'],
+        mono: ['var(--font-sans)', 'Arial', 'Helvetica', 'sans-serif'],
+        futura: ['var(--font-sans)', 'Arial', 'Helvetica', 'sans-serif'],
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
