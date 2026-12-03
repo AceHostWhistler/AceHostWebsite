@@ -414,12 +414,12 @@ export default function Properties() {
                     season or spend a summer holiday in the mountains.
                   </p>
                   <p>
-                    All bookings at our top villas include VIP{" "}
+                    All bookings at our top villas include{" "}
                     <Link
                       href="/concierge-service"
                       className="font-medium text-stone-900 underline decoration-stone-400 underline-offset-4 transition-colors hover:decoration-stone-900"
                     >
-                      Concierge Services
+                      VIP Concierge Services
                     </Link>. Our local team can arrange a private chef for dinner at
                     your chalet, book ski instructors and deliver your lift
                     passes to the door at no extra charge. We can also arrange
