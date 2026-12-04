@@ -23,34 +23,44 @@ export interface OwnerBenefitCard {
 
 export const OWNER_BENEFIT_CARDS: OwnerBenefitCard[] = [
   {
-    title: "Revenue Management",
+    title: "Rates checked every day",
     description:
-      "Our team continually adjusts nightly rates based on demand, seasonality, events, booking pace, lead time, and market conditions to maximize both occupancy and revenue.",
+      "Nightly rates are one of the biggest factors in what a home earns. We review yours daily, and more often as booking flow changes, so the calendar stays in step with demand.",
   },
   {
-    title: "Marketing & Distribution",
+    title: "Found in more places",
     description:
-      "We market your property across major booking platforms, AceHost.ca, Google, social media, returning guests, direct-booking channels, and luxury travel-agent relationships.",
+      "We list on Airbnb, Vrbo, Booking.com, and AceHost.ca, and keep the home visible on Google and social. Plenty of stays still start with a conversation: a returning family, or an advisor looking for the right house for a particular group.",
   },
   {
-    title: "Guest Experience",
+    title: "Local guest support",
     description:
-      "From the initial inquiry through checkout, our team manages guest communication, arrival support, in-stay assistance, and every detail of the guest experience.",
+      "Guests often decide on the small stuff: parking, ski school, how the house actually works. Our Whistler team answers from the first message, helps people settle in, and stays reachable through checkout.",
   },
   {
-    title: "Property Care",
+    title: "Hands-on property care",
     description:
-      "Professional housekeeping, inspections, maintenance coordination, inventory management, and regular property checks help keep your home performing at its best.",
+      "Housekeeping, inspections, inventory, and visits between stays. We also have a full-time local team member with a contracting background, so a maintenance issue can be seen in person and handed to the right trade.",
   },
   {
-    title: "VIP Concierge",
+    title: "Concierge that books stays",
     description:
-      "Our concierge services attract higher-end travelers through private chefs, butlers, drivers, ski experiences, luxury transportation, and personalized trip planning.",
+      "Airport cars, lift tickets waiting at the house, a chef for one night. Guests can plan the rest of the trip with us, which is often why they pick your home and come back the next winter.",
   },
   {
-    title: "Owner Experience",
+    title: "Spend where it helps",
     description:
-      "Transparent reporting, flexible owner use, responsive communication, and a local Whistler team make owning a vacation rental genuinely hands-off.",
+      "Before you buy new beds, furniture, or a renovation, we weigh it against what guests actually ask for. One home might need a king. Another might need bunks. We go by what we see booking in Whistler.",
+  },
+  {
+    title: "When something breaks",
+    description:
+      "If a guest damages blinds, linens, or anything else, we document it, follow up with them or the booking platform, and get it repaired or replaced. You hear from someone who has seen the issue.",
+  },
+  {
+    title: "Still your home",
+    description:
+      "Flexible owner use, reporting on what each stay earned, and a local team you can reach seven days a week. Block a family weekend, ask Ben about a slower month, or have someone look in on the house.",
   },
 ];
 

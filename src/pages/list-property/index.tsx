@@ -249,11 +249,11 @@ const ListProperty = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-14 text-center max-w-3xl mx-auto">
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-4">
-                Why Whistler Homeowners Choose AceHost
+                A local team that actually runs the house
               </h2>
               <p className="text-lg text-stone-600 leading-relaxed">
-                Local expertise, premium presentation, and full-service vacation
-                rental management built for luxury homes across Whistler.
+                Pricing, guests, repairs, and the calendar. You still get your
+                own dates, and a person in Whistler when you need one.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
