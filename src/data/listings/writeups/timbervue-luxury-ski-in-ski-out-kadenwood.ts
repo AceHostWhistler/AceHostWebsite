@@ -19,7 +19,7 @@ const timberVueWriteup: ListingWriteupContent = {
       "Ski-in / ski-out",
       "Private hot tub",
       "Kadenwood Gondola access",
-      "Dining for 14+, up to 16",
+      "Dining table seats 14",
       "Ping pong and rec room",
       "Central air conditioning",
     ],
@@ -34,9 +34,8 @@ const timberVueWriteup: ListingWriteupContent = {
     paragraphs: [
       "Located in Kadenwood, Whistler's favourite luxury ski-in/ski-out neighbourhood, this 8-bedroom mountain estate offers the perfect blend of privacy, comfort, and convenience. Perched high above Creekside and surrounded by old growth forest, the home features one-of-a-kind mountain views, elegant interiors, and plenty of room for groups to relax, gather, and enjoy Whistler in every season.",
       "The main floor is especially convenient, with 2 bedrooms including a primary suite, making it ideal for elderly guests or anyone who prefers to avoid stairs when coming in and out of the home. Across the 3 well-designed levels, guests can enjoy multiple living areas, a TV lounge, home office space, recreation room, ping pong table, and beautifully furnished spaces with tasteful artwork throughout.",
-      "The open-concept living and dining area is designed for entertaining, with a warm mountain atmosphere, large windows, and plenty of space for everyone to come together. For larger groups, a spare dining table extension allows up to 16 guests to dine comfortably in the same room, perfect for family dinners, chef-prepared meals, and holiday gatherings.",
+      "The open-concept living and dining area is designed for entertaining, with a warm mountain atmosphere, large windows, and plenty of space for everyone to come together. A beautiful, brand-new custom wood dining table is the centerpiece of the room. It comfortably seats up to 14 guests in individual dining chairs, so everyone can sit together for a slow breakfast or a long dinner. There's also extra seating at the bar top.",
       "Outside, enjoy a private hot tub, outdoor dining area, and peaceful alpine surroundings. In the winter, guests can take advantage of Kadenwood's exceptional ski-in/ski-out access via the Peak to Creek run, along with the private residents-only gondola and groomed ski trail access. In the summer, the home is a beautiful base for hiking, biking, golfing, lake days, and relaxing in one of Whistler's most exclusive communities.",
-      "Dining Table for 14+: The dining table comfortably seats 10 guests with the standard chair setup. An extension leaf and 4 additional chairs are available and ready to use, allowing the table to accommodate 14+ guests comfortably.",
     ],
   },
   location: {

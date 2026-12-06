@@ -518,9 +518,11 @@ export default function BlogPost() {
                 The house feels warm and livable despite its size. Curated artwork,
                 elegant furnishings, multiple lounge spaces, a recreation room, ping
                 pong, outdoor dining and a private hot tub give guests plenty to
-                enjoy without leaving the property. The dining table comfortably
-                seats 10, with an extension leaf and 4 extra chairs for 14+ guests,
-                plus a spare table extension so up to 16 can dine in the same room.
+                enjoy without leaving the property. A beautiful, brand-new custom wood
+                dining table is the centerpiece of the room. It comfortably seats up to
+                14 guests in individual dining chairs, so everyone can sit together for
+                a slow breakfast or a long dinner. There&apos;s also extra seating at
+                the bar top.
               </p>
               <p>
                 Two bedrooms, including the primary suite, are located on the main

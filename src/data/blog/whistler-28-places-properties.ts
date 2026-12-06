@@ -66,7 +66,7 @@ export const kadenwoodProperties: Whistler28Property[] = [
     number: 6,
     name: "TimberVue - Luxury Ski in Ski out - Kadenwood",
     description:
-      "A private 8-bedroom Kadenwood estate with ski-in/ski-out access, a private hot tub, Kadenwood gondola access, multiple lounges, ping pong, outdoor dining, and a dining table that extends for 14+ guests, up to 16.",
+      "A private 8-bedroom Kadenwood estate with ski-in/ski-out access, a private hot tub, Kadenwood gondola access, multiple lounges, ping pong, outdoor dining, and a brand-new custom wood dining table that seats up to 14, with extra seating at the bar top.",
     image: "/photos/properties/Timber Haven John Harris/Drone Timber cover snow 2.png",
     listingHref: "/listings/timbervue-luxury-ski-in-ski-out-kadenwood",
     bookUrl:

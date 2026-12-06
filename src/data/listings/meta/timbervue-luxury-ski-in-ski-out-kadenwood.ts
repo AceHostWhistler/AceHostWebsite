@@ -79,7 +79,7 @@ const listing: ListingData = {
 ],
   seo: {
     title: "TimberVue - Luxury Ski in Ski out - Kadenwood - AceHost",
-    description: "Wake up to sweeping mountain views at TimberVue, your private 8-bedroom Kadenwood estate. Enjoy ski-in/ski-out access, a private hot tub, access to Kadenwood's private gondola, and beautifully furnished spaces for gathering or unwinding. The dining table comfortably seats 10, extends for 14+ guests, and a spare table extension allows up to 16 to dine in the same room.",
+    description: "Wake up to sweeping mountain views at TimberVue, your private 8-bedroom Kadenwood estate. Enjoy ski-in/ski-out access, a private hot tub, access to Kadenwood's private gondola, and beautifully furnished spaces for gathering or unwinding. A beautiful, brand-new custom wood dining table is the centerpiece of the room and comfortably seats up to 14 guests, with extra seating at the bar top.",
   },
   header:   {
       "title": "TimberVue - Luxury Ski in Ski out - Kadenwood",
