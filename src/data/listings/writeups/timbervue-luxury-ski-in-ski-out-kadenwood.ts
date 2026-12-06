@@ -46,6 +46,7 @@ const timberVueWriteup: ListingWriteupContent = {
       alt: "TimberVue in Kadenwood",
     },
     paragraphs: [
+      "TimberVue sits high above Creekside in Kadenwood, a quiet mountainside neighbourhood surrounded by old-growth forest. Guests can ride the private Kadenwood Gondola down to Creekside Village in about five minutes for groceries at Creekside Market, coffee at BReD or après at Dusty's. The main Whistler Village is about a 10-minute drive away, so it's easy to head into town for dinner and come back to a quieter spot on the mountain.",
       "In winter, TimberVue connects to Whistler Mountain via Peak to Creek and Kadenwood's groomed ski trails, with the private residents-only gondola for quick access to Creekside.",
       ...KADENWOOD_LOCATION_PARAGRAPHS,
     ],
