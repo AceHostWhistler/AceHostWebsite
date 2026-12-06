@@ -36,7 +36,7 @@ export const IMAGES = {
     alt: "Heavy snowfall and powder skiing in Whistler British Columbia",
   },
   coastMountains: {
-    src: "/photos/properties/Timber Haven John Harris/Timber living new snow 3.jpg",
+    src: "/photos/properties/Timber Haven John Harris/Drone Timber cover snow 2.png",
     alt: "Pacific storm clouds over the Coast Mountains near Whistler",
   },
   alpineValley: {

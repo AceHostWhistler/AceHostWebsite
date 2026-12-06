@@ -123,7 +123,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
         alt: "TimberVue eight-bedroom Whistler luxury chalet",
       },
       {
-        src: listingPhotos("timbervue-luxury-ski-in-ski-out-kadenwood", [10])[0],
+        src: "/photos/properties/Timber Haven John Harris/Timber new dining table snow 5.jpg",
         alt: "TimberVue dining room and main living area",
       },
     ],
