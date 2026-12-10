@@ -12,6 +12,12 @@ export const PROPERTY_CATEGORY_FILTERS = [
 export type PropertyCategoryFilterId =
   (typeof PROPERTY_CATEGORY_FILTERS)[number]["id"];
 
-export function propertyCategoryHref(id: PropertyCategoryFilterId) {
-  return `/properties?category=${id}`;
+export const PROPERTY_OPTIONS_ID = "property-options";
+
+export function propertyCategoryHref(
+  id: PropertyCategoryFilterId,
+  options?: { scrollToOptions?: boolean }
+) {
+  const path = `/properties?category=${id}`;
+  return options?.scrollToOptions ? `${path}#${PROPERTY_OPTIONS_ID}` : path;
 }

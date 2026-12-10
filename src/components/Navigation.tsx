@@ -122,7 +122,7 @@ const Navigation = ({
 
   const rentalFilterLinks = PROPERTY_CATEGORY_FILTERS.map((filter) => ({
     text: filter.label,
-    url: propertyCategoryHref(filter.id),
+    url: propertyCategoryHref(filter.id, { scrollToOptions: true }),
   }));
   const navBlogArticles = getPrimaryNavBlogArticles(4);
   const featuredBlog = navBlogArticles[0];
@@ -212,6 +212,7 @@ const Navigation = ({
                           <Link
                             key={item.text}
                             href={item.url}
+                            scroll={false}
                             onClick={() => setShowRentalsDropdown(false)}
                             className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-black"
                           >
@@ -551,6 +552,7 @@ const Navigation = ({
                           <Link
                             key={item.text}
                             href={item.url}
+                            scroll={false}
                             onClick={() => {
                               setShowMobileRentalsDropdown(false);
                               setIsMenuOpen(false);

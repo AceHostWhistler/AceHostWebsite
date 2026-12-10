@@ -33,7 +33,10 @@ import GuestySearchWidget from "@/components/GuestySearchWidget";
 import PropertyCoverImage, {
   PROPERTY_CARD_FRAME_CLASS,
 } from "@/components/PropertyCoverImage";
-import { PROPERTY_CATEGORY_FILTERS } from "@/data/properties/propertyFilters";
+import {
+  PROPERTY_CATEGORY_FILTERS,
+  PROPERTY_OPTIONS_ID,
+} from "@/data/properties/propertyFilters";
 import {
   propertyCategories,
   getPropertyType,
@@ -75,6 +78,25 @@ export default function Properties() {
       setActiveCategory("whistler");
     }
   }, [queryCategoryId]);
+
+  useEffect(() => {
+    if (!router.isReady || !router.asPath.includes(`#${PROPERTY_OPTIONS_ID}`)) {
+      return;
+    }
+
+    const scrollToOptions = () => {
+      document.getElementById(PROPERTY_OPTIONS_ID)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    };
+
+    const frame = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(scrollToOptions);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [router.isReady, router.asPath]);
 
   // Filter the properties for display
   const displayProperties = useMemo(() => {
@@ -447,7 +469,10 @@ export default function Properties() {
         </section>
 
         {/* Filter Buttons */}
-        <div className="relative border-b border-stone-300/50 bg-[#ebe6dc] py-8 px-4 sm:px-6 lg:px-8">
+        <div
+          id={PROPERTY_OPTIONS_ID}
+          className="relative scroll-mt-24 border-b border-stone-300/50 bg-[#ebe6dc] py-8 px-4 sm:px-6 lg:px-8 sm:scroll-mt-28"
+        >
             <div className="flex flex-wrap justify-center gap-4 max-w-5xl mx-auto">
                 {PROPERTY_CATEGORY_FILTERS.map((filter) => (
                   <button
