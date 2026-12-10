@@ -32,6 +32,10 @@ import {
   GREYHAWK_COVER,
   GREYHAWK_PHOTOS,
 } from "../listings/meta/greyhawk-2-bedroom-whistler-village";
+import {
+  SNOWBERRY_COVER,
+  SNOWBERRY_PHOTOS,
+} from "../listings/meta/snowberry-ski-in-blackcomb-benchlands";
 
 export interface PropertyFeature {
   id: string;
@@ -72,6 +76,7 @@ export const TOWNHOME_IDS = new Set([
   "northlands-walk-to-village-slopes-luxury-4-bed",
   "pinnacle-ridge-23",
   "alpine-escape-ski-in-out-whistler-village",
+  "snowberry-ski-in-blackcomb-benchlands",
 ]);
 
 export const CONDO_IDS = new Set([
@@ -2104,6 +2109,46 @@ export const propertyCategories: PropertyCategory[] = [
               "https://www.airbnb.ca/rooms/1829220321861568525?adults=1&s=67&unique_share_id=b16895db-b9c7-4ba1-8d9f-d0e0c861ce0b",
             isPetFriendly: true,
             isSkiInSkiOut: false,
+          },
+
+          {
+            id: "snowberry-ski-in-blackcomb-benchlands",
+            name: "Whistler Village Ski-In Ski-Out Luxury Getaway",
+            images: [
+              SNOWBERRY_COVER,
+              ...SNOWBERRY_PHOTOS.filter((src) => src !== SNOWBERRY_COVER),
+            ],
+            guests: 4,
+            bedrooms: 2,
+            beds: 2,
+            bathrooms: 2,
+            location: "Snowberry, Blackcomb Benchlands, Whistler",
+            description:
+              "Discover your home away from home in beautiful Whistler! Our cozy 2 bedroom, 2 bathroom home is perfect for your mountain adventure. Enjoy a fully equipped kitchen, comfortable bedrooms, and a warm living area with a wood-burning fireplace. Plus, you'll appreciate the convenience of secure underground parking and a private ground-floor patio.",
+            features: [
+              "Ski-In Access (Snow Permitting)",
+              "Complimentary Village Shuttle",
+              "Wood-Burning Fireplace",
+              "Private Ground-Floor Patio",
+              "Secure Underground Parking",
+              "Queen Ensuite Upstairs",
+              "King Bedroom on Main",
+              "In-Suite Washer and Dryer",
+            ],
+            highlights: [
+              "Blackcomb Benchlands",
+              "Sleeps 4 Guests",
+              "Ski-In Access",
+              "Walk or Shuttle to Village",
+            ],
+            priceRange: "$380-950 in summer",
+            winterPrice: "$500-1350 in winter",
+            holidayPrice: "$1500-2500+ for Christmas/NYE",
+            link: "/listings/snowberry-ski-in-blackcomb-benchlands",
+            airbnbLink:
+              "https://www.airbnb.ca/rooms/887631006638330837?adults=1&s=67&unique_share_id=19f1adf9-1c64-44f6-9360-6b5a4ac08ef0",
+            isPetFriendly: false,
+            isSkiInSkiOut: true,
           },
 
           {

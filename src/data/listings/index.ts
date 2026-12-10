@@ -56,6 +56,8 @@ import SlopesideVillaKadenwoodDetails from "./details/slopeside-villa-kadenwood"
 import slopeside_villa_kadenwoodMeta from "./meta/slopeside-villa-kadenwood";
 import SnowPineDetails from "./details/snow-pine";
 import snow_pineMeta from "./meta/snow-pine";
+import SnowberrySkiInBlackcombBenchlandsDetails from "./details/snowberry-ski-in-blackcomb-benchlands";
+import snowberry_ski_in_blackcomb_benchlandsMeta from "./meta/snowberry-ski-in-blackcomb-benchlands";
 import SquamishRetreatWithTheBestViewDetails from "./details/squamish-retreat-with-the-best-view";
 import squamish_retreat_with_the_best_viewMeta from "./meta/squamish-retreat-with-the-best-view";
 import TheNestSkiInSkiOutDetails from "./details/the-nest-ski-in-ski-out";
@@ -113,6 +115,7 @@ export const listingSlugs = [
   "ski-in-ski-out-walk-to-lifts-2-bed",
   "slopeside-villa-kadenwood",
   "snow-pine",
+  "snowberry-ski-in-blackcomb-benchlands",
   "squamish-retreat-with-the-best-view",
   "the-nest-ski-in-ski-out",
   "timbervue-luxury-ski-in-ski-out-kadenwood",
@@ -158,6 +161,7 @@ export const listings: Record<string, ListingEntry> = {
   "ski-in-ski-out-walk-to-lifts-2-bed": { ...ski_in_ski_out_walk_to_lifts_2_bedMeta, Details: SkiInSkiOutWalkToLifts2BedDetails },
   "slopeside-villa-kadenwood": { ...slopeside_villa_kadenwoodMeta, Details: SlopesideVillaKadenwoodDetails },
   "snow-pine": { ...snow_pineMeta, Details: SnowPineDetails },
+  "snowberry-ski-in-blackcomb-benchlands": { ...snowberry_ski_in_blackcomb_benchlandsMeta, Details: SnowberrySkiInBlackcombBenchlandsDetails },
   "squamish-retreat-with-the-best-view": { ...squamish_retreat_with_the_best_viewMeta, Details: SquamishRetreatWithTheBestViewDetails },
   "the-nest-ski-in-ski-out": { ...the_nest_ski_in_ski_outMeta, Details: TheNestSkiInSkiOutDetails },
   "timbervue-luxury-ski-in-ski-out-kadenwood": { ...timbervue_luxury_ski_in_ski_out_kadenwoodMeta, Details: TimberVueLuxurySkiInSkiOutKadenwoodDetails },

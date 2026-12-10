@@ -285,6 +285,17 @@ export const listingAmenities: Record<string, string[]> = {
     "Pets allowed",
     "Ski locker at Creekside base",
   ],
+  "snowberry-ski-in-blackcomb-benchlands": [
+    "Blackcomb Benchlands location",
+    "Sleeps 4 guests",
+    "Ski-in access, snow permitting",
+    "Complimentary Village shuttle",
+    "Wood-burning fireplace",
+    "Private ground-floor patio",
+    "Secure underground parking",
+    "2 bedrooms on separate floors",
+    "In-suite washer and dryer",
+  ],
   "squamish-retreat-with-the-best-view": [
     "Mountain & valley views",
     "Private sauna",

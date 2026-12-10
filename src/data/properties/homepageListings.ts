@@ -81,6 +81,7 @@ export const HOMEPAGE_PROPERTY_ORDER: readonly string[] = [
   "cascade-lodge-615",
   "cascade-lodge-514",
   "greyhawk-2-bedroom-whistler-village",
+  "snowberry-ski-in-blackcomb-benchlands",
   "hotel-booking-assistance",
 ];
 

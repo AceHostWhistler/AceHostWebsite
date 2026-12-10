@@ -77,6 +77,7 @@ export const upperVillagePropertyRefs: WinterNeighbourhoodPropertyRef[] = [
   { slug: "marquise-2-bed-ski-in-ski-out" },
   { slug: "ski-in-ski-out-walk-to-lifts-2-bed" },
   { slug: "ravens-nest-ski-in-ski-out-views" },
+  { slug: "snowberry-ski-in-blackcomb-benchlands" },
 ];
 
 export const creeksidePropertyRefs: WinterNeighbourhoodPropertyRef[] = [
