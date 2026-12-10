@@ -27,7 +27,7 @@ const greyhawkWriteup: ListingWriteupContent = {
     title: "The Residence",
     imageSide: "right",
     image: {
-      photoIndex: 1,
+      photoIndex: 0,
       alt: "Greyhawk living room, dining area and kitchen",
     },
     paragraphs: [
@@ -42,8 +42,8 @@ const greyhawkWriteup: ListingWriteupContent = {
     title: "Location",
     imageSide: "left",
     image: {
-      photoIndex: 0,
-      alt: "Greyhawk shared hot tub with Whistler and Blackcomb views",
+      photoIndex: 1,
+      alt: "Greyhawk building exterior on Ptarmigan Place",
     },
     paragraphs: [
       "Greyhawk sits on Ptarmigan Place in Blueberry Hill, a quiet residential neighbourhood overlooking Whistler Golf Club. You're close enough to walk into the Village for dinner, about 25 to 30 minutes along the Valley Trail, and just a short drive from the shops, restaurants and gondolas. We recommend having a car, particularly for ski days. There's also a bus stop just outside the complex at Blueberry Drive and Ptarmigan Place, handy when part of the group wants to stay in the Village a little longer.",

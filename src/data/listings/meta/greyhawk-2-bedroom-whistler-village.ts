@@ -2,31 +2,41 @@ import type { ListingData } from "../types";
 
 const base = "/photos/properties/Greyhawk 2 bedroom";
 
-export const GREYHAWK_COVER = `${base}/Gemini_Generated_Image_czm77rczm77rczm7_cleaned.jpg`;
+function greyhawkPhoto(seq: string, shot: string) {
+  return `${base}/58.01 - Greyhawk - 302 - 3317 Ptarmigan pl, Whistler - ${seq} - 20261204 A7M4 04 ${shot}.jpg`;
+}
+
+export const GREYHAWK_COVER = greyhawkPhoto("02", "A1_05241");
 
 export const GREYHAWK_PHOTOS = [
   GREYHAWK_COVER,
-  `${base}/Gemini_Generated_Image_rc6jsarc6jsarc6j_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_l7su6jl7su6jl7su_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_1megr61megr61meg_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_1qemmg1qemmg1qem_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_1y0ovs1y0ovs1y0o_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_4327134327134327_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_4d31ja4d31ja4d31_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_5ouhwl5ouhwl5ouh_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_7i6gnp7i6gnp7i6g_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_iyy80ciyy80ciyy8_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_k70gozk70gozk70g_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_l0f2bql0f2bql0f2_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_m71tvnm71tvnm71t_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_mbrln5mbrln5mbrl_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_r7no8nr7no8nr7no_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_t14tqvt14tqvt14t_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_t8uagot8uagot8ua_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_v4vk1ov4vk1ov4vk_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_xeejiexeejiexeej_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_xqh972xqh972xqh9_cleaned.jpg`,
-  `${base}/Gemini_Generated_Image_xv1xo7xv1xo7xv1x_cleaned.jpg`,
+  greyhawkPhoto("01", "A1_05454-Edit"),
+  greyhawkPhoto("03", "A1_05373"),
+  greyhawkPhoto("04", "A1_05367"),
+  greyhawkPhoto("05", "A1_05361"),
+  greyhawkPhoto("06", "A1_05342"),
+  greyhawkPhoto("07", "A1_05261"),
+  greyhawkPhoto("08", "A1_05331"),
+  greyhawkPhoto("09", "A1_05321"),
+  greyhawkPhoto("10", "A1_05271"),
+  greyhawkPhoto("11", "A1_05300"),
+  greyhawkPhoto("12", "A1_05291"),
+  greyhawkPhoto("13", "A1_05313"),
+  greyhawkPhoto("14", "A1_05283"),
+  greyhawkPhoto("15", "A1_05286"),
+  greyhawkPhoto("16", "A1_05182"),
+  greyhawkPhoto("17", "A1_05200"),
+  greyhawkPhoto("18", "A1_05214"),
+  greyhawkPhoto("19", "A1_05431"),
+  greyhawkPhoto("20", "A1_05439"),
+  greyhawkPhoto("21", "A1_05445"),
+  greyhawkPhoto("22", "A1_05222"),
+  greyhawkPhoto("23", "A1_05404"),
+  greyhawkPhoto("24", "A1_05398"),
+  greyhawkPhoto("25", "A1_05411"),
+  greyhawkPhoto("26", "A1_05425"),
+  greyhawkPhoto("27", "A1_05379"),
+  greyhawkPhoto("28", "A1_05386"),
 ];
 
 const listing: ListingData = {

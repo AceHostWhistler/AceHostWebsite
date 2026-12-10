@@ -8,7 +8,7 @@ export const OG_COVER_BY_SOURCE: Record<string, string> = {
   "/photos/properties/Slopeside Kadenwood/01-2945 Slope Side 01.jpg": "/og-covers/01-2945-Slope-Side-01-24fff267.jpg",
   "/photos/properties/Timber Haven John Harris/Drone Timber cover snow 2.png": "/og-covers/Drone-Timber-cover-snow-2-a5f5eaad.jpg",
   "/photos/properties/3445-Heron-Place/Heron new cover phto snow light.png": "/og-covers/Heron-new-cover-phto-snow-light-0c948da7.jpg",
-  "/photos/properties/Greyhawk 2 bedroom/Gemini_Generated_Image_czm77rczm77rczm7_cleaned.jpg": "/og-covers/Gemini-Generated-Image-czm77rczm77rczm7-cleaned-87e632a7.jpg",
+  "/photos/properties/Greyhawk 2 bedroom/58.01 - Greyhawk - 302 - 3317 Ptarmigan pl, Whistler - 02 - 20261204 A7M4 04 A1_05241.jpg": "/og-covers/58-01-Greyhawk-302-3317-Ptarmigan-pl-Whistler-0-greyhawk.jpg",
   "/photos/properties/Falcon/Falcon new best cover fire.jpeg": "/og-covers/Falcon-new-best-cover-fire-106707f7.jpg",
   "/photos/properties/Falcon/Falcon_new_living_room_cover_cleaned.jpg": "/og-covers/Falcon-new-living-room-cover-cleaned-79dca6f4.jpg",
   "/photos/properties/Falcon/Cover photo Falcon.webp": "/og-covers/Cover-photo-Falcon-db8e9a55.jpg",
