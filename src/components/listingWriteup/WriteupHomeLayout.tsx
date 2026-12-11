@@ -50,7 +50,7 @@ function groupRooms(rooms: WriteupLayoutRoom[]) {
  * kitchen, baths, gym, outdoors. Bedrooms stay in "Where you'll sleep".
  */
 export default function WriteupHomeLayout({ rooms }: WriteupHomeLayoutProps) {
-  const groups = groupRooms(rooms);
+  const groups = groupRooms(rooms.filter((room) => Boolean(room.photo)));
   if (!groups.length) return null;
 
   return (

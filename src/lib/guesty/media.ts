@@ -448,19 +448,6 @@ export function buildSleepingRooms(
   return attachRoomPhotos(assignGuestySpacePhotos(rooms, media, roomPhotos), media.photos);
 }
 
-const LAYOUT_WITHOUT_PHOTO = new Set([
-  "SHARED_SPACE",
-  "KITCHEN",
-  "KITCHENETTE",
-  "DINING_ROOM",
-  "GYM",
-  "HOT_TUB",
-  "PATIO",
-  "BALCONY",
-  "POOL",
-  "SAUNA",
-]);
-
 function attachLayoutCaptions(
   spaces: GuestyLayoutSpace[],
   photos: GuestyPhoto[]
@@ -494,7 +481,7 @@ export function buildLayoutSpaces(
     assignGuestySpacePhotos(normalizeGuestyLayoutSpaces(spaces), media, roomPhotos),
     media.photos
   );
-  return withPhotos.filter((space) => space.photo || LAYOUT_WITHOUT_PHOTO.has(space.type));
+  return withPhotos.filter((space) => Boolean(space.photo));
 }
 
 /** "1 king bed, 2 single beds" (Airbnb style). */
@@ -592,14 +579,17 @@ function layoutRoomDetails(room: GuestyLayoutSpace): string {
 
 /** Living room, kitchen, baths and other Guesty spaces for the home tour. */
 export function guestyLayoutRooms(media: GuestyListingMedia) {
-  return (media.layout ?? []).map((room) => ({
-    name: room.name,
-    details: layoutRoomDetails(room),
-    type: room.type,
-    ...(room.photo
-      ? { photo: { url: room.photo, alt: room.photoCaption || room.name } }
-      : {}),
-  }));
+  return (media.layout ?? [])
+    .filter((room) => Boolean(room.photo))
+    .map((room) => ({
+      name: room.name,
+      details: layoutRoomDetails(room),
+      type: room.type,
+      photo: {
+        url: room.photo as string,
+        alt: room.photoCaption || room.name,
+      },
+    }));
 }
 
 /** Header numbers ("8 Guests · 2 Bedrooms ...") from Guesty when it has them. */
