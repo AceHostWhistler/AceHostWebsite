@@ -115,8 +115,8 @@ const OurStory = () => {
       <section className="relative overflow-hidden bg-stone-950 text-white">
         <PageCoverBackground src="/photos/page-covers/about.jpg" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-8 sm:pb-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            <div className="lg:col-span-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6">
               <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.08] mb-5">
                 About us
               </h1>
@@ -136,14 +136,18 @@ const OurStory = () => {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </div>
-            <div className="lg:col-span-7">
-              <div className="relative overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15 aspect-[4/3] lg:aspect-video">
+            <div className="lg:col-span-5">
+              <div className="relative mx-auto max-w-md overflow-hidden rounded-xl shadow-xl ring-1 ring-white/10 aspect-[16/10] sm:max-w-lg lg:max-w-none">
                 <Image
                   src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/64905a45-2942-4a-Lxli1"
                   alt="Whistler mountain view, AceHost luxury vacation rentals"
                   fill
-                  className="object-cover"
+                  className="object-cover object-[center_72%] brightness-[0.74] contrast-[1.06] saturate-[0.85]"
                   priority
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-b from-stone-950/40 via-stone-950/10 to-stone-950/20"
+                  aria-hidden="true"
                 />
               </div>
             </div>
