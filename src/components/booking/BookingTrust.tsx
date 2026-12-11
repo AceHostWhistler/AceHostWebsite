@@ -102,11 +102,17 @@ export function GoogleReviewsCard({ className = "" }: { className?: string }) {
 }
 
 /** Small reasons-to-book-direct list under the booking button. */
-export function BookDirectReasons() {
+export function BookDirectReasons({
+  includeVipConcierge = false,
+}: {
+  includeVipConcierge?: boolean;
+} = {}) {
   const items = [
     { icon: BadgeCheck, text: "Book directly with AceHost, the local team that manages this home" },
     { icon: Lock, text: "Secure payment by Stripe. Your card details never touch our site" },
-    { icon: MapPin, text: "Whistler-based team and VIP concierge on call for your whole stay" },
+    ...(includeVipConcierge
+      ? [{ icon: MapPin, text: "Whistler-based team and VIP concierge on call for your whole stay" }]
+      : []),
   ];
   return (
     <ul className="mt-4 space-y-2 border-t border-stone-200 pt-4">

@@ -4,6 +4,7 @@ import { CheckCircle2, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { addDaysISO, formatDate, formatMoney, nights, todayISO, toISO } from "./dates";
 import { CurrencyPicker, useDisplayCurrency } from "./currency";
 import { BookDirectReasons, DatesConfirmedNote, GoogleReviewsCard, LiveSyncNote } from "./BookingTrust";
+import { listingIncludesVipConcierge } from "@/data/listings/vipConcierge";
 
 type Day = {
   date: string;
@@ -18,8 +19,20 @@ type Quote = {
   currency: string;
   lines: { title: string; amount: number; isTax: boolean }[];
   total: number;
-  payment?: { card: boolean; cardFeePercent: number; cardFee: number; wireEmail: string };
+  payment?: {
+    card: boolean;
+    cardFeePercent: number;
+    cardFee: number;
+    totalWithCard: number;
+    depositPercent: number;
+    depositNow: number;
+    balance: number;
+    balanceDueDate: string | null;
+    canSplit: boolean;
+    wireEmail: string;
+  };
 };
+type PayPlan = "full" | "deposit";
 type PayMethod = "card" | "wire";
 /** Wire payments are paused for now: card only (with the card fee). */
 const WIRE_ENABLED = false;
@@ -73,8 +86,11 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
     confirmationCode: string | null;
     status: string;
     paidByCard?: boolean;
+    paymentPlan?: PayPlan;
+    balanceDueDate?: string | null;
   } | null>(null);
   const [payMethod, setPayMethod] = useState<PayMethod>("card");
+  const [payPlan, setPayPlan] = useState<PayPlan>("full");
   const [notice, setNotice] = useState("");
   const wireEmail = quote?.payment?.wireEmail ?? FALLBACK_EMAIL;
   const cardAvailable = !!quote?.payment?.card;
@@ -83,7 +99,13 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
   // While choosing dates prices can show in the guest's currency; at payment they're always CAD.
   const atPayment = step === "details";
   const money = (n: number) => (atPayment || !quote ? formatMoney(n, quote?.currency ?? "CAD", 2) : fmt(n, 2));
-  const cadTotal = quote ? quote.total + (atPayment && method === "card" && quote.payment ? quote.payment.cardFee : 0) : 0;
+  const cardFeeAmount = method === "card" && quote?.payment ? quote.payment.cardFee : 0;
+  const grandTotal = quote ? quote.total + cardFeeAmount : 0;
+  const dueToday =
+    method === "card" && quote?.payment && payPlan === "deposit" && quote.payment.canSplit
+      ? quote.payment.depositNow
+      : grandTotal;
+  const cadTotal = dueToday;
 
   const [calAttempt, setCalAttempt] = useState(0);
 
@@ -131,6 +153,8 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
             confirmationCode: j.confirmationCode,
             status: j.paid ? "confirmed" : "reserved",
             paidByCard: true,
+            paymentPlan: j.paymentPlan === "deposit" ? "deposit" : "full",
+            balanceDueDate: j.balanceDueDate || null,
           });
           setStep("done");
           sessionStorage.removeItem(SESSION_KEY);
@@ -205,6 +229,10 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [checkIn, checkOut, guests, days, path]);
 
+  useEffect(() => {
+    if (quote?.payment && !quote.payment.canSplit) setPayPlan("full");
+  }, [quote]);
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
@@ -213,7 +241,7 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
       const r = await fetch(method === "card" ? "/api/guesty/checkout" : "/api/guesty/book", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ path, checkIn, checkOut, guests, ...form }),
+        body: JSON.stringify({ path, checkIn, checkOut, guests, paymentPlan: payPlan, ...form }),
       });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Booking failed");
@@ -306,7 +334,9 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
             <p className="mt-3 text-sm text-emerald-800">
               {result.paidByCard
                 ? result.status === "confirmed"
-                  ? "Thank you, your card payment was received. A confirmation will be sent to your email shortly."
+                  ? result.paymentPlan === "deposit" && result.balanceDueDate
+                    ? `Thank you, your deposit was received. The remaining 51% will be charged automatically on ${formatDate(result.balanceDueDate, { month: "short", day: "numeric", year: "numeric" })}. A confirmation will be sent to your email shortly.`
+                    : "Thank you, your card payment was received. A confirmation will be sent to your email shortly."
                   : "Your payment is processing. We'll email you as soon as it's confirmed."
                 : result.status === "confirmed"
                   ? "A confirmation will be sent to your email shortly."
@@ -457,26 +487,55 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
                       <span>{money(quote.lines.filter((l) => l.isTax).reduce((s, l) => s + l.amount, 0))}</span>
                     </div>
                   )}
+                  {method === "card" && quote.payment && quote.payment.cardFee > 0 && (
+                    <div className="flex justify-between py-0.5 text-stone-700">
+                      <span>Card processing fee ({quote.payment.cardFeePercent}%)</span>
+                      <span>{money(quote.payment.cardFee)}</span>
+                    </div>
+                  )}
                   <div className="mt-2 flex justify-between border-t border-stone-200 pt-2 text-base font-semibold text-stone-900">
                     <span>Total</span>
-                    <span>{money(quote.total)}</span>
+                    <span>{money(grandTotal)}</span>
                   </div>
-                  {step === "details" && method === "card" && quote.payment && quote.payment.cardFee > 0 && (
-                    <>
-                      <div className="flex justify-between py-0.5 pt-2 text-stone-700">
-                        <span>Card processing fee ({quote.payment.cardFeePercent}%)</span>
-                        <span>{formatMoney(quote.payment.cardFee, quote.currency, 2)}</span>
-                      </div>
-                      <div className="flex justify-between border-t border-stone-200 pt-2 text-base font-semibold text-stone-900">
-                        <span>Total by card</span>
-                        <span>{formatMoney(quote.total + quote.payment.cardFee, quote.currency, 2)}</span>
-                      </div>
-                    </>
+                  {method === "card" && quote.payment?.canSplit && (
+                    <fieldset className="mt-3 space-y-2">
+                      <legend className="mb-1 text-xs uppercase tracking-wide text-stone-500">How you pay</legend>
+                      <label className={`flex cursor-pointer gap-3 rounded-lg bg-white p-3 ring-1 ${payPlan === "full" ? "ring-stone-900" : "ring-stone-200"}`}>
+                        <input type="radio" name="payPlan" className="mt-1" checked={payPlan === "full"} onChange={() => setPayPlan("full")} />
+                        <span>
+                          <span className="block font-medium text-stone-900">Pay in full</span>
+                          <span className="block text-xs text-stone-600">{formatMoney(quote.payment.totalWithCard, quote.currency, 2)} today</span>
+                        </span>
+                      </label>
+                      <label className={`flex cursor-pointer gap-3 rounded-lg bg-white p-3 ring-1 ${payPlan === "deposit" ? "ring-stone-900" : "ring-stone-200"}`}>
+                        <input type="radio" name="payPlan" className="mt-1" checked={payPlan === "deposit"} onChange={() => setPayPlan("deposit")} />
+                        <span>
+                          <span className="block font-medium text-stone-900">
+                            Pay {formatMoney(quote.payment.depositNow, quote.currency, 2)} today, then {formatMoney(quote.payment.balance, quote.currency, 2)} on {quote.payment.balanceDueDate ? formatDate(quote.payment.balanceDueDate, { month: "short", day: "numeric", year: "numeric" }) : "the scheduled date"}
+                          </span>
+                          <span className="block text-xs text-stone-600">
+                            49% now. The remaining 51% is charged automatically 30 days before arrival, using the card you save at checkout.
+                          </span>
+                        </span>
+                      </label>
+                    </fieldset>
+                  )}
+                  {method === "card" && quote.payment && !quote.payment.canSplit && (
+                    <p className="mt-2 text-xs text-stone-500">
+                      Stays starting within 30 days are paid in full.
+                    </p>
+                  )}
+                  {payPlan === "deposit" && quote.payment?.canSplit && (
+                    <div className="mt-2 flex justify-between border-t border-stone-200 pt-2 text-sm font-semibold text-stone-900">
+                      <span>Due today</span>
+                      <span>{formatMoney(quote.payment.depositNow, quote.currency, 2)}</span>
+                    </div>
                   )}
                   {converted && !atPayment ? (
                     <p className="mt-1 text-right text-[11px] leading-snug text-stone-500">
                       Approximate conversion. You&apos;ll pay{" "}
-                      <strong className="font-semibold text-stone-700">{formatMoney(quote.total, quote.currency, 2)} CAD</strong>
+                      <strong className="font-semibold text-stone-700">{formatMoney(dueToday, quote.currency, 2)} CAD</strong>
+                      {payPlan === "deposit" && quote.payment?.canSplit ? " today" : ""}
                     </p>
                   ) : (
                     <p className="mt-0.5 text-right text-[11px] leading-snug text-stone-500">
@@ -510,10 +569,12 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
                         {cardAvailable && !WIRE_ENABLED && (
                           <div className="rounded-lg bg-white p-3 ring-1 ring-stone-900">
                             <span className="block font-medium text-stone-900">
-                              Pay by card (+{quote.payment!.cardFeePercent}% card fee)
+                              {payPlan === "deposit" && quote.payment?.canSplit
+                                ? `Pay ${formatMoney(quote.payment.depositNow, quote.currency, 2)} today by card`
+                                : `Pay ${formatMoney(grandTotal, quote.currency, 2)} today by card`}
                             </span>
                             <span className="block text-xs text-stone-600">
-                              Secure checkout with Stripe. Your booking is confirmed as soon as you pay.
+                              Secure checkout with Stripe. Your booking is confirmed as soon as this payment goes through.
                             </span>
                           </div>
                         )}
@@ -555,7 +616,11 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
                         className="flex w-full items-center justify-center gap-2 rounded-lg bg-stone-900 px-6 py-3 font-medium text-white hover:bg-stone-800 disabled:opacity-60"
                       >
                         {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                        {method === "card" ? "Continue to secure payment" : "Hold dates & pay by wire"}
+                        {method === "card"
+                          ? payPlan === "deposit" && quote.payment?.canSplit
+                            ? `Continue to pay ${formatMoney(quote.payment.depositNow, quote.currency, 2)}`
+                            : "Continue to secure payment"
+                          : "Hold dates & pay by wire"}
                       </button>
                       <p className="text-xs text-stone-500">
                         {method === "card"
@@ -566,7 +631,11 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
                   )}
                 </div>
               )}
-              <BookDirectReasons />
+              <BookDirectReasons
+                includeVipConcierge={listingIncludesVipConcierge(
+                  path.replace(/^\/listings\//, "").split("/")[0]
+                )}
+              />
             </div>
             <GoogleReviewsCard />
             </div>

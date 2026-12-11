@@ -3,7 +3,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { createQuote } from "@/lib/guesty/booking";
 import { guestyListingForPath } from "@/data/guestyListingMap";
 import { sendError, StayBody } from "@/lib/guesty/api";
-import { BOOKINGS_EMAIL, cardFee, cardFeePercent, cardPaymentsEnabled } from "@/lib/payments";
+import { cardQuote } from "@/lib/payments";
 
 
 /** POST /api/guesty/quote { path, checkIn, checkOut, guests } -> price breakdown */
@@ -21,13 +21,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       lines: quote.lines,
       total: quote.total,
       cancellationPolicy: quote.cancellationPolicy,
-      // Display only: /checkout recomputes the fee from a fresh quote.
-      payment: {
-        card: cardPaymentsEnabled(),
-        cardFeePercent: cardFeePercent(),
-        cardFee: cardFee(quote.total),
-        wireEmail: BOOKINGS_EMAIL,
-      },
+      // Display only: /checkout recomputes fees and the split from a fresh quote.
+      payment: cardQuote(quote.total, checkIn),
     });
   } catch (err) {
     return sendError(res, err);

@@ -59,5 +59,11 @@
       "destination": "https://www.acehost.ca/:path*",
       "statusCode": 308
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/stripe/charge-balances",
+      "schedule": "0 16 * * *"
+    }
   ]
 }

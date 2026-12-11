@@ -13,6 +13,7 @@ export default function GuestySearchWidget({
 }: GuestySearchWidgetProps) {
   const [stay, setStay] = useState<Stay | null>(null);
   const [formKey, setFormKey] = useState(0);
+  const [searching, setSearching] = useState(false);
   const resultsRef = useRef<HTMLDivElement>(null);
 
   // Bring the results into view each time a search runs.
@@ -22,6 +23,7 @@ export default function GuestySearchWidget({
 
   const clear = () => {
     setStay(null);
+    setSearching(false);
     setFormKey((k) => k + 1);
   };
 
@@ -45,7 +47,14 @@ export default function GuestySearchWidget({
         </div>
       </div>
 
-      <StaySearchForm key={formKey} onSearch={(s) => setStay({ ...s })} />
+      <StaySearchForm
+        key={formKey}
+        searching={searching}
+        onSearch={(s) => {
+          setSearching(true);
+          setStay({ ...s });
+        }}
+      />
 
       {stay && (
         <div ref={resultsRef} className="mt-6 scroll-mt-28 border-t border-stone-200 pt-6">
@@ -62,7 +71,11 @@ export default function GuestySearchWidget({
               <X className="h-4 w-4" aria-hidden="true" /> Clear
             </button>
           </div>
-          <StaySearchResults {...stay} />
+          <StaySearchResults
+            key={`${stay.checkIn}-${stay.checkOut}-${stay.guests}`}
+            {...stay}
+            onSettled={() => setSearching(false)}
+          />
         </div>
       )}
 

@@ -1,6 +1,6 @@
 import { useRouter } from "next/router";
 import { useState } from "react";
-import { CalendarDays, Search } from "lucide-react";
+import { CalendarDays, Loader2, Search } from "lucide-react";
 import DateRangeCalendar from "./DateRangeCalendar";
 import { formatDate, nights } from "./dates";
 
@@ -12,6 +12,8 @@ type Props = {
   layout?: "stacked" | "inline";
   /** Show results in place instead of going to /book. */
   onSearch?: (stay: { checkIn: string; checkOut: string; guests: number }) => void;
+  /** Parent-controlled spinner, e.g. while live results are still loading. */
+  searching?: boolean;
 };
 
 const MAX_NIGHTS = 90;
@@ -27,6 +29,7 @@ export default function StaySearchForm({
   initialGuests = 2,
   layout = "stacked",
   onSearch,
+  searching = false,
 }: Props) {
   const router = useRouter();
   const inline = layout === "inline";
@@ -35,6 +38,8 @@ export default function StaySearchForm({
   const [guests, setGuests] = useState(initialGuests);
   const [open, setOpen] = useState(!inline);
   const [error, setError] = useState("");
+  const [navigating, setNavigating] = useState(false);
+  const busy = searching || navigating;
 
   const stay = checkIn && checkOut ? nights(checkIn, checkOut) : 0;
 
@@ -49,7 +54,7 @@ export default function StaySearchForm({
     }
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!checkIn || !checkOut) {
       setOpen(true);
@@ -57,8 +62,16 @@ export default function StaySearchForm({
     }
     if (stay > MAX_NIGHTS) return;
     setError("");
-    if (onSearch) onSearch({ checkIn, checkOut, guests });
-    else router.push({ pathname: "/book", query: { checkIn, checkOut, guests } });
+    if (onSearch) {
+      onSearch({ checkIn, checkOut, guests });
+      return;
+    }
+    setNavigating(true);
+    try {
+      await router.push({ pathname: "/book", query: { checkIn, checkOut, guests } });
+    } finally {
+      setNavigating(false);
+    }
   };
 
   const summary = (
@@ -99,10 +112,16 @@ export default function StaySearchForm({
   const searchButton = (
     <button
       type="submit"
-      className="flex items-center justify-center gap-2 rounded-lg bg-stone-900 px-6 py-3 text-sm font-medium text-white shadow-sm transition-all hover:bg-stone-800 active:scale-[0.99]"
+      disabled={busy}
+      aria-busy={busy}
+      className="flex items-center justify-center gap-2 rounded-lg bg-stone-900 px-6 py-3 text-sm font-medium text-white shadow-sm transition-all hover:bg-stone-800 active:scale-[0.99] disabled:opacity-80"
     >
-      <Search className="h-4 w-4" aria-hidden="true" />
-      Search availability
+      {busy ? (
+        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+      ) : (
+        <Search className="h-4 w-4" aria-hidden="true" />
+      )}
+      {busy ? "Searching…" : "Search availability"}
     </button>
   );
 

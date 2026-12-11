@@ -7,9 +7,14 @@ import WriteupProse from "./WriteupProse";
 import WriteupSplit from "./WriteupSplit";
 import WriteupStayLists from "./WriteupStayLists";
 import { writeupBodyClass, writeupLabelClass, writeupMeasureClass } from "./writeupStyles";
+import { useRouter } from "next/router";
 import type { ListingWriteupContent } from "./types";
 import { useGuestyMedia } from "./GuestyMediaContext";
 import { guestyBedroomLayout, guestySleepingLayout } from "@/lib/guesty/media";
+import {
+  listingPageShowsVipConcierge,
+  writeupWithoutVipConcierge,
+} from "@/data/listings/vipConcierge";
 
 type ListingWriteupProps = {
   photos: string[];
@@ -26,9 +31,13 @@ export default function ListingWriteup({
   content: writtenContent,
   variant = "compact",
 }: ListingWriteupProps) {
+  const router = useRouter();
+  const slugFromQuery = typeof router.query.slug === "string" ? router.query.slug : undefined;
+  const slugFromPath = router.asPath.match(/\/listings\/([^/?#]+)/)?.[1];
+  const slug = slugFromQuery ?? slugFromPath;
   // Guesty is the source of truth for beds: replace the written layout.
   const guesty = useGuestyMedia();
-  const content: ListingWriteupContent = guesty?.sleeping?.length
+  const merged: ListingWriteupContent = guesty?.sleeping?.length
     ? { ...writtenContent, bedrooms: guestySleepingLayout(guesty) }
     : guesty?.rooms.length
       ? {
@@ -36,6 +45,9 @@ export default function ListingWriteup({
           bedrooms: guestyBedroomLayout(guesty, writtenContent.bedrooms?.title),
         }
       : writtenContent;
+  const content = listingPageShowsVipConcierge(slug)
+    ? merged
+    : writeupWithoutVipConcierge(merged);
   if (variant === "compact") {
     return <ListingWriteupCompact photos={photos} content={content} />;
   }

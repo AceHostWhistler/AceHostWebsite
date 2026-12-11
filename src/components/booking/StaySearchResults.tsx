@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Loader2, Users, BedDouble } from "lucide-react";
 import PropertyCoverImage, { PROPERTY_CARD_FRAME_CLASS } from "@/components/PropertyCoverImage";
@@ -38,15 +38,25 @@ function searchCards(): Record<string, Card> {
 }
 
 /** Live Guesty availability for a stay, as property cards. */
-export default function StaySearchResults({ checkIn, checkOut, guests }: Stay) {
+export default function StaySearchResults({
+  checkIn,
+  checkOut,
+  guests,
+  onSettled,
+}: Stay & { onSettled?: () => void }) {
   const cards = useMemo(searchCards, []);
   const { fmt, converted } = useDisplayCurrency();
   const [results, setResults] = useState<Result[] | null>(null);
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(Boolean(checkIn && checkOut));
+  const onSettledRef = useRef(onSettled);
+  onSettledRef.current = onSettled;
 
   useEffect(() => {
-    if (!checkIn || !checkOut) return;
+    if (!checkIn || !checkOut) {
+      setLoading(false);
+      return;
+    }
     const ctrl = new AbortController();
     setLoading(true);
     setError("");
@@ -64,7 +74,11 @@ export default function StaySearchResults({ checkIn, checkOut, guests }: Stay) {
           setError(e.message);
         }
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (ctrl.signal.aborted) return;
+        setLoading(false);
+        onSettledRef.current?.();
+      });
     return () => ctrl.abort();
   }, [checkIn, checkOut, guests]);
 

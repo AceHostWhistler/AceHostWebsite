@@ -22,6 +22,7 @@ import {
   editorialMainClass,
 } from "@/lib/editorialPropertyLayout";
 import { getListingAmenities } from "@/data/listings/amenities";
+import { amenitiesForListing } from "@/data/listings/vipConcierge";
 import {
   filterListingPhotos,
   getFullPhotoSrc,
@@ -155,10 +156,12 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
     setSelectedPhotoIndex(null);
   };
 
-  const amenities =
+  const amenities = amenitiesForListing(
+    listing.slug,
     listing.amenities?.length
       ? listing.amenities
-      : getListingAmenities(listing.slug);
+      : getListingAmenities(listing.slug)
+  );
 
   const listingGeo = getPropertyGeoBySlug(listing.slug);
   const guestCount =

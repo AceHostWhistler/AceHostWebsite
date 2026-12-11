@@ -45,7 +45,12 @@ export default function BookPage() {
           </div>
 
           <div className="mt-10">
-            <StaySearchResults checkIn={checkIn} checkOut={checkOut} guests={guests} />
+            <StaySearchResults
+              key={`${checkIn}-${checkOut}-${guests}`}
+              checkIn={checkIn}
+              checkOut={checkOut}
+              guests={guests}
+            />
           </div>
         </main>
         <Footer />

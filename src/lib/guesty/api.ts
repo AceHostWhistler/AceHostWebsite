@@ -38,6 +38,8 @@ export const BookBody = StayBody.extend({
   message: z.string().trim().max(2000).optional().default(""),
   /** Honeypot: real visitors never fill this. */
   company: z.string().optional().default(""),
+  /** Card checkout: pay everything now, or 49% now and 51% later. */
+  paymentPlan: z.enum(["full", "deposit"]).optional().default("full"),
 });
 
 export function clientIp(req: NextApiRequest): string {

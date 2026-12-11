@@ -83,6 +83,7 @@ import whistler_village_views_luxury_2_5_bedroomMeta from "./meta/whistler-villa
 
 import type { ListingEntry } from "./types";
 import { getListingAmenities } from "./amenities";
+import { amenitiesForListing } from "./vipConcierge";
 import { filterListingPhotos } from "@/lib/optimizedPropertyPhotos";
 
 export const listingSlugs = [
@@ -181,8 +182,9 @@ export function getListing(slug: string): ListingEntry | undefined {
   return {
     ...entry,
     photos: filterListingPhotos(entry.photos),
-    amenities: entry.amenities?.length
-      ? entry.amenities
-      : getListingAmenities(slug),
+    amenities: amenitiesForListing(
+      slug,
+      entry.amenities?.length ? entry.amenities : getListingAmenities(slug)
+    ),
   };
 }

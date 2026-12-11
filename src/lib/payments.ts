@@ -40,9 +40,85 @@ export function cardFee(total: number): number {
   return Math.round(total * cardFeePercent()) / 100;
 }
 
+/** First card charge when the guest splits. Remainder is auto-charged later. */
+export const DEPOSIT_PERCENT = 49;
+/** Second charge runs this many days before check-in. */
+export const BALANCE_DAYS_BEFORE = 30;
+
+/** YYYY-MM-DD in America/Vancouver (the homes' timezone). */
+export function pacificToday(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Vancouver",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+function addUtcDays(date: string, days: number): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Date the remaining 51% should be charged. */
+export function balanceDueDate(checkIn: string): string {
+  return addUtcDays(checkIn, -BALANCE_DAYS_BEFORE);
+}
+
+/** Split is offered only when the balance date is still in the future. */
+export function canOfferSplit(checkIn: string): boolean {
+  return balanceDueDate(checkIn) > pacificToday();
+}
+
+/** Split a dollar amount into 49% now / 51% later so the two parts add up. */
+export function splitMoney(total: number): { now: number; later: number } {
+  const minor = toMinor(total);
+  const now = Math.round((minor * DEPOSIT_PERCENT) / 100);
+  return { now: now / 100, later: (minor - now) / 100 };
+}
+
+export type CardQuote = {
+  card: boolean;
+  cardFeePercent: number;
+  cardFee: number;
+  totalWithCard: number;
+  depositPercent: number;
+  depositNow: number;
+  balance: number;
+  balanceDueDate: string | null;
+  canSplit: boolean;
+  wireEmail: string;
+};
+
+/** Display figures for the booking panel. Checkout recomputes from a fresh quote. */
+export function cardQuote(stayTotal: number, checkIn: string): CardQuote {
+  const fee = cardFee(stayTotal);
+  const totalWithCard = Math.round((stayTotal + fee) * 100) / 100;
+  const split = splitMoney(totalWithCard);
+  const due = balanceDueDate(checkIn);
+  const canSplit = due > pacificToday();
+  return {
+    card: cardPaymentsEnabled(),
+    cardFeePercent: cardFeePercent(),
+    cardFee: fee,
+    totalWithCard,
+    depositPercent: DEPOSIT_PERCENT,
+    depositNow: split.now,
+    balance: split.later,
+    balanceDueDate: canSplit ? due : null,
+    canSplit,
+    wireEmail: BOOKINGS_EMAIL,
+  };
+}
+
 /** Amount in the currency's minor unit (cents) for Stripe. */
 export function toMinor(amount: number): number {
   return Math.round(amount * 100);
+}
+
+export function fromMinor(minor: number): number {
+  return minor / 100;
 }
 
 export const money = (n: number, c: string) =>
