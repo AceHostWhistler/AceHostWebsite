@@ -64,7 +64,6 @@ export function BlogBookNowPanel({
 }) {
   const widget = (
     <GuestySearchWidget
-      airbnbLinksPosition="hidden"
       layout={emphasis ? "stacked" : "inline"}
       title={headline}
       description={supporting}

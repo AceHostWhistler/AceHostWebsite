@@ -299,7 +299,6 @@ export default function WhistlerWeatherForecastContent() {
 
       <div className="not-prose my-10">
         <GuestySearchWidget
-          airbnbLinksPosition="hidden"
           layout="inline"
           title="Planning around January or February?"
           description="Search live availability for AceHost Whistler winter homes, then book direct."
@@ -1364,7 +1363,6 @@ export default function WhistlerWeatherForecastContent() {
 
       <div className="not-prose my-10">
         <GuestySearchWidget
-          airbnbLinksPosition="hidden"
           layout="inline"
           title="January is a strong month to target"
           description="Historical El Niño data makes January one of the most interesting months. Search what AceHost has available for a Whistler winter stay."
@@ -1858,7 +1856,6 @@ export default function WhistlerWeatherForecastContent() {
       
       <div className="not-prose my-10 space-y-4">
         <GuestySearchWidget
-          airbnbLinksPosition="hidden"
           title="Planning a Whistler ski trip for winter 2026/2027?"
           description="From ski-in ski-out condos to private luxury chalets, search live dates and book direct with AceHost."
         />

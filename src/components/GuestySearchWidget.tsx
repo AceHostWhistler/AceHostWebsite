@@ -5,7 +5,6 @@ import StaySearchForm from "@/components/booking/StaySearchForm";
 import StaySearchResults, { type Stay } from "@/components/booking/StaySearchResults";
 
 type GuestySearchWidgetProps = {
-  airbnbLinksPosition?: "above" | "below" | "hidden";
   /** "stacked" keeps the calendar open. "inline" is a compact dates bar. */
   layout?: "stacked" | "inline";
   title?: string;
@@ -15,7 +14,6 @@ type GuestySearchWidgetProps = {
 };
 
 export default function GuestySearchWidget({
-  airbnbLinksPosition = "below",
   layout = "stacked",
   title = "Book with us",
   description = "Search your dates to see which homes are available, with live prices, and book direct with AceHost.",
@@ -87,12 +85,6 @@ export default function GuestySearchWidget({
             onSettled={() => setSearching(false)}
           />
         </div>
-      )}
-
-      {airbnbLinksPosition !== "hidden" && (
-        <p className="mt-3 text-left text-xs leading-relaxed text-stone-500">
-          Airbnb links are {airbnbLinksPosition} as an option as well.
-        </p>
       )}
     </aside>
   );

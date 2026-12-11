@@ -101,7 +101,6 @@ const BlogIndex = ({ blogPosts }: BlogIndexProps) => {
 
             <div className="mx-auto mb-12 max-w-5xl">
               <GuestySearchWidget
-                airbnbLinksPosition="hidden"
                 layout="inline"
                 title="Check availability"
                 description="Search your dates for live prices, then book direct with AceHost."

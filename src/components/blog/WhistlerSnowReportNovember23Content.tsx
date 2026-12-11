@@ -196,7 +196,6 @@ function BookingCta({ label }: { label: string }) {
   return (
     <div className="not-prose my-8">
       <GuestySearchWidget
-        airbnbLinksPosition="hidden"
         layout="inline"
         title={label}
         description="Search live dates and book direct with AceHost."

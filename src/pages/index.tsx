@@ -430,7 +430,7 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
 
             <div className="mb-14 flex justify-center">
               <div className="w-full max-w-5xl">
-                <GuestySearchWidget airbnbLinksPosition="below" />
+                <GuestySearchWidget />
               </div>
             </div>
 

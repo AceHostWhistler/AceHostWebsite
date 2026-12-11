@@ -2,7 +2,6 @@ import React from "react";
 import GuestySearchWidget from "@/components/GuestySearchWidget";
 
 const BLOG_WIDGET = {
-  airbnbLinksPosition: "hidden" as const,
   title: "Check availability",
   description:
     "Search your dates for live prices on AceHost homes, then book direct.",

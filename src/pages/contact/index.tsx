@@ -196,7 +196,6 @@ const Contact = () => {
           <section className="border-b border-stone-200 bg-stone-50 py-12 sm:py-16">
             <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
               <GuestySearchWidget
-                airbnbLinksPosition="hidden"
                 title="Book a stay"
                 description="Search your dates for live availability and prices, then check out with Stripe. Prefer to talk it through? Send a message below."
               />
