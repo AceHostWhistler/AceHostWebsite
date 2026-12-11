@@ -23,6 +23,10 @@ const pembertonMeadowsWriteup: ListingWriteupContent = {
       "Wedding and event venue",
     ],
   },
+  walkthrough: {
+    reelId: "DCKHZ77vXd6",
+    title: "Pemberton Meadows Escape walkthrough",
+  },
   residence: {
     title: "The Residence",
     imageSide: "left",
