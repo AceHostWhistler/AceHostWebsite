@@ -12,6 +12,10 @@ const chaletLaForjaWriteup: ListingWriteupContent = {
       "Private hot tub",
     ],
   },
+  walkthrough: {
+    reelId: "C0fxdQBrYK1",
+    title: "Chalet La Forja walkthrough",
+  },
   residence: {
     title: "The Residence",
     imageSide: "right",

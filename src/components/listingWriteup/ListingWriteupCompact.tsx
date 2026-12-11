@@ -177,6 +177,7 @@ function locationSections(content: ListingWriteupContent) {
 }
 
 export default function ListingWriteupCompact({
+  photos,
   content,
 }: ListingWriteupCompactProps) {
   const highlights = airbnbHighlights(content.intro.highlights);
@@ -197,12 +198,13 @@ export default function ListingWriteupCompact({
           />
           {highlights.length ? <ItemList items={highlights} /> : null}
           {content.walkthrough ? (
-            <div className="mt-4 max-w-xs">
+            <div className="mt-5 max-w-[18rem]">
               <p className={`${writeupLabelClass} mb-2`}>Walkthrough</p>
               <LazyInstagramEmbed
                 reelId={content.walkthrough.reelId}
                 title={content.walkthrough.title}
-                loadStrategy="inView"
+                loadStrategy="click"
+                posterSrc={photos?.[0]}
                 className="w-full"
               />
             </div>

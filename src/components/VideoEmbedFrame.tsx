@@ -6,6 +6,8 @@ interface VideoEmbedFrameProps {
   className?: string;
   allow?: string;
   loading?: "lazy" | "eager";
+  sandbox?: string;
+  referrerPolicy?: React.IframeHTMLAttributes<HTMLIFrameElement>["referrerPolicy"];
 }
 
 const DEFAULT_ALLOW =
@@ -17,6 +19,8 @@ const VideoEmbedFrame: React.FC<VideoEmbedFrameProps> = ({
   className = "absolute inset-0 h-full w-full border-0",
   allow = DEFAULT_ALLOW,
   loading = "lazy",
+  sandbox,
+  referrerPolicy = "strict-origin-when-cross-origin",
 }) => (
   <iframe
     src={src}
@@ -24,7 +28,8 @@ const VideoEmbedFrame: React.FC<VideoEmbedFrameProps> = ({
     allow={allow}
     allowFullScreen
     loading={loading}
-    referrerPolicy="strict-origin-when-cross-origin"
+    referrerPolicy={referrerPolicy}
+    sandbox={sandbox}
     title={title}
   />
 );

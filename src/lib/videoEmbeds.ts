@@ -165,3 +165,7 @@ export function buildInstagramEmbedUrl(
 
   return `https://www.instagram.com/reel/${reelId}/embed/?${params.toString()}`;
 }
+
+export function instagramReelUrl(reelId: string) {
+  return `https://www.instagram.com/reel/${reelId}/`;
+}
