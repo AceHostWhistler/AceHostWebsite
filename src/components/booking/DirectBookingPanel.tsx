@@ -85,9 +85,12 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
   const money = (n: number) => (atPayment || !quote ? formatMoney(n, quote?.currency ?? "CAD", 2) : fmt(n, 2));
   const cadTotal = quote ? quote.total + (atPayment && method === "card" && quote.payment ? quote.payment.cardFee : 0) : 0;
 
-  // Load ~13 months of availability once.
+  const [calAttempt, setCalAttempt] = useState(0);
+
+  // Load ~13 months of availability once (and again when the guest taps "Try again").
   useEffect(() => {
     const ctrl = new AbortController();
+    setCalError("");
     const to = addDaysISO(today, 395);
     fetch(`/api/guesty/calendar?${new URLSearchParams({ path, from: today, to })}`, { signal: ctrl.signal })
       .then(async (r) => {
@@ -97,7 +100,7 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
       })
       .catch((e) => e.name !== "AbortError" && setCalError(e.message));
     return () => ctrl.abort();
-  }, [path, today]);
+  }, [path, today, calAttempt]);
 
   // Prefill from /book search (?checkIn=&checkOut=&guests=).
   useEffect(() => {
@@ -236,7 +239,37 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
     });
   }, [monthOffset]);
 
-  if (calError) return null; // Page keeps its existing Airbnb/contact buttons.
+  // Keep the #book section so "Book direct" buttons still land somewhere useful.
+  if (calError) {
+    return (
+      <section id="book" className="mx-auto mb-16 max-w-6xl scroll-mt-28 px-4 sm:px-6" aria-labelledby="book-heading">
+        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:p-8">
+          <h2 id="book-heading" className="text-2xl font-semibold tracking-tight text-stone-900">
+            Availability &amp; direct booking
+          </h2>
+          <p className="mt-2 text-sm text-stone-600">
+            The live calendar for {propertyName} couldn&apos;t load just now. Try again, or email us and we&apos;ll
+            confirm your dates and direct rate.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => setCalAttempt((n) => n + 1)}
+              className="rounded-full bg-stone-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-stone-700"
+            >
+              Try again
+            </button>
+            <a
+              href={`mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(`Direct booking: ${propertyName}`)}`}
+              className="rounded-full px-5 py-2.5 text-sm font-medium text-stone-900 ring-1 ring-stone-300 hover:bg-stone-100"
+            >
+              Email {FALLBACK_EMAIL}
+            </a>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="book" className="mx-auto mb-16 max-w-6xl scroll-mt-28 px-4 sm:px-6" aria-labelledby="book-heading">
