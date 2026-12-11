@@ -142,12 +142,8 @@ const OurStory = () => {
                   src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/64905a45-2942-4a-Lxli1"
                   alt="Whistler mountain view, AceHost luxury vacation rentals"
                   fill
-                  className="object-cover object-[center_72%] brightness-[0.74] contrast-[1.06] saturate-[0.85]"
+                  className="object-cover object-[center_72%] brightness-[0.92]"
                   priority
-                />
-                <div
-                  className="absolute inset-0 bg-gradient-to-b from-stone-950/40 via-stone-950/10 to-stone-950/20"
-                  aria-hidden="true"
                 />
               </div>
             </div>
