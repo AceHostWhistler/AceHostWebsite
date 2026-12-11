@@ -34,6 +34,8 @@ export interface ListingData {
   vimeoVideoId?: string;
   /** Accessible title for the Vimeo embed */
   vimeoTitle?: string;
+  /** Hosted MP4 of the Vimeo tour, used when the Vimeo player cannot play in-page. */
+  vimeoHostedSrc?: string;
   /** Optional direct MP4 fallback (legacy) */
   videoUrl?: string;
   /** Keep gallery in source order instead of seeded shuffle. */

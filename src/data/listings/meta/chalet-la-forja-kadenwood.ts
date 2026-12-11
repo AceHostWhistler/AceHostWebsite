@@ -24,6 +24,7 @@ const listing: ListingData = {
   galleryPreview: "mosaic",
   vimeoVideoId: "922794848",
   vimeoTitle: "Chalet La Forja Property Walkthrough",
+  vimeoHostedSrc: "/videos/forja-tour.mp4",
 };
 
 export default listing;

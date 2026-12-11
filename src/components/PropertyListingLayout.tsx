@@ -68,6 +68,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
     photoAltPrefix,
     vimeoVideoId,
     vimeoTitle,
+    vimeoHostedSrc,
     videoUrl,
   } = listing;
   const listingPath = `/listings/${listing.slug}`;
@@ -266,6 +267,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
                   className="w-full"
                   clickToPlay
                   posterSrc={coverImage}
+                  hostedSrc={vimeoHostedSrc}
                 />
               </div>
             </div>
