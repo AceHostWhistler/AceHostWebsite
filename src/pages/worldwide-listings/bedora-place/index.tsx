@@ -29,6 +29,14 @@ import {
 } from "@/lib/seo/propertyCardCovers";
 import { airbnbButtonLg } from "@/lib/airbnbButtonStyles";
 import { BEDORA_PLACE_PHOTOS } from "@/data/bedoraPlacePhotos";
+import { GuestyMediaProvider } from "@/components/listingWriteup";
+import {
+  guestyPhotoAlt,
+  guestyShareImageUrl,
+  type GuestyListingMedia,
+} from "@/lib/guesty/media";
+
+const LISTING_PATH = "/worldwide-listings/bedora-place";
 
 const AIRBNB_LINK =
   "https://www.airbnb.ca/rooms/1682274339649339817?guests=1&adults=1&s=67&unique_share_id=65cb0895-1c19-4e3d-9a6b-57836a5fbac4";
@@ -36,15 +44,23 @@ const AIRBNB_LINK =
 const BLUR_PLACEHOLDER =
   "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZCIgeDI9IjAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzIyMiIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzMzMiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmFkKSIgLz48L3N2Zz4=";
 
-const BedoraPlace = () => {
+const BedoraPlace = ({ guesty }: { guesty: GuestyListingMedia | null }) => {
   const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const [isImageLoading, setIsImageLoading] = useState(false);
-  const coverImage = getPropertyCardCoverImage("/worldwide-listings/bedora-place");
-  const photos = pinCoverPhoto(BEDORA_PLACE_PHOTOS, coverImage);
-  const galleryPhotos = getGalleryPhotoOrder(photos, "bedora-place", {
-    preserveOrder: true,
-  });
+  // Guesty is the source of photos (its order, first = cover); local files
+  // only if Guesty has none.
+  const coverImage = guesty
+    ? guesty.photos[0]?.url
+    : getPropertyCardCoverImage(LISTING_PATH);
+  const photos = guesty
+    ? guesty.photos.map((photo) => photo.url)
+    : pinCoverPhoto(BEDORA_PLACE_PHOTOS, coverImage);
+  const galleryPhotos = guesty
+    ? photos
+    : getGalleryPhotoOrder(photos, "bedora-place", { preserveOrder: true });
+  const photoAlt = (index: number) =>
+    guesty ? guestyPhotoAlt(guesty, index, "Bedora Place photo") : `Bedora Place photo ${index + 1}`;
 
   const handlePhotoClick = (index: number) => {
     setIsImageLoading(false);
@@ -124,26 +140,30 @@ const BedoraPlace = () => {
         <main className={editorialMainClass}>
           <PropertyHeaderEditorial
             title="Bedora Place | Ocean View Luxury Retreat | West Vancouver"
-            guests={10}
-            bedrooms={5}
-            beds={6}
-            bathrooms={3.5}
+            guests={guesty?.accommodates ?? 10}
+            bedrooms={guesty?.bedrooms ?? 5}
+            beds={guesty?.beds ?? 6}
+            bathrooms={guesty?.bathrooms ?? 3.5}
             priceRange="$1,000-$2,500 per night | Weekday vs weekend in summer"
             airbnbLink={AIRBNB_LINK}
             amenities={getWorldwideAmenities("bedora-place")}
             onMorePhotosClick={openGallery}
             schemaImages={coverImage ? [coverImage] : photos[0] ? [photos[0]] : undefined}
+            shareImageUrl={guesty && coverImage ? guestyShareImageUrl(coverImage) : undefined}
           />
 
           <ListingPhotoMosaic
             photos={galleryPhotos.map((photo) => getGalleryPhotoSrc(photo))}
             altPrefix="Bedora Place"
+            alts={galleryPhotos.map((_, index) => photoAlt(index))}
             onPhotoClick={handlePhotoClick}
             onViewAll={openGallery}
           />
 
 
-          <ListingWriteup photos={galleryPhotos} content={bedoraPlaceWriteup} />
+          <GuestyMediaProvider value={guesty}>
+            <ListingWriteup photos={galleryPhotos} content={bedoraPlaceWriteup} />
+          </GuestyMediaProvider>
 
           <div className="max-w-4xl mx-auto text-center mb-8">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6">Book Bedora Place</h2>
@@ -184,7 +204,7 @@ const BedoraPlace = () => {
                 >
                   <Image
                     src={getGalleryPhotoSrc(photo)}
-                    alt={`Bedora Place photo ${index + 1}`}
+                    alt={photoAlt(index)}
                     fill
                     sizes={editorialGalleryImageSizes}
                     className="object-cover hover:scale-105 transition-transform duration-300"
@@ -262,7 +282,7 @@ const BedoraPlace = () => {
             >
               <Image
                 src={getFullPhotoSrc(galleryPhotos[selectedPhotoIndex])}
-                alt={`Bedora Place photo ${selectedPhotoIndex + 1}`}
+                alt={photoAlt(selectedPhotoIndex)}
                 fill
                 priority
                 className={`object-contain transition-opacity duration-300 ${isImageLoading ? "opacity-0" : "opacity-100"}`}
@@ -291,9 +311,14 @@ const BedoraPlace = () => {
 export default BedoraPlace;
 
 export const getStaticProps: GetStaticProps = async (context) => {
+  const { getGuestyMediaForPath, GUESTY_MEDIA_REVALIDATE_SEC } = await import(
+    "@/lib/guesty/listingMedia"
+  );
   return {
     props: {
+      guesty: await getGuestyMediaForPath(LISTING_PATH),
       ...(await serverSideTranslations(context.locale || "en", ["common"])),
     },
+    revalidate: GUESTY_MEDIA_REVALIDATE_SEC,
   };
 };

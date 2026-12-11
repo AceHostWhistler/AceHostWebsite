@@ -28,6 +28,15 @@ import {
   COTSWOLDS_GALLERY_PHOTOS,
   COTSWOLDS_PHOTOS,
 } from "@/data/cotswoldsPhotos";
+import { GuestyMediaProvider } from "@/components/listingWriteup";
+import {
+  guestyOptimizedPath,
+  guestyPhotoAlt,
+  guestyShareImageUrl,
+  type GuestyListingMedia,
+} from "@/lib/guesty/media";
+
+const LISTING_PATH = "/worldwide-listings/cotswolds-uk-soho-farm-house";
 
 const COVER = COTSWOLDS_COVER_GALLERY;
 const BLUR_PLACEHOLDER =
@@ -39,13 +48,20 @@ interface CotswoldsPageProps {
   photos: string[];
   galleryPhotos: string[];
   fullPhotos: string[];
+  /** Photos and bed layout from Guesty (source of truth when present). */
+  guesty: GuestyListingMedia | null;
 }
 
 const CotswoldsUKSohoFarmHouse = ({
   photos = COTSWOLDS_PHOTOS,
   galleryPhotos = COTSWOLDS_GALLERY_PHOTOS,
   fullPhotos = COTSWOLDS_FULL_PHOTOS,
+  guesty = null,
 }: CotswoldsPageProps) => {
+  const photoAlt = (index: number) =>
+    guesty
+      ? guestyPhotoAlt(guesty, index, "Cotswolds UK - Soho Farm House photo")
+      : `Cotswolds UK - Soho Farm House photo ${index + 1}`;
   const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const [isImageLoading, setIsImageLoading] = useState(false);
@@ -141,7 +157,9 @@ const CotswoldsUKSohoFarmHouse = ({
           content="Brandy's Farmhouse is a private stone estate in the Cotswolds, just 4 minutes by car from Soho Farmhouse. Heated pool, tennis court, outdoor spa, and a step-free separate suite. Sleeps 15 across 8 bedrooms."
         />
         {/* Preload hero gallery image for faster first paint */}
-        <link rel="preload" href={COVER} as="image" type="image/webp" />
+        {guesty ? null : (
+          <link rel="preload" href={COVER} as="image" type="image/webp" />
+        )}
       </Head>
 
       <div className="min-h-screen bg-white">
@@ -151,27 +169,31 @@ const CotswoldsUKSohoFarmHouse = ({
           {/* Header with Property Info */}
           <PropertyHeaderEditorial
             title="Brandy's Farmhouse | Luxury Retreat Near Soho Farmhouse | Pool & Tennis"
-            guests={15}
-            bedrooms={8}
-            beds={8}
-            bathrooms={5}
+            guests={guesty?.accommodates ?? 15}
+            bedrooms={guesty?.bedrooms ?? 8}
+            beds={guesty?.beds ?? 8}
+            bathrooms={guesty?.bathrooms ?? 5}
             priceRange="2-3 night minimum. £1,200-£3,100 per night | Dependent on season, day of week, holidays, etc."
             contactLink="/contact"
             airbnbLink={AIRBNB_LINK}
             amenities={getWorldwideAmenities("cotswolds-uk-soho-farm-house")}
-            schemaImages={[COTSWOLDS_COVER]}
+            schemaImages={[guesty ? photos[0] : COTSWOLDS_COVER]}
+            shareImageUrl={guesty ? guestyShareImageUrl(photos[0]) : undefined}
             onMorePhotosClick={openGallery}
           />
 
           <ListingPhotoMosaic
             photos={galleryPhotos}
             altPrefix="Cotswolds UK - Soho Farm House"
+            alts={galleryPhotos.map((_, index) => photoAlt(index))}
             onPhotoClick={handlePhotoClick}
             onViewAll={openGallery}
           />
 
 
-          <ListingWriteup photos={galleryPhotos} content={cotswoldsWriteup} />
+          <GuestyMediaProvider value={guesty}>
+            <ListingWriteup photos={galleryPhotos} content={cotswoldsWriteup} />
+          </GuestyMediaProvider>
 
           <div className="max-w-4xl mx-auto px-6 md:px-10 lg:px-8 text-center mb-8">
             <h2 className="text-2xl sm:text-3xl font-bold mb-6">Experience countryside luxury at its finest</h2>
@@ -219,7 +241,7 @@ const CotswoldsUKSohoFarmHouse = ({
                   >
                     <Image
                       src={photo}
-                      alt={`Cotswolds UK - Soho Farm House photo ${index + 1}`}
+                      alt={photoAlt(index)}
                       fill
                       sizes={editorialGalleryImageSizes}
                       className="object-cover hover:scale-105 transition-transform duration-300"
@@ -308,7 +330,7 @@ const CotswoldsUKSohoFarmHouse = ({
                         ? fullPhotos[selectedPhotoIndex]
                         : ""
                     }
-                    alt={`Cotswolds UK - Soho Farm House photo ${selectedPhotoIndex !== null ? selectedPhotoIndex + 1 : ""}`}
+                    alt={selectedPhotoIndex !== null ? photoAlt(selectedPhotoIndex) : ""}
                     className={`transition-opacity duration-300 ${isImageLoading ? "opacity-0" : "opacity-100"}`}
                     onLoad={handleImageLoad}
                     loading="eager"
@@ -323,7 +345,7 @@ const CotswoldsUKSohoFarmHouse = ({
                     onError={(e) => {
                       const target = e.target as HTMLImageElement;
                       target.onerror = null;
-                      target.src = COVER;
+                      target.src = guesty ? galleryPhotos[0] : COVER;
                       handleImageLoad();
                     }}
                   />
@@ -345,13 +367,21 @@ const CotswoldsUKSohoFarmHouse = ({
 export const getStaticProps: GetStaticProps<CotswoldsPageProps> = async ({
   locale,
 }) => {
+  const { getGuestyMediaForPath, GUESTY_MEDIA_REVALIDATE_SEC } = await import(
+    "@/lib/guesty/listingMedia"
+  );
+  const guesty = await getGuestyMediaForPath(LISTING_PATH);
+  // Guesty is the source of photos (its order, first = cover).
+  const guestyPhotos = guesty?.photos.map((photo) => photo.url);
   return {
     props: {
-      photos: COTSWOLDS_PHOTOS,
-      galleryPhotos: COTSWOLDS_GALLERY_PHOTOS,
-      fullPhotos: COTSWOLDS_FULL_PHOTOS,
+      photos: guestyPhotos ?? COTSWOLDS_PHOTOS,
+      galleryPhotos: guestyPhotos ?? COTSWOLDS_GALLERY_PHOTOS,
+      fullPhotos: guestyPhotos?.map((url) => guestyOptimizedPath(url)) ?? COTSWOLDS_FULL_PHOTOS,
+      guesty,
       ...(await serverSideTranslations(locale || "en", ["common"])),
     },
+    revalidate: GUESTY_MEDIA_REVALIDATE_SEC,
   };
 };
 

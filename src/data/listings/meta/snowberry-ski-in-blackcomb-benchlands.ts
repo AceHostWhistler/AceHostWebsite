@@ -4,33 +4,11 @@ const base = "/photos/properties/Snowberry";
 
 export const SNOWBERRY_COVER = `${base}/01.jpg`;
 
-export const SNOWBERRY_PHOTOS = [
-  SNOWBERRY_COVER,
-  `${base}/02.jpg`,
-  `${base}/03.jpg`,
-  `${base}/04.jpg`,
-  `${base}/05.jpg`,
-  `${base}/06.jpg`,
-  `${base}/07.jpg`,
-  `${base}/08.jpg`,
-  `${base}/09.jpg`,
-  `${base}/10.jpg`,
-  `${base}/11.jpg`,
-  `${base}/12.jpg`,
-  `${base}/13.jpg`,
-  `${base}/14.jpg`,
-  `${base}/15.jpg`,
-  `${base}/16.jpg`,
-  `${base}/17.jpg`,
-  `${base}/18.jpg`,
-  `${base}/19.jpg`,
-  `${base}/20.jpg`,
-  `${base}/21.jpg`,
-];
+// Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
+export const SNOWBERRY_PHOTOS = [SNOWBERRY_COVER];
 
 const listing: ListingData = {
   slug: "snowberry-ski-in-blackcomb-benchlands",
-  galleryPreserveOrder: true,
   photos: SNOWBERRY_PHOTOS,
   seo: {
     title: "Whistler Village Ski-In Ski-Out Luxury Getaway - AceHost",

@@ -48,16 +48,35 @@ import { sortPropertiesByDisplayOrder } from "@/data/properties/homepageListings
 import { getPropertyListingPath } from "@/data/properties/listingPath";
 import { buildPropertiesItemListSchema } from "@/lib/seo/schema";
 import { formatDisplayedPrice } from "@/lib/formatDisplayedPrice";
+import { withGuestyCatalogCard, type GuestyCardMap } from "@/lib/guesty/cards";
 import { SITE_URL } from "@/data/seo/business";
 
 const propertiesStructuredData =
   buildPropertiesItemListSchema(propertyCategories);
 
-export default function Properties() {
+export default function Properties({
+  guestyCards = {},
+}: {
+  guestyCards?: GuestyCardMap;
+}) {
   const { t } = useTranslation("common");
   const router = useRouter();
   const { category: queryCategoryId } = router.query;
   const [activeCategory, setActiveCategory] = useState<string>("whistler");
+  // Catalog with Guesty covers and counts for homes managed in Guesty.
+  const categories = useMemo(
+    () =>
+      propertyCategories.map((category) => ({
+        ...category,
+        properties: category.properties.map((property) =>
+          withGuestyCatalogCard(
+            property,
+            guestyCards[getPropertyListingPath(property)]
+          )
+        ),
+      })),
+    [guestyCards]
+  );
   const [filters, setFilters] = useState({
     minBedrooms: 0,
     maxBedrooms: 20,
@@ -102,8 +121,8 @@ export default function Properties() {
   const displayProperties = useMemo(() => {
     const broadCategory = ["townhomes", "condos", "homes", "pets", "skiinout"].includes(activeCategory);
     const baseCategories = broadCategory
-      ? propertyCategories
-      : propertyCategories.filter(
+      ? categories
+      : categories.filter(
           (category) => activeCategory === "all" || category.id === activeCategory
         );
 
@@ -156,7 +175,7 @@ export default function Properties() {
         if (b.id === "worldwide") return -1;
         return 0;
       });
-  }, [propertyCategories, activeCategory, filters]);
+  }, [categories, activeCategory, filters]);
 
   // Add/remove amenity filter
   const toggleAmenityFilter = (amenity: string) => {
@@ -625,11 +644,15 @@ export default function Properties() {
 }
 
 export const getStaticProps: GetStaticProps = async ({ locale }) => {
+  const { getGuestyCardInfo, GUESTY_MEDIA_REVALIDATE_SEC } = await import(
+    "@/lib/guesty/listingMedia"
+  );
   return {
     props: {
+      guestyCards: await getGuestyCardInfo(),
       ...(await serverSideTranslations(locale || "en", ["common"])),
     },
-    // Revalidate the page every 1 hour
-    revalidate: 3600,
+    // Card covers and counts follow Guesty.
+    revalidate: GUESTY_MEDIA_REVALIDATE_SEC,
   };
 };

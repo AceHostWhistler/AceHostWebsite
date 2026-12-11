@@ -12,6 +12,8 @@ const BLUR_DATA_URL =
 interface ListingPhotoMosaicProps {
   photos: string[];
   altPrefix: string;
+  /** Per-photo alt text (e.g. Guesty captions); falls back to "altPrefix N". */
+  alts?: string[];
   onPhotoClick: (index: number) => void;
   onViewAll: () => void;
 }
@@ -19,6 +21,7 @@ interface ListingPhotoMosaicProps {
 export default function ListingPhotoMosaic({
   photos,
   altPrefix,
+  alts,
   onPhotoClick,
   onViewAll,
 }: ListingPhotoMosaicProps) {
@@ -53,7 +56,7 @@ export default function ListingPhotoMosaic({
               >
                 <Image
                   src={photo}
-                  alt={`${altPrefix} ${index + 1}`}
+                  alt={alts?.[index] || `${altPrefix} ${index + 1}`}
                   fill
                   sizes="(max-width: 640px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"

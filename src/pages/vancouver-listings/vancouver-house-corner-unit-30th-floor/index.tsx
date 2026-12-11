@@ -18,86 +18,43 @@ import { getWorldwideAmenities } from "@/data/worldwideAmenities";
 import Footer from "@/components/Footer";
 import { X } from "lucide-react";
 import { blockGalleryTouchPropagation, usePhotoSwipeNavigation } from "@/hooks/usePhotoSwipeNavigation";
+import { getPropertyCardCoverImage } from "@/lib/seo/propertyCardCovers";
+import { GuestyMediaProvider } from "@/components/listingWriteup";
 import {
-  getGalleryPhotoOrder,
-} from "@/lib/galleryPhotoOrder";
-import {
-  getPropertyCardCoverImage,
-  pinCoverPhoto,
-} from "@/lib/seo/propertyCardCovers";
+  guestyPhotoAlt,
+  guestyShareImageUrl,
+  type GuestyListingMedia,
+} from "@/lib/guesty/media";
+
+const LISTING_PATH = "/vancouver-listings/vancouver-house-corner-unit-30th-floor";
 import { airbnbButtonLg } from "@/lib/airbnbButtonStyles";
 
 const AIRBNB_LINK =
   "https://www.airbnb.ca/rooms/1010373029610726119?guests=1&adults=1&s=67&unique_share_id=b8edd947-8412-4a7b-9875-2a04633c6616";
 
-const VancouverHouseCornerUnit = () => {
+const VancouverHouseCornerUnit = ({
+  guesty,
+}: {
+  guesty: GuestyListingMedia | null;
+}) => {
   const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const [isImageLoading, setIsImageLoading] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Property photos
-  const photos = [
-    "/photos/properties/vancouver-house/645adc4aca79d22167763483_Vancouver_House-03.jpg",
-    "/photos/properties/vancouver-house/645adc49fb32ea8384334e2e_Vancouver_House-05.jpg",
-    "/photos/properties/vancouver-house/645adc48fb32ea2543334d52_Vancouver_House-13.jpg",
-    "/photos/properties/vancouver-house/645adc480342565cb5e2cac6_Vancouver_House-12.jpg",
-    "/photos/properties/vancouver-house/645adc4803425681d3e2cab2_Vancouver_House-15.jpg",
-    "/photos/properties/vancouver-house/645adc486c42a14dc2279913_Vancouver_House-18.jpg",
-    "/photos/properties/vancouver-house/645adc48fb32ea7415334d5f_Vancouver_House-19.jpg",
-    "/photos/properties/vancouver-house/645adc4a8fd51115efee7fd0_Vancouver_House-20.jpg",
-    "/photos/properties/vancouver-house/645adc48fb32ea9b24334d60_Vancouver_House-21.jpg",
-    "/photos/properties/vancouver-house/645adc4a44759e465d596517_Vancouver_House-23.jpg",
-    "/photos/properties/vancouver-house/645adc4a8ac76bef6df533ed_Vancouver_House-25.jpg",
-    "/photos/properties/vancouver-house/645adc4aca79d28dfd76348b_Vancouver_House-27.jpg",
-    "/photos/properties/vancouver-house/645add450dd1f71139a57bb7_Vancouver_House-45.jpg",
-    "/photos/properties/vancouver-house/airbnb-9bbc1546-5ea2-4880-ab8d-295245e7c4da.jpg",
-    "/photos/properties/vancouver-house/airbnb-5a2c5ddb-753b-4c15-ab5d-7edb7241408a.jpg",
-    "/photos/properties/vancouver-house/airbnb-d17235a1-5874-4654-bcba-88b8347b46ac.jpg",
-    "/photos/properties/vancouver-house/airbnb-523b44dc-5963-48b1-982d-d411d369a8bf.jpg",
-    "/photos/properties/vancouver-house/airbnb-16d382da-b01c-443f-b4e0-836dac52ad70.jpg",
-    "/photos/properties/vancouver-house/airbnb-f0d21fe5-fae8-4591-9492-5b5f708453af.jpg",
-    "/photos/properties/vancouver-house/airbnb-f9bf7762-adb6-415e-88aa-6c91abb463f3.jpg",
-    "/photos/properties/vancouver-house/airbnb-aba92dd8-443f-4051-a440-9d186757c931.jpg",
-    "/photos/properties/vancouver-house/airbnb-66f614ea-7790-40e9-b2a1-554e8fd5441a.jpg",
-    "/photos/properties/vancouver-house/airbnb-138e27a6-2247-420e-96e2-06c30e38f1fb.jpg",
-    "/photos/properties/vancouver-house/airbnb-db4e4a97-bf27-4240-8be9-30de5bd58631.jpg",
-    "/photos/properties/vancouver-house/airbnb-cfdb2efd-8a0b-4f8b-9025-94a045425773.jpg",
-    "/photos/properties/vancouver-house/airbnb-d20daf09-b5ba-4918-95de-c1bc9be3c37a.jpg",
-    "/photos/properties/vancouver-house/airbnb-2ab88830-0421-4647-8481-ccdef4d9cc49.jpg",
-    "/photos/properties/vancouver-house/airbnb-85275994-cc4f-4a5f-9a7e-1faaf99f44e8.jpg",
-    "/photos/properties/vancouver-house/airbnb-8a29068b-872a-429e-960d-114a4a608942.jpg",
-    "/photos/properties/vancouver-house/airbnb-86e2c06a-abac-4179-ab31-db0c72758653.jpg",
-    "/photos/properties/vancouver-house/airbnb-6cd64372-1ee4-4979-901e-ce24f9db36d0.jpg",
-    "/photos/properties/vancouver-house/airbnb-854dbabe-a151-4b61-9532-a9f0505561d5.jpg",
-    "/photos/properties/vancouver-house/airbnb-a648a8a4-adb8-43a5-97f5-a9a86a52334b.jpg",
-    "/photos/properties/vancouver-house/airbnb-5ca67bd5-f2b2-4a0d-bce8-ec8f0bd54276.jpg",
-    "/photos/properties/vancouver-house/airbnb-8a5bf9d3-8e80-4a11-bef4-0a78672e746a.jpg",
-    "/photos/properties/vancouver-house/airbnb-624f2530-d3f6-4153-83c7-5e1fbecba4ce.jpg",
-    "/photos/properties/vancouver-house/airbnb-074bfcec-67b1-42b1-a9fd-ce4d0f4d4f75.jpg",
-    "/photos/properties/vancouver-house/airbnb-d19376d2-e4b9-48d5-874b-c8793094c4d4.jpg",
-    "/photos/properties/vancouver-house/airbnb-228812cb-b0e9-4659-8d9f-d519bc160722.jpg",
-    "/photos/properties/vancouver-house/airbnb-aa425f93-4fcb-4b7b-84c8-f4d671d009d2.jpg",
-    "/photos/properties/vancouver-house/airbnb-729aa698-9983-4c1e-9dec-93346ae14ba8.jpg",
-    "/photos/properties/vancouver-house/airbnb-149b55ef-f418-41b2-8474-eb8bf1666177.jpg",
-    "/photos/properties/vancouver-house/airbnb-9e887122-0f3b-46cb-b01f-a81c73b17429.jpg",
-    "/photos/properties/vancouver-house/airbnb-dd475b06-6738-4bb2-82a1-328465dd956c.jpg",
-    "/photos/properties/vancouver-house/airbnb-3a56a4d5-3023-4a55-953c-92e38e6d1b6d.jpg",
-    "/photos/properties/vancouver-house/airbnb-4922e582-7a84-4a5a-85a7-4054ea69a7b8.jpg",
-    "/photos/properties/vancouver-house/airbnb-2fef7306-53a7-43c7-b3ec-d70b05b1b3ab.jpg",
-    "/photos/properties/vancouver-house/airbnb-6aa3f7a8-bd6a-4e70-aa6f-39701362ea91.jpg",
-    "/photos/properties/vancouver-house/airbnb-f23dc66f-00e3-4c57-a544-7ae7fb2e72b0.jpg",
-    "/photos/properties/vancouver-house/airbnb-61dcc59b-80d5-4fcf-a2ee-7d13109393f3.jpg",
-    "/photos/properties/vancouver-house/airbnb-ac20b3d1-d182-4f81-b6a8-376d576655ec.jpg",
-    "/photos/properties/vancouver-house/airbnb-bcd4a4e9-8682-440d-bb1f-251ddfd8ba29.jpg",
-  ];
-  const coverImage = getPropertyCardCoverImage(
-    "/vancouver-listings/vancouver-house-corner-unit-30th-floor"
-  );
-  const galleryPhotos = getGalleryPhotoOrder(
-    pinCoverPhoto(photos, coverImage),
-    "vancouver-house-corner-unit-30th-floor"
-  );
+  // Guesty is the source of photos (its order, first = cover). Without
+  // Guesty data only the catalog cover is shown.
+  const catalogCover = getPropertyCardCoverImage(LISTING_PATH);
+  const galleryPhotos = guesty
+    ? guesty.photos.map((photo) => photo.url)
+    : catalogCover
+      ? [catalogCover]
+      : [];
+  const coverImage = galleryPhotos[0];
+  const photoAlt = (index: number) =>
+    guesty
+      ? guestyPhotoAlt(guesty, index, "Vancouver House photo")
+      : `Vancouver House photo ${index + 1}`;
 
   const handlePhotoClick = (index: number) => {
     setSelectedPhotoIndex(index);
@@ -160,26 +117,30 @@ const VancouverHouseCornerUnit = () => {
         <main className={editorialMainClass}>
           <PropertyHeaderEditorial
             title="Yaletown Tower Suite | Views, Pool + Free Parking"
-            guests={4}
-            bedrooms={2}
-            beds={2}
-            bathrooms={2}
+            guests={guesty?.accommodates ?? 4}
+            bedrooms={guesty?.bedrooms ?? 2}
+            beds={guesty?.beds ?? 2}
+            bathrooms={guesty?.bathrooms ?? 2}
             priceRange="$12,000 per month | 3 month minimum"
             airbnbLink={AIRBNB_LINK}
             amenities={getWorldwideAmenities("vancouver-house-corner-unit-30th-floor")}
             onMorePhotosClick={openGallery}
             schemaImages={coverImage ? [coverImage] : undefined}
+            shareImageUrl={guesty && coverImage ? guestyShareImageUrl(coverImage) : undefined}
           />
 
           <ListingPhotoMosaic
             photos={galleryPhotos}
             altPrefix="Vancouver House"
+            alts={galleryPhotos.map((_, index) => photoAlt(index))}
             onPhotoClick={handlePhotoClick}
             onViewAll={openGallery}
           />
 
 
-          <ListingWriteup photos={galleryPhotos} content={vancouverHouseWriteup} />
+          <GuestyMediaProvider value={guesty}>
+            <ListingWriteup photos={galleryPhotos} content={vancouverHouseWriteup} />
+          </GuestyMediaProvider>
 
           <div className="max-w-4xl mx-auto text-center mb-8">
             <a
@@ -217,7 +178,7 @@ const VancouverHouseCornerUnit = () => {
                     >
                       <Image
                         src={photo}
-                        alt={`Vancouver House interior ${index + 1}`}
+                        alt={photoAlt(index)}
                         fill
                         className="object-cover hover:opacity-90 transition-opacity rounded-lg"
                         sizes={editorialGalleryImageSizes}
@@ -266,7 +227,7 @@ const VancouverHouseCornerUnit = () => {
               <div className="relative w-full h-full touch-pinch-zoom" {...blockGalleryTouchPropagation}>
                 <Image
                   src={galleryPhotos[selectedPhotoIndex]}
-                  alt={`Property full view ${selectedPhotoIndex + 1}`}
+                  alt={photoAlt(selectedPhotoIndex)}
                   fill
                   priority
                   className={`object-contain transition-opacity duration-300 ${isImageLoading ? "opacity-0" : "opacity-100"}`}
@@ -302,9 +263,14 @@ const VancouverHouseCornerUnit = () => {
 export default VancouverHouseCornerUnit;
 
 export const getStaticProps: GetStaticProps = async ({ locale }) => {
+  const { getGuestyMediaForPath, GUESTY_MEDIA_REVALIDATE_SEC } = await import(
+    "@/lib/guesty/listingMedia"
+  );
   return {
     props: {
+      guesty: await getGuestyMediaForPath(LISTING_PATH),
       ...(await serverSideTranslations(locale || "en", ["common"])),
     },
+    revalidate: GUESTY_MEDIA_REVALIDATE_SEC,
   };
 };

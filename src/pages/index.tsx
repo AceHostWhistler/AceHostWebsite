@@ -22,6 +22,7 @@ import {
   shouldUseContactForBooking,
 } from "@/data/propertyAirbnbLinks";
 import { getPropertyType } from "@/data/properties/catalog";
+import { withGuestyHomepageCard, type GuestyCardMap } from "@/lib/guesty/cards";
 import { PROPERTY_CATEGORY_FILTERS } from "@/data/properties/propertyFilters";
 import { formatDisplayedPrice } from "@/lib/formatDisplayedPrice";
 import {
@@ -38,7 +39,7 @@ const Testimonials = dynamic(() => import("@/components/Testimonials"), {
   ssr: true,
 });
 
-const Home = () => {
+const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
   const [activeFilter, setActiveFilter] = useState("whistler"); // Set Whistler as default
   const reduceMotion = useReducedMotion();
   const riseIn = reduceMotion
@@ -68,7 +69,9 @@ const Home = () => {
     );
     
     // Special handling for Cotswolds property
-    const isCotswolds = property.id === "cotswolds-uk-soho-farm-house";
+    const isCotswolds =
+      property.id === "cotswolds-uk-soho-farm-house" &&
+      !guestyCards[property.link];
     const coverSrc = isCotswolds
       ? "/photos/properties/Cotswolds UK - Soho Farm House/224A8292.jpg"
       : property.image;
@@ -208,7 +211,9 @@ const Home = () => {
     );
   };
 
-  const allListings = getHomepageListings();
+  const allListings = getHomepageListings().map((listing) =>
+    withGuestyHomepageCard(listing, guestyCards[listing.link])
+  );
 
   const isWorldwideListing = (listing: HomepageListing): boolean =>
     listing.locationFilter !== "whistler";
@@ -544,9 +549,15 @@ const Home = () => {
 export default Home;
 
 export const getStaticProps: GetStaticProps = async ({ locale }) => {
+  const { getGuestyCardInfo, GUESTY_MEDIA_REVALIDATE_SEC } = await import(
+    "@/lib/guesty/listingMedia"
+  );
   return {
     props: {
+      guestyCards: await getGuestyCardInfo(),
       ...(await serverSideTranslations(locale || "en", ["common"])),
     },
+    // Card covers and counts follow Guesty.
+    revalidate: GUESTY_MEDIA_REVALIDATE_SEC,
   };
 };
