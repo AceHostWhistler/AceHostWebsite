@@ -8,10 +8,10 @@ export const ACEHOST_AIRBNB_PROFILE_URL =
 
 export const TRUST_STATS = [
   { value: "4.92", label: "Guest Rating on Airbnb" },
-  { value: "1150+", label: "Guest Airbnb Reviews" },
+  { value: "1150+", label: "Airbnb Guest Reviews" },
   { value: "Superhost", label: "Airbnb Status" },
   { value: "Premier Host", label: "Vrbo Status" },
-  { value: "Local", label: "Whistler Team" },
+  { value: "Local", label: "Whistler-Based Team" },
 ];
 
 export interface OwnerBenefitCard {
@@ -23,44 +23,44 @@ export interface OwnerBenefitCard {
 
 export const OWNER_BENEFIT_CARDS: OwnerBenefitCard[] = [
   {
-    title: "Rates checked every day",
+    title: "Daily Revenue Management",
     description:
-      "Nightly rates are one of the biggest factors in what a home earns. We review yours daily, and more often as booking flow changes, so the calendar stays in step with demand.",
+      "Nightly rates are one of the biggest drivers of what a home earns. We review your pricing daily, and more often when booking activity changes, so your calendar stays aligned with demand.",
   },
   {
-    title: "Found in more places",
+    title: "Broad Market Exposure",
     description:
-      "We list on Airbnb, Vrbo, Booking.com, and AceHost.ca, and keep the home visible on Google and social. Plenty of stays still start with a conversation: a returning family, or an advisor looking for the right house for a particular group.",
+      "Your home is listed on Airbnb, Vrbo, Booking.com, and AceHost.ca, and promoted across Google and social media. Many of our stays also come through relationships: returning families, referrals, and travel advisors looking for the right home for their clients.",
   },
   {
-    title: "Local guest support",
+    title: "Responsive Guest Support",
     description:
-      "Guests often decide on the small stuff: parking, ski school, how the house actually works. Our Whistler team answers from the first message, helps people settle in, and stays reachable through checkout.",
+      "Small details often shape a guest's experience: parking, ski school, and getting comfortable in the home. Our Whistler team supports guests from their first message, helps them settle in, and remains available through checkout.",
   },
   {
-    title: "Hands-on property care",
+    title: "Hands-On Property Care",
     description:
-      "Housekeeping, inspections, inventory, and visits between stays. We also have a full-time local team member with a contracting background, so a maintenance issue can be seen in person and handed to the right trade.",
+      "We coordinate housekeeping, inspections, inventory, and visits between stays. Our full-time team includes a member with a contracting background, so maintenance issues are assessed in person and directed to the right trade quickly.",
   },
   {
-    title: "Concierge that books stays",
+    title: "VIP Concierge",
     description:
-      "Airport cars, lift tickets waiting at the house, a chef for one night. Guests can plan the rest of the trip with us, which is often why they pick your home and come back the next winter.",
+      "From airport transfers and lift tickets waiting at the door to a private chef for the evening, guests can plan their entire trip with us. This level of service is often what sets your home apart and brings guests back season after season.",
   },
   {
-    title: "Spend where it helps",
+    title: "Smart Investment Advice",
     description:
-      "Before you buy new beds, furniture, or a renovation, we weigh it against what guests actually ask for. One home might need a king. Another might need bunks. We go by what we see booking in Whistler.",
+      "Before you invest in new furniture, beds, or renovations, we help you weigh each decision against what guests in Whistler are booking. One home may benefit from a king suite; another from a bunk room. Our recommendations are based on real booking data.",
   },
   {
-    title: "When something breaks",
+    title: "Damage Handled for You",
     description:
-      "If a guest damages blinds, linens, or anything else, we document it, follow up with them or the booking platform, and get it repaired or replaced. You hear from someone who has seen the issue.",
+      "If something is damaged during a stay, we document it, follow up with the guest or booking platform, and arrange the repair or replacement. You'll hear from a team member who has seen the issue first-hand.",
   },
   {
-    title: "Still your home",
+    title: "Your Home, Your Way",
     description:
-      "Flexible owner use, reporting on what each stay earned, and a local team you can reach seven days a week. Block a family weekend, ask Ben about a slower month, or have someone look in on the house.",
+      "Enjoy flexible owner stays, clear reporting on every booking, and a local team available seven days a week. Reserve a family weekend, review performance with Ben, or request a check-in on the property at any time.",
   },
 ];
 
@@ -93,8 +93,8 @@ export const HOW_IT_WORKS_STEPS = [
 
 export const SERVICE_CATEGORIES = [
   {
-    title: "Marketing & bookings",
-    intro: "Your home is sold across more than one platform, with pricing adjusted as demand changes.",
+    title: "Marketing & Bookings",
+    intro: "Your home is marketed across multiple channels, with pricing adjusted to demand.",
     items: [
       "Airbnb, Vrbo, Booking.com, Expedia, and AceHost.ca",
       "Direct bookings, returning guests, and luxury travel agents",
@@ -103,23 +103,23 @@ export const SERVICE_CATEGORIES = [
     ],
   },
   {
-    title: "The home and the stay",
-    intro: "The house has to be ready, and guests need a real person in Whistler.",
+    title: "Your Home & the Guest Stay",
+    intro: "Every stay is prepared to a high standard, with local support for every guest.",
     items: [
       "Inspections before arrival and after checkout",
       "Professional housekeeping and inventory",
       "Maintenance coordinated with local trades",
-      "Guest support plus concierge for chefs, transport, ski, and dining",
+      "Guest support and concierge for private chefs, transportation, skiing, and dining",
     ],
   },
   {
-    title: "Working with you",
-    intro: "Owners stay in the loop without running the rental day to day.",
+    title: "Working With You",
+    intro: "Stay fully informed without managing the day-to-day.",
     items: [
       "Clear monthly payouts and reporting",
-      "Owner stays year-round, seasonally, or on select dates",
-      "A local team you can actually reach",
-      "Straight advice on furnishings, amenities, and presentation",
+      "Flexible owner stays: year-round, seasonal, or select dates",
+      "A responsive local team, seven days a week",
+      "Honest guidance on furnishings, amenities, and presentation",
     ],
   },
 ];

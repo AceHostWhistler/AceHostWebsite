@@ -181,16 +181,13 @@ const ListProperty = () => {
                   Maximize your rental income while we take care of every detail.
                 </p>
                 <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-xl mb-8">
-                  AceHost provides full-service Airbnb and vacation rental
-                  property management in Whistler, combining daily revenue
-                  management, luxury marketing, guest services, property care,
-                  regular inspections, detailed owner reporting, and VIP concierge
-                  into one completely hands-off experience for homeowners. We
-                  handle the day-to-day guest and property issues while keeping
-                  owners informed with clear monthly payouts and transparent
-                  reporting. Our team also provides ongoing recommendations to
-                  improve the home, guest experience, and long-term rental
-                  performance.
+                  AceHost provides full-service vacation rental management for
+                  Whistler homeowners. We bring together revenue management,
+                  luxury marketing, guest services, property care, and VIP
+                  concierge in one seamless, hands-off experience. Owners receive
+                  clear monthly payouts, transparent reporting, and ongoing
+                  recommendations to improve their home, the guest experience, and
+                  long-term rental performance.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-3">
@@ -249,11 +246,12 @@ const ListProperty = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-14 text-center max-w-3xl mx-auto">
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-4">
-                A local team that actually runs the house
+                Dedicated, Local Management
               </h2>
               <p className="text-lg text-stone-600 leading-relaxed">
-                Pricing, guests, repairs, and the calendar. You still get your
-                own dates, and a person in Whistler when you need one.
+                We handle pricing, guests, maintenance, and your calendar, while
+                you keep flexible access to your home and a Whistler-based team
+                whenever you need us.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -294,9 +292,9 @@ const ListProperty = () => {
                     rental property management in Whistler.
                   </p>
                   <p>
-                    The goal is not simply to generate Airbnb bookings. It is to
-                    position each property for the strongest possible revenue
-                    across the Whistler vacation rental market.
+                    Our goal goes beyond generating bookings: we position each
+                    property to achieve the strongest possible revenue in the
+                    Whistler vacation rental market.
                   </p>
                 </div>
               </div>
@@ -388,11 +386,11 @@ const ListProperty = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-14 text-center max-w-3xl mx-auto">
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-4">
-                What management includes
+                What Management Includes
               </h2>
               <p className="text-lg text-stone-600 leading-relaxed">
-                One local team covering listings, the house, the guests, and the
-                owner relationship.
+                One local team managing your listings, your home, your guests,
+                and your owner experience.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">

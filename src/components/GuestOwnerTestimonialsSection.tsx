@@ -13,6 +13,7 @@ interface GuestOwnerTestimonialsSectionProps {
   testimonials: TestimonialItem[];
   footerLink: TestimonialsFooterLink;
   showTrustStats?: boolean;
+  kicker?: string;
 }
 
 function formatGuestReviewName(fullName: string): string {
@@ -103,6 +104,7 @@ export default function GuestOwnerTestimonialsSection({
   testimonials,
   footerLink,
   showTrustStats = true,
+  kicker = "Real words, real stays",
 }: GuestOwnerTestimonialsSectionProps) {
   const rating = TRUST_STATS.find((s) => s.label.includes("Rating"));
   const reviews = TRUST_STATS.find((s) => s.label.includes("Reviews"));
@@ -163,7 +165,7 @@ export default function GuestOwnerTestimonialsSection({
         <div className="mb-10 flex flex-col gap-8 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="mb-3 text-sm font-medium tracking-wide text-stone-500 sm:text-base">
-              Real words, real stays
+              {kicker}
             </p>
             <h2 className="text-3xl font-semibold tracking-tight text-stone-950 sm:text-4xl">
               Trusted by homeowners and the guests who stay with us
