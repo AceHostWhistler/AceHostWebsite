@@ -292,12 +292,15 @@ type QuoteLine = { title: string; amount: number; isTax: boolean };
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /** Clear, Airbnb-style name for a discount; never the internal Guesty promotion name. */
-function discountLabel(promoType: string, nights: number): string {
+function discountLabel(promoType: string, minStay: number, nights: number): string {
   const t = promoType.toLowerCase();
   if (t.includes("early")) return "Early bird discount";
   if (t.includes("last")) return "Last-minute discount";
+  // A length-of-stay promotion open to any stay is our flat book-direct price.
+  if (t.startsWith("los") && minStay <= 1) return BOOK_DIRECT_LABEL;
   return stayDiscountLabel(nights);
 }
+const BOOK_DIRECT_LABEL = "Book direct discount";
 
 function stayDiscountLabel(nights: number): string {
   if (nights >= 28) return "Monthly stay discount";
@@ -315,10 +318,10 @@ function stayDiscountLabel(nights: number): string {
 function guestFacingLines(
   items: { title: string; amount: number; isTax?: boolean; type?: string }[],
   days: { date: string; price: number }[],
-  promotions: { name?: string; type?: string }[],
+  promotions: { name?: string; type?: string; rule?: { minStayDays?: number } }[],
   nights: number
 ): QuoteLine[] {
-  const promoType = new Map(promotions.map((p) => [(p.name ?? "").trim(), p.type ?? ""]));
+  const promoByName = new Map(promotions.map((p) => [(p.name ?? "").trim(), p]));
   const nightlySum = round2(days.reduce((s, d) => s + (d.price || 0), 0));
   const out: QuoteLine[] = [];
   let stayDiscount = 0;
@@ -336,7 +339,8 @@ function guestFacingLines(
         out.push({ title: "Accommodation fare", amount, isTax: false });
       }
     } else if (isPromo) {
-      const label = discountLabel(promoType.get(i.title.trim()) ?? "", nights);
+      const p = promoByName.get(i.title.trim());
+      const label = discountLabel(p?.type ?? "", p?.rule?.minStayDays ?? 0, nights);
       if (label === stayDiscountLabel(nights)) stayDiscount += amount;
       else other.set(label, round2((other.get(label) ?? 0) + amount));
     } else {
@@ -365,6 +369,7 @@ export type Quote = {
   cancellationPolicy?: string;
 };
 
+type RawPromotion = { name?: string; type?: string; rule?: { minStayDays?: number } };
 type RawQuote = {
   _id: string;
   expiresAt: string;
@@ -387,7 +392,7 @@ type RawQuote = {
       days?: { date: string; price: number }[];
     }[];
   };
-  promotions?: { name?: string; type?: string } | { name?: string; type?: string }[];
+  promotions?: RawPromotion | RawPromotion[];
 };
 
 const FRIENDLY_ERRORS: Record<string, string> = {
