@@ -25,9 +25,10 @@ async function fetchRates(): Promise<Rates> {
 /** GET /api/fx: display-only exchange rates from CAD. Payments are always in CAD. */
 export default async function handler(_req: NextApiRequest, res: NextApiResponse) {
   try {
-    if (!memo || Date.now() - memo.at > TTL) memo = { at: Date.now(), data: await fetchRates() };
+    const stale = !memo || Date.now() - memo.at > TTL || SYMBOLS.some((c) => typeof memo!.data.rates[c] !== "number");
+    const current = stale || !memo ? (memo = { at: Date.now(), data: await fetchRates() }) : memo;
     res.setHeader("Cache-Control", "public, s-maxage=21600, stale-while-revalidate=86400");
-    res.status(200).json(memo.data);
+    res.status(200).json(current.data);
   } catch {
     if (memo) return res.status(200).json(memo.data);
     res.status(503).json({ error: "Exchange rates unavailable" });

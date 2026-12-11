@@ -16,12 +16,20 @@ const STORAGE_KEY = "acehost:currency";
 const EVENT = "acehost:currency";
 let ratesPromise: Promise<Record<string, number> | null> | null = null;
 
+const RATE_CODES = DISPLAY_CURRENCIES.map((c) => c.code).filter((c) => c !== "CAD");
+
 function loadRates() {
   if (!ratesPromise) {
-    ratesPromise = fetch("/api/fx")
+    // The currency list is part of the URL, so a cached answer from before a
+    // currency was added (browser or CDN) is never reused without its rate.
+    ratesPromise = fetch(`/api/fx?c=${RATE_CODES.join(",")}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => (j?.rates as Record<string, number>) ?? null)
-      .catch(() => null);
+      .catch(() => null)
+      .then((rates) => {
+        if (!rates || RATE_CODES.some((c) => typeof rates[c] !== "number")) ratesPromise = null;
+        return rates;
+      });
   }
   return ratesPromise;
 }
@@ -45,7 +53,7 @@ export function useDisplayCurrency() {
   }, []);
 
   useEffect(() => {
-    if (currency !== "CAD" && !rates) loadRates().then(setRates);
+    if (currency !== "CAD" && !rates?.[currency]) loadRates().then((r) => { if (r?.[currency]) setRates(r); });
   }, [currency, rates]);
 
   const setCurrency = (c: DisplayCurrency) => {
