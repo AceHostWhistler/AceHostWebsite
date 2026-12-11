@@ -86,7 +86,24 @@ function isFresh(t: CachedToken | null): t is CachedToken {
   return !!t && t.expiresAt - EXPIRY_MARGIN_MS > Date.now();
 }
 
+/**
+ * A token provided in GUESTY_ACCESS_TOKEN (e.g. on Vercel before Redis is set
+ * up), used while its JWT "exp" is in the future. Avoids minting new tokens.
+ */
+function envToken(): CachedToken | null {
+  const raw = process.env.GUESTY_ACCESS_TOKEN?.trim();
+  if (!raw) return null;
+  try {
+    const payload = JSON.parse(Buffer.from(raw.split(".")[1] ?? "", "base64url").toString("utf8")) as { exp?: number };
+    return payload.exp ? { accessToken: raw, expiresAt: payload.exp * 1000 } : null;
+  } catch {
+    return null;
+  }
+}
+
 async function readSharedToken(): Promise<CachedToken | null> {
+  const fromEnv = envToken();
+  if (isFresh(fromEnv)) return fromEnv;
   try {
     if (redisConfig()) {
       const raw = await redisCommand(["GET", CACHE_KEY]);
