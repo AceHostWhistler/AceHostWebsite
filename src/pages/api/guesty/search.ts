@@ -1,3 +1,4 @@
+import { sweepExpiredHolds } from "@/lib/guesty/holds";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
 import { searchAvailable } from "@/lib/guesty/booking";
@@ -11,6 +12,7 @@ const Query = z.object({
 
 /** GET /api/guesty/search?checkIn=YYYY-MM-DD&checkOut=YYYY-MM-DD&guests=4 */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  await sweepExpiredHolds();
   if (req.method !== "GET") return res.status(405).end();
   try {
     const { checkIn, checkOut, guests } = Query.parse(req.query);

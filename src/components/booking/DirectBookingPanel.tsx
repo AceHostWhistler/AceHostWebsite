@@ -527,7 +527,7 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
                       </button>
                       <p className="text-xs text-stone-500">
                         {method === "card"
-                          ? "Your dates are held while you pay. If payment isn't completed within 30 minutes, they're released."
+                          ? "Your dates are held while you pay. If payment isn't completed within 10 minutes, they're released."
                           : "Your dates are held as soon as you submit. Our team confirms once your wire arrives."}
                       </p>
                     </form>

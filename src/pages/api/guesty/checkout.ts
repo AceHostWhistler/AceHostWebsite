@@ -1,3 +1,4 @@
+import { sweepExpiredHolds } from "@/lib/guesty/holds";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
 import {
@@ -14,6 +15,7 @@ import {
   cardFeePercent,
   cardPaymentsEnabled,
   CHECKOUT_HOLD_MINUTES,
+  STRIPE_MIN_SESSION_MINUTES,
   emailTeam,
   esc,
   getStripe,
@@ -35,6 +37,7 @@ import {
  *   (guest pressed back on Stripe) so the hold is released straight away.
  */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  await sweepExpiredHolds();
   try {
     if (req.method === "GET") return await status(req, res);
     if (req.method !== "POST") return res.status(405).end();
@@ -97,8 +100,9 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
       excluded_payment_method_types: ["klarna", "affirm", "afterpay_clearpay"],
       customer_email: body.email,
       client_reference_id: booking.reservationId,
-      // Stripe requires at least 30 minutes; the extra minute covers clock skew.
-      expires_at: Math.floor(Date.now() / 1000) + CHECKOUT_HOLD_MINUTES * 60 + 60,
+      // Stripe requires at least 30 minutes (+1 for clock skew). Our own sweep
+      // (lib/guesty/holds) closes it after CHECKOUT_HOLD_MINUTES if unpaid.
+      expires_at: Math.floor(Date.now() / 1000) + STRIPE_MIN_SESSION_MINUTES * 60 + 60,
       line_items: [
         {
           quantity: 1,

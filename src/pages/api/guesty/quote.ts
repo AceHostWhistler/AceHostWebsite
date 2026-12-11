@@ -1,3 +1,4 @@
+import { sweepExpiredHolds } from "@/lib/guesty/holds";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { createQuote } from "@/lib/guesty/booking";
 import { guestyListingForPath } from "@/data/guestyListingMap";
@@ -7,6 +8,7 @@ import { BOOKINGS_EMAIL, cardFee, cardFeePercent, cardPaymentsEnabled } from "@/
 
 /** POST /api/guesty/quote { path, checkIn, checkOut, guests } -> price breakdown */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  await sweepExpiredHolds();
   if (req.method !== "POST") return res.status(405).end();
   try {
     const { path, checkIn, checkOut, guests } = StayBody.parse(req.body);

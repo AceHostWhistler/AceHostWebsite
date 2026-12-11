@@ -12,8 +12,10 @@ import nodemailer from "nodemailer";
 /** Shown to guests who pay by wire. Same address as the contact page. */
 export const BOOKINGS_EMAIL = "ben@acehost.ca";
 
-/** Stripe Checkout holds the dates this long before the hold is released. */
-export const CHECKOUT_HOLD_MINUTES = 30;
+/** Dates are held this long while the guest pays by card, then released. */
+export const CHECKOUT_HOLD_MINUTES = 10;
+/** Stripe Checkout sessions can't expire sooner than this; we expire them ourselves at CHECKOUT_HOLD_MINUTES. */
+export const STRIPE_MIN_SESSION_MINUTES = 30;
 
 let stripe: Stripe | null = null;
 
