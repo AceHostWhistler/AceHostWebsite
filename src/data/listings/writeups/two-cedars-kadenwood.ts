@@ -25,7 +25,7 @@ const twoCedarsWriteup: ListingWriteupContent = {
     ],
   },
   walkthrough: {
-    reelId: "DCkuP-USYZ7",
+    reelId: "C0slAOvLmII",
     title: "Two Cedars walkthrough",
     hostedSrc: "/videos/two-cedars-walkthrough.mp4",
   },
