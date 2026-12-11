@@ -2,6 +2,23 @@ import { NextApiRequest, NextApiResponse } from "next";
 import nodemailer from "nodemailer";
 import fs from 'fs';
 import path from 'path';
+import { z } from "zod";
+
+const text = (max: number) => z.string().trim().max(max);
+const ContactBody = z.object({
+  name: text(200).min(1),
+  email: z.string().trim().email().max(320),
+  phone: text(60).min(1),
+  message: text(10_000).min(1),
+  inquiryType: text(120).optional().default("Website Inquiry"),
+  dates: text(200).optional(),
+  propertyInterest: text(300).optional(),
+  guests: z.union([text(20), z.number()]).optional(),
+});
+
+/** Escape visitor input before it goes into the HTML email. */
+const esc = (v: unknown) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 // Create transporter using environment variables
 const transporter = nodemailer.createTransport({
@@ -67,15 +84,15 @@ const createHtmlMessage = (data: any) => {
     </div>
     <div class="content">
       <p><strong>Date:</strong> ${new Date().toLocaleString()}</p>
-      <p><strong>Name:</strong> ${name}</p>
-      <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-      <p><strong>Phone:</strong> ${phone}</p>
-      <p><strong>Inquiry Type:</strong> ${inquiryType}</p>
-      ${propertyInterest ? `<p><strong>Property Interest:</strong> ${propertyInterest}</p>` : ''}
-      ${dates ? `<p><strong>Dates:</strong> ${dates}</p>` : ''}
-      ${guests ? `<p><strong>Guests:</strong> ${guests}</p>` : ''}
+      <p><strong>Name:</strong> ${esc(name)}</p>
+      <p><strong>Email:</strong> <a href="mailto:${esc(email)}">${esc(email)}</a></p>
+      <p><strong>Phone:</strong> ${esc(phone)}</p>
+      <p><strong>Inquiry Type:</strong> ${esc(inquiryType)}</p>
+      ${propertyInterest ? `<p><strong>Property Interest:</strong> ${esc(propertyInterest)}</p>` : ''}
+      ${dates ? `<p><strong>Dates:</strong> ${esc(dates)}</p>` : ''}
+      ${guests ? `<p><strong>Guests:</strong> ${esc(guests)}</p>` : ''}
       <p><strong>Message:</strong></p>
-      <p>${message.replace(/\n/g, '<br>')}</p>
+      <p>${esc(message).replace(/\n/g, '<br>')}</p>
     </div>
     <div class="footer">
       <p>This email was sent from the AceHost Website contact form.</p>
@@ -95,27 +112,14 @@ export default async function handler(
   if (request.method === "POST") {
     try {
       // Extract form data
-      const formData = request.body;
-      const {
-        name = '',
-        email = '',
-        phone = '',
-        message = '',
-        inquiryType = "Website Inquiry",
-        dates,
-        propertyInterest,
-        guests,
-      } = formData;
-
-      console.log("Request body:", request.body);
-
-      // Validate required fields
-      if (!name || !email || !phone || !message) {
+      const parsed = ContactBody.safeParse(request.body);
+      if (!parsed.success) {
         return response.status(400).json({
           error: "Missing required fields",
           details: `Required: name, email, phone, message.`
         });
       }
+      const { name, email, phone, message, inquiryType, dates, propertyInterest, guests } = parsed.data;
 
       // Create a data object with all submission information
       const submissionData = {
@@ -144,7 +148,7 @@ export default async function handler(
         from: process.env.SMTP_FROM || "benkirsh1@gmail.com",
         to,
         replyTo: email,
-        subject: `${inquiryType} from ${name}`,
+        subject: `${inquiryType} from ${name}`.replace(/[\r\n]+/g, " "),
         html: htmlMessage
       };
 
@@ -166,7 +170,6 @@ export default async function handler(
       // Return error response with details
       return response.status(500).json({
         error: "We couldn't process your request at this time",
-        details: error.message || "Unknown error occurred"
       });
     }
   } else {
@@ -178,7 +181,7 @@ export default async function handler(
 export const config = {
   api: {
     bodyParser: {
-      sizeLimit: "10mb",
+      sizeLimit: "100kb",
     },
   },
 };

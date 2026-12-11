@@ -248,8 +248,7 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
             Availability &amp; direct booking
           </h2>
           <p className="mt-2 text-sm text-stone-600">
-            The live calendar for {propertyName} couldn&apos;t load just now. Try again, or email us and we&apos;ll
-            confirm your dates and direct rate.
+            {`The live calendar for ${propertyName} couldn't load just now. Try again, or email us and we'll confirm your dates and direct rate.`}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <button

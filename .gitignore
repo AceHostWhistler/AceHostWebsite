@@ -62,3 +62,9 @@ sendgrid-setup.txt
 
 # Vercel import file (secrets)
 .env.vercel
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+.guesty-token.json
