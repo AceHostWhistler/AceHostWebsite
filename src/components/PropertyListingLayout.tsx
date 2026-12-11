@@ -11,6 +11,8 @@ import PropertyHeaderEditorial from "@/components/PropertyHeaderEditorial";
 import ListingPhotoMosaic from "@/components/ListingPhotoMosaic";
 import Footer from "@/components/Footer";
 import VimeoEmbed from "@/components/VimeoEmbed";
+import DirectBookingPanel from "@/components/booking/DirectBookingPanel";
+import { guestyListingForPath } from "@/data/guestyListingMap";
 import type { ListingData } from "@/data/listings/types";
 import {
   editorialGalleryGridClass,
@@ -59,6 +61,9 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
     videoUrl,
   } = listing;
   const listingPath = `/listings/${listing.slug}`;
+  const hasLiveBooking = !!guestyListingForPath(listingPath);
+  const maxGuests =
+    Number(String(header.guests).match(/\d+/)?.[0]) || undefined;
   const coverImage =
     getPropertyCardCoverImage(listingPath) ?? photos[0];
   const galleryPhotos = getGalleryPhotoOrder(
@@ -218,6 +223,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
             winterPrice={header.winterPrice}
             holidayPrice={header.holidayPrice}
             airbnbLink={header.airbnbLink}
+            directBookingHref={hasLiveBooking ? "#book" : undefined}
             contactLink={header.contactLink}
             contactText={header.contactText}
             amenities={amenities}
@@ -256,6 +262,14 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
                 <source src={videoUrl} type="video/mp4" />
               </video>
             </div>
+          )}
+
+          {hasLiveBooking && (
+            <DirectBookingPanel
+              path={listingPath}
+              propertyName={header.title}
+              maxGuests={maxGuests}
+            />
           )}
 
           {children}

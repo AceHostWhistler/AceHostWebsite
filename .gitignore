@@ -56,3 +56,9 @@ email-errors/
 tmp-env
 email-config-instructions.txt
 sendgrid-setup.txt
+
+# Guesty dev token cache
+.guesty-token.json
+
+# Vercel import file (secrets)
+.env.vercel

@@ -1,0 +1,496 @@
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/router";
+import { CheckCircle2, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { addDaysISO, formatDate, formatMoney, nights, todayISO, toISO } from "./dates";
+
+type Day = {
+  date: string;
+  available: boolean;
+  price: number;
+  currency: string;
+  minNights: number;
+  cta: boolean;
+  ctd: boolean;
+};
+type Quote = {
+  currency: string;
+  lines: { title: string; amount: number; isTax: boolean }[];
+  total: number;
+  payment?: { card: boolean; cardFeePercent: number; cardFee: number; wireEmail: string };
+};
+type PayMethod = "card" | "wire";
+const FALLBACK_EMAIL = "ben@acehost.ca";
+const SESSION_KEY = "acehost:checkoutSession";
+
+type Props = {
+  /** Website page path, e.g. /listings/bluffs-unit-4-taluswood */
+  path: string;
+  propertyName: string;
+  maxGuests?: number;
+};
+
+const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+const input =
+  "w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 focus:border-stone-900 focus:outline-none focus:ring-1 focus:ring-stone-900";
+
+function monthGrid(year: number, month: number): (string | null)[] {
+  const first = new Date(year, month, 1);
+  const days = new Date(year, month + 1, 0).getDate();
+  const cells: (string | null)[] = Array(first.getDay()).fill(null);
+  for (let d = 1; d <= days; d++) cells.push(toISO(new Date(year, month, d)));
+  return cells;
+}
+
+/**
+ * Live Guesty calendar + direct booking. Selecting dates fetches a real
+ * Guesty quote; submitting creates a "Website" reservation in Guesty.
+ */
+export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 }: Props) {
+  const router = useRouter();
+  const today = todayISO();
+
+  const [days, setDays] = useState<Map<string, Day> | null>(null);
+  const [calError, setCalError] = useState("");
+  const [monthOffset, setMonthOffset] = useState(0);
+  const [checkIn, setCheckIn] = useState<string | null>(null);
+  const [checkOut, setCheckOut] = useState<string | null>(null);
+  const [guests, setGuests] = useState(2);
+  const [hint, setHint] = useState("");
+
+  const [quote, setQuote] = useState<Quote | null>(null);
+  const [quoteError, setQuoteError] = useState("");
+  const [quoting, setQuoting] = useState(false);
+
+  const [step, setStep] = useState<"dates" | "details" | "done">("dates");
+  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", phone: "", message: "", company: "" });
+  const [submitting, setSubmitting] = useState(false);
+  const [bookError, setBookError] = useState("");
+  const [result, setResult] = useState<{
+    confirmationCode: string | null;
+    status: string;
+    paidByCard?: boolean;
+  } | null>(null);
+  const [payMethod, setPayMethod] = useState<PayMethod>("card");
+  const [notice, setNotice] = useState("");
+  const wireEmail = quote?.payment?.wireEmail ?? FALLBACK_EMAIL;
+  const cardAvailable = !!quote?.payment?.card;
+  const method: PayMethod = cardAvailable ? payMethod : "wire";
+
+  // Load ~13 months of availability once.
+  useEffect(() => {
+    const ctrl = new AbortController();
+    const to = addDaysISO(today, 395);
+    fetch(`/api/guesty/calendar?${new URLSearchParams({ path, from: today, to })}`, { signal: ctrl.signal })
+      .then(async (r) => {
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || "Calendar unavailable");
+        setDays(new Map((j.days as Day[]).map((d) => [d.date, d])));
+      })
+      .catch((e) => e.name !== "AbortError" && setCalError(e.message));
+    return () => ctrl.abort();
+  }, [path, today]);
+
+  // Prefill from /book search (?checkIn=&checkOut=&guests=).
+  useEffect(() => {
+    if (!router.isReady) return;
+    const { checkIn: ci, checkOut: co, guests: g } = router.query;
+    if (typeof ci === "string" && typeof co === "string" && co > ci && ci >= today) {
+      setCheckIn(ci);
+      setCheckOut(co);
+      const [y, m] = ci.split("-").map(Number);
+      const now = new Date();
+      setMonthOffset(Math.max(0, (y - now.getFullYear()) * 12 + (m - 1 - now.getMonth())));
+    }
+    if (g && Number(g) > 0) setGuests(Math.min(Number(g), maxGuests));
+  }, [router.isReady, router.query, today, maxGuests]);
+
+  // Back from Stripe Checkout (?booking=paid&session_id= / ?booking=cancelled).
+  useEffect(() => {
+    if (!router.isReady) return;
+    const { booking, session_id } = router.query;
+    if (booking === "paid" && typeof session_id === "string") {
+      fetch(`/api/guesty/checkout?${new URLSearchParams({ session_id })}`)
+        .then((r) => r.json())
+        .then((j) => {
+          if (j.checkIn) setCheckIn(j.checkIn);
+          if (j.checkOut) setCheckOut(j.checkOut);
+          if (j.guests) setGuests(j.guests);
+          setResult({
+            confirmationCode: j.confirmationCode,
+            status: j.paid ? "confirmed" : "reserved",
+            paidByCard: true,
+          });
+          setStep("done");
+          sessionStorage.removeItem(SESSION_KEY);
+        })
+        .catch(() => setNotice("We couldn't check your payment. Please email us if you don't receive a confirmation."));
+    } else if (booking === "cancelled") {
+      const sessionId = sessionStorage.getItem(SESSION_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+      setNotice("Payment wasn't completed, so the dates were released. You can try again or pay by wire.");
+      if (sessionId) {
+        fetch("/api/guesty/checkout?cancel=1", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId }),
+        }).catch(() => null);
+      }
+    }
+  }, [router.isReady, router.query]);
+
+  const isFree = (iso: string) => !!days?.get(iso)?.available;
+
+  /** Can the guest check out on `end` having checked in on `start`? */
+  const validCheckout = (start: string, end: string): string | null => {
+    if (end <= start) return "Check-out must be after check-in.";
+    for (let d = start; d < end; d = addDaysISO(d, 1)) if (!isFree(d)) return "Some of those nights are already booked.";
+    if (days?.get(end)?.ctd) return "Check-out isn't possible on that day.";
+    const min = days?.get(start)?.minNights ?? 1;
+    if (nights(start, end) < min) return `Minimum stay from ${formatDate(start)} is ${min} nights.`;
+    return null;
+  };
+
+  const onDayClick = (iso: string) => {
+    setHint("");
+    setStep("dates");
+    if (!checkIn || checkOut || iso <= checkIn) {
+      if (!isFree(iso)) return;
+      if (days?.get(iso)?.cta) return setHint("Arrival isn't possible on that day.");
+      setCheckIn(iso);
+      setCheckOut(null);
+      const min = days?.get(iso)?.minNights ?? 1;
+      if (min > 1) setHint(`Minimum stay from ${formatDate(iso)} is ${min} nights.`);
+      return;
+    }
+    const problem = validCheckout(checkIn, iso);
+    if (problem) return setHint(problem);
+    setCheckOut(iso);
+  };
+
+  // Fetch a live Guesty quote whenever a complete stay is selected.
+  useEffect(() => {
+    setQuote(null);
+    setQuoteError("");
+    if (!checkIn || !checkOut || !days) return;
+    const problem = validCheckout(checkIn, checkOut);
+    if (problem) return setQuoteError(problem);
+    const ctrl = new AbortController();
+    setQuoting(true);
+    fetch("/api/guesty/quote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path, checkIn, checkOut, guests }),
+      signal: ctrl.signal,
+    })
+      .then(async (r) => {
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || "Could not price these dates");
+        setQuote(j);
+      })
+      .catch((e) => e.name !== "AbortError" && setQuoteError(e.message))
+      .finally(() => setQuoting(false));
+    return () => ctrl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkIn, checkOut, guests, days, path]);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setBookError("");
+    try {
+      const r = await fetch(method === "card" ? "/api/guesty/checkout" : "/api/guesty/book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path, checkIn, checkOut, guests, ...form }),
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || "Booking failed");
+      if (method === "card" && j.url) {
+        sessionStorage.setItem(SESSION_KEY, j.sessionId);
+        window.location.assign(j.url);
+        return; // keep the spinner while Stripe loads
+      }
+      setResult({ confirmationCode: j.confirmationCode, status: j.status });
+      setStep("done");
+    } catch (err) {
+      setBookError((err as Error).message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const months = useMemo(() => {
+    const now = new Date();
+    return [0, 1].map((i) => {
+      const d = new Date(now.getFullYear(), now.getMonth() + monthOffset + i, 1);
+      return { year: d.getFullYear(), month: d.getMonth(), cells: monthGrid(d.getFullYear(), d.getMonth()) };
+    });
+  }, [monthOffset]);
+
+  if (calError) return null; // Page keeps its existing Airbnb/contact buttons.
+
+  return (
+    <section id="book" className="mx-auto mb-16 max-w-6xl scroll-mt-28 px-4 sm:px-6" aria-labelledby="book-heading">
+      <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:p-8">
+        <h2 id="book-heading" className="text-2xl font-semibold tracking-tight text-stone-900">
+          Availability &amp; direct booking
+        </h2>
+        <p className="mt-1 text-sm text-stone-600">
+          Live calendar for {propertyName}. Select your check-in, then check-out.
+        </p>
+        {notice && step !== "done" && (
+          <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200" role="status">
+            {notice}
+          </p>
+        )}
+
+        {step === "done" && result ? (
+          <div className="mt-6 rounded-xl bg-emerald-50 p-6 ring-1 ring-emerald-200">
+            <p className="flex items-center gap-2 text-lg font-semibold text-emerald-900">
+              <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+              {result.status === "confirmed" ? "Your booking is confirmed" : "Your dates are held"}
+            </p>
+            <p className="mt-2 text-emerald-900">
+              {propertyName} · {checkIn && formatDate(checkIn)} – {checkOut && formatDate(checkOut, { month: "short", day: "numeric", year: "numeric" })} · {guests} guests
+            </p>
+            {result.confirmationCode && (
+              <p className="mt-1 text-emerald-900">
+                Confirmation code: <strong>{result.confirmationCode}</strong>
+              </p>
+            )}
+            <p className="mt-3 text-sm text-emerald-800">
+              {result.paidByCard
+                ? result.status === "confirmed"
+                  ? "Thank you, your card payment was received. A confirmation will be sent to your email shortly."
+                  : "Your payment is processing. We'll email you as soon as it's confirmed."
+                : result.status === "confirmed"
+                  ? "A confirmation will be sent to your email shortly."
+                  : null}
+            </p>
+            {!result.paidByCard && result.status !== "confirmed" && (
+              <p className="mt-3 text-emerald-900">
+                To pay by wire transfer, email us at{" "}
+                <a
+                  className="font-semibold underline"
+                  href={`mailto:${wireEmail}?subject=${encodeURIComponent(`Wire payment – ${propertyName}${result.confirmationCode ? ` – ${result.confirmationCode}` : ""}`)}`}
+                >
+                  {wireEmail}
+                </a>{" "}
+                {result.confirmationCode ? <>with your confirmation code <strong>{result.confirmationCode}</strong> </> : null}
+                and we'll send the wire details.
+              </p>
+            )}
+          </div>
+        ) : (
+          <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_340px]">
+            {/* Calendar */}
+            <div>
+              <div className="mb-3 flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => setMonthOffset((m) => Math.max(0, m - 1))}
+                  disabled={monthOffset === 0}
+                  className="rounded-full p-2 text-stone-700 hover:bg-stone-100 disabled:opacity-30"
+                  aria-label="Previous month"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMonthOffset((m) => Math.min(11, m + 1))}
+                  disabled={monthOffset >= 11}
+                  className="rounded-full p-2 text-stone-700 hover:bg-stone-100 disabled:opacity-30"
+                  aria-label="Next month"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </div>
+              {!days ? (
+                <p className="flex items-center gap-2 py-16 text-stone-600">
+                  <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> Loading live availability…
+                </p>
+              ) : (
+                <div className="grid gap-8 sm:grid-cols-2">
+                  {months.map(({ year, month, cells }, mi) => (
+                    <div key={`${year}-${month}`} className={mi === 1 ? "hidden sm:block" : ""}>
+                      <p className="mb-2 text-center font-medium text-stone-900">
+                        {new Date(year, month, 1).toLocaleDateString("en-CA", { month: "long", year: "numeric" })}
+                      </p>
+                      <div className="grid grid-cols-7 text-center text-xs text-stone-500">
+                        {WEEKDAYS.map((w) => <div key={w} className="py-1">{w}</div>)}
+                      </div>
+                      <div className="grid grid-cols-7 gap-y-1">
+                        {cells.map((iso, i) => {
+                          if (!iso) return <div key={`e${i}`} />;
+                          const d = days.get(iso);
+                          const past = iso < today;
+                          const free = !past && !!d?.available;
+                          const isStart = iso === checkIn;
+                          const isEnd = iso === checkOut;
+                          const inRange = !!checkIn && !!checkOut && iso > checkIn && iso < checkOut;
+                          // A booked day can still be a check-out day.
+                          const clickable =
+                            free || (!!checkIn && !checkOut && iso > checkIn && !past);
+                          return (
+                            <button
+                              key={iso}
+                              type="button"
+                              disabled={!clickable}
+                              onClick={() => onDayClick(iso)}
+                              aria-pressed={isStart || isEnd}
+                              aria-label={`${formatDate(iso, { weekday: "long", month: "long", day: "numeric" })}${free ? "" : ", unavailable"}`}
+                              className={[
+                                "flex h-12 flex-col items-center justify-center text-sm transition",
+                                isStart || isEnd
+                                  ? "rounded-lg bg-stone-900 text-white"
+                                  : inRange
+                                    ? "bg-stone-100 text-stone-900"
+                                    : free
+                                      ? "rounded-lg text-stone-900 hover:bg-stone-100"
+                                      : "text-stone-300 line-through",
+                                clickable ? "cursor-pointer" : "cursor-not-allowed",
+                              ].join(" ")}
+                            >
+                              <span>{Number(iso.slice(8))}</span>
+                              {free && d && !isStart && !isEnd && (
+                                <span className="text-[10px] leading-none text-stone-500">
+                                  {formatMoney(d.price, d.currency).replace(/\.00$/, "").replace("CA", "")}
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {hint && <p className="mt-3 text-sm text-amber-800" role="status">{hint}</p>}
+            </div>
+
+            {/* Summary / booking */}
+            <div className="rounded-xl bg-stone-50 p-5 ring-1 ring-stone-200">
+              <div className="grid grid-cols-2 gap-2 text-sm">
+                <div className="rounded-lg bg-white p-3 ring-1 ring-stone-200">
+                  <p className="text-xs uppercase tracking-wide text-stone-500">Check-in</p>
+                  <p className="font-medium text-stone-900">{checkIn ? formatDate(checkIn, { weekday: "short", month: "short", day: "numeric" }) : "Select"}</p>
+                </div>
+                <div className="rounded-lg bg-white p-3 ring-1 ring-stone-200">
+                  <p className="text-xs uppercase tracking-wide text-stone-500">Check-out</p>
+                  <p className="font-medium text-stone-900">{checkOut ? formatDate(checkOut, { weekday: "short", month: "short", day: "numeric" }) : "Select"}</p>
+                </div>
+              </div>
+              <label htmlFor="book-guests" className="mt-3 block text-xs uppercase tracking-wide text-stone-500">Guests</label>
+              <select id="book-guests" className={`${input} mt-1`} value={guests} onChange={(e) => setGuests(Number(e.target.value))}>
+                {Array.from({ length: maxGuests }, (_, i) => i + 1).map((n) => (
+                  <option key={n} value={n}>{n} {n === 1 ? "guest" : "guests"}</option>
+                ))}
+              </select>
+
+              {quoting && (
+                <p className="mt-4 flex items-center gap-2 text-sm text-stone-600">
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Getting your price…
+                </p>
+              )}
+              {quoteError && <p className="mt-4 text-sm text-red-700" role="alert">{quoteError}</p>}
+
+              {quote && checkIn && checkOut && (
+                <div className="mt-4 border-t border-stone-200 pt-4 text-sm">
+                  {quote.lines.filter((l) => !l.isTax).map((l, i) => (
+                    <div key={i} className="flex justify-between py-0.5 text-stone-700">
+                      <span>{l.title === "Accommodation fare" ? `${nights(checkIn, checkOut)} nights` : l.title}</span>
+                      <span>{formatMoney(l.amount, quote.currency, 2)}</span>
+                    </div>
+                  ))}
+                  {quote.lines.some((l) => l.isTax) && (
+                    <div className="flex justify-between py-0.5 text-stone-700">
+                      <span>Taxes</span>
+                      <span>{formatMoney(quote.lines.filter((l) => l.isTax).reduce((s, l) => s + l.amount, 0), quote.currency, 2)}</span>
+                    </div>
+                  )}
+                  <div className="mt-2 flex justify-between border-t border-stone-200 pt-2 text-base font-semibold text-stone-900">
+                    <span>Total</span>
+                    <span>{formatMoney(quote.total, quote.currency, 2)}</span>
+                  </div>
+                  {step === "details" && method === "card" && quote.payment && quote.payment.cardFee > 0 && (
+                    <>
+                      <div className="flex justify-between py-0.5 pt-2 text-stone-700">
+                        <span>Card processing fee ({quote.payment.cardFeePercent}%)</span>
+                        <span>{formatMoney(quote.payment.cardFee, quote.currency, 2)}</span>
+                      </div>
+                      <div className="flex justify-between border-t border-stone-200 pt-2 text-base font-semibold text-stone-900">
+                        <span>Total by card</span>
+                        <span>{formatMoney(quote.total + quote.payment.cardFee, quote.currency, 2)}</span>
+                      </div>
+                    </>
+                  )}
+
+                  {step === "dates" ? (
+                    <button
+                      type="button"
+                      onClick={() => setStep("details")}
+                      className="mt-4 w-full rounded-lg bg-stone-900 px-6 py-3 font-medium text-white hover:bg-stone-800"
+                    >
+                      Book these dates
+                    </button>
+                  ) : (
+                    <form onSubmit={submit} className="mt-4 space-y-2">
+                      <div className="grid grid-cols-2 gap-2">
+                        <input className={input} placeholder="First name" autoComplete="given-name" required value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />
+                        <input className={input} placeholder="Last name" autoComplete="family-name" required value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
+                      </div>
+                      <input className={input} type="email" placeholder="Email" autoComplete="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                      <input className={input} type="tel" placeholder="Phone" autoComplete="tel" required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                      <textarea className={input} rows={2} placeholder="Anything we should know? (optional)" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+                      {/* honeypot */}
+                      <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} />
+                      <fieldset className="space-y-2 pt-2">
+                        <legend className="mb-1 text-xs uppercase tracking-wide text-stone-500">Payment</legend>
+                        {cardAvailable && (
+                          <label className={`flex cursor-pointer gap-3 rounded-lg bg-white p-3 ring-1 ${method === "card" ? "ring-stone-900" : "ring-stone-200"}`}>
+                            <input type="radio" name="pay" className="mt-1" checked={method === "card"} onChange={() => setPayMethod("card")} />
+                            <span>
+                              <span className="block font-medium text-stone-900">
+                                Pay by card (+{quote.payment!.cardFeePercent}% fee)
+                              </span>
+                              <span className="block text-xs text-stone-600">
+                                Secure checkout with Stripe. Your booking is confirmed as soon as you pay.
+                              </span>
+                            </span>
+                          </label>
+                        )}
+                        <label className={`flex cursor-pointer gap-3 rounded-lg bg-white p-3 ring-1 ${method === "wire" ? "ring-stone-900" : "ring-stone-200"}`}>
+                          <input type="radio" name="pay" className="mt-1" checked={method === "wire"} onChange={() => setPayMethod("wire")} />
+                          <span>
+                            <span className="block font-medium text-stone-900">Pay by wire (email us)</span>
+                            <span className="block text-xs text-stone-600">
+                              No card fee. We hold your dates, then you email {wireEmail} to arrange the wire.
+                            </span>
+                          </span>
+                        </label>
+                      </fieldset>
+                      {bookError && <p className="text-sm text-red-700" role="alert">{bookError}</p>}
+                      <button
+                        type="submit"
+                        disabled={submitting}
+                        className="flex w-full items-center justify-center gap-2 rounded-lg bg-stone-900 px-6 py-3 font-medium text-white hover:bg-stone-800 disabled:opacity-60"
+                      >
+                        {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+                        {method === "card" ? "Continue to secure payment" : "Hold dates & pay by wire"}
+                      </button>
+                      <p className="text-xs text-stone-500">
+                        {method === "card"
+                          ? "Your dates are held while you pay. If payment isn't completed within 30 minutes, they're released."
+                          : "Your dates are held as soon as you submit. Our team confirms once your wire arrives."}
+                      </p>
+                    </form>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

@@ -1,6 +1,5 @@
-import { ArrowUpRight, CalendarDays } from "lucide-react";
-
-const GUESTY_BOOKING_URL = "https://acehost.guestybookings.com";
+import { CalendarDays } from "lucide-react";
+import StaySearchForm from "@/components/booking/StaySearchForm";
 
 type GuestySearchWidgetProps = {
   airbnbLinksPosition?: "above" | "below";
@@ -23,28 +22,16 @@ export default function GuestySearchWidget({
             Book with us
           </h3>
           <p className="mt-1 text-sm leading-relaxed text-stone-600">
-            Search dates, view live availability, and book direct on our secure
-            checkout.
+            Search your dates to see which homes are available, with live
+            prices, and book direct with AceHost.
           </p>
         </div>
       </div>
 
-      <a
-        href={GUESTY_BOOKING_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group flex w-full items-center justify-center gap-2 rounded-lg bg-stone-900 px-6 py-3.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-stone-800 active:scale-[0.99] sm:text-base"
-      >
-        Check availability
-        <ArrowUpRight
-          className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-          aria-hidden="true"
-        />
-      </a>
+      <StaySearchForm />
 
       <p className="mt-3 text-xs leading-relaxed text-stone-500">
-        Opens our booking site in a new tab. Airbnb links{" "}
-        {airbnbLinksPosition} as an option as well.
+        Airbnb links are {airbnbLinksPosition} as an option as well.
       </p>
     </aside>
   );

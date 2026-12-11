@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { airbnbButtonPill } from "@/lib/airbnbButtonStyles";
 import { listingColumnClass } from "@/lib/editorialPropertyLayout";
 import type { PropertyGeo } from "@/data/seo/propertyGeo";
@@ -33,6 +33,8 @@ interface PropertyHeaderEditorialProps {
   winterPrice?: string;
   holidayPrice?: string;
   airbnbLink?: string;
+  /** In-page link to the live direct-booking panel (e.g. "#book"). */
+  directBookingHref?: string;
   contactLink?: string;
   contactText?: string;
   amenities?: string[];
@@ -153,6 +155,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
   winterPrice,
   holidayPrice,
   airbnbLink,
+  directBookingHref,
   contactLink,
   contactText = "Contact Us",
   amenities = [],
@@ -400,7 +403,16 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-col justify-center lg:border-l lg:border-stone-300/60 lg:pl-6">
+            <div className="flex flex-col justify-center gap-2 lg:border-l lg:border-stone-300/60 lg:pl-6">
+              {directBookingHref && (
+                <a
+                  href={directBookingHref}
+                  className="group flex w-full items-center justify-between rounded-full bg-[#1c1917] px-5 py-2.5 text-[12px] font-semibold tracking-wide text-stone-100 shadow-sm transition-colors hover:bg-stone-800"
+                >
+                  Book direct – save 5%
+                  <ArrowDown className="h-4 w-4 opacity-70 transition-transform group-hover:translate-y-0.5" />
+                </a>
+              )}
               {airbnbLink ? (
                 <a
                   href={airbnbLink}

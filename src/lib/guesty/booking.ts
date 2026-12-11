@@ -1,0 +1,617 @@
+/**
+ * Server-only booking helpers on top of the Guesty Open API.
+ * Guesty is the source of truth: availability, prices, minimum stays and
+ * reservations all come from / go to Guesty.
+ */
+import { guestyFetch, GuestyError, redisTryLock, redisUnlock } from "./client";
+import {
+  GUESTY_LISTINGS,
+  guestyListingById,
+  type GuestyListingRef,
+} from "@/data/guestyListingMap";
+
+/** Source label every website booking carries in Guesty. */
+export const WEBSITE_SOURCE = "Website";
+
+export type CalendarDay = {
+  date: string;
+  available: boolean;
+  price: number;
+  currency: string;
+  minNights: number;
+  /** closed to arrival */
+  cta: boolean;
+  /** closed to departure */
+  ctd: boolean;
+};
+
+type RawDay = {
+  date: string;
+  currency: string;
+  price: number;
+  minNights: number;
+  status: string;
+  allotment?: number;
+  cta?: boolean;
+  ctd?: boolean;
+};
+
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+
+export function nightsBetween(checkIn: string, checkOut: string): number {
+  return Math.round(
+    (Date.parse(`${checkOut}T00:00:00Z`) - Date.parse(`${checkIn}T00:00:00Z`)) /
+      86400000
+  );
+}
+
+export function validateStay(checkIn: string, checkOut: string) {
+  if (!isRealDate(checkIn) || !isRealDate(checkOut)) {
+    throw new GuestyError("Please choose valid dates", 400);
+  }
+  const nights = nightsBetween(checkIn, checkOut);
+  if (nights < 1) throw new GuestyError("Check-out must be after check-in", 400);
+  if (nights > 90) throw new GuestyError("Stays over 90 nights: please contact us", 400);
+  if (checkIn < propertyToday()) throw new GuestyError("Check-in date is in the past", 400);
+  if (checkIn > addDays(propertyToday(), 730)) {
+    throw new GuestyError("We take bookings up to two years ahead: please contact us", 400);
+  }
+  return nights;
+}
+
+/** YYYY-MM-DD that exists on the calendar (rejects 2027-02-30, 2027-13-01). */
+function isRealDate(s: string): boolean {
+  if (!ISO.test(s)) return false;
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+}
+
+/** "Today" where the homes are (Pacific time), not the server's UTC date. */
+function propertyToday(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Vancouver",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+/** Max guests for a listing, from Guesty (cached 1h). */
+async function listingCapacity(guestyId: string): Promise<number | null> {
+  return cached(`cap:${guestyId}`, 60 * 60_000, async () => {
+    const l = await guestyFetch<{ accommodates?: number }>(`/listings/${guestyId}`, {
+      query: { fields: "accommodates" },
+    });
+    return typeof l.accommodates === "number" && l.accommodates > 0 ? l.accommodates : null;
+  });
+}
+
+function addDays(date: string, days: number): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/* ---------------- small in-memory cache (per serverless instance) -------- */
+const cache = new Map<string, { at: number; value: unknown }>();
+async function cached<T>(key: string, ttlMs: number, fn: () => Promise<T>): Promise<T> {
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < ttlMs) return hit.value as T;
+  const value = await fn();
+  cache.set(key, { at: Date.now(), value });
+  if (cache.size > 500) cache.delete(cache.keys().next().value as string);
+  return value;
+}
+
+/* ------------------------- Direct reservations markup -------------------- */
+/*
+ * Guesty → Revenue management → Markups sets a % per channel. Website quotes
+ * land on channel "manual_reservations" (Guesty's "Direct reservations") and
+ * every quote carries the markup it applied in money.settingsSnapshot.markup.
+ * The Open API has no endpoint or webhook for markup settings, so read it from
+ * a throwaway quote and keep it for a short time: a change in Guesty reaches
+ * the calendar and search prices within MARKUP_TTL_MS. Quotes (and so the
+ * amount actually charged) always use the live value.
+ */
+const MARKUP_TTL_MS = 10 * 60 * 1000;
+const markupCache = new Map<string, { at: number; pct: number }>();
+
+type RawMarkup = { amount?: number; units?: string } | undefined;
+
+function markupPercent(m: RawMarkup): number {
+  if (!m || typeof m.amount !== "number") return 0;
+  if (m.units && m.units !== "PERCENTAGE") {
+    console.warn("[guesty] non-percentage Direct markup ignored for nightly prices", m);
+    return 0;
+  }
+  return m.amount;
+}
+
+function rememberMarkup(guestyId: string, m: RawMarkup) {
+  markupCache.set(guestyId, { at: Date.now(), pct: markupPercent(m) });
+}
+
+export function applyMarkup(price: number, pct: number): number {
+  return pct ? Math.round(price * (1 + pct / 100) * 100) / 100 : price;
+}
+
+/** Current Direct reservations markup (%) for a listing; 0 if unknown. */
+export async function getDirectMarkupPercent(guestyId: string): Promise<number> {
+  const hit = markupCache.get(guestyId);
+  if (hit && Date.now() - hit.at < MARKUP_TTL_MS) return hit.pct;
+  try {
+    // ignore* flags: this quote only reads settings, it never books anything.
+    const day = addDays(new Date().toISOString().slice(0, 10), 60);
+    const q = await guestyFetch<RawQuote>("/quotes", {
+      method: "POST",
+      body: {
+        listingId: guestyId,
+        checkInDateLocalized: day,
+        checkOutDateLocalized: addDays(day, 1),
+        guestsCount: 1,
+        source: WEBSITE_SOURCE,
+        ignoreCalendar: true,
+        ignoreTerms: true,
+        ignoreBlocks: true,
+      },
+    });
+    rememberMarkup(guestyId, q.rates?.ratePlans?.[0]?.money?.money?.settingsSnapshot?.markup);
+  } catch (err) {
+    console.error("[guesty] could not read Direct markup", guestyId, err);
+    // Keep the last known value (or 0) and retry after a minute.
+    markupCache.set(guestyId, { at: Date.now() - MARKUP_TTL_MS + 60_000, pct: hit?.pct ?? 0 });
+  }
+  return markupCache.get(guestyId)!.pct;
+}
+
+/* ---------------------------------- calendar ----------------------------- */
+export async function getCalendar(
+  guestyId: string,
+  startDate: string,
+  endDate: string
+): Promise<CalendarDay[]> {
+  const [days, markup] = await Promise.all([
+    cached(`cal:${guestyId}:${startDate}:${endDate}`, 60_000, () =>
+      guestyFetch<{ data?: { days?: RawDay[] } }>(
+        `/availability-pricing/api/calendar/listings/${guestyId}`,
+        { query: { startDate, endDate } }
+      ).then((res) => res.data?.days ?? [])
+    ),
+    getDirectMarkupPercent(guestyId),
+  ]);
+  return days.map((d) => ({
+      date: d.date,
+      available:
+        typeof d.allotment === "number" ? d.allotment > 0 : d.status === "available",
+      // The calendar returns base prices; quotes add the "Direct reservations"
+      // markup set in Guesty, so show nightly prices with it applied.
+      price: applyMarkup(d.price, markup),
+      currency: d.currency,
+      minNights: d.minNights ?? 1,
+      cta: !!d.cta,
+      ctd: !!d.ctd,
+    }));
+}
+
+/** Check a stay against the per-day calendar (Wheelhouse min nights etc.). */
+export function stayIsBookable(
+  days: CalendarDay[],
+  checkIn: string,
+  checkOut: string
+): { ok: boolean; reason?: string; nightlyTotal: number; currency?: string } {
+  const nights = nightsBetween(checkIn, checkOut);
+  const byDate = new Map(days.map((d) => [d.date, d]));
+  let nightlyTotal = 0;
+  for (let i = 0; i < nights; i++) {
+    const day = byDate.get(addDays(checkIn, i));
+    if (!day || !day.available) return { ok: false, reason: "unavailable", nightlyTotal };
+    nightlyTotal += day.price;
+  }
+  const first = byDate.get(checkIn)!;
+  if (first.cta) return { ok: false, reason: "no_arrival", nightlyTotal };
+  if (byDate.get(checkOut)?.ctd) return { ok: false, reason: "no_departure", nightlyTotal };
+  if (nights < first.minNights) {
+    return { ok: false, reason: `min_nights:${first.minNights}`, nightlyTotal };
+  }
+  return { ok: true, nightlyTotal, currency: first.currency };
+}
+
+/* ----------------------------------- search ------------------------------ */
+export type SearchResult = GuestyListingRef & {
+  title: string;
+  guests: number;
+  bedrooms: number;
+  currency: string;
+  nights: number;
+  accommodationTotal: number;
+  averageNightly: number;
+};
+
+type RawListing = {
+  _id: string;
+  title?: string;
+  accommodates?: number;
+  bedrooms?: number;
+};
+
+export async function searchAvailable(
+  checkIn: string,
+  checkOut: string,
+  guests: number
+): Promise<SearchResult[]> {
+  const nights = validateStay(checkIn, checkOut);
+  return cached(`search:${checkIn}:${checkOut}:${guests}`, 120_000, async () => {
+    const res = await guestyFetch<{ results: RawListing[] }>("/listings", {
+      query: {
+        limit: 100,
+        fields: "_id title accommodates bedrooms",
+        available: JSON.stringify({ checkIn, checkOut, minOccupancy: guests }),
+      },
+    });
+    const candidates = res.results.filter((r) => guestyListingById(r._id));
+
+    // Guesty's search only checks base terms; confirm per-day rules (dynamic
+    // min nights, closed to arrival/departure) against the calendar. Keep
+    // concurrency low: Guesty allows 15 req/s per account.
+    const out: SearchResult[] = [];
+    const queue = [...candidates];
+    const worker = async () => {
+      for (let l = queue.shift(); l; l = queue.shift()) {
+        try {
+          const days = await getCalendar(l._id, checkIn, checkOut);
+          const check = stayIsBookable(days, checkIn, checkOut);
+          if (!check.ok) continue;
+          out.push({
+            ...guestyListingById(l._id)!,
+            title: l.title ?? "",
+            guests: l.accommodates ?? 0,
+            bedrooms: l.bedrooms ?? 0,
+            currency: check.currency ?? "CAD",
+            nights,
+            accommodationTotal: Math.round(check.nightlyTotal),
+            averageNightly: Math.round(check.nightlyTotal / nights),
+          });
+        } catch (err) {
+          console.error("[guesty] calendar check failed", l._id, err);
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: 4 }, worker));
+    // Keep a stable order matching the site's listing order.
+    const order = new Map(GUESTY_LISTINGS.map((g, i) => [g.guestyId, i]));
+    return out.sort((a, b) => order.get(a.guestyId)! - order.get(b.guestyId)!);
+  });
+}
+
+/* ----------------------------------- quote ------------------------------- */
+export type Quote = {
+  quoteId: string;
+  listingId: string;
+  checkIn: string;
+  checkOut: string;
+  ratePlanId: string;
+  expiresAt: string;
+  currency: string;
+  lines: { title: string; amount: number; isTax: boolean }[];
+  total: number;
+  cancellationPolicy?: string;
+};
+
+type RawQuote = {
+  _id: string;
+  expiresAt: string;
+  rates?: {
+    ratePlans?: {
+      notApplicable: unknown;
+      ratePlan: { _id: string; cancellationPolicy?: string };
+      money?: {
+        money?: {
+          settingsSnapshot?: { markup?: { amount?: number; units?: string } };
+          invoiceItems?: {
+            title: string;
+            amount: number;
+            currency: string;
+            isTax?: boolean;
+          }[];
+        };
+      };
+    }[];
+  };
+};
+
+const FRIENDLY_ERRORS: Record<string, string> = {
+  ERR_TERMS_NOT_APPLICABLE:
+    "These dates don't meet the minimum stay for this property. Try a longer stay.",
+  VALIDATION_ERROR: "This property isn't available for those dates.",
+};
+
+export async function createQuote(
+  guestyId: string,
+  checkIn: string,
+  checkOut: string,
+  guests: number
+): Promise<Quote> {
+  validateStay(checkIn, checkOut);
+  // Guesty quotes any guest count, so enforce the home's maximum here.
+  const capacity = await listingCapacity(guestyId);
+  if (capacity && guests > capacity) {
+    throw new GuestyError(`This home sleeps up to ${capacity} guests.`, 400);
+  }
+  let q: RawQuote;
+  try {
+    q = await guestyFetch<RawQuote>("/quotes", {
+      method: "POST",
+      body: {
+        listingId: guestyId,
+        checkInDateLocalized: checkIn,
+        checkOutDateLocalized: checkOut,
+        guestsCount: guests,
+        numberOfGuests: {
+          numberOfAdults: guests,
+          numberOfChildren: 0,
+          numberOfInfants: 0,
+        },
+        source: WEBSITE_SOURCE,
+        ignoreCalendar: false,
+        ignoreTerms: false,
+        ignoreBlocks: false,
+      },
+    });
+  } catch (err) {
+    if (err instanceof GuestyError && err.status === 400) {
+      const code = (err.body as { error?: { code?: string } })?.error?.code ?? "";
+      throw new GuestyError(FRIENDLY_ERRORS[code] ?? err.message, 400);
+    }
+    throw err;
+  }
+
+  const plan = q.rates?.ratePlans?.find((p) => !p.notApplicable);
+  if (plan) rememberMarkup(guestyId, plan.money?.money?.settingsSnapshot?.markup);
+  const items = plan?.money?.money?.invoiceItems;
+  if (!plan || !items?.length) {
+    throw new GuestyError("This property isn't available for those dates.", 400);
+  }
+  const lines = items.map((i) => ({
+    title: i.title.trim(),
+    amount: Math.round(i.amount * 100) / 100,
+    isTax: !!i.isTax,
+  }));
+  return {
+    quoteId: q._id,
+    listingId: guestyId,
+    checkIn,
+    checkOut,
+    ratePlanId: plan.ratePlan._id,
+    expiresAt: q.expiresAt,
+    currency: items[0].currency,
+    lines,
+    total: Math.round(lines.reduce((s, l) => s + l.amount, 0) * 100) / 100,
+    cancellationPolicy: plan.ratePlan.cancellationPolicy,
+  };
+}
+
+/* --------------------------------- reservation --------------------------- */
+export type GuestDetails = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+};
+
+export type BookingResult = {
+  reservationId: string;
+  confirmationCode?: string;
+  status: string;
+};
+
+/**
+ * Status website bookings get in Guesty. "reserved" holds and blocks the
+ * dates until the team confirms (payment is collected from Guesty);
+ * "confirmed" books outright; "inquiry" does not block dates.
+ */
+export function websiteBookingStatus(): "reserved" | "confirmed" | "inquiry" {
+  const s = process.env.GUESTY_WEBSITE_BOOKING_STATUS;
+  return s === "confirmed" || s === "inquiry" ? s : "reserved";
+}
+
+export async function createReservationFromQuote(
+  quote: Quote,
+  guest: GuestDetails,
+  status: "reserved" | "confirmed" | "inquiry" = websiteBookingStatus()
+): Promise<BookingResult> {
+  // One website booking per home at a time, then double-check Guesty: two
+  // simultaneous requests for the same dates can otherwise both succeed.
+  return withListingLock(quote.listingId, async () => {
+    const res = await guestyFetch<{
+      _id?: string;
+      reservationId?: string;
+      confirmationCode?: string;
+      status?: string;
+    }>("/reservations-v3/quote", {
+      method: "POST",
+      body: {
+        quoteId: quote.quoteId,
+        ratePlanId: quote.ratePlanId,
+        status,
+        reservedUntil: -1,
+        guest: {
+          firstName: guest.firstName,
+          lastName: guest.lastName,
+          email: guest.email,
+          phones: [guest.phone],
+        },
+        ignoreCalendar: false,
+        ignoreTerms: false,
+        ignoreBlocks: false,
+      },
+    }).catch((err) => {
+      if (err instanceof GuestyError && err.status < 500) {
+        throw new GuestyError("Sorry, those dates were just booked. Please choose other dates.", 400);
+      }
+      throw err;
+    });
+    const reservationId = res.reservationId ?? res._id;
+    if (!reservationId) throw new GuestyError("Guesty did not return a reservation id", 502, res);
+    const booking = {
+      reservationId,
+      confirmationCode: res.confirmationCode,
+      status: res.status ?? status,
+    };
+    await backOutIfDoubleBooked(booking, quote);
+    return booking;
+  });
+}
+
+type OverlapRow = {
+  reservationId: string;
+  createdAt?: string;
+  checkInDateLocalized?: string;
+  checkOutDateLocalized?: string;
+};
+
+/**
+ * If another active reservation overlaps ours and was created first, release
+ * ours and tell the guest. The earliest reservation always wins, so of two
+ * racing requests exactly one keeps the dates.
+ */
+async function backOutIfDoubleBooked(booking: BookingResult, quote: Quote): Promise<void> {
+  let rows: OverlapRow[];
+  try {
+    const r = await guestyFetch<{ results?: OverlapRow[] }>("/reservations-v3/search", {
+      query: {
+        "filter[listingId]": quote.listingId,
+        "filter[status]": "reserved,confirmed,awaiting_payment,checked_in",
+        "filter[checkIn][lt]": quote.checkOut,
+        "filter[checkOut][gt]": quote.checkIn,
+        limit: 100,
+      },
+    });
+    rows = r.results ?? [];
+  } catch (err) {
+    console.error("[guesty] overlap check failed; keeping reservation", booking.reservationId, err);
+    return;
+  }
+  const overlapping = rows.filter(
+    (x) =>
+      x.reservationId === booking.reservationId ||
+      ((x.checkInDateLocalized ?? "") < quote.checkOut &&
+        (x.checkOutDateLocalized ?? "") > quote.checkIn)
+  );
+  if (!overlapping.some((x) => x.reservationId !== booking.reservationId)) return;
+  if (!overlapping.some((x) => x.reservationId === booking.reservationId)) {
+    overlapping.push({ reservationId: booking.reservationId, createdAt: "9999" });
+  }
+  overlapping.sort(
+    (a, b) =>
+      (a.createdAt ?? "").localeCompare(b.createdAt ?? "") ||
+      a.reservationId.localeCompare(b.reservationId)
+  );
+  if (overlapping[0].reservationId === booking.reservationId) return;
+
+  console.warn("[guesty] double booking detected, releasing", booking.reservationId);
+  await releaseOrCancel(booking.reservationId, booking.status);
+  throw new GuestyError("Sorry, those dates were just booked. Please choose other dates.", 400);
+}
+
+async function releaseOrCancel(reservationId: string, status: string): Promise<void> {
+  if (status === "confirmed") {
+    await guestyFetch(`/reservations-v3/${reservationId}/status`, {
+      method: "PUT",
+      body: { status: "canceled", cancellationReason: "Others", cancellationNote: "Website double-booking guard" },
+    });
+  } else {
+    await releaseHold(reservationId);
+  }
+}
+
+const localLocks = new Map<string, Promise<void>>();
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Serialise website bookings per listing: in-process queue + Redis lock. */
+async function withListingLock<T>(listingId: string, fn: () => Promise<T>): Promise<T> {
+  const prev = localLocks.get(listingId) ?? Promise.resolve();
+  let release!: () => void;
+  const mine = new Promise<void>((r) => (release = r));
+  const chain = prev.then(() => mine);
+  localLocks.set(listingId, chain);
+  await prev;
+
+  const key = `guesty:lock:listing:${listingId}`;
+  const token = `${Date.now()}-${Math.random()}`;
+  let distributed: boolean | null = null;
+  try {
+    const deadline = Date.now() + 15_000;
+    while (Date.now() < deadline) {
+      distributed = await redisTryLock(key, token, 30_000).catch(() => null);
+      if (distributed !== false) break; // acquired, or no Redis
+      await sleep(200 + Math.random() * 300);
+    }
+    if (distributed === false) {
+      throw new GuestyError("We're finishing another booking for this home. Please try again in a moment.", 400);
+    }
+    return await fn();
+  } finally {
+    if (distributed) await redisUnlock(key, token);
+    release();
+    if (localLocks.get(listingId) === chain) localLocks.delete(listingId);
+  }
+}
+
+/** Current Guesty status of a reservation (e.g. reserved, confirmed, declined). */
+export async function getReservationStatus(reservationId: string): Promise<string> {
+  const r = await guestyFetch<{ status?: string }>(`/reservations/${reservationId}`, {
+    query: { fields: "status" },
+  });
+  return r.status ?? "unknown";
+}
+
+/** Statuses that no longer hold the dates. */
+export const INACTIVE_STATUSES = new Set(["declined", "canceled", "cancelled", "expired", "closed"]);
+
+/**
+ * Confirm a website hold once paid. Safe to repeat (Stripe redelivers
+ * events). Returns the status the reservation ended in; an inactive status
+ * means it could not be confirmed and a person has to step in.
+ */
+export async function confirmReservation(reservationId: string): Promise<string> {
+  const current = await getReservationStatus(reservationId);
+  if (current === "confirmed" || INACTIVE_STATUSES.has(current)) return current;
+  await guestyFetch(`/reservations-v3/${reservationId}/status`, {
+    method: "PUT",
+    body: { status: "confirmed" },
+  });
+  return "confirmed";
+}
+
+/**
+ * Release an unpaid website hold. Guesty refuses to cancel a "reserved"
+ * reservation (404 "Reservation not cancellable"); declining it frees the
+ * calendar straight away. Safe to repeat; never touches a confirmed booking.
+ */
+export async function releaseHold(reservationId: string): Promise<void> {
+  const current = await getReservationStatus(reservationId);
+  if (current !== "reserved" && current !== "inquiry" && current !== "awaiting_payment") return;
+  await guestyFetch(`/reservations-v3/${reservationId}/status`, {
+    method: "PUT",
+    body: { status: "declined" },
+  });
+}
+
+/** POST /payments/record: an offline (here: Stripe) payment on a reservation. */
+export async function recordReservationPayment(p: {
+  reservationId: string;
+  amount: number;
+  confirmationCode?: string;
+  note: string;
+}): Promise<void> {
+  await guestyFetch("/payments/record", {
+    method: "POST",
+    body: {
+      reservationId: p.reservationId,
+      amount: Math.round(p.amount * 100) / 100,
+      paymentMethod: { method: "CREDIT" },
+      ...(p.confirmationCode ? { confirmationCode: p.confirmationCode } : {}),
+      note: p.note.slice(0, 500),
+    },
+  });
+}
