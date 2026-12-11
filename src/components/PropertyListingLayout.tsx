@@ -263,6 +263,8 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
                   videoId={vimeoVideoId}
                   title={vimeoTitle ?? `${header.title} video tour`}
                   className="w-full"
+                  clickToPlay
+                  posterSrc={coverImage}
                 />
               </div>
             </div>

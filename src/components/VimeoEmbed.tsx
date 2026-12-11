@@ -1,8 +1,10 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import {
   buildVimeoEmbedUrl,
   resolveVimeoVideo,
+  vimeoPosterUrl,
 } from "@/lib/videoEmbeds";
+import VideoPlayCover from "@/components/VideoPlayCover";
 
 type AspectRatioPreset = "video" | "square" | "portrait";
 
@@ -17,6 +19,10 @@ export interface VimeoEmbedProps {
   priority?: boolean;
   showPortrait?: boolean;
   autoplay?: boolean;
+  /** Cover plus play button, same as Instagram walkthroughs. Click loads Vimeo. */
+  clickToPlay?: boolean;
+  posterSrc?: string;
+  playLabel?: string;
 }
 
 const ASPECT_CLASS: Record<AspectRatioPreset, string> = {
@@ -36,7 +42,11 @@ const VimeoEmbed: React.FC<VimeoEmbedProps> = ({
   priority = false,
   showPortrait = false,
   autoplay = false,
+  clickToPlay = false,
+  posterSrc,
+  playLabel = "Play walkthrough",
 }) => {
+  const [clicked, setClicked] = useState(false);
   const resolvedVideo = useMemo(
     () => resolveVimeoVideo({ videoId, videoUrl, hash }),
     [hash, videoId, videoUrl]
@@ -51,26 +61,38 @@ const VimeoEmbed: React.FC<VimeoEmbedProps> = ({
     );
   }
 
+  const shouldPlay = !clickToPlay || clicked || autoplay;
+  const shouldAutoplay = autoplay || (clickToPlay && clicked);
   const embedUrl = buildVimeoEmbedUrl(resolvedVideo.videoId, {
     hash: resolvedVideo.hash,
     loop,
     showPortrait,
-    autoplay,
+    autoplay: shouldAutoplay,
   });
+  const coverSrc = posterSrc ?? vimeoPosterUrl(resolvedVideo.videoId);
 
   return (
     <div
       className={`relative w-full overflow-hidden bg-black ${ASPECT_CLASS[aspectRatio]} ${className}`}
     >
-      <iframe
-        src={embedUrl}
-        title={title}
-        className="absolute inset-0 h-full w-full border-0"
-        loading={priority ? "eager" : "lazy"}
-        allow="fullscreen; picture-in-picture"
-        allowFullScreen
-        referrerPolicy="strict-origin-when-cross-origin"
-      />
+      {shouldPlay ? (
+        <iframe
+          src={embedUrl}
+          title={title}
+          className="absolute inset-0 h-full w-full border-0"
+          loading={priority || shouldAutoplay ? "eager" : "lazy"}
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      ) : (
+        <VideoPlayCover
+          title={title}
+          posterSrc={coverSrc}
+          playLabel={playLabel}
+          onPlay={() => setClicked(true)}
+        />
+      )}
     </div>
   );
 };

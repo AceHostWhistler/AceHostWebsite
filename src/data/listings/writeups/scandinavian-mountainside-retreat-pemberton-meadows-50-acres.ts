@@ -26,6 +26,7 @@ const pembertonMeadowsWriteup: ListingWriteupContent = {
   walkthrough: {
     reelId: "DCKHZ77vXd6",
     title: "Pemberton Meadows Escape walkthrough",
+    hostedSrc: "/videos/pemberton-walkthrough.mp4",
   },
   residence: {
     title: "The Residence",

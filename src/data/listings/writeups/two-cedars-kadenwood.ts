@@ -27,6 +27,7 @@ const twoCedarsWriteup: ListingWriteupContent = {
   walkthrough: {
     reelId: "DCkuP-USYZ7",
     title: "Two Cedars walkthrough",
+    hostedSrc: "/videos/two-cedars-walkthrough.mp4",
   },
   residence: {
     title: "The Residence",

@@ -388,10 +388,12 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
                   />
                   <div className="relative overflow-hidden rounded-2xl bg-black shadow-2xl ring-1 ring-white/15">
                     <VimeoEmbed
-                      videoId="1122267050"
-                      title="The AceHost Whistler Vacation Experience"
+                      videoId="922794848"
+                      title="Chalet La Forja walkthrough"
                       priority
-                      loop
+                      clickToPlay
+                      playLabel="Play walkthrough"
+                      posterSrc="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg"
                       className="w-full"
                     />
                   </div>

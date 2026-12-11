@@ -176,3 +176,7 @@ export function buildInstagramEmbedUrl(
 export function instagramReelUrl(reelId: string) {
   return `https://www.instagram.com/reel/${reelId}/`;
 }
+
+export function vimeoPosterUrl(videoId: string) {
+  return `https://vumbnail.com/${videoId}_large.jpg`;
+}
