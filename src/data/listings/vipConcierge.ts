@@ -5,16 +5,12 @@ import type { ListingWriteupContent } from "@/components/listingWriteup/types";
  * Checkout tags, amenity chips, and listing notes should only mention it here.
  */
 export const VIP_CONCIERGE_LISTING_SLUGS = [
-  "luxury-ski-in-ski-out-7-bedroom-kadenwood", // The Mountaintop
+  "luxury-ski-in-ski-out-7-bedroom-kadenwood",
   "chalet-la-forja-kadenwood",
   "timbervue-luxury-ski-in-ski-out-kadenwood",
   "slopeside-villa-kadenwood",
   "panoramic-estate-kadenwood",
-  "heron-views-whistler-village",
-  "falcon-blueberry-drive",
-  "pinnacle-ridge-23",
-  "luxury-6-bedroom-whistler-village-blueberry",
-  "alpine-escape-ski-in-out-whistler-village", // Gables 11 / Alpine Escape
+  "two-cedars-kadenwood",
   "ravens-nest-ski-in-ski-out-views",
 ] as const;
 

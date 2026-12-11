@@ -25,7 +25,8 @@ import path from "path";
 const root = process.cwd();
 const mapFile = path.join(root, "src/data/guestyListingMap.ts");
 const outFile = path.join(root, "src/data/guesty/mediaSnapshot.json");
-const FIELDS = "_id pictures listingRooms bedrooms beds bathrooms accommodates";
+const FIELDS =
+  "_id pictures listingRooms bedrooms beds bathrooms accommodates amenities publicDescription";
 
 async function loadEnvLocal() {
   try {
@@ -92,6 +93,8 @@ const listings = results.map((l) => ({
   beds: l.beds,
   bathrooms: l.bathrooms,
   accommodates: l.accommodates,
+  amenities: l.amenities,
+  publicDescription: l.publicDescription,
 }));
 
 // Rooms ("Where you'll sleep"): two requests per listing (rooms, then the

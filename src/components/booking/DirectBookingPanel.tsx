@@ -44,6 +44,7 @@ type Props = {
   path: string;
   propertyName: string;
   maxGuests?: number;
+  includeVipConcierge?: boolean;
 };
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
@@ -62,7 +63,12 @@ function monthGrid(year: number, month: number): (string | null)[] {
  * Live Guesty calendar + direct booking. Selecting dates fetches a real
  * Guesty quote; submitting creates a "Website" reservation in Guesty.
  */
-export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 }: Props) {
+export default function DirectBookingPanel({
+  path,
+  propertyName,
+  maxGuests = 20,
+  includeVipConcierge,
+}: Props) {
   const router = useRouter();
   const today = todayISO();
 
@@ -632,9 +638,12 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
                 </div>
               )}
               <BookDirectReasons
-                includeVipConcierge={listingIncludesVipConcierge(
-                  path.replace(/^\/listings\//, "").split("/")[0]
-                )}
+                includeVipConcierge={
+                  includeVipConcierge ??
+                  listingIncludesVipConcierge(
+                    path.replace(/^\/listings\//, "").split("/")[0]
+                  )
+                }
               />
             </div>
             <GoogleReviewsCard />

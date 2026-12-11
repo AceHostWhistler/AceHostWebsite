@@ -313,19 +313,29 @@ export default function ListingWriteupCompact({
 
         {content.stay ? (
           <Collapsible title={content.stay.title || "Included with your stay"}>
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div>
-                <h3 className={`${writeupLabelClass} mb-2`}>
-                  {content.stay.includedTitle}
-                </h3>
-                <ItemList items={content.stay.included} />
-              </div>
-              <div>
-                <h3 className={`${writeupLabelClass} mb-2`}>
-                  {content.stay.requestTitle}
-                </h3>
-                <ItemList items={content.stay.request} />
-              </div>
+            <div
+              className={
+                content.stay.included.length && content.stay.request.length
+                  ? "grid gap-6 sm:grid-cols-2"
+                  : undefined
+              }
+            >
+              {content.stay.included.length ? (
+                <div>
+                  <h3 className={`${writeupLabelClass} mb-2`}>
+                    {content.stay.includedTitle}
+                  </h3>
+                  <ItemList items={content.stay.included} />
+                </div>
+              ) : null}
+              {content.stay.request.length ? (
+                <div>
+                  <h3 className={`${writeupLabelClass} mb-2`}>
+                    {content.stay.requestTitle}
+                  </h3>
+                  <ItemList items={content.stay.request} />
+                </div>
+              ) : null}
             </div>
             {content.stay.closing ? (
               <p className="mt-3 text-[12px] leading-snug text-stone-500">

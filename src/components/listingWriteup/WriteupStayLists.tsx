@@ -36,15 +36,25 @@ export default function WriteupStayLists({
 }: WriteupStayListsProps) {
   return (
     <div>
-      <div className="grid gap-12 md:grid-cols-2 md:gap-16">
-        <div>
-          <h3 className={`${writeupLabelClass} mb-5`}>{includedTitle}</h3>
-          <QuietList items={included} />
-        </div>
-        <div>
-          <h3 className={`${writeupLabelClass} mb-5`}>{requestTitle}</h3>
-          <QuietList items={request} />
-        </div>
+      <div
+        className={
+          included.length && request.length
+            ? "grid gap-12 md:grid-cols-2 md:gap-16"
+            : undefined
+        }
+      >
+        {included.length ? (
+          <div>
+            <h3 className={`${writeupLabelClass} mb-5`}>{includedTitle}</h3>
+            <QuietList items={included} />
+          </div>
+        ) : null}
+        {request.length ? (
+          <div>
+            <h3 className={`${writeupLabelClass} mb-5`}>{requestTitle}</h3>
+            <QuietList items={request} />
+          </div>
+        ) : null}
       </div>
       {closing ? (
         <p className="mt-8 max-w-2xl text-sm leading-relaxed text-stone-500">

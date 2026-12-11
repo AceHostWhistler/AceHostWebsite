@@ -86,6 +86,19 @@ export type GuestyListingMedia = {
   beds?: number;
   bathrooms?: number;
   accommodates?: number;
+  /** Airbnb amenity names from Guesty. */
+  amenities?: string[];
+  /** Public listing copy from Guesty (Airbnb description fields). */
+  description?: {
+    summary?: string;
+    space?: string;
+    access?: string;
+    interaction?: string;
+    neighborhood?: string;
+    transit?: string;
+    notes?: string;
+    houseRules?: string;
+  };
 };
 
 /** Raw fields read from Guesty's GET /listings (only what the site needs). */
@@ -100,10 +113,21 @@ export type GuestyRawListing = {
   beds?: number;
   bathrooms?: number;
   accommodates?: number;
+  amenities?: string[];
+  publicDescription?: {
+    summary?: string;
+    space?: string;
+    access?: string;
+    interactionWithGuests?: string;
+    neighborhood?: string;
+    transit?: string;
+    notes?: string;
+    houseRules?: string;
+  };
 };
 
 export const GUESTY_LISTING_FIELDS =
-  "_id pictures listingRooms bedrooms beds bathrooms accommodates";
+  "_id pictures listingRooms bedrooms beds bathrooms accommodates amenities publicDescription";
 
 const GUESTY_IMAGE_HOST = "https://assets.guesty.com/";
 
@@ -160,6 +184,27 @@ export function normalizeGuestyListing(raw: GuestyRawListing): GuestyListingMedi
   for (const key of ["bedrooms", "beds", "bathrooms", "accommodates"] as const) {
     const value = finiteNumber(raw[key]);
     if (value !== undefined) media[key] = value;
+  }
+  const amenities = (raw.amenities ?? []).map((item) => item.trim()).filter(Boolean);
+  if (amenities.length) media.amenities = amenities;
+  const pd = raw.publicDescription;
+  if (pd) {
+    const description: NonNullable<GuestyListingMedia["description"]> = {};
+    const map = {
+      summary: pd.summary,
+      space: pd.space,
+      access: pd.access,
+      interaction: pd.interactionWithGuests,
+      neighborhood: pd.neighborhood,
+      transit: pd.transit,
+      notes: pd.notes,
+      houseRules: pd.houseRules,
+    } as const;
+    for (const [key, value] of Object.entries(map)) {
+      const text = value?.replace(/\s+/g, " ").trim();
+      if (text) description[key as keyof typeof description] = value!.trim();
+    }
+    if (Object.keys(description).length) media.description = description;
   }
   return media;
 }

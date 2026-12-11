@@ -15,6 +15,7 @@ import {
   listingPageShowsVipConcierge,
   writeupWithoutVipConcierge,
 } from "@/data/listings/vipConcierge";
+import { writeupFromGuesty } from "@/lib/guesty/listingCopy";
 
 type ListingWriteupProps = {
   photos: string[];
@@ -54,9 +55,11 @@ export default function ListingWriteup({
   const merged: ListingWriteupContent = bedrooms
     ? { ...writtenContent, bedrooms }
     : writtenContent;
-  const content = listingPageShowsVipConcierge(slug)
-    ? merged
-    : writeupWithoutVipConcierge(merged);
+  const content = guesty?.description
+    ? writeupFromGuesty(merged, guesty)
+    : listingPageShowsVipConcierge(slug)
+      ? merged
+      : writeupWithoutVipConcierge(merged);
   if (variant === "compact") {
     return <ListingWriteupCompact photos={photos} content={content} />;
   }

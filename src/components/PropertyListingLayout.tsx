@@ -12,6 +12,7 @@ import ListingPhotoMosaic from "@/components/ListingPhotoMosaic";
 import Footer from "@/components/Footer";
 import VimeoEmbed from "@/components/VimeoEmbed";
 import DirectBookingPanel from "@/components/booking/DirectBookingPanel";
+import { guestyListsVipConcierge } from "@/lib/guesty/listingCopy";
 import { guestyListingForPath } from "@/data/guestyListingMap";
 import type { ListingData } from "@/data/listings/types";
 import {
@@ -296,6 +297,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
               path={listingPath}
               propertyName={header.title}
               maxGuests={maxGuests}
+              includeVipConcierge={guestyListsVipConcierge(guesty)}
             />
           )}
 

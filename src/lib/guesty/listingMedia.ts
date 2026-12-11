@@ -29,8 +29,8 @@ import {
 /** ISR period for pages showing Guesty photos (the webhook is instant). */
 export const GUESTY_MEDIA_REVALIDATE_SEC = 900;
 
-const CACHE_KEY = "guesty:media:v1";
-const LAST_GOOD_KEY = "guesty:media:v1:last-good";
+const CACHE_KEY = "guesty:media:v2";
+const LAST_GOOD_KEY = "guesty:media:v2:last-good";
 const CACHE_TTL_SEC = 300;
 const MEMORY_TTL_MS = 60 * 1000;
 
