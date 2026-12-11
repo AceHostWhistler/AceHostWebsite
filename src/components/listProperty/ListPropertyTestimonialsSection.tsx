@@ -8,11 +8,12 @@ export default function ListPropertyTestimonialsSection() {
   return (
     <GuestOwnerTestimonialsSection
       testimonials={LIST_PROPERTY_TESTIMONIALS}
-      kicker="What Our Owners and Guests Say"
+      source="airbnb"
+      title="What owners and guests say"
       footerLink={{
-        helperText: "Use the arrows to browse, or see every review on Airbnb.",
+        helperText: "See every review on Airbnb.",
         href: ACEHOST_AIRBNB_PROFILE_URL,
-        label: "Read all reviews",
+        label: "All Airbnb reviews",
       }}
     />
   );

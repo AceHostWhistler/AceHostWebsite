@@ -29,10 +29,13 @@ import {
   type HomepageListing,
 } from "@/data/properties/homepageListings";
 import {
+  buildFaqPageSchema,
   buildHomepageOrganizationSchema,
   buildOrganizationSchema,
   buildWebsiteSchema,
 } from "@/lib/seo/schema";
+import { HOMEPAGE_FAQS } from "@/data/siteFaqs";
+import FaqAccordion from "@/components/FaqAccordion";
 
 const Testimonials = dynamic(() => import("@/components/Testimonials"), {
   ssr: true,
@@ -231,36 +234,7 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
     isWorldwideListing(listing)
   );
 
-  const faqItems = [
-    {
-      question: "Is there a minimum stay requirement for Acehost properties?",
-      answer:
-        "To ensure our guests enjoy our luxurious properties, we have a 3-4 night minimum stay requirement. During major holidays such as Christmas and New Year's, a 6-7 night minimum stay may be required.",
-    },
-    {
-      question:
-        "Can I find pet-friendly luxury rental vacation homes in Whistler on AceHost.ca?",
-      answer:
-        "Yes, we offer a selection of pet-friendly luxury rental homes in Whistler. Use our pet-friendly filter when searching for properties to see all available options that welcome pets.",
-    },
-    {
-      question: "Is there a fee for early check-in or late checkout?",
-      answer:
-        "Early check-in and late checkout options may be available depending on the property and booking schedule, and may include an additional fee. Please contact us in advance to inquire about these options for your stay.",
-    },
-    {
-      question:
-        "What amenities can I expect in a luxury vacation rental home in Whistler from AceHost.ca?",
-      answer:
-        "Our luxury properties feature gourmet kitchens, private hot tubs, heated pools, saunas, steam showers, state-of-the-art entertainment systems, and premium linens for maximum comfort.",
-    },
-    {
-      question:
-        "What is the cancellation policy for booking a luxury vacation rental home in Whistler with AceHost.ca?",
-      answer:
-        "Our cancellation policies vary by property and season. Generally, cancellations made 60+ days before arrival receive a full refund minus service fees. For specific details, please refer to the terms of your booking agreement or contact our team directly.",
-    },
-  ];
+  const faqPageSchema = buildFaqPageSchema(HOMEPAGE_FAQS);
 
   // Featured sections for services
   const sections = [
@@ -325,6 +299,12 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(homepageOrganizationSchema),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqPageSchema),
           }}
         />
 
@@ -493,39 +473,36 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
         {/* Testimonials */}
         <Testimonials />
 
-        {/* FAQ Section */}
-        <section className="py-24 bg-gray-50">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="mb-8 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
-              Frequently Asked Questions
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {faqItems.map((faq, index) => (
-                <div key={index} className="col-span-1">
-                  <h3 className="mb-3 text-xl font-semibold tracking-tight text-gray-900 sm:text-2xl">
-                    {faq.question}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-gray-600 sm:text-base">{faq.answer}</p>
-                </div>
-              ))}
+        <section className="border-t border-stone-200 bg-white py-12 sm:py-16">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-6 flex items-end justify-between gap-4">
+              <h2 className="text-2xl font-semibold tracking-tight text-stone-950 sm:text-[1.75rem]">
+                Questions
+              </h2>
+              <Link
+                href="/faq"
+                className="text-sm font-medium text-stone-600 underline-offset-4 hover:text-stone-950 hover:underline"
+              >
+                All FAQs
+              </Link>
             </div>
+            <FaqAccordion items={HOMEPAGE_FAQS} />
           </div>
         </section>
 
-        {/* Contact Section */}
-        <section className="py-24 bg-gray-50">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="mb-4 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
-              Contact Us
+        <section className="border-t border-stone-200 bg-white py-12 sm:py-16">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <h2 className="mb-2 text-2xl font-semibold tracking-tight text-stone-950 sm:text-[1.75rem]">
+              Contact
             </h2>
-            <p className="mb-8 text-base leading-relaxed text-gray-600 sm:text-lg">
-              Have a question or need assistance? We&apos;re here to help.
+            <p className="mb-6 text-[15px] leading-relaxed text-stone-600">
+              Dates, a home, or a stay that needs planning. We&apos;re here.
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-lg bg-black px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-gray-800 sm:text-base"
+              className="inline-flex items-center justify-center rounded-lg bg-stone-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-stone-800"
             >
-              Get in Touch
+              Get in touch
             </Link>
           </div>
         </section>

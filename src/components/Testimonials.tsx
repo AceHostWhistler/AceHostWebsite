@@ -8,10 +8,12 @@ export default function Testimonials() {
   return (
     <GuestOwnerTestimonialsSection
       testimonials={HOMEPAGE_TESTIMONIALS}
+      source="google"
+      title="Guest reviews"
       footerLink={{
-        helperText: "Use the arrows to browse, or see every review on Google.",
+        helperText: "See every review on Google.",
         href: GOOGLE_REVIEWS_URL,
-        label: "View all reviews",
+        label: "All Google reviews",
       }}
     />
   );

@@ -1,4 +1,5 @@
 import { businessInfo, SITE_URL } from "@/data/seo/business";
+import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "@/data/homepageTestimonials";
 import { toAbsoluteImageUrl } from "@/lib/seo/socialShare";
 import type { PropertyGeo } from "@/data/seo/propertyGeo";
 import type { PropertyCategory, PropertyFeature } from "@/data/properties/catalog";
@@ -66,6 +67,12 @@ export function buildHomepageOrganizationSchema() {
     url: businessInfo.url,
     logo: businessInfo.logo,
     sameAs: businessInfo.sameAs,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: GOOGLE_RATING.toFixed(1),
+      reviewCount: String(GOOGLE_REVIEW_COUNT),
+      bestRating: "5",
+    },
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE_URL}/properties?search={search_term_string}`,

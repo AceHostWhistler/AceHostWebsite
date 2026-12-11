@@ -16,6 +16,7 @@ import {
 import { propertyCategories } from "@/data/properties/catalog";
 import type { PropertyFeature } from "@/data/properties/catalog";
 import { buildFaqPageSchema } from "@/lib/seo/schema";
+import FaqAccordion from "@/components/FaqAccordion";
 import {
   ACEHOST_AIRBNB_PROFILE_URL,
   BOOKING_PLATFORMS,
@@ -636,36 +637,17 @@ const ListProperty = () => {
           </div>
         </section>
 
-        {/* FAQ */}
-        <section id="faq" className="py-20 sm:py-24 bg-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-12 text-center">
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-stone-950 mb-4">
-                Frequently Asked Questions
+        <section id="faq" className="border-t border-stone-200 bg-white py-12 sm:py-16">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-6">
+              <h2 className="text-2xl font-semibold tracking-tight text-stone-950 sm:text-[1.75rem]">
+                Questions
               </h2>
-              <p className="text-lg text-stone-600">
-                Common questions about Whistler property management, Airbnb
-                management, and working with AceHost.
+              <p className="mt-2 text-sm text-stone-600">
+                Property management, Airbnb, and working with AceHost.
               </p>
             </div>
-            <div className="space-y-4">
-              {LIST_PROPERTY_FAQS.map((faq) => (
-                <details
-                  key={faq.question}
-                  className="group overflow-hidden rounded-2xl bg-stone-50 ring-1 ring-stone-200/80"
-                >
-                  <summary className="cursor-pointer list-none px-6 py-5 font-medium text-stone-950 flex justify-between items-center gap-4 [&::-webkit-details-marker]:hidden">
-                    <span>{faq.question}</span>
-                    <span className="text-stone-400 group-open:rotate-180 transition-transform">
-                      ▾
-                    </span>
-                  </summary>
-                  <div className="px-6 pb-6 text-stone-600 leading-relaxed">
-                    <p>{faq.answer}</p>
-                  </div>
-                </details>
-              ))}
-            </div>
+            <FaqAccordion items={LIST_PROPERTY_FAQS} />
           </div>
         </section>
 
