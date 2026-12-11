@@ -5,29 +5,8 @@ export const HEARTHSTONE_COVER =
 
 const listing: ListingData = {
   slug: "whistler-village-penthouse",
-  photos: [
-  "/photos/properties/3-Bed PH Whistler Village/snowy-room-blinds-only Hearthstone.png",
-  "/photos/properties/3-Bed PH Whistler Village/Hearthstone snow 1.png",
-  "/photos/properties/3-Bed PH Whistler Village/Hearthstone snow 2.png",
-  "/photos/properties/3-Bed PH Whistler Village/Hearthstone snow 3.png",
-  "/photos/properties/3-Bed PH Whistler Village/Hearthstone snow 4.png",
-  "/photos/properties/3-Bed PH Whistler Village/Hearthstone snow 5.png",
-  "/photos/properties/3-Bed PH Whistler Village/Hearthstone Hot tub.png",
-  "/photos/properties/3-Bed PH Whistler Village/Hearthstone living room:hot tub.png",
-  "/photos/properties/3-Bed PH Whistler Village/19 - 4211 sunshine pl-2.jpg",
-  "/photos/properties/3-Bed PH Whistler Village/19 - 4211 sunshine pl-5.jpg",
-  "/photos/properties/3-Bed PH Whistler Village/19 - 4211 sunshine pl-6.jpg",
-  "/photos/properties/3-Bed PH Whistler Village/19 - 4211 sunshine pl-9.jpg",
-  "/photos/properties/3-Bed PH Whistler Village/19 - 4211 sunshine pl-11.jpg",
-  "/photos/properties/3-Bed PH Whistler Village/19 - 4211 sunshine pl-12.jpg",
-  "/photos/properties/3-Bed PH Whistler Village/19 - 4211 sunshine pl-13.jpg",
-  "/photos/properties/3-Bed PH Whistler Village/19 - 4211 sunshine pl-14.jpg",
-  "/photos/properties/3-Bed PH Whistler Village/19 - 4211 sunshine pl-15.jpg",
-  "/photos/properties/3-Bed PH Whistler Village/19 - 4211 sunshine pl-16.jpg",
-  "/photos/properties/3-Bed PH Whistler Village/19 - 4211 sunshine pl-17.jpg",
-  "/photos/properties/3-Bed PH Whistler Village/19 - 4211 sunshine pl-18.jpg",
-  "/photos/properties/3-Bed PH Whistler Village/19 - 4211 sunshine pl-20.jpg"
-],
+  // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
+  photos: ["/photos/properties/3-Bed PH Whistler Village/snowy-room-blinds-only Hearthstone.png"],
   seo: {
     title: "Whistler Village Penthouse 4-Bed - Ski in Ski out | AceHost",
     description:

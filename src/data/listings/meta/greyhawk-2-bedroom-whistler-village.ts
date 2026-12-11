@@ -8,40 +8,11 @@ function greyhawkPhoto(seq: string, shot: string) {
 
 export const GREYHAWK_COVER = greyhawkPhoto("02", "A1_05241");
 
-export const GREYHAWK_PHOTOS = [
-  GREYHAWK_COVER,
-  greyhawkPhoto("01", "A1_05454-Edit"),
-  greyhawkPhoto("03", "A1_05373"),
-  greyhawkPhoto("04", "A1_05367"),
-  greyhawkPhoto("05", "A1_05361"),
-  greyhawkPhoto("06", "A1_05342"),
-  greyhawkPhoto("07", "A1_05261"),
-  greyhawkPhoto("08", "A1_05331"),
-  greyhawkPhoto("09", "A1_05321"),
-  greyhawkPhoto("10", "A1_05271"),
-  greyhawkPhoto("11", "A1_05300"),
-  greyhawkPhoto("12", "A1_05291"),
-  greyhawkPhoto("13", "A1_05313"),
-  greyhawkPhoto("14", "A1_05283"),
-  greyhawkPhoto("15", "A1_05286"),
-  greyhawkPhoto("16", "A1_05182"),
-  greyhawkPhoto("17", "A1_05200"),
-  greyhawkPhoto("18", "A1_05214"),
-  greyhawkPhoto("19", "A1_05431"),
-  greyhawkPhoto("20", "A1_05439"),
-  greyhawkPhoto("21", "A1_05445"),
-  greyhawkPhoto("22", "A1_05222"),
-  greyhawkPhoto("23", "A1_05404"),
-  greyhawkPhoto("24", "A1_05398"),
-  greyhawkPhoto("25", "A1_05411"),
-  greyhawkPhoto("26", "A1_05425"),
-  greyhawkPhoto("27", "A1_05379"),
-  greyhawkPhoto("28", "A1_05386"),
-];
+// Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
+export const GREYHAWK_PHOTOS = [GREYHAWK_COVER];
 
 const listing: ListingData = {
   slug: "greyhawk-2-bedroom-whistler-village",
-  galleryPreserveOrder: true,
   photos: GREYHAWK_PHOTOS,
   seo: {
     title: "Mountain Views | Whistler Village | Hot Tub - AceHost",

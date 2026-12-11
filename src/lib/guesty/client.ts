@@ -20,6 +20,13 @@ const EXPIRY_MARGIN_MS = 10 * 60 * 1000;
 
 type CachedToken = { accessToken: string; expiresAt: number };
 
+/**
+ * The local token file is used off Vercel (next dev, and local `next build` /
+ * `next start`, whose parallel build workers would otherwise each request a
+ * token). On Vercel the filesystem is per-instance, so Redis is required.
+ */
+const useLocalTokenFile = () => !process.env.VERCEL;
+
 let memoryToken: CachedToken | null = null;
 let inflightToken: Promise<CachedToken> | null = null;
 
@@ -34,14 +41,14 @@ export class GuestyError extends Error {
   }
 }
 
-function redisConfig() {
+export function redisConfig() {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
   const token =
     process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
   return url && token ? { url, token } : null;
 }
 
-async function redisCommand(cmd: (string | number)[]): Promise<unknown> {
+export async function redisCommand(cmd: (string | number)[]): Promise<unknown> {
   const cfg = redisConfig();
   if (!cfg) return null;
   const res = await fetch(cfg.url, {
@@ -85,7 +92,7 @@ async function readSharedToken(): Promise<CachedToken | null> {
       const raw = await redisCommand(["GET", CACHE_KEY]);
       return typeof raw === "string" ? (JSON.parse(raw) as CachedToken) : null;
     }
-    if (process.env.NODE_ENV !== "production") {
+    if (useLocalTokenFile()) {
       const raw = await fs.readFile(LOCAL_CACHE_FILE, "utf8");
       return JSON.parse(raw) as CachedToken;
     }
@@ -102,7 +109,7 @@ async function writeSharedToken(t: CachedToken): Promise<void> {
       await redisCommand(["SET", CACHE_KEY, JSON.stringify(t), "EX", ttlSec]);
       return;
     }
-    if (process.env.NODE_ENV !== "production") {
+    if (useLocalTokenFile()) {
       await fs.writeFile(LOCAL_CACHE_FILE, JSON.stringify(t), { mode: 0o600 });
     }
   } catch (err) {
@@ -116,7 +123,7 @@ async function requestNewToken(): Promise<CachedToken> {
   if (!clientId || !clientSecret) {
     throw new GuestyError("GUESTY_CLIENT_ID / GUESTY_CLIENT_SECRET not set", 500);
   }
-  if (process.env.NODE_ENV === "production" && !redisConfig()) {
+  if (!useLocalTokenFile() && !redisConfig()) {
     console.warn(
       "[guesty] No Redis configured: each serverless instance will request its own token and may exhaust Guesty's 5 tokens/day limit."
     );

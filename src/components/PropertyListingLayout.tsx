@@ -36,23 +36,31 @@ import {
 } from "@/lib/seo/propertyCardCovers";
 import { toAbsoluteImageUrl } from "@/lib/seo/socialShare";
 import { getGalleryPhotoOrder } from "@/lib/galleryPhotoOrder";
+import {
+  guestyHeaderCounts,
+  guestyShareImageUrl,
+  type GuestyListingMedia,
+} from "@/lib/guesty/media";
 
 const BLUR_DATA_URL =
   "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZCIgeDI9IjAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzIyMiIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzMzMiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmFkKSIgLz48L3N2Zz4=";
 
 interface PropertyListingLayoutProps {
   listing: ListingData;
+  /** Guesty photos (in Guesty order, first = cover) and counts, when mapped. */
+  guesty?: GuestyListingMedia | null;
   children: React.ReactNode;
 }
 
 const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
   listing,
+  guesty,
   children,
 }) => {
   const {
     photos,
     seo,
-    header,
+    header: writtenHeader,
     structuredData,
     galleryTitle,
     photoAltPrefix,
@@ -62,20 +70,32 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
   } = listing;
   const listingPath = `/listings/${listing.slug}`;
   const hasLiveBooking = !!guestyListingForPath(listingPath);
+  const header = guestyHeaderCounts(writtenHeader, guesty);
   const maxGuests =
     Number(String(header.guests).match(/\d+/)?.[0]) || undefined;
-  const coverImage =
-    getPropertyCardCoverImage(listingPath) ?? photos[0];
-  const galleryPhotos = getGalleryPhotoOrder(
-    pinCoverPhoto(filterListingPhotos(photos), coverImage),
-    listing.slug,
-    {
-      preserveOrder: listing.galleryPreserveOrder,
-      deferPhotos: listing.galleryDeferPhotos,
-    }
+  // Guesty homes: exactly Guesty's photos, in Guesty's order, first = cover.
+  const coverImage = guesty
+    ? guesty.photos[0]?.url
+    : getPropertyCardCoverImage(listingPath) ?? photos[0];
+  const galleryPhotos = guesty
+    ? guesty.photos.map((photo) => photo.url)
+    : getGalleryPhotoOrder(
+        pinCoverPhoto(filterListingPhotos(photos), coverImage),
+        listing.slug,
+        {
+          preserveOrder: listing.galleryPreserveOrder,
+          deferPhotos: listing.galleryDeferPhotos,
+        }
+      );
+  const captionByUrl = new Map(
+    (guesty?.photos ?? []).map((photo) => [photo.url, photo.caption])
   );
+  const photoAlt = (index: number) =>
+    captionByUrl.get(galleryPhotos[index]) || `${photoAltPrefix} ${index + 1}`;
   const coverShareUrl = coverImage
-    ? toAbsoluteImageUrl(coverImage)
+    ? guesty
+      ? guestyShareImageUrl(coverImage)
+      : toAbsoluteImageUrl(coverImage)
     : undefined;
 
   const [showAllPhotos, setShowAllPhotos] = useState(false);
@@ -158,7 +178,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
           geo: listingGeo,
           bedroomCount: Number.isFinite(bedroomCount) ? bedroomCount : undefined,
           guestCount: Number.isFinite(guestCount) ? guestCount : undefined,
-          images: coverImage ? [coverImage] : undefined,
+          images: coverShareUrl ? [coverShareUrl] : undefined,
         })
       : null;
 
@@ -230,6 +250,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
             onMorePhotosClick={openGallery}
             geo={listingGeo}
             schemaImages={coverImage ? [coverImage] : undefined}
+            shareImageUrl={guesty ? coverShareUrl : undefined}
           />
 
           {vimeoVideoId && (
@@ -247,6 +268,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
           <ListingPhotoMosaic
             photos={galleryPhotos.map((photo) => getGalleryPhotoSrc(photo))}
             altPrefix={photoAltPrefix}
+            alts={galleryPhotos.map((_, index) => photoAlt(index))}
             onPhotoClick={handlePhotoClick}
             onViewAll={openGallery}
           />
@@ -299,7 +321,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
                   >
                     <Image
                       src={getGalleryPhotoSrc(photo)}
-                      alt={`${photoAltPrefix} ${index + 1}`}
+                      alt={photoAlt(index)}
                       fill
                       sizes={editorialGalleryImageSizes}
                       className="object-cover hover:scale-105 transition-transform duration-300"
@@ -351,7 +373,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
               >
                 <Image
                   src={getFullPhotoSrc(galleryPhotos[selectedPhotoIndex])}
-                  alt={`${photoAltPrefix} full view ${selectedPhotoIndex + 1}`}
+                  alt={photoAlt(selectedPhotoIndex)}
                   fill
                   priority
                   draggable={false}

@@ -273,6 +273,12 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'i.vimeocdn.com',
         pathname: '/**',
+      },
+      {
+        // Property photos managed in Guesty
+        protocol: 'https',
+        hostname: 'assets.guesty.com',
+        pathname: '/**',
       }
     ],
   },

@@ -41,6 +41,8 @@ interface PropertyHeaderEditorialProps {
   onMorePhotosClick?: () => void;
   geo?: PropertyGeo;
   schemaImages?: string[];
+  /** Absolute share image (og:image, schema). Wins over the catalog cover. */
+  shareImageUrl?: string;
   /** Keep the full title string in the H1 instead of splitting on | */
   keepFullTitleInH1?: boolean;
   /** Tighter vertical padding, same type size and width. */
@@ -162,6 +164,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
   onMorePhotosClick,
   geo: geoProp,
   schemaImages,
+  shareImageUrl: shareImageOverride,
   keepFullTitleInH1 = false,
   compact = true,
 }) => {
@@ -200,16 +203,16 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
     getPropertyCardCoverImage(listingLookupPath) ??
     schemaImages?.[0] ??
     getPropertyCardCoverImage(canonicalPath);
-  const shareImageUrl = coverImage
-    ? toAbsoluteImageUrl(coverImage)
-    : undefined;
+  const shareImageUrl =
+    shareImageOverride ??
+    (coverImage ? toAbsoluteImageUrl(coverImage) : undefined);
   const vacationRentalSchema = buildVacationRentalSchema({
     title,
     url: canonicalUrl,
     geo,
     bedroomCount,
     guestCount,
-    images: coverImage ? [coverImage] : undefined,
+    images: shareImageUrl ? [shareImageUrl] : undefined,
   });
 
   const specs = [

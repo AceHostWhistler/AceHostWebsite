@@ -9,24 +9,8 @@ const AIRBNB_LINK =
 
 const listing: ListingData = {
   slug: "eagle-lodge-main-village-condo",
-  galleryPreserveOrder: true,
-  photos: [
-    EAGLE_LODGE_COVER,
-    `${base}/Eagle Lodge View.jpeg`,
-    `${base}/Eagle edit 2.png`,
-    `${base}/Eagle edit 4.png`,
-    `${base}/Eagle edit 5.png`,
-    `${base}/Eagle edit 6.png`,
-    `${base}/Eagle edit 11.png`,
-    `${base}/Eagle edit 7.png`,
-    `${base}/Eagle edit 8.png`,
-    `${base}/Eagle edit 9.png`,
-    `${base}/Eagle edit 10.png`,
-    `${base}/Eagle edit 13.png`,
-    `${base}/Eagle edit.png`,
-    `${base}/Eagle edit 12.png`,
-    `${base}/Eagle edit 14.png`,
-  ],
+  // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
+  photos: ["/photos/properties/Eagle Lodge 238/Eagle edit 1.png"],
   seo: {
     title: "Eagle Lodge | Main Village Condo | Walk to Lifts | Free Parking - AceHost",
     description:

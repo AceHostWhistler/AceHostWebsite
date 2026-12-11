@@ -9,25 +9,8 @@ export const ALPINE_ESCAPE_COVER = `${base}/Gables snow edit 3.jpg`;
 
 const listing: ListingData = {
   slug: "alpine-escape-ski-in-out-whistler-village",
-  photos: [
-    ALPINE_ESCAPE_COVER,
-    `${base}/Gables snow edit 2.jpg`,
-    `${base}/Gables snow edit 6.jpg`,
-    `${base}/IMG_4622.JPG`,
-    `${base}/IMG_4624.JPG`,
-    `${base}/IMG_4625.JPG`,
-    `${base}/IMG_4626.JPG`,
-    `${base}/Gables snow edit 4.jpg`,
-    `${base}/Gables snow edit 5.jpg`,
-    `${base}/IMG_4634.JPG`,
-    `${base}/IMG_4631.JPG`,
-    `${base}/IMG_4633.JPG`,
-    `${base}/IMG_4635.JPG`,
-    `${base}/Gables snow edit .jpg`,
-    `${base}/Gables snow edit 1.jpg`,
-    `${base}/IMG_4639.JPG`,
-  ],
-  galleryPreserveOrder: true,
+  // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
+  photos: ["/photos/properties/Gables 11 Thi/Gables snow edit 3.jpg"],
   seo: {
     title: "Alpine Escape | Ski-In/Out | Whistler Village | AceHost",
     description:

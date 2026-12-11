@@ -2,28 +2,8 @@ import type { ListingData } from "../types";
 
 const listing: ListingData = {
   slug: "marquise-2-bed-ski-in-ski-out",
-  photos: [
-  "/photos/properties/Marquise 2-bed/Marquise-1.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-2.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-3.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-4.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-5.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-6.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-7.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-8.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-9.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-10.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-11.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-12.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-13.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-14.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-15.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise 216 pullout sofa bed.jpeg",
-  "/photos/properties/Marquise 2-bed/Marquise 215 sofa bed.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise 507 and 226 ski in ski out.jpeg",
-  "/photos/properties/Marquise 2-bed/Marquise-16-communal-pool.jpg",
-  "/photos/properties/Marquise 2-bed/Marquise-17-communal-hot-tub.jpg"
-],
+  // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
+  photos: ["/photos/properties/Marquise 2-bed/Marquise-15.jpg"],
   seo: {
     title: "Marquise 2 Bed | Ski-In/Ski-Out | Whistler Village - AceHost",
     description: "Main-floor ski-in/ski-out Marquise condo on Blackcomb Mountain with Puffy Royal King bed, Queen pullout, fireplace, in-unit washer and dryer, free parking, pool, hot tub and gym. Walk to Upper Village in about 5 minutes.",

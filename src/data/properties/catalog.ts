@@ -1,7 +1,7 @@
 import { BLUFFS_AIRBNB_LINK } from "../listings/bluffsAirbnbLink";
 import { BLUFFS_UNIT_8_AIRBNB_LINK } from "../listings/bluffsUnit8AirbnbLink";
-import { SCANDINAVE_COVER, SCANDINAVE_PHOTOS } from "../scandinavePhotos";
-import { BEDORA_PLACE_COVER, BEDORA_PLACE_PHOTOS } from "../bedoraPlacePhotos";
+import { SCANDINAVE_COVER } from "../scandinavePhotos";
+import { BEDORA_PLACE_COVER } from "../bedoraPlacePhotos";
 import {
   PINNACLE_RIDGE_23_AIRBNB_LINK,
   PINNACLE_RIDGE_23_PHOTOS,
@@ -9,7 +9,6 @@ import {
 import {
   WOODRUN_2_BED_AIRBNB_LINK,
   WOODRUN_2_BED_COVER,
-  WOODRUN_2_BED_PHOTOS,
 } from "../listings/woodrun2BedPhotos";
 import {
   ALPINE_ESCAPE_AIRBNB_LINK,
@@ -18,23 +17,18 @@ import {
 import { NORTHLANDS_SYMPHONY_COVER } from "../listings/meta/northlands-walk-to-village-slopes-luxury-4-bed";
 import {
   BLUEBERRY_306_COVER,
-  BLUEBERRY_306_PHOTOS,
 } from "../listings/meta/luxury-6-bedroom-whistler-village-blueberry";
 import {
   GRANITE_COURT_COVER,
-  GRANITE_COURT_PHOTOS,
 } from "../listings/meta/rare-3-bedroom-whistler-village-walk-to-hill";
 import {
   FALCON_COVER,
-  FALCON_PHOTOS,
 } from "../listings/meta/falcon-blueberry-drive";
 import {
   GREYHAWK_COVER,
-  GREYHAWK_PHOTOS,
 } from "../listings/meta/greyhawk-2-bedroom-whistler-village";
 import {
   SNOWBERRY_COVER,
-  SNOWBERRY_PHOTOS,
 } from "../listings/meta/snowberry-ski-in-blackcomb-benchlands";
 
 export interface PropertyFeature {
@@ -124,11 +118,7 @@ export const HOME_IDS = new Set([
 const BEDORA_PLACE: PropertyFeature = {
   id: "bedora-place",
   name: "Bedora Place | West Vancouver",
-  images: [
-    BEDORA_PLACE_COVER,
-    BEDORA_PLACE_PHOTOS[1] ?? BEDORA_PLACE_COVER,
-    BEDORA_PLACE_PHOTOS[3] ?? BEDORA_PLACE_COVER,
-  ],
+  images: [BEDORA_PLACE_COVER],
   guests: 10,
   bedrooms: 5,
   beds: 6,
@@ -166,13 +156,7 @@ const BEDORA_PLACE: PropertyFeature = {
 const COTSWOLDS_UK: PropertyFeature = {
   id: "cotswolds-uk-soho-farm-house",
   name: "Luxury Retreat Near Soho Farmhouse | Pool & Tennis · Brandy's Farmhouse",
-  images: [
-    "/photos/properties/Cotswolds UK - Soho Farm House/224A8292.jpg",
-    "/photos/properties/Cotswolds UK - Soho Farm House/DJI_20260720185020_0008_D.jpg",
-    "/photos/properties/Cotswolds UK - Soho Farm House/Cotswolds Cover Pool 2.jpeg",
-    "/photos/properties/Cotswolds UK - Soho Farm House/224A8465.jpg",
-    "/photos/properties/Cotswolds UK - Soho Farm House/Hot tub shot no AC cotswolds.png",
-  ],
+  images: ["/photos/properties/Cotswolds UK - Soho Farm House/224A8292.jpg"],
   guests: 15,
   bedrooms: 8,
   beds: 8,
@@ -264,11 +248,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "two-cedars",
             name: "Two Cedars - Ski in-Ski out, Kadenwood Estate",
-            images: [
-              "/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png",
-              "/photos/properties/Two Cedars New/OSA_AncientCW1002 Panorama.jpg",
-              "/photos/properties/Two Cedars New/24-2934 Ancient Cedars-24.jpg",
-            ],
+            images: ["/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png"],
             guests: 17,
             bedrooms: 7,
             beds: 12,
@@ -304,65 +284,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "chalet-la-forja",
             name: "Chalet La Forja - Ski in Ski out Kadenwood Estate",
-            images: [
-              "/photos/properties/Chalet La Forja/New cover forja snow.png",
-              "/photos/properties/Chalet La Forja/02-2950 Heritage Peaks Trail-02.jpg",
-              "/photos/properties/Chalet La Forja/03-2950 Heritage Peaks Trail-03.jpg",
-              "/photos/properties/Chalet La Forja/04-2950 Heritage Peaks Trail-04.jpg",
-              "/photos/properties/Chalet La Forja/05-2950 Heritage Peaks Trail-05 2.jpg",
-              "/photos/properties/Chalet La Forja/0621e54e-ffe1-4cbd-8f47-e91bb5f1b979.avif",
-              "/photos/properties/Chalet La Forja/07-2950 Heritage Peaks Trail-07.jpg",
-              "/photos/properties/Chalet La Forja/08-2950 Heritage Peaks Trail-08.jpg",
-              "/photos/properties/Chalet La Forja/09-2950 Heritage Peaks Trail-09 2.jpg",
-              "/photos/properties/Chalet La Forja/0aea2bd5-2274-443e-b83a-5ce67895d20c.avif",
-              "/photos/properties/Chalet La Forja/10-2950 Heritage Peaks Trail-10 2.jpg",
-              "/photos/properties/Chalet La Forja/11-2950 Heritage Peaks Trail-11.jpg",
-              "/photos/properties/Chalet La Forja/12-2950 Heritage Peaks Trail-12.jpg",
-              "/photos/properties/Chalet La Forja/13-2950 Heritage Peaks Trail-13 2.jpg",
-              "/photos/properties/Chalet La Forja/14-2950 Heritage Peaks Trail-14.jpg",
-              "/photos/properties/Chalet La Forja/15-2950 Heritage Peaks Trail-15.jpg",
-              "/photos/properties/Chalet La Forja/16-2950 Heritage Peaks Trail-16.jpg",
-              "/photos/properties/Chalet La Forja/16141e0d-ce0f-4774-9b4b-d23d3dc3b495 (1).avif",
-              "/photos/properties/Chalet La Forja/16fdf857-2677-4a35-aa2e-4c33e447de2b (1).avif",
-              "/photos/properties/Chalet La Forja/17-2950 Heritage Peaks Trail-17.jpg",
-              "/photos/properties/Chalet La Forja/19-2950 Heritage Peaks Trail-19.jpg",
-              "/photos/properties/Chalet La Forja/20-2950 Heritage Peaks Trail-20 2.jpg",
-              "/photos/properties/Chalet La Forja/22-2950 Heritage Peaks Trail-22.jpg",
-              "/photos/properties/Chalet La Forja/24-2950 Heritage Peaks Trail-24.jpg",
-              "/photos/properties/Chalet La Forja/25-2950 Heritage Peaks Trail-25.jpg",
-              "/photos/properties/Chalet La Forja/26-2950 Heritage Peaks Trail-26 2.jpg",
-              "/photos/properties/Chalet La Forja/27-2950 Heritage Peaks Trail-27.jpg",
-              "/photos/properties/Chalet La Forja/28-2950 Heritage Peaks Trail-28.jpg",
-              "/photos/properties/Chalet La Forja/29-2950 Heritage Peaks Trail-29.jpg",
-              "/photos/properties/Chalet La Forja/2950 Heritage Peaks Trail 4 Large 2.png",
-              "/photos/properties/Chalet La Forja/2950HeritagePeaks3Feb01.jpg",
-              "/photos/properties/Chalet La Forja/2950HeritagePeaks3Feb22 2.jpg",
-              "/photos/properties/Chalet La Forja/2950HeritagePeaks3Feb29 2.jpg",
-              "/photos/properties/Chalet La Forja/2950HeritagePeaks3Feb30 2.jpg",
-              "/photos/properties/Chalet La Forja/2950HeritagePeaks3Feb32 2.jpg",
-              "/photos/properties/Chalet La Forja/2950HeritagePeaks3Feb33.jpg",
-              "/photos/properties/Chalet La Forja/30-2950 Heritage Peaks Trail-30.jpg",
-              "/photos/properties/Chalet La Forja/31-2950 Heritage Peaks Trail-31.jpg",
-              "/photos/properties/Chalet La Forja/32-2950 Heritage Peaks Trail-32.jpg",
-              "/photos/properties/Chalet La Forja/33-2950 Heritage Peaks Trail-33.jpg",
-              "/photos/properties/Chalet La Forja/34-2950 Heritage Peaks Trail-34.jpg",
-              "/photos/properties/Chalet La Forja/37bed73a-eb93-4b58-9dc8-513fbc37dc2c (1).avif",
-              "/photos/properties/Chalet La Forja/3d791578-d5f1-4fae-847e-bd04bce10cb9.avif",
-              "/photos/properties/Chalet La Forja/41934c58-f4a2-4f62-bcb6-f56437471ec7.avif",
-              "/photos/properties/Chalet La Forja/82d66f63-7b68-438e-bbc8-b6618426841a.avif",
-              "/photos/properties/Chalet La Forja/b30fb971-069a-4bb1-9848-da69fc17037f (1).avif",
-              "/photos/properties/Chalet La Forja/bad9aa86-7dc0-4b6c-8b42-a57435a9ad7c.avif",
-              "/photos/properties/Chalet La Forja/cad64758-b957-4682-b3f5-c11cdafff714.avif",
-              "/photos/properties/Chalet La Forja/d1220a17-7f12-4f06-b6d3-eea69456555f (1).avif",
-              "/photos/properties/Chalet La Forja/d34b41bd-4855-4193-abd9-08339c92686d (1).avif",
-              "/photos/properties/Chalet La Forja/ffbeb9b6-b1bf-455f-b12b-4c563db6d143.avif",
-              "/photos/properties/Chalet La Forja/Forja-3 copy.jpg",
-              "/photos/properties/Chalet La Forja/hero00002.jpg",
-              "/photos/properties/Chalet La Forja/IMG_1414 2.JPG",
-              "/photos/properties/Chalet La Forja/Floor plan top floor updated with Queen bed Forja.jpeg",
-              "/photos/properties/Chalet La Forja/La Forja 01.jpg",
-              "/photos/properties/Chalet La Forja/La Forja 02.jpg",
-  ],
+            images: ["/photos/properties/Chalet La Forja/New cover forja snow.png"],
             guests: 16,
             bedrooms: 9,
             beds: 16,
@@ -400,92 +322,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "luxury-ski-in-ski-out-7-bedroom-kadenwood",
             name: "The Mountaintop | Kadenwood Ski In Ski Out | Views",
-            images: [
-              "/photos/properties/2919 Heritage/Mountaintop.png",
-              "/photos/properties/2919 Heritage/Mountaintop Snow cover.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 2.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 3.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 4.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 5.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 6.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 7.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 8.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 9.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 10.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 11.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 12.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 13.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 14.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 15.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 16.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 17.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow18.png",
-              "/photos/properties/2919 Heritage/Mountaintop living snow 19.png",
-              "/photos/properties/2919 Heritage/airbnb-144faa10-d097-4d37-b9c9-e216acffc6b6.jpg",
-              "/photos/properties/2919 Heritage/airbnb-393adc7b-4c26-46ef-80dc-bf69f2d54c48.jpg",
-              "/photos/properties/2919 Heritage/airbnb-a635bb56-e059-4b52-86ab-f777397cf1d7.jpg",
-              "/photos/properties/2919 Heritage/airbnb-114c10b0-83c8-4057-a9fe-f7e562af34db.jpg",
-              "/photos/properties/2919 Heritage/airbnb-83007cc5-5da7-472d-a89c-843443a9f4fd.jpg",
-              "/photos/properties/2919 Heritage/airbnb-ff166a2a-1028-4b97-a39c-30b8965b8139.jpg",
-              "/photos/properties/2919 Heritage/airbnb-2b32084b-e7ff-4186-8f14-91b53a09b1d2.jpg",
-              "/photos/properties/2919 Heritage/airbnb-eda6a1f9-e8d3-4fdc-b7b2-c19f29ccbfb1.jpg",
-              "/photos/properties/2919 Heritage/airbnb-90bd5979-216c-4b8f-8497-a2c8b6f9295a.jpg",
-              "/photos/properties/2919 Heritage/airbnb-af9573a6-45ef-4bf8-9646-508b5e230667.jpg",
-              "/photos/properties/2919 Heritage/airbnb-780ed4bf-5739-40cf-9e6d-91e6e5e2900c.jpg",
-              "/photos/properties/2919 Heritage/airbnb-90edd0db-4ae1-4405-a8ec-dac0572b1502.jpg",
-              "/photos/properties/2919 Heritage/airbnb-405ebfd4-066f-456a-b439-f0a1d308c9e8.jpg",
-              "/photos/properties/2919 Heritage/airbnb-600dfe25-b8d9-4fda-860c-109a54070b42.jpg",
-              "/photos/properties/2919 Heritage/airbnb-ae9a6873-4a8f-4a01-8fd5-3cf688144e96.jpg",
-              "/photos/properties/2919 Heritage/airbnb-e6081dd4-9872-4907-8b24-d8ae81f591b3.jpg",
-              "/photos/properties/2919 Heritage/airbnb-42cbbaf1-2932-4951-9e05-1e5cccf904a3.jpg",
-              "/photos/properties/2919 Heritage/airbnb-fcb1dbe2-9ed4-4a81-9ac9-b8725f3f66bf.jpg",
-              "/photos/properties/2919 Heritage/airbnb-0034eb7a-d189-4298-bc7c-13a6173cc26f.jpg",
-              "/photos/properties/2919 Heritage/airbnb-61e589a5-76ba-4321-a879-acc21b735339.jpg",
-              "/photos/properties/2919 Heritage/airbnb-93569337-9da8-4096-b169-34425e2ee63d.jpg",
-              "/photos/properties/2919 Heritage/airbnb-237d7236-a73d-4135-840f-c0fd837787e0.jpg",
-              "/photos/properties/2919 Heritage/airbnb-c1fb0b0d-1e9a-44ea-86d1-9b8e6d667e86.jpg",
-              "/photos/properties/2919 Heritage/airbnb-55973a6e-aaaa-44f7-aba3-32b4dd1c951f.jpg",
-              "/photos/properties/2919 Heritage/airbnb-fa5db29b-864e-48ce-a23f-708f0bfe24fe.jpg",
-              "/photos/properties/2919 Heritage/airbnb-f82a8401-fe7c-4578-a3dc-a6c19b89d53b.jpg",
-              "/photos/properties/2919 Heritage/airbnb-03ba6acc-bd91-41fb-82b8-2cb134d28c40.jpg",
-              "/photos/properties/2919 Heritage/airbnb-d6caddd8-78ab-4031-8d8f-89803825ee74.jpg",
-              "/photos/properties/2919 Heritage/airbnb-fe15040c-473a-46d1-9444-92f641221290.jpg",
-              "/photos/properties/2919 Heritage/airbnb-4c0857c4-60a2-4393-a4d3-b7c15b0b005c.jpg",
-              "/photos/properties/2919 Heritage/airbnb-fa3f4c3d-cf7e-45c4-b854-a64f668c65e5.jpg",
-              "/photos/properties/2919 Heritage/airbnb-9a2f392b-5ad0-4e52-ac59-4f984cbf87c8.jpg",
-              "/photos/properties/2919 Heritage/airbnb-8f29a013-a67c-4556-803f-cc8cb6c8d1c4.jpg",
-              "/photos/properties/2919 Heritage/airbnb-cc58feb7-2d5f-47ae-8a70-4d6991270055.jpg",
-              "/photos/properties/2919 Heritage/airbnb-21eca3e9-b09e-45a5-90a2-f2b4bd0f9e2c.jpg",
-              "/photos/properties/2919 Heritage/airbnb-4aabafd4-f9ba-4994-9732-89d193270cc8.jpg",
-              "/photos/properties/2919 Heritage/airbnb-5beee7e2-e91e-4cc1-9c96-dc69e88f8d97.jpg",
-              "/photos/properties/2919 Heritage/airbnb-0361185d-ba0d-4356-8b7c-cecac931486f.jpg",
-              "/photos/properties/2919 Heritage/airbnb-b64988f3-607f-4898-9e45-2009493824d4.jpg",
-              "/photos/properties/2919 Heritage/airbnb-085eeaba-a446-4b85-9283-00c65a2fa08d.jpg",
-              "/photos/properties/2919 Heritage/airbnb-2a94d7be-582a-493b-8fc9-ffe9d0da40cf.jpg",
-              "/photos/properties/2919 Heritage/airbnb-a4908565-157e-4f81-a787-3f7b9cb2ef40.jpg",
-              "/photos/properties/2919 Heritage/airbnb-d510f2ec-6d95-46ec-98a5-34062149c465.jpg",
-              "/photos/properties/2919 Heritage/airbnb-241e2308-ac0c-4e25-a1fe-468c1445bf4b.jpg",
-              "/photos/properties/2919 Heritage/airbnb-187b08fd-11d7-474c-8f1f-26bd5d400114.jpg",
-              "/photos/properties/2919 Heritage/airbnb-890fa97f-3d25-471b-8a93-766e4e8edeed.jpg",
-              "/photos/properties/2919 Heritage/airbnb-7b790543-4366-481e-94dc-65ce4d6594a0.jpg",
-              "/photos/properties/2919 Heritage/airbnb-f6316d3a-5427-47b0-aa4f-a3462da078b8.jpg",
-              "/photos/properties/2919 Heritage/airbnb-b88accd0-d8ac-49cb-9704-b5d3e4f0797d.jpg",
-              "/photos/properties/2919 Heritage/airbnb-15517e99-8dd5-4b48-9e93-0f37ed25904f.jpg",
-              "/photos/properties/2919 Heritage/airbnb-ff3577b4-6898-4e25-939f-ea6e243a1955.jpg",
-              "/photos/properties/2919 Heritage/airbnb-eacbc615-2651-42ec-b91c-fb18745d9d7e.jpg",
-              "/photos/properties/2919 Heritage/airbnb-f36d6f7a-7ade-4fcc-aa4e-c68f6c532daa.jpg",
-              "/photos/properties/2919 Heritage/airbnb-cea1c48f-3fb2-4de9-8b9d-fcfd762aaaff.jpg",
-              "/photos/properties/2919 Heritage/airbnb-6f5ca6b7-1d60-470f-9058-1dd9fff1df68.jpg",
-              "/photos/properties/2919 Heritage/airbnb-df539057-f111-4988-bc71-f3c2203f93cf.jpg",
-              "/photos/properties/2919 Heritage/airbnb-15774fea-88df-4551-b563-a171311011da.jpg",
-              "/photos/properties/2919 Heritage/airbnb-aca340ef-490b-4df8-909e-646e03061625.jpg",
-              "/photos/properties/2919 Heritage/airbnb-8d196b3e-bf6e-4933-ba7c-8aade6356249.jpg",
-              "/photos/properties/2919 Heritage/airbnb-16dd34a9-4f94-477d-963c-824c7ec2b3fb.jpg",
-              "/photos/properties/2919 Heritage/airbnb-746bd2bb-abdf-4b3c-a774-f4e2c99acf75.jpg",
-              "/photos/properties/2919 Heritage/airbnb-85a31500-1f24-486c-89c8-39c81d6e57cf.jpg",
-              "/photos/properties/2919 Heritage/airbnb-97b203c8-658b-43e3-9ec2-a06cc1cc3268.jpg",
-            ],
+            images: ["/photos/properties/2919 Heritage/Mountaintop.png"],
             guests: 16,
             bedrooms: 7,
             beds: 8,
@@ -521,11 +358,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "panoramic-estate",
             name: "Panoramic Estate | Kadenwood | Ski In Ski Out",
-            images: [
-              "/photos/properties/Panoramic Estate/Panoramic Estate.jpg",
-              "/photos/properties/Panoramic Estate/Panoramic Estate.jpg",
-              "/photos/properties/Panoramic Estate/Panoramic Estate.jpg",
-            ],
+            images: ["/photos/properties/Panoramic Estate/Panoramic Estate.jpg"],
             guests: 17,
             bedrooms: 8,
             beds: 11,
@@ -562,11 +395,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "slopeside-villa",
             name: "Slope Side Chalet | Ski-In/Out | Hot Tub | Views",
-            images: [
-              "/photos/properties/Slopeside Kadenwood/01-2945 Slope Side 01.jpg",
-              "/photos/properties/Slopeside Kadenwood/03-2945 Kadenwood Dr 03.jpg",
-              "/photos/properties/Slopeside Kadenwood/10-2945 Kadenwood Dr 10.jpg",
-            ],
+            images: ["/photos/properties/Slopeside Kadenwood/01-2945 Slope Side 01.jpg"],
             guests: 16,
             bedrooms: 7,
             beds: 12,
@@ -605,11 +434,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "timbervue-luxury-ski-in-ski-out-kadenwood",
             name: "TimberVue - Luxury Ski in Ski out - Kadenwood",
-            images: [
-              "/photos/properties/Timber Haven John Harris/Drone Timber cover snow 2.png",
-              "/photos/properties/Timber Haven John Harris/Living timber snow 13.jpg",
-              "/photos/properties/Timber Haven John Harris/Gemini_Generated_Image_eogb18eogb18eogb.jpeg",
-            ],
+            images: ["/photos/properties/Timber Haven John Harris/Drone Timber cover snow 2.png"],
             guests: 16,
             bedrooms: 8,
             beds: 11,
@@ -651,11 +476,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "heron-views-whistler",
             name: "Heron Views | Whistler Village | Stunning Views",
-            images: [
-              "/photos/properties/3445-Heron-Place/Heron new cover phto snow light.png",
-              "/photos/properties/3445-Heron-Place/Heron outside deck snow shot.jpg",
-              "/photos/properties/3445-Heron-Place/Hot tub heron cleaned new snow.jpg",
-            ],
+            images: ["/photos/properties/3445-Heron-Place/Heron new cover phto snow light.png"],
             guests: 11,
             bedrooms: 5,
             beds: 6,
@@ -690,10 +511,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "falcon-blueberry-drive",
             name: "Falcon | Whistler Village Chalet | Hot tub + Sauna",
-            images: [
-              FALCON_COVER,
-              ...FALCON_PHOTOS.filter((src) => src !== FALCON_COVER),
-            ],
+            images: [FALCON_COVER],
             guests: 15,
             bedrooms: 7,
             beds: 9,
@@ -768,10 +586,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "luxury-6-bedroom-blueberry",
             name: "Luxury 6-Bedroom - Whistler Village - Blueberry",
-            images: [
-              BLUEBERRY_306_COVER,
-              ...BLUEBERRY_306_PHOTOS.filter((src) => src !== BLUEBERRY_306_COVER),
-            ],
+            images: [BLUEBERRY_306_COVER],
             guests: 12,
             bedrooms: 6,
             beds: 10,
@@ -809,11 +624,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "luxe-5-bed-scandinave-retreat",
             name: "Luxe 5-BED Scandinave Retreat - Walk to Slopes",
-            images: [
-              SCANDINAVE_COVER,
-              SCANDINAVE_PHOTOS[1],
-              SCANDINAVE_PHOTOS[2],
-            ],
+            images: [SCANDINAVE_COVER],
             guests: 8,
             bedrooms: 3,
             beds: 5,
@@ -849,11 +660,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "bluffs-unit-8",
             name: "Bluffs Penthouse - Luxe 3 Bedrooms - Ski in Ski out",
-            images: [
-              "/photos/properties/Bluffs Unit 8/ChatGPT Image Sep 4, 2026, 04_35_38 PM (8).png",
-              "/photos/properties/Bluffs Unit 8/Bluffs 8 drone snow.avif",
-              "/photos/properties/Bluffs Unit 8/Hot tub snow bluffs.png",
-            ],
+            images: ["/photos/properties/Bluffs Unit 8/ChatGPT Image Sep 4, 2026, 04_35_38 PM (8).png"],
             guests: 10,
             bedrooms: 3,
             beds: 7,
@@ -889,12 +696,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "woodrun-2-bed",
             name: "Ski-In Ski-Out Penthouse | Pool - Hot Tub - Views",
-            images: [
-              WOODRUN_2_BED_COVER,
-              ...WOODRUN_2_BED_PHOTOS.filter(
-                (photo) => photo !== WOODRUN_2_BED_COVER
-              ),
-            ],
+            images: [WOODRUN_2_BED_COVER],
             guests: 7,
             bedrooms: 2,
             beds: 4,
@@ -930,11 +732,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "alpine-escape-ski-in-out-whistler-village",
             name: "Alpine Escape | Ski-In/Out | Whistler Village",
-            images: [
-              ALPINE_ESCAPE_COVER,
-              "/photos/properties/Gables 11 Thi/Gables snow edit 2.jpg",
-              "/photos/properties/Gables 11 Thi/Gables snow edit 6.jpg",
-            ],
+            images: [ALPINE_ESCAPE_COVER],
             guests: 8,
             bedrooms: 3,
             bathrooms: 2,
@@ -969,11 +767,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "valhalla-unit-33-village",
             name: "Whistler Village - Private Hot Tub - Walk to Hill",
-            images: [
-              "/photos/properties/Valhalla Unit 33 Village/Valhalla snow edit 1.jpeg",
-              "/photos/properties/Valhalla Unit 33 Village/Valhalla snow edit 2.jpeg",
-              "/photos/properties/Valhalla Unit 33 Village/New Valhalla Hot tub.jpg",
-            ],
+            images: ["/photos/properties/Valhalla Unit 33 Village/Valhalla snow edit 1.jpeg"],
             guests: 8,
             bedrooms: 3,
             bathrooms: 3,
@@ -1010,11 +804,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "whistler-village-penthouse-3-bdr",
             name: "Whistler Village Penthouse - 3 BDR - Walk to Ski",
-            images: [
-              "/optimized/303-Tyndall-Lodge/new-cover.jpg",
-              "/optimized/303-Tyndall-Lodge/01---20260107-A7M4-01-A1_03798.jpg",
-              "/optimized/303-Tyndall-Lodge/03---20260107-A7M4-01-A1_03441.jpg"
-            ],
+            images: ["/optimized/303-Tyndall-Lodge/new-cover.jpg"],
             guests: 8,
             bedrooms: 3,
             bathrooms: 2,
@@ -1050,11 +840,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "whistler-village-penthouse",
             name: "Whistler Village Penthouse 4-Bed - Ski in Ski out",
-            images: [
-              "/photos/properties/3-Bed PH Whistler Village/snowy-room-blinds-only Hearthstone.png",
-              "/photos/properties/3-Bed PH Whistler Village/Hearthstone snow 1.png",
-              "/photos/properties/3-Bed PH Whistler Village/Hearthstone Hot tub.png",
-            ],
+            images: ["/photos/properties/3-Bed PH Whistler Village/snowy-room-blinds-only Hearthstone.png"],
             guests: 7,
             bedrooms: 2,
             bathrooms: 2,
@@ -1090,10 +876,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "rare-3-bedroom-whistler-village",
             name: "3-BDRM | Whistler Village | Walk to Hill | Hot Tub",
-            images: [
-              GRANITE_COURT_COVER,
-              ...GRANITE_COURT_PHOTOS.filter((src) => src !== GRANITE_COURT_COVER),
-            ],
+            images: [GRANITE_COURT_COVER],
             guests: 8,
             bedrooms: 3,
             bathrooms: 3,
@@ -1128,13 +911,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "golf-course-views",
             name: "Nicklaus North | 4-Bedroom Chalet | Golf Course Views",
-            images: [
-              "/photos/properties/Muirfield Golf Course/Muirfield drone snow.png",
-              "/photos/properties/Muirfield Golf Course/Muirfield Snow shot.png",
-              "/photos/properties/Muirfield Golf Course/44 - 20250820 MM4P 01 0016.jpg",
-              "/photos/properties/Muirfield Golf Course/01 - 20250820 A7M4 01 A1_00497-Edit.jpg",
-              "/photos/properties/Muirfield Golf Course/03 - 20250820 A7M4 01 A1_00186.jpg",
-            ],
+            images: ["/photos/properties/Muirfield Golf Course/Muirfield drone snow.png"],
             guests: 8,
             bedrooms: 4,
             bathrooms: 3.5,
@@ -1170,11 +947,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "ravens-nest",
             name: "Raven Nest | Ski-In Ski-Out | Hot Tub | Views",
-            images: [
-              "/photos/properties/Raven_s Nest 3-Bedroom/20241125 A7M3 01 A1_05349.jpg",
-              "/photos/properties/Raven_s Nest 3-Bedroom/20241125 A7M3 01 A1_05358.jpg",
-              "/photos/properties/Raven_s Nest 3-Bedroom/20241125 A7M3 01 A1_05364.jpg",
-            ],
+            images: ["/photos/properties/Raven_s Nest 3-Bedroom/20241125 A7M3 01 A1_05349.jpg"],
             guests: 8,
             bedrooms: 4,
             beds: 4,
@@ -1282,9 +1055,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "whispering-pines",
             name: "The Aspens | On-Hill Ski-In/Out | Hot Tubs | 2 BDR",
-            images: [
-              "/photos/properties/The Aspens/Aspens drone shot.jpeg",
-            ],
+            images: ["/photos/properties/The Aspens/Aspens drone shot.jpeg"],
             guests: 6,
             bedrooms: 2,
             bathrooms: 2,
@@ -1318,9 +1089,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "marquise-2-bed",
             name: "Marquise 2 Bed | Ski-In/Ski-Out | Whistler Village",
-            images: [
-              "/photos/properties/Marquise 2-bed/Marquise-15.jpg",
-            ],
+            images: ["/photos/properties/Marquise 2-bed/Marquise-15.jpg"],
             guests: 4,
             bedrooms: 1,
             bathrooms: 1,
@@ -1354,9 +1123,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "the-nest",
             name: "The Nest | Ski-In-Out | 5BR | Prime Spot | Hot Tub",
-            images: [
-              "/photos/properties/Wolverine Crescent/01 - 20251220 A7M4 01 A1_01116-Edit.jpg",
-            ],
+            images: ["/photos/properties/Wolverine Crescent/01 - 20251220 A7M4 01 A1_01116-Edit.jpg"],
             guests: 11,
             bedrooms: 5,
             beds: 7,
@@ -1388,9 +1155,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "ski-in-ski-out-walk-to-lifts-2-bed",
             name: "Le Chamois | Ski-In/Out | 2 Bed | Blackcomb",
-            images: [
-              "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-5.jpg",
-            ],
+            images: ["/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-5.jpg"],
             guests: 4,
             bedrooms: 1,
             bathrooms: 2,
@@ -1418,12 +1183,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "whistler-village-views-luxury-2-5-bedroom",
             name: "Tyndall - Luxury 2 bedroom, Main Whistler Village",
-            images: [
-              "/photos/properties/whistler-village-views-luxury-2-5-bedroom/Whistler Village Views Cover.jpg",
-              "/photos/properties/whistler-village-views-luxury-2-5-bedroom/Gemini_Generated_Image_uyx2lkuyx2lkuyx2 (1).jpeg",
-              "/photos/properties/whistler-village-views-luxury-2-5-bedroom/01 - 20250707 A7M3 01 A1_07036.jpg",
-              "/photos/properties/whistler-village-views-luxury-2-5-bedroom/02 - 20250707 A7M3 01 A1_07154.jpg",
-            ],
+            images: ["/photos/properties/whistler-village-views-luxury-2-5-bedroom/Whistler Village Views Cover.jpg"],
             guests: 6,
             bedrooms: 2.5,
             bathrooms: 2,
@@ -1459,10 +1219,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "cozy-lakefront-whistler-condo",
             name: "Cozy Lakefront Whistler Condo | Mountain View",
-            images: [
-              "/photos/properties/Nick North 2-Bed/02 - 20251006 A7M4 03 A1_03248-Edit-Edit.jpg",
-              "/photos/properties/Nick North 2-Bed/03 - 20251006 A7M4 03 A1_03258-Edit.jpg"
-            ],
+            images: ["/photos/properties/Nick North 2-Bed/02 - 20251006 A7M4 03 A1_03248-Edit-Edit.jpg"],
             guests: 7,
             bedrooms: 2,
             bathrooms: 2,
@@ -1571,11 +1328,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "vancouver-house-corner",
             name: "Yaletown Tower Suite | Views, Pool + Free Parking",
-            images: [
-              "/photos/properties/vancouver-house/645adc4aca79d22167763483_Vancouver_House-03.jpg",
-              "/photos/properties/vancouver-house/645adc49fb32ea8384334e2e_Vancouver_House-05.jpg",
-              "/photos/properties/vancouver-house/645adc48fb32ea2543334d52_Vancouver_House-13.jpg"
-            ],
+            images: ["/photos/properties/vancouver-house/645adc4aca79d22167763483_Vancouver_House-03.jpg"],
             guests: 4,
             bedrooms: 2,
             beds: 2,
@@ -1757,42 +1510,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "luxury-3-bed-stunning-views",
             name: "Marquise Penthouse | Ski-In Ski-Out | Views",
-            images: [
-              "/photos/properties/Luxury 3-Bed | Stunning Views/04 - 20250707 A7M3 03 A1_07325.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/01 - 20250707 A7M3 03 A1_07650-Edit.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/02 - 20250707 A7M3 02 A1_07212.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/03 - 20250707 A7M3 03 A1_07314.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/05 - 20250707 A7M3 03 A1_07332.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/06 - 20250707 A7M3 03 A1_07340.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/07 - 20250707 A7M3 03 A1_07364.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/08 - 20250707 A7M3 03 A1_07385.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/09 - 20250707 A7M3 03 A1_07408.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/10 - 20250707 A7M3 03 A1_07425.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/11 - 20250707 A7M3 03 A1_07431.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/12 - 20250707 A7M3 03 A1_07440.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/13 - 20250707 A7M3 03 A1_07448.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/14 - 20250707 A7M3 03 A1_07455.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/15 - 20250707 A7M3 03 A1_07467.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/16 - 20250707 A7M3 03 A1_07474.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/17 - 20250707 A7M3 03 A1_07480.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/18 - 20250707 A7M3 03 A1_07489.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/19 - 20250707 A7M3 03 A1_07497.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/20 - 20250707 A7M3 03 A1_07505-Edit.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/21 - 20250707 A7M3 03 A1_07512.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/22 - 20250707 A7M3 03 A1_07519.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/23 - 20250707 A7M3 03 A1_07527.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/24 - 20250707 A7M3 03 A1_07539.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/25 - 20250707 A7M3 03 A1_07544.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/26 - 20250707 A7M3 03 A1_07554.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/27 - 20250707 A7M3 03 A1_07562.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/28 - 20250707 A7M3 03 A1_07571.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/29 - 20250707 A7M3 03 A1_07588.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/30 - 20250707 A7M3 03 A1_07598.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/31 - 20250707 A7M3 03 A1_07627.jpg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/Marquise 507 and 226 ski in ski out.jpeg",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/Pool Marquise 1.png",
-              "/photos/properties/Luxury 3-Bed | Stunning Views/Pool Marquise 2.png"
-            ],
+            images: ["/photos/properties/Luxury 3-Bed | Stunning Views/04 - 20250707 A7M3 03 A1_07325.jpg"],
             guests: 6,
             bedrooms: 2,
             bathrooms: 2,
@@ -1827,11 +1545,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "bluffs-unit-4",
             name: "Bluffs - Luxury 2 Bed Ski in Ski out - Views!",
-            images: [
-              "/photos/properties/Bluffs Unit 4/6.jpeg",
-              "/photos/properties/Bluffs Unit 4/Bluffs 4 living cover snow.jpg",
-              "/photos/properties/Bluffs Unit 4/Hot tub.png",
-            ],
+            images: ["/photos/properties/Bluffs Unit 4/6.jpeg"],
             guests: 6,
             bedrooms: 2,
             bathrooms: 2,
@@ -1867,11 +1581,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "squamish-retreat",
             name: "Squamish Retreat With The Best View!",
-            images: [
-              "/photos/properties/Squamish/16 - 20251104 A7M4 01 A1_06655.jpg",
-              "/photos/properties/Squamish/01 - 20251104 A7M4 01 A1_06919-Edit.jpg",
-              "/photos/properties/Squamish/02 - 20251104 MM4P 01 0036-Edit.jpg"
-            ],
+            images: ["/photos/properties/Squamish/16 - 20251104 A7M4 01 A1_06655.jpg"],
             guests: 8,
             bedrooms: 3,
             bathrooms: 3,
@@ -1906,11 +1616,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "eagle-lodge-main-village-condo",
             name: "Eagle Lodge | Main Village Condo | Walk to Lifts | Free Parking",
-            images: [
-              "/photos/properties/Eagle Lodge 238/Eagle edit 1.png",
-              "/photos/properties/Eagle Lodge 238/Eagle Lodge View.jpeg",
-              "/photos/properties/Eagle Lodge 238/Eagle edit 2.png",
-            ],
+            images: ["/photos/properties/Eagle Lodge 238/Eagle edit 1.png"],
             guests: 4,
             bedrooms: 1,
             beds: 2,
@@ -1948,11 +1654,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "northlands-walk-to-village-slopes-luxury-4-bed",
             name: "Symphony - Walk to village & slopes - Luxury 4-bed",
-            images: [
-              NORTHLANDS_SYMPHONY_COVER,
-              "/photos/properties/Northlands Symphony 29/Symphony snow 5.jpg",
-              "/photos/properties/Northlands Symphony 29/Symphony snow 6.jpg",
-            ],
+            images: [NORTHLANDS_SYMPHONY_COVER],
             guests: 6,
             bedrooms: 2,
             bathrooms: 3,
@@ -2072,10 +1774,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "greyhawk-2-bedroom-whistler-village",
             name: "Mountain Views | Whistler Village | Hot Tub",
-            images: [
-              GREYHAWK_COVER,
-              ...GREYHAWK_PHOTOS.filter((src) => src !== GREYHAWK_COVER),
-            ],
+            images: [GREYHAWK_COVER],
             guests: 8,
             bedrooms: 2,
             beds: 6,
@@ -2114,10 +1813,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "snowberry-ski-in-blackcomb-benchlands",
             name: "Whistler Village Ski-In Ski-Out Luxury Getaway",
-            images: [
-              SNOWBERRY_COVER,
-              ...SNOWBERRY_PHOTOS.filter((src) => src !== SNOWBERRY_COVER),
-            ],
+            images: [SNOWBERRY_COVER],
             guests: 4,
             bedrooms: 2,
             beds: 2,

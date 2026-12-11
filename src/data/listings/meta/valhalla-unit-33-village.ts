@@ -4,40 +4,8 @@ const base = "/photos/properties/Valhalla Unit 33 Village";
 
 const listing: ListingData = {
   slug: "valhalla-unit-33-village",
-  photos: [
-    `${base}/Valhalla snow edit 1.jpeg`,
-    `${base}/Valhalla snow edit 2.jpeg`,
-    `${base}/Valhalla snow edit 3.jpeg`,
-    `${base}/Valhalla snow edit 4.jpeg`,
-    `${base}/Valhalla snow edit 5.jpeg`,
-    `${base}/Valhalla snow edit 6 .jpeg`,
-    `${base}/Valhalla snow edit 7.jpeg`,
-    `${base}/Balcony.png`,
-    `${base}/Valhalla bedroom snow 1.jpg`,
-    `${base}/Valhalla bedroom snow 2.jpg`,
-    `${base}/Ironed Bed Master 3.png`,
-    `${base}/Valhalla bedroom snow 3.jpg`,
-    `${base}/Valhalla bedroom snow 4.jpg`,
-    `${base}/Valhalla bedroom snow 5.jpg`,
-    `${base}/Valhalla bedroom snow 6.jpg`,
-    `${base}/Bunk Bed Ironed 3.png`,
-    `${base}/New Valhalla Hot tub.jpg`,
-    `${base}/Northlands Outdoor snow.png`,
-    `${base}/05 - 20260522 A7M4 01 A1_06186.jpg`,
-    `${base}/06 - 20260522 A7M4 01 A1_06207.jpg`,
-    `${base}/08 - 20260522 A7M4 01 A1_06004.jpg`,
-    `${base}/09 - 20260522 A7M4 01 A1_05961.jpg`,
-    `${base}/10 - 20260522 A7M4 01 A1_06201.jpg`,
-    `${base}/14 - 20260522 A7M4 01 A1_06193.jpg`,
-    `${base}/15 - 20260522 A7M4 01 A1_06008.jpg`,
-    `${base}/16 - 20260522 A7M4 01 A1_06020.jpg`,
-    `${base}/17 - 20260522 A7M4 01 A1_06032.jpg`,
-    `${base}/21 - 20260522 A7M4 01 A1_06068.jpg`,
-    `${base}/22 - 20260522 A7M4 01 A1_06076.jpg`,
-    `${base}/30 - 20260522 A7M4 01 A1_06159.jpg`,
-    `${base}/31 - 20260522 A7M4 01 A1_06086.jpg`,
-    `${base}/32 - 20260522 A7M4 01 A1_06218.jpg`
-  ],
+  // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
+  photos: ["/photos/properties/Valhalla Unit 33 Village/Valhalla snow edit 1.jpeg"],
   seo: {
     title: "Whistler Village - Private Hot Tub - Walk to Hill | AceHost",
     description:
