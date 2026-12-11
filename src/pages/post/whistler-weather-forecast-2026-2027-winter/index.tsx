@@ -5,7 +5,6 @@ import Footer from "@/components/Footer";
 import BlogRelatedArticles from "@/components/BlogRelatedArticles";
 import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
 import WhistlerWeatherForecastContent from "@/components/blog/WhistlerWeatherForecastContent";
-import BookWhistlerWinterButton from "@/components/blog/BookWhistlerWinterButton";
 import { BlogGuestyInlineBanner } from "@/components/blog/BlogGuestyBookingCtas";
 import BlogSeoHead from "@/components/blog/BlogSeoHead";
 import {
@@ -104,9 +103,6 @@ export default function WhistlerWeatherForecast2026Page() {
                     |
                   </span>
                   <span>{READ_TIME}</span>
-                </div>
-                <div className="mb-8">
-                  <BookWhistlerWinterButton variant="primary" />
                 </div>
                 <div className="relative w-full aspect-[16/9] mb-10 rounded-xl overflow-hidden bg-gray-100">
                   <Image

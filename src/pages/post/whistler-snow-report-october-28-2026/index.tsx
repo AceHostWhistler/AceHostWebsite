@@ -5,7 +5,6 @@ import Footer from "@/components/Footer";
 import BlogRelatedArticles from "@/components/BlogRelatedArticles";
 import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
 import WhistlerSnowReportOctober28Content from "@/components/blog/WhistlerSnowReportOctober28Content";
-import BookWhistlerWinterButton from "@/components/blog/BookWhistlerWinterButton";
 import { BlogGuestyInlineBanner } from "@/components/blog/BlogGuestyBookingCtas";
 import BlogSeoHead from "@/components/blog/BlogSeoHead";
 import {
@@ -107,9 +106,6 @@ export default function WhistlerSnowReportOctober28Page() {
                     |
                   </span>
                   <span>{READ_TIME}</span>
-                </div>
-                <div className="mb-8">
-                  <BookWhistlerWinterButton variant="primary" />
                 </div>
                 <figure className="mb-10">
                   <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-gray-100">

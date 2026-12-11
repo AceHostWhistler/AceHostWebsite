@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { track } from "@vercel/analytics";
-import { BOOK_WHISTLER_WINTER_URL } from "@/components/blog/BookWhistlerWinterButton";
+import GuestySearchWidget from "@/components/GuestySearchWidget";
 
 export type BookNowPlacement =
   | "hero"
@@ -8,8 +8,6 @@ export type BookNowPlacement =
   | "properties"
   | "footer"
   | "mobile_sticky";
-
-const BOOKING_URL = BOOK_WHISTLER_WINTER_URL;
 
 function trackBookNow(placement: BookNowPlacement) {
   track("book_now", { placement });
@@ -22,10 +20,12 @@ export function BlogBookNowButton({
   placement,
   variant = "onDark",
   className = "",
+  targetSelector = "[data-stay-search='true']",
 }: {
   placement: BookNowPlacement;
   variant?: "onDark" | "onLight";
   className?: string;
+  targetSelector?: string;
 }) {
   const colours =
     variant === "onDark"
@@ -33,21 +33,23 @@ export function BlogBookNowButton({
       : "bg-gray-900 text-white hover:bg-gray-800 focus-visible:ring-gray-900 focus-visible:ring-offset-white";
 
   return (
-    <a
-      href={BOOKING_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => trackBookNow(placement)}
+    <button
+      type="button"
+      onClick={() => {
+        trackBookNow(placement);
+        document
+          .querySelector(targetSelector)
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }}
       className={`${buttonBase} ${colours} w-full min-h-14 px-8 text-lg sm:min-h-[60px] md:min-h-16 md:min-w-[280px] md:w-auto md:text-[19px] ${className}`}
     >
-      Book Now
-    </a>
+      Check availability
+    </button>
   );
 }
 
 export function BlogBookNowPanel({
   id,
-  placement,
   headline,
   supporting,
   emphasis = false,
@@ -60,25 +62,23 @@ export function BlogBookNowPanel({
   emphasis?: boolean;
   compact?: boolean;
 }) {
+  const widget = (
+    <GuestySearchWidget
+      airbnbLinksPosition="hidden"
+      layout={emphasis ? "stacked" : "inline"}
+      title={headline}
+      description={supporting}
+    />
+  );
+
   if (emphasis) {
     return (
       <section
         id={id}
         data-book-now-panel="true"
-        className="not-prose relative w-screen left-1/2 -translate-x-1/2 bg-gray-900 text-white my-14 md:my-16"
+        className="not-prose relative left-1/2 my-14 w-screen -translate-x-1/2 border-y border-stone-200 bg-stone-50 md:my-16"
       >
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 mb-3">
-            AceHost Whistler
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
-            {headline}
-          </h2>
-          <p className="text-gray-200 text-base md:text-lg leading-relaxed mb-8 max-w-xl mx-auto">
-            {supporting}
-          </p>
-          <BlogBookNowButton placement={placement} variant="onDark" />
-        </div>
+        <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 md:py-12 lg:px-8">{widget}</div>
       </section>
     );
   }
@@ -87,17 +87,9 @@ export function BlogBookNowPanel({
     <section
       id={id}
       data-book-now-panel="true"
-      className={`not-prose rounded-2xl bg-gray-900 text-white px-6 py-8 sm:px-8 sm:py-10 text-center shadow-sm ${
-        compact ? "mt-0 mb-6 md:mb-8" : "my-8 md:my-10"
-      }`}
+      className={`not-prose ${compact ? "mt-0 mb-6 md:mb-8" : "my-8 md:my-10"}`}
     >
-      <h2 className="text-2xl md:text-3xl font-bold text-white mb-3 leading-tight">
-        {headline}
-      </h2>
-      <p className="text-gray-200 text-base leading-relaxed mb-6 max-w-xl mx-auto">
-        {supporting}
-      </p>
-      <BlogBookNowButton placement={placement} variant="onDark" />
+      {widget}
     </section>
   );
 }
@@ -150,16 +142,17 @@ export function BlogMobileStickyBookBar({
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-gray-800 bg-gray-900/95 backdrop-blur-sm"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200 bg-white/95 backdrop-blur-sm md:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <div className="flex items-center gap-3 px-4 py-3">
-        <p className="text-sm font-medium text-white leading-snug shrink min-w-0">
+        <p className="min-w-0 shrink text-sm font-medium leading-snug text-stone-900">
           Find your Whistler stay
         </p>
         <BlogBookNowButton
           placement="mobile_sticky"
-          variant="onDark"
+          variant="onLight"
+          targetSelector={heroSelector}
           className="min-h-14 min-w-0 w-auto flex-1 px-5 text-base md:min-h-14"
         />
       </div>

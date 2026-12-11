@@ -11,6 +11,7 @@ import {
 import Head from "next/head";
 import Link from "next/link";
 import { buildLocalBusinessSchema } from "@/lib/seo/schema";
+import GuestySearchWidget from "@/components/GuestySearchWidget";
 
 const SERVICE_LINKS = [
   {
@@ -189,6 +190,16 @@ const Contact = () => {
                   Send a message
                 </a>
               </div>
+            </div>
+          </section>
+
+          <section className="border-b border-stone-200 bg-stone-50 py-12 sm:py-16">
+            <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+              <GuestySearchWidget
+                airbnbLinksPosition="hidden"
+                title="Book a stay"
+                description="Search your dates for live availability and prices, then check out with Stripe. Prefer to talk it through? Send a message below."
+              />
             </div>
           </section>
 

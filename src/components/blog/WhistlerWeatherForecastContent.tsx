@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Plus, Minus } from "lucide-react";
 import ElNinoSnowfallChart from "@/components/blog/ElNinoSnowfallChart";
 import ElNinoMonthlyChart from "@/components/blog/ElNinoMonthlyChart";
-import BookWhistlerWinterButton from "@/components/blog/BookWhistlerWinterButton";
+import GuestySearchWidget from "@/components/GuestySearchWidget";
 import {
   EL_NINO_SNOWFALL_DATA,
   EL_NINO_NORMAL_CM,
@@ -297,12 +297,13 @@ export default function WhistlerWeatherForecastContent() {
         closer to winter.
       </p>
 
-      <div className="not-prose flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-gray-900 text-white rounded-xl p-5 sm:p-6 my-10">
-        <p className="text-gray-100 leading-relaxed text-sm sm:text-base">
-          Planning around January or February? Browse live availability for AceHost
-          Whistler winter homes.
-        </p>
-        <BookWhistlerWinterButton variant="hero" className="shrink-0 sm:px-8" />
+      <div className="not-prose my-10">
+        <GuestySearchWidget
+          airbnbLinksPosition="hidden"
+          layout="inline"
+          title="Planning around January or February?"
+          description="Search live availability for AceHost Whistler winter homes, then book direct."
+        />
       </div>
 
       <SectionHeader id="quick-forecast" kicker="Start here">The Quick Whistler Winter 2026/2027 Forecast</SectionHeader>
@@ -1361,12 +1362,13 @@ export default function WhistlerWeatherForecastContent() {
         confidence="Encouraging historical signal, low confidence on individual storms this far out"
       />
 
-      <div className="not-prose text-center border border-gray-200 rounded-xl p-6 sm:p-8 my-10 bg-gray-50">
-        <p className="text-gray-800 leading-relaxed mb-5 max-w-xl mx-auto">
-          Historical El Niño data makes January one of the most interesting months
-          to target. See what AceHost has available for a Whistler winter stay.
-        </p>
-        <BookWhistlerWinterButton variant="primary" />
+      <div className="not-prose my-10">
+        <GuestySearchWidget
+          airbnbLinksPosition="hidden"
+          layout="inline"
+          title="January is a strong month to target"
+          description="Historical El Niño data makes January one of the most interesting months. Search what AceHost has available for a Whistler winter stay."
+        />
       </div>
 
       <SubSectionTitle>February 2027: Another Potential Sweet Spot</SubSectionTitle>
@@ -1854,26 +1856,22 @@ export default function WhistlerWeatherForecastContent() {
         />
       </div>
       
-      <div className="not-prose bg-gray-900 text-white rounded-xl p-6 sm:p-8 my-10">
-        <h2 className="text-xl font-bold mb-4 not-prose text-white">
-          Planning a Whistler Ski Trip for Winter 2026/2027?
-        </h2>
-        <p className="text-gray-200 leading-relaxed mb-6">
-          From ski-in ski-out condos to private luxury chalets, AceHost helps
-          guests build exceptional Whistler winter stays around the mountain,
-          dining, transportation and experiences that make the resort special.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3">
-          <BookWhistlerWinterButton variant="hero" className="flex-1 sm:flex-none" />
+      <div className="not-prose my-10 space-y-4">
+        <GuestySearchWidget
+          airbnbLinksPosition="hidden"
+          title="Planning a Whistler ski trip for winter 2026/2027?"
+          description="From ski-in ski-out condos to private luxury chalets, search live dates and book direct with AceHost."
+        />
+        <div className="flex flex-col gap-3 sm:flex-row">
           <Link
             href="/properties"
-            className="inline-block text-center px-6 py-3 border border-white text-white rounded-lg font-medium hover:bg-white/10 transition-colors"
+            className="inline-block rounded-lg border border-stone-300 px-6 py-3 text-center font-medium text-stone-900 transition-colors hover:bg-stone-50"
           >
             Explore Whistler Stays
           </Link>
           <Link
             href="/concierge-service"
-            className="inline-block text-center px-6 py-3 border border-white/60 text-white rounded-lg font-medium hover:bg-white/10 transition-colors"
+            className="inline-block rounded-lg border border-stone-300 px-6 py-3 text-center font-medium text-stone-900 transition-colors hover:bg-stone-50"
           >
             Whistler Concierge
           </Link>

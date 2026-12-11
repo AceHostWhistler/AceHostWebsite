@@ -841,9 +841,9 @@ export default function WhistlerWinterActivitiesBeyondSkiingContent() {
           gathering at home and arranging transport for outings.
         </p>
         <p>
-          <ExtLink href={LINKS.guesty}>
+          <Link href={LINKS.guesty}>
             Explore AceHost stays and check your dates
-          </ExtLink>
+          </Link>
           , or{" "}
           <Link href={LINKS.concierge}>speak with our concierge team</Link>{" "}
           about building a holiday around both the skiing and everything that

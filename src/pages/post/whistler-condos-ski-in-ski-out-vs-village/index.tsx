@@ -105,7 +105,7 @@ export default function WhistlerCondosSkiVsVillagePost() {
                 placement="hero"
                 compact
                 headline="Find Your Whistler Stay"
-                supporting="Search live dates on AceHost's booking site and choose a condo that matches your ski days, evenings and group."
+                supporting="Search live dates here and choose a condo that matches your ski days, evenings and group."
               />
               <SectionImage
                 src={HERO}
@@ -463,7 +463,7 @@ export default function WhistlerCondosSkiVsVillagePost() {
                 id="book-now-properties"
                 placement="properties"
                 headline="Check Your Dates with AceHost"
-                supporting="Open the booking site to search availability across AceHost Whistler condos. Dates and homes change, so confirm there."
+                supporting="Search availability across AceHost Whistler condos. Dates and homes change, so confirm them here."
               />
 
               <h2

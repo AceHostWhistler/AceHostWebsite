@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import BookWhistlerWinterButton from "@/components/blog/BookWhistlerWinterButton";
+import GuestySearchWidget from "@/components/GuestySearchWidget";
 import {
   ASSET_BASE,
   CHALET_CAPTION,
@@ -195,7 +195,12 @@ function PropertyGrid({ properties }: { properties: StayProperty[] }) {
 function BookingCta({ label }: { label: string }) {
   return (
     <div className="not-prose my-8">
-      <BookWhistlerWinterButton variant="primary" label={label} />
+      <GuestySearchWidget
+        airbnbLinksPosition="hidden"
+        layout="inline"
+        title={label}
+        description="Search live dates and book direct with AceHost."
+      />
     </div>
   );
 }

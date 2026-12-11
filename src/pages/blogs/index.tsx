@@ -11,6 +11,7 @@ import {
 } from "@/utils/discoverBlogPosts";
 import { allArticles } from "@/utils/blogArticles";
 import { SITE_URL } from "@/data/seo/business";
+import GuestySearchWidget from "@/components/GuestySearchWidget";
 
 interface BlogIndexProps {
   blogPosts: BlogPostListing[];
@@ -97,6 +98,15 @@ const BlogIndex = ({ blogPosts }: BlogIndexProps) => {
             <h1 className="text-4xl font-bold text-center text-gray-900 mb-10">
               The AceHost Blog
             </h1>
+
+            <div className="mx-auto mb-12 max-w-5xl">
+              <GuestySearchWidget
+                airbnbLinksPosition="hidden"
+                layout="inline"
+                title="Check availability"
+                description="Search your dates for live prices, then book direct with AceHost."
+              />
+            </div>
 
             <Link
               href={featuredArticle.link}

@@ -202,7 +202,7 @@ export const LINKS = {
   panoramic: "/listings/panoramic-estate-kadenwood",
   woodrun: "/listings/woodrun-2-bed",
   tyndall: "/listings/whistler-village-views-luxury-2-5-bedroom",
-  guesty: "https://acehost.guestybookings.com/",
+  guesty: "/properties",
 } as const;
 
 export const SCHEMA_ABOUT = [

@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { CalendarDays, Loader2, Search } from "lucide-react";
 import DateRangeCalendar from "./DateRangeCalendar";
 import { formatDate, nights } from "./dates";
@@ -39,6 +39,7 @@ export default function StaySearchForm({
   const [open, setOpen] = useState(!inline);
   const [error, setError] = useState("");
   const [navigating, setNavigating] = useState(false);
+  const guestsId = useId();
   const busy = searching || navigating;
 
   const stay = checkIn && checkOut ? nights(checkIn, checkOut) : 0;
@@ -98,8 +99,8 @@ export default function StaySearchForm({
 
   const guestsField = (
     <div>
-      <label htmlFor="stay-guests" className={label}>Guests</label>
-      <select id="stay-guests" className={select} value={guests} onChange={(e) => setGuests(Number(e.target.value))}>
+      <label htmlFor={guestsId} className={label}>Guests</label>
+      <select id={guestsId} className={select} value={guests} onChange={(e) => setGuests(Number(e.target.value))}>
         {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => (
           <option key={n} value={n}>
             {n} {n === 1 ? "guest" : "guests"}

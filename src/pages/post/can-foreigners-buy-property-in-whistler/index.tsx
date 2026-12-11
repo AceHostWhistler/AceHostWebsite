@@ -4,6 +4,7 @@ import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import BlogRelatedArticles from "@/components/BlogRelatedArticles";
+import { BlogGuestyInlineBanner } from "@/components/blog/BlogGuestyBookingCtas";
 import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
 import BlogSeoHead from "@/components/blog/BlogSeoHead";
 import { allArticles } from "@/utils/blogArticles";
@@ -1007,9 +1008,12 @@ export default function BlogPost() {
                 ))}
               </ul>
 
+              <BlogGuestyInlineBanner compact placement="bottom" />
+
               <BlogRelatedArticles
                 currentArticleLink={currentArticleLink}
                 articles={relatedArticles}
+                showBookingCtas={false}
               />
             </div>
           </div>
