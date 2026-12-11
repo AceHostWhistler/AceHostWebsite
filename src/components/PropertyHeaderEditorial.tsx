@@ -409,7 +409,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
                   href={directBookingHref}
                   className="group flex w-full items-center justify-between rounded-full bg-[#1c1917] px-5 py-2.5 text-[12px] font-semibold tracking-wide text-stone-100 shadow-sm transition-colors hover:bg-stone-800"
                 >
-                  Book direct – save 5%
+                  Book direct and save
                   <ArrowDown className="h-4 w-4 opacity-70 transition-transform group-hover:translate-y-0.5" />
                 </a>
               )}

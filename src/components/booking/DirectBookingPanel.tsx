@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
 import { CheckCircle2, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { addDaysISO, formatDate, formatMoney, nights, todayISO, toISO } from "./dates";
+import { CurrencyPicker, useDisplayCurrency } from "./currency";
+import { BookDirectReasons, DatesConfirmedNote, GoogleReviewsCard, LiveSyncNote } from "./BookingTrust";
 
 type Day = {
   date: string;
@@ -19,6 +21,8 @@ type Quote = {
   payment?: { card: boolean; cardFeePercent: number; cardFee: number; wireEmail: string };
 };
 type PayMethod = "card" | "wire";
+/** Wire payments are paused for now: card only (with the card fee). */
+const WIRE_ENABLED = false;
 const FALLBACK_EMAIL = "ben@acehost.ca";
 const SESSION_KEY = "acehost:checkoutSession";
 
@@ -74,7 +78,12 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
   const [notice, setNotice] = useState("");
   const wireEmail = quote?.payment?.wireEmail ?? FALLBACK_EMAIL;
   const cardAvailable = !!quote?.payment?.card;
-  const method: PayMethod = cardAvailable ? payMethod : "wire";
+  const method: PayMethod = cardAvailable || !WIRE_ENABLED ? (WIRE_ENABLED ? payMethod : "card") : "wire";
+  const { fmt, converted } = useDisplayCurrency();
+  // While choosing dates prices can show in the guest's currency; at payment they're always CAD.
+  const atPayment = step === "details";
+  const money = (n: number) => (atPayment || !quote ? formatMoney(n, quote?.currency ?? "CAD", 2) : fmt(n, 2));
+  const cadTotal = quote ? quote.total + (atPayment && method === "card" && quote.payment ? quote.payment.cardFee : 0) : 0;
 
   // Load ~13 months of availability once.
   useEffect(() => {
@@ -127,7 +136,7 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
     } else if (booking === "cancelled") {
       const sessionId = sessionStorage.getItem(SESSION_KEY);
       sessionStorage.removeItem(SESSION_KEY);
-      setNotice("Payment wasn't completed, so the dates were released. You can try again or pay by wire.");
+      setNotice("Payment wasn't completed, so the dates were released. You can try again whenever you're ready.");
       if (sessionId) {
         fetch("/api/guesty/checkout?cancel=1", {
           method: "POST",
@@ -232,12 +241,16 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
   return (
     <section id="book" className="mx-auto mb-16 max-w-6xl scroll-mt-28 px-4 sm:px-6" aria-labelledby="book-heading">
       <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:p-8">
-        <h2 id="book-heading" className="text-2xl font-semibold tracking-tight text-stone-900">
-          Availability &amp; direct booking
-        </h2>
+        <div className="flex items-start justify-between gap-3">
+          <h2 id="book-heading" className="text-2xl font-semibold tracking-tight text-stone-900">
+            Availability &amp; direct booking
+          </h2>
+          <CurrencyPicker className="mt-1" />
+        </div>
         <p className="mt-1 text-sm text-stone-600">
           Live calendar for {propertyName}. Select your check-in, then check-out.
         </p>
+        {step !== "done" && <LiveSyncNote className="mt-3" />}
         {notice && step !== "done" && (
           <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200" role="status">
             {notice}
@@ -266,6 +279,9 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
                 : result.status === "confirmed"
                   ? "A confirmation will be sent to your email shortly."
                   : null}
+            </p>
+            <p className="mt-3 text-sm text-emerald-800">
+              Your dates are now blocked on every booking channel. Our Whistler team will be in touch to help plan your stay.
             </p>
             {!result.paidByCard && result.status !== "confirmed" && (
               <p className="mt-3 text-emerald-900">
@@ -354,7 +370,7 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
                               <span>{Number(iso.slice(8))}</span>
                               {free && d && !isStart && !isEnd && (
                                 <span className="text-[10px] leading-none text-stone-500">
-                                  {formatMoney(d.price, d.currency).replace(/\.00$/, "").replace("CA", "")}
+                                  {fmt(d.price, 0, { compact: true })}
                                 </span>
                               )}
                             </button>
@@ -369,6 +385,7 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
             </div>
 
             {/* Summary / booking */}
+            <div className="space-y-4">
             <div className="rounded-xl bg-stone-50 p-5 ring-1 ring-stone-200">
               <div className="grid grid-cols-2 gap-2 text-sm">
                 <div className="rounded-lg bg-white p-3 ring-1 ring-stone-200">
@@ -399,18 +416,18 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
                   {quote.lines.filter((l) => !l.isTax).map((l, i) => (
                     <div key={i} className="flex justify-between py-0.5 text-stone-700">
                       <span>{l.title === "Accommodation fare" ? `${nights(checkIn, checkOut)} nights` : l.title}</span>
-                      <span>{formatMoney(l.amount, quote.currency, 2)}</span>
+                      <span>{money(l.amount)}</span>
                     </div>
                   ))}
                   {quote.lines.some((l) => l.isTax) && (
                     <div className="flex justify-between py-0.5 text-stone-700">
                       <span>Taxes</span>
-                      <span>{formatMoney(quote.lines.filter((l) => l.isTax).reduce((s, l) => s + l.amount, 0), quote.currency, 2)}</span>
+                      <span>{money(quote.lines.filter((l) => l.isTax).reduce((s, l) => s + l.amount, 0))}</span>
                     </div>
                   )}
                   <div className="mt-2 flex justify-between border-t border-stone-200 pt-2 text-base font-semibold text-stone-900">
                     <span>Total</span>
-                    <span>{formatMoney(quote.total, quote.currency, 2)}</span>
+                    <span>{money(quote.total)}</span>
                   </div>
                   {step === "details" && method === "card" && quote.payment && quote.payment.cardFee > 0 && (
                     <>
@@ -424,7 +441,19 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
                       </div>
                     </>
                   )}
+                  {converted && !atPayment ? (
+                    <p className="mt-1 text-right text-[11px] leading-snug text-stone-500">
+                      Approximate conversion. You&apos;ll pay{" "}
+                      <strong className="font-semibold text-stone-700">{formatMoney(quote.total, quote.currency, 2)} CAD</strong>
+                    </p>
+                  ) : (
+                    <p className="mt-0.5 text-right text-[11px] leading-snug text-stone-500">
+                      {atPayment ? "You'll be charged in Canadian dollars (CAD)" : "Prices in Canadian dollars (CAD)"}
+                      {atPayment && converted && <> · ≈ {fmt(cadTotal, 0)}</>}
+                    </p>
+                  )}
 
+                  <DatesConfirmedNote />
                   {step === "dates" ? (
                     <button
                       type="button"
@@ -446,7 +475,23 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
                       <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} />
                       <fieldset className="space-y-2 pt-2">
                         <legend className="mb-1 text-xs uppercase tracking-wide text-stone-500">Payment</legend>
-                        {cardAvailable && (
+                        {cardAvailable && !WIRE_ENABLED && (
+                          <div className="rounded-lg bg-white p-3 ring-1 ring-stone-900">
+                            <span className="block font-medium text-stone-900">
+                              Pay by card (+{quote.payment!.cardFeePercent}% card fee)
+                            </span>
+                            <span className="block text-xs text-stone-600">
+                              Secure checkout with Stripe. Your booking is confirmed as soon as you pay.
+                            </span>
+                          </div>
+                        )}
+                        {!cardAvailable && !WIRE_ENABLED && (
+                          <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">
+                            Online payment is unavailable right now. Please email{" "}
+                            <a className="font-semibold underline" href={`mailto:${wireEmail}`}>{wireEmail}</a> to book these dates.
+                          </p>
+                        )}
+                        {cardAvailable && WIRE_ENABLED && (
                           <label className={`flex cursor-pointer gap-3 rounded-lg bg-white p-3 ring-1 ${method === "card" ? "ring-stone-900" : "ring-stone-200"}`}>
                             <input type="radio" name="pay" className="mt-1" checked={method === "card"} onChange={() => setPayMethod("card")} />
                             <span>
@@ -459,6 +504,7 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
                             </span>
                           </label>
                         )}
+                        {WIRE_ENABLED && (
                         <label className={`flex cursor-pointer gap-3 rounded-lg bg-white p-3 ring-1 ${method === "wire" ? "ring-stone-900" : "ring-stone-200"}`}>
                           <input type="radio" name="pay" className="mt-1" checked={method === "wire"} onChange={() => setPayMethod("wire")} />
                           <span>
@@ -468,11 +514,12 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
                             </span>
                           </span>
                         </label>
+                        )}
                       </fieldset>
                       {bookError && <p className="text-sm text-red-700" role="alert">{bookError}</p>}
                       <button
                         type="submit"
-                        disabled={submitting}
+                        disabled={submitting || (!cardAvailable && !WIRE_ENABLED)}
                         className="flex w-full items-center justify-center gap-2 rounded-lg bg-stone-900 px-6 py-3 font-medium text-white hover:bg-stone-800 disabled:opacity-60"
                       >
                         {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
@@ -487,6 +534,9 @@ export default function DirectBookingPanel({ path, propertyName, maxGuests = 20 
                   )}
                 </div>
               )}
+              <BookDirectReasons />
+            </div>
+            <GoogleReviewsCard />
             </div>
           </div>
         )}

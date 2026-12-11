@@ -1,0 +1,104 @@
+import { useEffect, useState } from "react";
+
+/** Currencies guests can view prices in. Payment is always charged in CAD. */
+export const DISPLAY_CURRENCIES = [
+  { code: "CAD", flag: "🇨🇦", label: "Canadian dollar" },
+  { code: "USD", flag: "🇺🇸", label: "US dollar" },
+  { code: "EUR", flag: "🇪🇺", label: "Euro" },
+  { code: "GBP", flag: "🇬🇧", label: "British pound" },
+  { code: "AUD", flag: "🇦🇺", label: "Australian dollar" },
+  { code: "JPY", flag: "🇯🇵", label: "Japanese yen" },
+] as const;
+export type DisplayCurrency = (typeof DISPLAY_CURRENCIES)[number]["code"];
+
+const STORAGE_KEY = "acehost:currency";
+const EVENT = "acehost:currency";
+let ratesPromise: Promise<Record<string, number> | null> | null = null;
+
+function loadRates() {
+  if (!ratesPromise) {
+    ratesPromise = fetch("/api/fx")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => (j?.rates as Record<string, number>) ?? null)
+      .catch(() => null);
+  }
+  return ratesPromise;
+}
+
+const isCode = (c: unknown): c is DisplayCurrency => DISPLAY_CURRENCIES.some((d) => d.code === c);
+
+/** The guest's chosen display currency, shared across the page and remembered. */
+export function useDisplayCurrency() {
+  const [currency, setState] = useState<DisplayCurrency>("CAD");
+  const [rates, setRates] = useState<Record<string, number> | null>(null);
+
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (isCode(saved)) setState(saved);
+    const onChange = (e: Event) => {
+      const c = (e as CustomEvent).detail;
+      if (isCode(c)) setState(c);
+    };
+    window.addEventListener(EVENT, onChange);
+    return () => window.removeEventListener(EVENT, onChange);
+  }, []);
+
+  useEffect(() => {
+    if (currency !== "CAD" && !rates) loadRates().then(setRates);
+  }, [currency, rates]);
+
+  const setCurrency = (c: DisplayCurrency) => {
+    localStorage.setItem(STORAGE_KEY, c);
+    window.dispatchEvent(new CustomEvent(EVENT, { detail: c }));
+  };
+
+  const rate = currency === "CAD" ? 1 : rates?.[currency];
+  /** True when prices are being shown converted (approximate). */
+  const converted = currency !== "CAD" && !!rate;
+
+  /** Format a CAD amount in the display currency (falls back to CAD until rates load). */
+  const fmt = (cad: number, decimals = 0, opts: { compact?: boolean } = {}) => {
+    const code = converted ? currency : "CAD";
+    const value = converted ? cad * rate! : cad;
+    const d = code === "JPY" ? 0 : decimals;
+    return new Intl.NumberFormat("en-CA", {
+      style: "currency",
+      currency: code,
+      currencyDisplay: opts.compact ? "narrowSymbol" : "symbol",
+      minimumFractionDigits: d,
+      maximumFractionDigits: d,
+    }).format(value);
+  };
+
+  return { currency, setCurrency, converted, fmt };
+}
+
+/** Small pill-style currency picker. */
+export function CurrencyPicker({ className = "" }: { className?: string }) {
+  const { currency, setCurrency } = useDisplayCurrency();
+  const current = DISPLAY_CURRENCIES.find((c) => c.code === currency)!;
+  return (
+    <label
+      className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-stone-100 py-1 pl-2.5 pr-6 text-xs font-medium text-stone-700 ring-1 ring-stone-200 hover:bg-stone-200 ${className}`}
+      title="Show prices in another currency. You always pay in Canadian dollars."
+    >
+      <span aria-hidden="true">{current.flag}</span>
+      {current.code}
+      <svg className="pointer-events-none absolute right-2 h-3 w-3 text-stone-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z" />
+      </svg>
+      <select
+        aria-label="Display currency"
+        className="absolute inset-0 cursor-pointer opacity-0"
+        value={currency}
+        onChange={(e) => setCurrency(e.target.value as DisplayCurrency)}
+      >
+        {DISPLAY_CURRENCIES.map((c) => (
+          <option key={c.code} value={c.code}>
+            {c.flag} {c.code} · {c.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}

@@ -81,3 +81,7 @@ export const HOMEPAGE_TESTIMONIALS: TestimonialItem[] = [
 ];
 
 export const GOOGLE_REVIEWS_URL = "https://g.co/kgs/EjNxVSa";
+
+/** Google Business Profile rating, as shown on Google (update when it changes). */
+export const GOOGLE_RATING = 5.0;
+export const GOOGLE_REVIEW_COUNT = 144;

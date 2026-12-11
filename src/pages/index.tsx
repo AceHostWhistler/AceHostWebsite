@@ -429,12 +429,6 @@ const Home = () => {
         {/* Featured Properties */}
         <section className="bg-gray-50 pb-24 pt-10 sm:pt-12">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-14 flex justify-center px-4 sm:px-0">
-              <div className="w-full max-w-lg">
-                <GuestySearchWidget airbnbLinksPosition="below" />
-              </div>
-            </div>
-
             <div className="mb-10 text-center">
               <h2 className="mb-8 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
                 View Our Full Collection Of Luxury Vacation Rental Properties
@@ -456,6 +450,13 @@ const Home = () => {
                 ))}
               </div>
             </div>
+
+            <div className="mb-14 flex justify-center">
+              <div className="w-full max-w-5xl">
+                <GuestySearchWidget airbnbLinksPosition="below" />
+              </div>
+            </div>
+
             {whistlerListings.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {whistlerListings.map((property, index) => (

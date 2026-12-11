@@ -421,8 +421,8 @@ export default function Properties() {
 
         <section className="bg-[#f6f3ed] border-b border-stone-300/50 py-10 sm:py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 lg:items-start">
-              <div className="lg:col-span-7">
+            <div>
+              <div className="max-w-4xl">
                 <h2 className="text-lg md:text-xl lg:text-2xl font-semibold text-stone-900 tracking-tight leading-snug mb-6">
                   Luxury Ski-In/Ski-Out Chalets in Whistler, 7+ Bedroom Villas
                   and VIP Concierge
@@ -460,10 +460,6 @@ export default function Properties() {
                   </p>
                 </div>
               </div>
-
-              <div className="lg:col-span-5 lg:sticky lg:top-24">
-                <GuestySearchWidget />
-              </div>
             </div>
           </div>
         </section>
@@ -471,7 +467,7 @@ export default function Properties() {
         {/* Filter Buttons */}
         <div
           id={PROPERTY_OPTIONS_ID}
-          className="relative scroll-mt-24 border-b border-stone-300/50 bg-[#ebe6dc] py-8 px-4 sm:px-6 lg:px-8 sm:scroll-mt-28"
+          className="relative scroll-mt-24 bg-[#ebe6dc] py-8 px-4 sm:px-6 lg:px-8 sm:scroll-mt-28"
         >
             <div className="flex flex-wrap justify-center gap-4 max-w-5xl mx-auto">
                 {PROPERTY_CATEGORY_FILTERS.map((filter) => (
@@ -489,6 +485,13 @@ export default function Properties() {
                 ))}
               </div>
           </div>
+
+        {/* Date search: below the category bubbles */}
+        <section className="border-b border-stone-300/50 bg-[#ebe6dc] px-4 pb-10 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-5xl">
+            <GuestySearchWidget />
+          </div>
+        </section>
 
         {/* Filters and Properties Grid */}
         <section className="py-12 bg-white">

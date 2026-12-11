@@ -59,4 +59,11 @@ export const guestyListingForPath = (path: string) => byPath.get(path);
 export const guestyListingForSlug = (slug: string) =>
   byPath.get(`/listings/${slug}`);
 export const guestyListingById = (id: string) => byId.get(id);
+
+/**
+ * Homes that appear in the date search (/book). This is a Whistler site, so
+ * only the Whistler collection (/listings/...) is searchable; worldwide and
+ * Vancouver homes can still be booked from their own page.
+ */
+export const inDateSearch = (l: GuestyListingRef) => l.path.startsWith("/listings/");
 // Guesty listings with no website page: none

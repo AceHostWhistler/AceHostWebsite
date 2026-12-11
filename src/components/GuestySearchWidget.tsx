@@ -1,5 +1,8 @@
-import { CalendarDays } from "lucide-react";
+import { CurrencyPicker } from "./booking/currency";
+import { useEffect, useRef, useState } from "react";
+import { CalendarDays, X } from "lucide-react";
 import StaySearchForm from "@/components/booking/StaySearchForm";
+import StaySearchResults, { type Stay } from "@/components/booking/StaySearchResults";
 
 type GuestySearchWidgetProps = {
   airbnbLinksPosition?: "above" | "below";
@@ -8,6 +11,20 @@ type GuestySearchWidgetProps = {
 export default function GuestySearchWidget({
   airbnbLinksPosition = "below",
 }: GuestySearchWidgetProps) {
+  const [stay, setStay] = useState<Stay | null>(null);
+  const [formKey, setFormKey] = useState(0);
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  // Bring the results into view each time a search runs.
+  useEffect(() => {
+    if (stay) resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [stay]);
+
+  const clear = () => {
+    setStay(null);
+    setFormKey((k) => k + 1);
+  };
+
   return (
     <aside
       className="w-full rounded-xl bg-white p-5 shadow-sm ring-1 ring-stone-200/80 sm:p-6"
@@ -17,7 +34,7 @@ export default function GuestySearchWidget({
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-stone-800">
           <CalendarDays className="h-5 w-5" aria-hidden="true" />
         </div>
-        <div>
+        <div className="text-left">
           <h3 className="text-lg font-semibold tracking-tight text-stone-900">
             Book with us
           </h3>
@@ -28,9 +45,28 @@ export default function GuestySearchWidget({
         </div>
       </div>
 
-      <StaySearchForm />
+      <StaySearchForm key={formKey} onSearch={(s) => setStay({ ...s })} />
 
-      <p className="mt-3 text-xs leading-relaxed text-stone-500">
+      {stay && (
+        <div ref={resultsRef} className="mt-6 scroll-mt-28 border-t border-stone-200 pt-6">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h3 className="text-left text-lg font-semibold tracking-tight text-stone-900">
+              Available for your dates
+            </h3>
+            <CurrencyPicker className="ml-auto mr-3" />
+            <button
+              type="button"
+              onClick={clear}
+              className="flex items-center gap-1 text-sm font-medium text-stone-600 underline underline-offset-2 hover:text-stone-900"
+            >
+              <X className="h-4 w-4" aria-hidden="true" /> Clear
+            </button>
+          </div>
+          <StaySearchResults {...stay} />
+        </div>
+      )}
+
+      <p className="mt-3 text-left text-xs leading-relaxed text-stone-500">
         Airbnb links are {airbnbLinksPosition} as an option as well.
       </p>
     </aside>

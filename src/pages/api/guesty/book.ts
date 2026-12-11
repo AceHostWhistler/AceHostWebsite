@@ -20,6 +20,10 @@ const money = (n: number, c: string) =>
  */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "POST") return res.status(405).end();
+  // Wire bookings are paused for now; guests pay by card (/api/guesty/checkout).
+  if (process.env.WIRE_BOOKINGS_ENABLED !== "true") {
+    return res.status(403).json({ error: "Please book by card, or email us to arrange another payment method." });
+  }
   try {
     const body = BookBody.parse(req.body);
     if (body.company) return res.status(200).json({ ok: true }); // bot

@@ -6,6 +6,7 @@
 import { guestyFetch, GuestyError, redisTryLock, redisUnlock } from "./client";
 import {
   GUESTY_LISTINGS,
+  inDateSearch,
   guestyListingById,
   type GuestyListingRef,
 } from "@/data/guestyListingMap";
@@ -248,7 +249,10 @@ export async function searchAvailable(
         available: JSON.stringify({ checkIn, checkOut, minOccupancy: guests }),
       },
     });
-    const candidates = res.results.filter((r) => guestyListingById(r._id));
+    const candidates = res.results.filter((r) => {
+      const ref = guestyListingById(r._id);
+      return ref && inDateSearch(ref);
+    });
 
     // Guesty's search only checks base terms; confirm per-day rules (dynamic
     // min nights, closed to arrival/departure) against the calendar. Keep
@@ -284,6 +288,70 @@ export async function searchAvailable(
 }
 
 /* ----------------------------------- quote ------------------------------- */
+type QuoteLine = { title: string; amount: number; isTax: boolean };
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** Clear, Airbnb-style name for a discount; never the internal Guesty promotion name. */
+function discountLabel(promoType: string, nights: number): string {
+  const t = promoType.toLowerCase();
+  if (t.includes("early")) return "Early bird discount";
+  if (t.includes("last")) return "Last-minute discount";
+  return stayDiscountLabel(nights);
+}
+
+function stayDiscountLabel(nights: number): string {
+  if (nights >= 28) return "Monthly stay discount";
+  if (nights >= 7) return "Weekly stay discount";
+  return `${nights}-night stay discount`;
+}
+
+/**
+ * Turn Guesty invoice items into the lines guests see. The listing's weekly /
+ * monthly price factor is baked silently into Guesty's accommodation fare; we
+ * show the full nightly total and the stay discount separately (as Airbnb
+ * does), merged with any length-of-stay promotion into one line, and give
+ * promotions plain names. Amounts still add up to Guesty's exact total.
+ */
+function guestFacingLines(
+  items: { title: string; amount: number; isTax?: boolean; type?: string }[],
+  days: { date: string; price: number }[],
+  promotions: { name?: string; type?: string }[],
+  nights: number
+): QuoteLine[] {
+  const promoType = new Map(promotions.map((p) => [(p.name ?? "").trim(), p.type ?? ""]));
+  const nightlySum = round2(days.reduce((s, d) => s + (d.price || 0), 0));
+  const out: QuoteLine[] = [];
+  let stayDiscount = 0;
+  const other = new Map<string, number>();
+
+  for (const i of items) {
+    const amount = round2(i.amount);
+    const isPromo = i.type === "PROMOTION" || (amount < 0 && !i.isTax);
+    if (i.type === "ACCOMMODATION_FARE" || i.title.trim() === "Accommodation fare") {
+      // Show the undiscounted nightly total when Guesty applied a weekly/monthly factor.
+      if (days.length === nights && nightlySum > amount + 0.5) {
+        out.push({ title: "Accommodation fare", amount: nightlySum, isTax: false });
+        stayDiscount += round2(amount - nightlySum);
+      } else {
+        out.push({ title: "Accommodation fare", amount, isTax: false });
+      }
+    } else if (isPromo) {
+      const label = discountLabel(promoType.get(i.title.trim()) ?? "", nights);
+      if (label === stayDiscountLabel(nights)) stayDiscount += amount;
+      else other.set(label, round2((other.get(label) ?? 0) + amount));
+    } else {
+      out.push({ title: i.title.trim(), amount, isTax: !!i.isTax });
+    }
+  }
+
+  // Discounts go right after the fees, before taxes.
+  const discounts: QuoteLine[] = [];
+  if (stayDiscount < 0) discounts.push({ title: stayDiscountLabel(nights), amount: round2(stayDiscount), isTax: false });
+  for (const [title, amount] of other) discounts.push({ title, amount, isTax: false });
+  const firstTax = out.findIndex((l) => l.isTax);
+  out.splice(firstTax === -1 ? out.length : firstTax, 0, ...discounts);
+  return out;
+}
 export type Quote = {
   quoteId: string;
   listingId: string;
@@ -312,11 +380,14 @@ type RawQuote = {
             amount: number;
             currency: string;
             isTax?: boolean;
+            type?: string;
           }[];
         };
       };
+      days?: { date: string; price: number }[];
     }[];
   };
+  promotions?: { name?: string; type?: string } | { name?: string; type?: string }[];
 };
 
 const FRIENDLY_ERRORS: Record<string, string> = {
@@ -371,11 +442,7 @@ export async function createQuote(
   if (!plan || !items?.length) {
     throw new GuestyError("This property isn't available for those dates.", 400);
   }
-  const lines = items.map((i) => ({
-    title: i.title.trim(),
-    amount: Math.round(i.amount * 100) / 100,
-    isTax: !!i.isTax,
-  }));
+  const lines = guestFacingLines(items, plan.days ?? [], [q.promotions ?? []].flat(), nightsBetween(checkIn, checkOut));
   return {
     quoteId: q._id,
     listingId: guestyId,
