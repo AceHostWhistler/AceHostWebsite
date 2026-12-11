@@ -3,6 +3,7 @@
  * Pure helpers: safe to import from client components (no secrets, no fetch).
  */
 import { SITE_URL } from "@/data/seo/business";
+import roomPhotoOverrides from "@/data/guesty/roomPhotoOverrides.json";
 
 export type GuestyBedType =
   | "KING_BED"
@@ -316,6 +317,12 @@ export function buildSleepingRooms(
     : media.rooms.map((room) => ({ name: room.name, beds: room.beds }));
   const byId = new Map(media.photos.filter((p) => p.id).map((p) => [p.id as string, p]));
   const withGuestyPhotos = rooms.map((room) => {
+    // Some rooms show a different photo of the same room on Airbnb; use that one.
+    const preferredId = room.spaceId ? (roomPhotoOverrides as Record<string, string>)[room.spaceId] : undefined;
+    const preferred = preferredId ? byId.get(preferredId) : undefined;
+    if (preferred) {
+      return { ...room, photo: preferred.url, ...(preferred.caption ? { photoCaption: preferred.caption } : {}) };
+    }
     const assigned = room.spaceId
       ? (roomPhotos ?? []).find((p) => p.spaceId === room.spaceId && (p.photoId || p.photoUrl))
       : undefined;
