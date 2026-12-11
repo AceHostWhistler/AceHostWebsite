@@ -1,6 +1,14 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import type Stripe from "stripe";
-import { confirmReservation, recordReservationPayment, releaseHold } from "@/lib/guesty/booking";
+import {
+  bookConfirmedIfAvailable,
+  confirmReservation,
+  DATES_UNAVAILABLE_MESSAGE,
+  isAvailabilityError,
+  recordReservationPayment,
+  releaseHold,
+  abandonUnpaidReservation,
+} from "@/lib/guesty/booking";
 import { BALANCE_DAYS_BEFORE, emailTeam, esc, fromMinor, getStripe, money } from "@/lib/payments";
 import {
   BALANCE_META_PLAN,
@@ -20,8 +28,10 @@ async function rawBody(req: NextApiRequest): Promise<Buffer> {
 /**
  * POST /api/stripe/webhook
  * Events (Stripe dashboard → Developers → Webhooks):
- *   checkout.session.completed → Guesty reservation "confirmed" + payment recorded
- *   checkout.session.expired   → Guesty hold declined (dates released)
+ *   checkout.session.completed → re-check dates, confirm in Guesty, then capture
+ *     (or void the authorization if the dates are gone)
+ *   checkout.session.expired   → no-op for new checkouts (dates were never held);
+ *     still releases leftover pre-payment Guesty holds
  *   invoice.paid               → remaining 51% recorded in Guesty
  *   invoice.payment_failed     → team email + Stripe hosted invoice link for the guest
  * Returns non-2xx on Guesty failures so Stripe retries.
@@ -29,7 +39,7 @@ async function rawBody(req: NextApiRequest): Promise<Buffer> {
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "POST") return res.status(405).end();
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!secret) return res.status(500).json({ error: "STRIPE_WEBHOOK_SECRET not set" });
+  if (!secret) return res.status(500).json({ error: "STRIPE_WEBHOOK_SECRET is not set" });
 
   let event: Stripe.Event;
   try {
@@ -43,7 +53,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   try {
     if (event.type === "checkout.session.completed") {
-      await onPaid(event.data.object);
+      await onCheckoutCompleted(event.data.object);
     } else if (event.type === "checkout.session.expired") {
       await onExpired(event.data.object);
     } else if (event.type === "invoice.paid") {
@@ -58,63 +68,189 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 }
 
-async function onPaid(session: Stripe.Checkout.Session) {
+function paymentIntent(obj: Stripe.PaymentIntent | string | null | undefined) {
+  return obj && typeof obj !== "string" ? obj : null;
+}
+
+async function onCheckoutCompleted(session: Stripe.Checkout.Session) {
   const m = session.metadata ?? {};
-  const reservationId = m.guestyReservationId;
-  if (!reservationId || session.payment_status !== "paid") return;
+  if (!m.guestyListingId && !m.guestyReservationId) return;
 
   const stripe = getStripe();
   const full = await stripe.checkout.sessions.retrieve(session.id, {
     expand: ["payment_intent.payment_method"],
   });
-  const piObj = full.payment_intent;
-  const pi = piObj && typeof piObj !== "string" ? piObj : null;
-  const piId = pi?.id ?? (typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id);
-  const currency = (session.currency ?? "cad").toUpperCase();
-  const paid = (session.amount_total ?? 0) / 100;
-  const stayTotal = Number(m.stayTotal) || paid;
-  const stayNow = Number(m.stayNow) || stayTotal;
-  const fee = Number(m.cardFee) || 0;
-  const plan = m.paymentPlan === "deposit" ? "deposit" : "full";
+  const meta = { ...m, ...(full.metadata ?? {}) };
+  const pi = paymentIntent(full.payment_intent);
 
-  const status = await confirmReservation(reservationId);
-  if (status !== "confirmed") {
-    // The hold was declined/cancelled (e.g. by the team) before the guest
-    // finished paying. Don't re-book automatically (the dates may be gone):
-    // alert the team once, and acknowledge so Stripe stops retrying.
-    if (!pi?.metadata?.guestyPaidButInactiveAlerted) {
-      await emailTeam(
-        `ACTION NEEDED: guest PAID but reservation is ${status} - ${m.property} - ${m.checkIn} to ${m.checkOut}`,
-        `<h2>Card payment received for a reservation that is no longer active</h2>
-         <p>Guesty reservation <strong>${esc(m.guestyConfirmationCode || reservationId)}</strong> is
-         <strong>${esc(status)}</strong>, but the guest has paid ${money(paid, currency)} by card
-         (Stripe ${esc(piId ?? session.id)}).</p>
-         <p>Either reinstate the booking in Guesty (if the dates are still free) or refund the payment in Stripe.</p>
-         <p><strong>Property:</strong> ${esc(m.property ?? "")}<br/>
-         <strong>Dates:</strong> ${esc(m.checkIn ?? "")} to ${esc(m.checkOut ?? "")}, ${esc(m.guests ?? "")} guests<br/>
-         <strong>Guest:</strong> ${esc(session.customer_details?.name ?? "")} ${esc(session.customer_details?.email ?? "")}</p>`,
-        session.customer_details?.email ?? undefined
-      );
-      if (pi) await stripe.paymentIntents.update(pi.id, { metadata: { guestyPaidButInactiveAlerted: "1" } });
+  // Old checkouts created a Guesty hold before Stripe. Keep confirming those.
+  if (meta.guestyReservationId && !meta.bookingState) {
+    if ((full.payment_status === "paid" || pi?.status === "succeeded") && pi) {
+      await confirmLegacyHold(full, pi, meta);
     }
     return;
   }
 
-  // Record the payment once: Stripe may deliver the event more than once, so
-  // mark the PaymentIntent after recording and skip if it is already marked.
+  if (meta.bookingState === "unavailable") return;
+  if (!pi) throw new Error("checkout session has no payment intent");
 
-  if (!pi?.metadata?.guestyPaymentRecorded) {
+  await finalizeAuthorizedStay(full, pi, meta);
+}
+
+async function finalizeAuthorizedStay(
+  session: Stripe.Checkout.Session,
+  pi: Stripe.PaymentIntent,
+  m: Stripe.Metadata
+) {
+  const stripe = getStripe();
+  if (m.bookingState === "confirmed" && m.guestyReservationId) {
+    await recordStayPayment(session, pi, m);
+    return;
+  }
+
+  if (pi.status === "canceled") {
+    await stripe.checkout.sessions.update(session.id, {
+      metadata: { ...m, bookingState: "unavailable" },
+    });
+    return;
+  }
+
+  let reservationId = m.guestyReservationId;
+  let confirmationCode = m.guestyConfirmationCode || "";
+
+  if (!reservationId) {
+    const listingId = m.guestyListingId;
+    const checkIn = m.checkIn;
+    const checkOut = m.checkOut;
+    const guests = Number(m.guests);
+    const email =
+      m.guestEmail ||
+      session.customer_details?.email ||
+      session.customer_email ||
+      "";
+    if (!listingId || !checkIn || !checkOut || !guests || !m.firstName || !m.lastName || !email) {
+      throw new Error("checkout session is missing booking fields");
+    }
+    try {
+      const { booking } = await bookConfirmedIfAvailable(
+        listingId,
+        checkIn,
+        checkOut,
+        guests,
+        {
+          firstName: m.firstName,
+          lastName: m.lastName,
+          email,
+          phone: m.phone || "n/a",
+        }
+      );
+      reservationId = booking.reservationId;
+      confirmationCode = booking.confirmationCode ?? "";
+      await stripe.checkout.sessions.update(session.id, {
+        metadata: {
+          ...m,
+          guestyReservationId: reservationId,
+          guestyConfirmationCode: confirmationCode,
+          bookingState: "booked",
+        },
+      });
+      await stripe.paymentIntents.update(pi.id, {
+        metadata: { guestyReservationId: reservationId, guestyConfirmationCode: confirmationCode },
+      });
+    } catch (err) {
+      if (!isAvailabilityError(err)) throw err;
+      await voidOrRefund(pi);
+      await stripe.checkout.sessions.update(session.id, {
+        metadata: { ...m, bookingState: "unavailable" },
+      });
+      const currency = (session.currency ?? "cad").toUpperCase();
+      await emailTeam(
+        `Card not charged: dates no longer available - ${m.property} - ${m.checkIn} to ${m.checkOut}`,
+        `<h2>A guest reached checkout after the dates were taken</h2>
+         <p>We did not charge the card. The guest will see: <em>${esc(DATES_UNAVAILABLE_MESSAGE)}</em></p>
+         <p><strong>Property:</strong> ${esc(m.property ?? "")}<br/>
+         <strong>Dates:</strong> ${esc(m.checkIn ?? "")} to ${esc(m.checkOut ?? "")}, ${esc(m.guests ?? "")} guests<br/>
+         <strong>Guest:</strong> ${esc(session.customer_details?.name ?? `${m.firstName ?? ""} ${m.lastName ?? ""}`)} ${esc(email)}</p>`,
+        email
+      );
+      return;
+    }
+  }
+
+  if (pi.status === "requires_capture") {
+    try {
+      await stripe.paymentIntents.capture(pi.id);
+    } catch (err) {
+      await abandonUnpaidReservation(reservationId).catch((e) =>
+        console.error("[stripe webhook] could not release after failed capture", reservationId, e)
+      );
+      await stripe.checkout.sessions.update(session.id, {
+        metadata: { ...m, guestyReservationId: "", guestyConfirmationCode: "", bookingState: "pending" },
+      });
+      throw err;
+    }
+    const captured = await stripe.paymentIntents.retrieve(pi.id, { expand: ["payment_method"] });
+    Object.assign(pi, captured);
+  }
+
+  if (pi.status !== "succeeded") {
+    throw new Error(`payment intent ${pi.id} is ${pi.status} after capture`);
+  }
+
+  await stripe.checkout.sessions.update(session.id, {
+    metadata: {
+      ...m,
+      guestyReservationId: reservationId,
+      guestyConfirmationCode: confirmationCode,
+      bookingState: "confirmed",
+    },
+  });
+
+  await recordStayPayment(session, pi, {
+    ...m,
+    guestyReservationId: reservationId,
+    guestyConfirmationCode: confirmationCode,
+  });
+}
+
+async function voidOrRefund(pi: Stripe.PaymentIntent) {
+  const stripe = getStripe();
+  if (pi.status === "requires_capture") {
+    await stripe.paymentIntents.cancel(pi.id);
+    return;
+  }
+  if (pi.status === "succeeded") {
+    await stripe.refunds.create({ payment_intent: pi.id });
+  }
+}
+
+async function recordStayPayment(
+  session: Stripe.Checkout.Session,
+  pi: Stripe.PaymentIntent,
+  m: Stripe.Metadata
+) {
+  const reservationId = m.guestyReservationId;
+  if (!reservationId) return;
+  const stripe = getStripe();
+  const currency = (session.currency ?? "cad").toUpperCase();
+  const paid = (session.amount_total ?? pi.amount_received ?? 0) / 100;
+  const stayTotal = Number(m.stayTotal) || paid;
+  const stayNow = Number(m.stayNow) || stayTotal;
+  const fee = Number(m.cardFee) || 0;
+  const plan = m.paymentPlan === "deposit" ? "deposit" : "full";
+  const piId = pi.id;
+
+  if (!pi.metadata?.guestyPaymentRecorded) {
     await recordReservationPayment({
       reservationId,
-      // Guesty ledger is the stay only; the card fee stays in Stripe.
       amount: stayNow,
       confirmationCode: m.guestyConfirmationCode || undefined,
       note:
         plan === "deposit"
-          ? `49% deposit paid by card on acehost.ca via Stripe (${piId ?? session.id}). Guest paid ${money(paid, currency)} incl. card fee. Remaining stay ${money(Number(m.stayBalance) || 0, currency)} due ${m.balanceDueDate || `${BALANCE_DAYS_BEFORE} days before arrival`}.`
-          : `Paid in full by card on acehost.ca via Stripe (${piId ?? session.id}). Guest paid ${money(paid, currency)} incl. ${m.cardFeePercent ?? ""}% card processing fee of ${money(fee, currency)}.`,
+          ? `49% deposit paid by card on acehost.ca via Stripe (${piId}). Guest paid ${money(paid, currency)} incl. card fee. Remaining stay ${money(Number(m.stayBalance) || 0, currency)} due ${m.balanceDueDate || `${BALANCE_DAYS_BEFORE} days before arrival`}.`
+          : `Paid in full by card on acehost.ca via Stripe (${piId}). Guest paid ${money(paid, currency)} incl. ${m.cardFeePercent ?? ""}% card processing fee of ${money(fee, currency)}.`,
     });
-    if (pi) await stripe.paymentIntents.update(pi.id, { metadata: { guestyPaymentRecorded: "1" } });
+    await stripe.paymentIntents.update(pi.id, { metadata: { guestyPaymentRecorded: "1" } });
 
     await emailTeam(
       `Website booking PAID - ${m.property} - ${m.checkIn} to ${m.checkOut}`,
@@ -131,8 +267,8 @@ async function onPaid(session: Stripe.Checkout.Session) {
   }
 
   const remainingMinor = Number(m.remaining) || 0;
-  if (plan === "deposit" && remainingMinor > 0 && pi && !pi.metadata?.balanceInvoiceId) {
-    const customerId = typeof full.customer === "string" ? full.customer : full.customer?.id;
+  if (plan === "deposit" && remainingMinor > 0 && !pi.metadata?.balanceInvoiceId) {
+    const customerId = typeof session.customer === "string" ? session.customer : session.customer?.id;
     const pm = pi.payment_method;
     const paymentMethodId = typeof pm === "string" ? pm : pm && !("deleted" in pm && pm.deleted) ? pm.id : null;
     if (!customerId) {
@@ -167,9 +303,40 @@ async function onPaid(session: Stripe.Checkout.Session) {
   }
 }
 
+async function confirmLegacyHold(
+  session: Stripe.Checkout.Session,
+  pi: Stripe.PaymentIntent,
+  m: Stripe.Metadata
+) {
+  const reservationId = m.guestyReservationId;
+  if (!reservationId) return;
+  const stripe = getStripe();
+  const status = await confirmReservation(reservationId);
+  if (status !== "confirmed") {
+    if (!pi.metadata?.guestyPaidButInactiveAlerted) {
+      await emailTeam(
+        `ACTION NEEDED: guest PAID but reservation is ${status} - ${m.property} - ${m.checkIn} to ${m.checkOut}`,
+        `<h2>Card payment received for a reservation that is no longer active</h2>
+         <p>Guesty reservation <strong>${esc(m.guestyConfirmationCode || reservationId)}</strong> is
+         <strong>${esc(status)}</strong>, but the guest has paid ${money((session.amount_total ?? 0) / 100, (session.currency ?? "cad").toUpperCase())} by card
+         (Stripe ${esc(pi.id)}).</p>
+         <p>Either reinstate the booking in Guesty (if the dates are still free) or refund the payment in Stripe.</p>
+         <p><strong>Property:</strong> ${esc(m.property ?? "")}<br/>
+         <strong>Dates:</strong> ${esc(m.checkIn ?? "")} to ${esc(m.checkOut ?? "")}, ${esc(m.guests ?? "")} guests<br/>
+         <strong>Guest:</strong> ${esc(session.customer_details?.name ?? "")} ${esc(session.customer_details?.email ?? "")}</p>`,
+        session.customer_details?.email ?? undefined
+      );
+      await stripe.paymentIntents.update(pi.id, { metadata: { guestyPaidButInactiveAlerted: "1" } });
+    }
+    return;
+  }
+  await recordStayPayment(session, pi, m);
+}
+
 async function onExpired(session: Stripe.Checkout.Session) {
   const reservationId = session.metadata?.guestyReservationId;
   if (!reservationId || session.payment_status === "paid") return;
+  if (session.metadata?.bookingState === "confirmed") return;
   await releaseHold(reservationId);
 }
 

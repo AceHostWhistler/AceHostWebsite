@@ -84,7 +84,7 @@ export default function DirectBookingPanel({
   const [quoteError, setQuoteError] = useState("");
   const [quoting, setQuoting] = useState(false);
 
-  const [step, setStep] = useState<"dates" | "details" | "done">("dates");
+  const [step, setStep] = useState<"dates" | "details" | "confirming" | "done">("dates");
   const [form, setForm] = useState({ firstName: "", lastName: "", email: "", phone: "", message: "", company: "" });
   const [submitting, setSubmitting] = useState(false);
   const [bookError, setBookError] = useState("");
@@ -149,27 +149,52 @@ export default function DirectBookingPanel({
     if (!router.isReady) return;
     const { booking, session_id } = router.query;
     if (booking === "paid" && typeof session_id === "string") {
-      fetch(`/api/guesty/checkout?${new URLSearchParams({ session_id })}`)
-        .then((r) => r.json())
-        .then((j) => {
+      let stopped = false;
+      setStep("confirming");
+      const apply = async () => {
+        for (let i = 0; i < 20 && !stopped; i++) {
+          const r = await fetch(`/api/guesty/checkout?${new URLSearchParams({ session_id })}`);
+          const j = await r.json();
+          if (stopped) return;
           if (j.checkIn) setCheckIn(j.checkIn);
           if (j.checkOut) setCheckOut(j.checkOut);
           if (j.guests) setGuests(j.guests);
-          setResult({
-            confirmationCode: j.confirmationCode,
-            status: j.paid ? "confirmed" : "reserved",
-            paidByCard: true,
-            paymentPlan: j.paymentPlan === "deposit" ? "deposit" : "full",
-            balanceDueDate: j.balanceDueDate || null,
-          });
-          setStep("done");
-          sessionStorage.removeItem(SESSION_KEY);
-        })
-        .catch(() => setNotice("We couldn't check your payment. Please email us if you don't receive a confirmation."));
+          if (j.datesUnavailable) {
+            setNotice("Sorry, your dates are no longer available.");
+            setBookError("Sorry, your dates are no longer available.");
+            setStep("dates");
+            sessionStorage.removeItem(SESSION_KEY);
+            return;
+          }
+          if (j.paid) {
+            setResult({
+              confirmationCode: j.confirmationCode,
+              status: "confirmed",
+              paidByCard: true,
+              paymentPlan: j.paymentPlan === "deposit" ? "deposit" : "full",
+              balanceDueDate: j.balanceDueDate || null,
+            });
+            setStep("done");
+            sessionStorage.removeItem(SESSION_KEY);
+            return;
+          }
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+        }
+        if (!stopped) {
+          setNotice("We're still confirming your dates and payment. Please wait a moment, or email us if you don't receive a confirmation.");
+          setStep("dates");
+        }
+      };
+      apply().catch(() => {
+        if (!stopped) setNotice("We couldn't check your payment. Please email us if you don't receive a confirmation.");
+      });
+      return () => {
+        stopped = true;
+      };
     } else if (booking === "cancelled") {
       const sessionId = sessionStorage.getItem(SESSION_KEY);
       sessionStorage.removeItem(SESSION_KEY);
-      setNotice("Payment wasn't completed, so the dates were released. You can try again whenever you're ready.");
+      setNotice("Payment wasn't completed. You can try again whenever you're ready.");
       if (sessionId) {
         fetch("/api/guesty/checkout?cancel=1", {
           method: "POST",
@@ -316,14 +341,19 @@ export default function DirectBookingPanel({
         <p className="mt-1 text-sm text-stone-600">
           Live calendar for {propertyName}. Select your check-in, then check-out.
         </p>
-        {step !== "done" && <LiveSyncNote className="mt-3" />}
-        {notice && step !== "done" && (
+        {step !== "done" && step !== "confirming" && <LiveSyncNote className="mt-3" />}
+        {notice && step !== "done" && step !== "confirming" && (
           <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200" role="status">
             {notice}
           </p>
         )}
 
-        {step === "done" && result ? (
+        {step === "confirming" ? (
+          <p className="mt-6 flex items-center gap-2 text-stone-700">
+            <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+            Confirming your dates are still available, then completing payment…
+          </p>
+        ) : step === "done" && result ? (
           <div className="mt-6 rounded-xl bg-emerald-50 p-6 ring-1 ring-emerald-200">
             <p className="flex items-center gap-2 text-lg font-semibold text-emerald-900">
               <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
@@ -580,7 +610,7 @@ export default function DirectBookingPanel({
                                 : `Pay ${formatMoney(grandTotal, quote.currency, 2)} today by card`}
                             </span>
                             <span className="block text-xs text-stone-600">
-                              Secure checkout with Stripe. Your booking is confirmed as soon as this payment goes through.
+                              Secure checkout with Stripe. We check the dates again right before taking payment.
                             </span>
                           </div>
                         )}
@@ -630,7 +660,7 @@ export default function DirectBookingPanel({
                       </button>
                       <p className="text-xs text-stone-500">
                         {method === "card"
-                          ? "Your dates are held while you pay. If payment isn't completed within 10 minutes, they're released."
+                          ? "Dates stay open until payment is approved. If they get booked in the meantime, you won't be charged."
                           : "Your dates are held as soon as you submit. Our team confirms once your wire arrives."}
                       </p>
                     </form>

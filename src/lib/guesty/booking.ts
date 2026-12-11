@@ -395,11 +395,17 @@ type RawQuote = {
   promotions?: RawPromotion | RawPromotion[];
 };
 
+export const DATES_UNAVAILABLE_MESSAGE = "Sorry, your dates are no longer available.";
+
 const FRIENDLY_ERRORS: Record<string, string> = {
   ERR_TERMS_NOT_APPLICABLE:
     "These dates don't meet the minimum stay for this property. Try a longer stay.",
-  VALIDATION_ERROR: "This property isn't available for those dates.",
+  VALIDATION_ERROR: DATES_UNAVAILABLE_MESSAGE,
 };
+
+export function isAvailabilityError(err: unknown): boolean {
+  return err instanceof GuestyError && err.status >= 400 && err.status < 500;
+}
 
 export async function createQuote(
   guestyId: string,
@@ -445,7 +451,7 @@ export async function createQuote(
   if (plan) rememberMarkup(guestyId, plan.money?.money?.settingsSnapshot?.markup);
   const items = plan?.money?.money?.invoiceItems;
   if (!plan || !items?.length) {
-    throw new GuestyError("This property isn't available for those dates.", 400);
+    throw new GuestyError(DATES_UNAVAILABLE_MESSAGE, 400);
   }
   const lines = guestFacingLines(items, plan.days ?? [], [q.promotions ?? []].flat(), nightsBetween(checkIn, checkOut));
   return {
@@ -486,6 +492,22 @@ export function websiteBookingStatus(): "reserved" | "confirmed" | "inquiry" {
   return s === "confirmed" || s === "inquiry" ? s : "reserved";
 }
 
+/**
+ * Fresh quote + confirmed reservation. Dates are not held until this succeeds.
+ * Call immediately before capturing a card payment.
+ */
+export async function bookConfirmedIfAvailable(
+  listingId: string,
+  checkIn: string,
+  checkOut: string,
+  guests: number,
+  guest: GuestDetails
+): Promise<{ quote: Quote; booking: BookingResult }> {
+  const quote = await createQuote(listingId, checkIn, checkOut, guests);
+  const booking = await createReservationFromQuote(quote, guest, "confirmed");
+  return { quote, booking };
+}
+
 export async function createReservationFromQuote(
   quote: Quote,
   guest: GuestDetails,
@@ -505,7 +527,7 @@ export async function createReservationFromQuote(
         quoteId: quote.quoteId,
         ratePlanId: quote.ratePlanId,
         status,
-        reservedUntil: -1,
+        ...(status === "reserved" ? { reservedUntil: -1 } : {}),
         guest: {
           firstName: guest.firstName,
           lastName: guest.lastName,
@@ -518,7 +540,7 @@ export async function createReservationFromQuote(
       },
     }).catch((err) => {
       if (err instanceof GuestyError && err.status < 500) {
-        throw new GuestyError("Sorry, those dates were just booked. Please choose other dates.", 400);
+        throw new GuestyError(DATES_UNAVAILABLE_MESSAGE, 400);
       }
       throw err;
     });
@@ -582,7 +604,7 @@ async function backOutIfDoubleBooked(booking: BookingResult, quote: Quote): Prom
 
   console.warn("[guesty] double booking detected, releasing", booking.reservationId);
   await releaseOrCancel(booking.reservationId, booking.status);
-  throw new GuestyError("Sorry, those dates were just booked. Please choose other dates.", 400);
+  throw new GuestyError(DATES_UNAVAILABLE_MESSAGE, 400);
 }
 
 async function releaseOrCancel(reservationId: string, status: string): Promise<void> {
@@ -667,6 +689,24 @@ export async function releaseHold(reservationId: string): Promise<void> {
     method: "PUT",
     body: { status: "declined" },
   });
+}
+
+/** Drop a website booking that never had a successful card capture. */
+export async function abandonUnpaidReservation(reservationId: string): Promise<void> {
+  const current = await getReservationStatus(reservationId);
+  if (INACTIVE_STATUSES.has(current)) return;
+  if (current === "confirmed") {
+    await guestyFetch(`/reservations-v3/${reservationId}/status`, {
+      method: "PUT",
+      body: {
+        status: "canceled",
+        cancellationReason: "Others",
+        cancellationNote: "Card capture failed; dates released",
+      },
+    });
+    return;
+  }
+  await releaseHold(reservationId);
 }
 
 /** POST /payments/record: an offline (here: Stripe) payment on a reservation. */
