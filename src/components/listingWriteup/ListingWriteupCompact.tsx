@@ -198,13 +198,20 @@ export default function ListingWriteupCompact({
           />
           {highlights.length ? <ItemList items={highlights} /> : null}
           {content.walkthrough ? (
-            <div className="mt-5 max-w-[18rem]">
+            <div
+              className={
+                content.walkthrough.vimeoVideoId
+                  ? "mt-5 max-w-xl"
+                  : "mt-5 max-w-[18rem]"
+              }
+            >
               <p className={`${writeupLabelClass} mb-2`}>Walkthrough</p>
               <LazyInstagramEmbed
                 reelId={content.walkthrough.reelId}
                 title={content.walkthrough.title}
                 loadStrategy="click"
                 posterSrc={photos?.[0]}
+                vimeoVideoId={content.walkthrough.vimeoVideoId}
                 className="w-full"
               />
             </div>

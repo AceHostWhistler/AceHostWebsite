@@ -14,6 +14,7 @@ const chaletLaForjaWriteup: ListingWriteupContent = {
   },
   walkthrough: {
     reelId: "C0fxdQBrYK1",
+    vimeoVideoId: "922794848",
     title: "Chalet La Forja walkthrough",
   },
   residence: {

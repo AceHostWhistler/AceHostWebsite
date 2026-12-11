@@ -42,6 +42,8 @@ export type WriteupFloor = {
 export type WriteupWalkthrough = {
   reelId: string;
   title: string;
+  /** When set, play this Vimeo on the page instead of the Instagram embed. */
+  vimeoVideoId?: string;
 };
 
 export type ListingWriteupContent = {

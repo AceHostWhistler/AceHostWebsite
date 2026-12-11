@@ -6,6 +6,7 @@ import {
   instagramReelUrl,
 } from "@/lib/videoEmbeds";
 import VideoEmbedFrame from "@/components/VideoEmbedFrame";
+import VimeoEmbed from "@/components/VimeoEmbed";
 
 type LoadStrategy = "click" | "immediate" | "inView";
 
@@ -16,7 +17,12 @@ interface LazyInstagramEmbedProps {
   className?: string;
   loadStrategy?: LoadStrategy;
   posterSrc?: string;
+  vimeoVideoId?: string;
 }
+
+/** Play inside the iframe. Do not let Instagram navigate this page or open a tab. */
+const INSTAGRAM_EMBED_SANDBOX =
+  "allow-scripts allow-same-origin allow-presentation";
 
 const LazyInstagramEmbed: React.FC<LazyInstagramEmbedProps> = ({
   reelId,
@@ -25,6 +31,7 @@ const LazyInstagramEmbed: React.FC<LazyInstagramEmbedProps> = ({
   className = "",
   loadStrategy = "click",
   posterSrc,
+  vimeoVideoId,
 }) => {
   const [clicked, setClicked] = useState(loadStrategy === "immediate");
   const { ref, inView } = useInView({
@@ -38,16 +45,18 @@ const LazyInstagramEmbed: React.FC<LazyInstagramEmbedProps> = ({
     (loadStrategy === "inView" && inView);
 
   const startedByClick = clicked || loadStrategy === "immediate";
+  const playOnPageWithVimeo = Boolean(vimeoVideoId);
 
-  const aspectRatioClass =
-    aspectRatio === "square"
+  const aspectRatioClass = playOnPageWithVimeo
+    ? "aspect-video"
+    : aspectRatio === "square"
       ? "aspect-square"
       : aspectRatio === "portrait"
         ? "aspect-[9/16]"
         : "aspect-video";
 
   const embedUrl = buildInstagramEmbedUrl(reelId, {
-    autoplay: startedByClick,
+    autoplay: startedByClick && !playOnPageWithVimeo,
   });
   const instagramUrl = instagramReelUrl(reelId);
 
@@ -91,16 +100,27 @@ const LazyInstagramEmbed: React.FC<LazyInstagramEmbedProps> = ({
               Play walkthrough
             </span>
           </button>
+        ) : playOnPageWithVimeo && vimeoVideoId ? (
+          <VimeoEmbed
+            videoId={vimeoVideoId}
+            title={title}
+            aspectRatio="video"
+            className="absolute inset-0 h-full w-full"
+            priority={startedByClick}
+            autoplay={startedByClick}
+          />
         ) : (
           <div className="absolute inset-0 overflow-hidden">
-            <div className="absolute inset-x-0 -top-14 bottom-0">
+            <div className="absolute inset-x-0 -top-20 bottom-0">
               <VideoEmbedFrame
                 src={embedUrl}
                 title={title}
                 loading={startedByClick ? "eager" : "lazy"}
                 referrerPolicy="origin-when-cross-origin"
+                sandbox={INSTAGRAM_EMBED_SANDBOX}
               />
             </div>
+            <div className="absolute inset-x-0 bottom-0 h-14" aria-hidden />
           </div>
         )}
       </div>

@@ -17,6 +17,7 @@ type VimeoEmbedOptions = {
   hash?: string;
   loop?: boolean;
   showPortrait?: boolean;
+  autoplay?: boolean;
 };
 
 type YouTubeEmbedOptions = {
@@ -95,12 +96,17 @@ export function resolveVimeoVideo({
 /** Standard Vimeo iframe URL, no autoplay; visitor uses Vimeo's native Play button. */
 export function buildVimeoEmbedUrl(
   videoId: string,
-  { hash, loop = false, showPortrait = false }: VimeoEmbedOptions = {}
+  {
+    hash,
+    loop = false,
+    showPortrait = false,
+    autoplay = false,
+  }: VimeoEmbedOptions = {}
 ): string {
   const params = new URLSearchParams({
     controls: "1",
     playsinline: "1",
-    preload: "none",
+    preload: autoplay ? "auto" : "none",
     dnt: "1",
     title: "0",
     byline: "0",
@@ -111,6 +117,7 @@ export function buildVimeoEmbedUrl(
     app_id: VIMEO_APP_ID,
     loop: loop ? "1" : "0",
     play_button_position: "center",
+    autoplay: autoplay ? "1" : "0",
   });
 
   if (hash) {

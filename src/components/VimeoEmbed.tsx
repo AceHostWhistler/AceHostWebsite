@@ -16,6 +16,7 @@ export interface VimeoEmbedProps {
   loop?: boolean;
   priority?: boolean;
   showPortrait?: boolean;
+  autoplay?: boolean;
 }
 
 const ASPECT_CLASS: Record<AspectRatioPreset, string> = {
@@ -34,6 +35,7 @@ const VimeoEmbed: React.FC<VimeoEmbedProps> = ({
   loop = false,
   priority = false,
   showPortrait = false,
+  autoplay = false,
 }) => {
   const resolvedVideo = useMemo(
     () => resolveVimeoVideo({ videoId, videoUrl, hash }),
@@ -53,6 +55,7 @@ const VimeoEmbed: React.FC<VimeoEmbedProps> = ({
     hash: resolvedVideo.hash,
     loop,
     showPortrait,
+    autoplay,
   });
 
   return (
