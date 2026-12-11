@@ -4,6 +4,7 @@ import type { WriteupSleepingRoom } from "./types";
 
 type WriteupSleepingRoomsProps = {
   rooms: WriteupSleepingRoom[];
+  label?: string;
 };
 
 /**
@@ -11,11 +12,14 @@ type WriteupSleepingRoomsProps = {
  * underneath. A swipeable row on phones, a grid from tablet up. The photos
  * are fixed images (no zoom, no hover).
  */
-export default function WriteupSleepingRooms({ rooms }: WriteupSleepingRoomsProps) {
+export default function WriteupSleepingRooms({
+  rooms,
+  label = "Bedrooms",
+}: WriteupSleepingRoomsProps) {
   return (
     <ul
       className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 md:grid-cols-3 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden"
-      aria-label="Bedrooms"
+      aria-label={label}
     >
       {rooms.map((room) => (
         <li key={room.name} className="w-[72%] shrink-0 snap-start sm:w-auto">

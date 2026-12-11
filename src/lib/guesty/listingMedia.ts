@@ -16,6 +16,7 @@ import { GUESTY_LISTINGS, guestyListingForPath } from "@/data/guestyListingMap";
 import { guestyFetch, redisCommand, redisConfig } from "./client";
 import type { GuestyCardInfo, GuestyCardMap } from "./cards";
 import {
+  buildLayoutSpaces,
   buildSleepingRooms,
   GUESTY_LISTING_FIELDS,
   normalizeGuestyListing,
@@ -273,6 +274,7 @@ export async function getGuestyMediaForPath(
     return {
       ...media,
       sleeping: buildSleepingRooms(media, rooms?.spaces, rooms?.roomPhotos),
+      layout: buildLayoutSpaces(media, rooms?.spaces, rooms?.roomPhotos),
     };
   } catch (err) {
     console.error("[guesty media] lookup failed", path, err);

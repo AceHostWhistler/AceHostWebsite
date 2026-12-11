@@ -15,12 +15,7 @@ const slopesideVillaWriteup: ListingWriteupContent = {
     ],
     highlights: [
       "Ski trail beside patio",
-      "7 bedrooms, 12 beds",
       "Outdoor hot tub",
-      "Central air conditioning",
-      "Home gym and steam shower",
-      "Heated stone floors",
-      "Media room and Sonos",
       "Private Kadenwood Gondola",
     ],
   },
@@ -38,7 +33,7 @@ const slopesideVillaWriteup: ListingWriteupContent = {
     ],
   },
   location: {
-    title: "Location & Ski Access",
+    title: "Location and ski access",
     imageSide: "left",
     image: {
       photoIndex: 1,
@@ -46,8 +41,13 @@ const slopesideVillaWriteup: ListingWriteupContent = {
     },
     paragraphs: [
       "Slope Side is exceptionally well positioned within Kadenwood, with the ski trail running directly beside the home for convenient access to and from Whistler Mountain. The private Kadenwood Gondola also connects the neighbourhood with Creekside Village in approximately five minutes. Guests can enjoy the quiet and privacy of a mountainside chalet while keeping the lifts, restaurants, cafes and groceries of Creekside within easy reach.",
-      ...KADENWOOD_LOCATION_PARAGRAPHS,
-      "Located in the exclusive Kadenwood neighbourhood, high on the south side of Whistler Mountain. A five-minute gondola ride, five-minute drive, or quick ski ride down brings you to amenities in Creekside Village, including access to Whistler Mountain via the Creekside Gondola.",
+      ...KADENWOOD_LOCATION_PARAGRAPHS.slice(0, -1),
+    ],
+  },
+  gettingAround: {
+    paragraphs: [
+      KADENWOOD_LOCATION_PARAGRAPHS[KADENWOOD_LOCATION_PARAGRAPHS.length - 1],
+      "A five-minute gondola ride, five-minute drive, or quick ski ride down brings you to amenities in Creekside Village, including access to Whistler Mountain via the Creekside Gondola.",
     ],
   },
   bedrooms: {
@@ -119,7 +119,7 @@ const slopesideVillaWriteup: ListingWriteupContent = {
   },
   stay: acehostStay({ included: [...ACEHOST_INCLUDED_SKI] }),
   other: {
-    title: "Other details",
+    title: "Other things to note",
     guestAccess: [
       "Guests have private access to the entire home, including the garage, driveway, private hot tub, ski room, gym and all advertised living spaces and amenities.",
     ],

@@ -26,6 +26,11 @@ export type WriteupSleepingRoom = {
   photo?: { url: string; alt: string };
 };
 
+/** A "Tour the home" card: living room, kitchen, bath, gym, ... */
+export type WriteupLayoutRoom = WriteupSleepingRoom & {
+  type?: string;
+};
+
 export type WriteupFloor = {
   label: string;
   note?: string;
@@ -50,6 +55,8 @@ export type ListingWriteupContent = {
   location?: WriteupSplitSection;
   /** Optional scan cards for location. Used by the compact write-up only. */
   locationGroups?: { title: string; paragraphs: string[] }[];
+  /** Airbnb-style "Getting around", split out of location when we have it. */
+  gettingAround?: { paragraphs: string[] };
   bedrooms?: {
     title: string;
     summary?: string;
@@ -57,6 +64,8 @@ export type ListingWriteupContent = {
     floors: WriteupFloor[];
     /** Photo cards per room; replaces `floors` when present. */
     sleeping?: WriteupSleepingRoom[];
+    /** Guesty living rooms, kitchen, baths and other spaces (not bedrooms). */
+    layout?: WriteupLayoutRoom[];
     footnote?: string;
   };
   service?: {

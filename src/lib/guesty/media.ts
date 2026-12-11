@@ -45,6 +45,15 @@ export type GuestySleepingRoom = {
   photoCaption?: string;
 };
 
+/** A non-sleeping Guesty space (living room, kitchen, bath, gym, ...). */
+export type GuestyLayoutSpace = {
+  name: string;
+  type: string;
+  spaceId?: string;
+  photo?: string;
+  photoCaption?: string;
+};
+
 /** A room from Guesty's GET /properties/spaces/unit-type/{listingId}. */
 export type GuestyRawSpace = {
   _id?: string;
@@ -71,6 +80,8 @@ export type GuestyListingMedia = {
   rooms: GuestyRoom[];
   /** Bedrooms (and shared spaces with beds), each with its photo when found. */
   sleeping?: GuestySleepingRoom[];
+  /** The rest of the home: living rooms, kitchen, baths, gym, hot tub, ... */
+  layout?: GuestyLayoutSpace[];
   bedrooms?: number;
   beds?: number;
   bathrooms?: number;
@@ -178,6 +189,45 @@ export function normalizeGuestySpaces(spaces: GuestyRawSpace[]): GuestySleepingR
     }));
   };
   return [...named(bedrooms, "Bedroom"), ...named(shared, "Living area")];
+}
+
+const bedsOnSpace = (map: GuestyRawSpace["beds"]) =>
+  Object.entries(map ?? {}).filter(([, n]) => typeof n === "number" && n > 0);
+
+function spaceFallbackName(type: string | undefined): string {
+  const words = (type ?? "space").toLowerCase().replace(/_/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+function layoutDisplayName(names: string[], i: number): string {
+  const name = names[i];
+  const base = name.replace(/\s+\d+$/, "");
+  const sameBase = names.filter((n) => n.replace(/\s+\d+$/, "") === base);
+  if (sameBase.length === 1 && /\s+\d+$/.test(name) && !/bathroom/i.test(name)) {
+    return base;
+  }
+  return name;
+}
+
+/** Guesty spaces that are not bedrooms and do not sleep anyone. */
+export function normalizeGuestyLayoutSpaces(spaces: GuestyRawSpace[]): GuestyLayoutSpace[] {
+  const sleepingIds = new Set(
+    spaces
+      .filter((s) => s.type === "BEDROOM" || bedsOnSpace(s.beds).length > 0)
+      .map((s) => s._id)
+      .filter((id): id is string => Boolean(id))
+  );
+  const layout = [...spaces]
+    .filter((s) => s._id && !sleepingIds.has(s._id))
+    .sort((a, b) => (a.roomNumber ?? 0) - (b.roomNumber ?? 0));
+  const names = layout.map(
+    (s) => s.name?.replace(/\s+/g, " ").trim() || spaceFallbackName(s.type)
+  );
+  return layout.map((space, i) => ({
+    name: layoutDisplayName(names, i),
+    type: space.type ?? "SHARED_SPACE",
+    ...(space._id ? { spaceId: space._id } : {}),
+  }));
 }
 
 const NUMBER_WORDS: Record<string, number> = {
@@ -300,6 +350,41 @@ export function attachRoomPhotos(
   });
 }
 
+type SpaceWithPhoto = { spaceId?: string; photo?: string; photoCaption?: string };
+
+function assignGuestySpacePhotos<T extends SpaceWithPhoto>(
+  rooms: T[],
+  media: GuestyListingMedia,
+  roomPhotos?: GuestyRawRoomPhoto[] | null
+): T[] {
+  const byId = new Map(media.photos.filter((p) => p.id).map((p) => [p.id as string, p]));
+  return rooms.map((room) => {
+    const preferredId = room.spaceId
+      ? (roomPhotoOverrides as Record<string, string>)[room.spaceId]
+      : undefined;
+    const preferred = preferredId ? byId.get(preferredId) : undefined;
+    if (preferred) {
+      return {
+        ...room,
+        photo: preferred.url,
+        ...(preferred.caption ? { photoCaption: preferred.caption } : {}),
+      };
+    }
+    const assigned = room.spaceId
+      ? (roomPhotos ?? []).find((p) => p.spaceId === room.spaceId && (p.photoId || p.photoUrl))
+      : undefined;
+    if (!assigned) return room;
+    const gallery = assigned.photoId ? byId.get(assigned.photoId) : undefined;
+    const url = gallery?.url ?? assigned.photoUrl;
+    if (!url) return room;
+    return {
+      ...room,
+      photo: url,
+      ...(gallery?.caption ? { photoCaption: gallery.caption } : {}),
+    };
+  });
+}
+
 /**
  * Rooms for the "Where you'll sleep" cards: Guesty's rooms (spaces), each
  * with the first photo assigned to it in Guesty's bedroom layout. A room
@@ -315,28 +400,56 @@ export function buildSleepingRooms(
   const rooms: GuestySleepingRoom[] = fromSpaces.length
     ? fromSpaces
     : media.rooms.map((room) => ({ name: room.name, beds: room.beds }));
-  const byId = new Map(media.photos.filter((p) => p.id).map((p) => [p.id as string, p]));
-  const withGuestyPhotos = rooms.map((room) => {
-    // Some rooms show a different photo of the same room on Airbnb; use that one.
-    const preferredId = room.spaceId ? (roomPhotoOverrides as Record<string, string>)[room.spaceId] : undefined;
-    const preferred = preferredId ? byId.get(preferredId) : undefined;
-    if (preferred) {
-      return { ...room, photo: preferred.url, ...(preferred.caption ? { photoCaption: preferred.caption } : {}) };
-    }
-    const assigned = room.spaceId
-      ? (roomPhotos ?? []).find((p) => p.spaceId === room.spaceId && (p.photoId || p.photoUrl))
-      : undefined;
-    if (!assigned) return room;
-    const gallery = assigned.photoId ? byId.get(assigned.photoId) : undefined;
-    const url = gallery?.url ?? assigned.photoUrl;
-    if (!url) return room;
+  return attachRoomPhotos(assignGuestySpacePhotos(rooms, media, roomPhotos), media.photos);
+}
+
+const LAYOUT_WITHOUT_PHOTO = new Set([
+  "SHARED_SPACE",
+  "KITCHEN",
+  "KITCHENETTE",
+  "DINING_ROOM",
+  "GYM",
+  "HOT_TUB",
+  "PATIO",
+  "BALCONY",
+  "POOL",
+  "SAUNA",
+]);
+
+function attachLayoutCaptions(
+  spaces: GuestyLayoutSpace[],
+  photos: GuestyPhoto[]
+): GuestyLayoutSpace[] {
+  return spaces.map((space) => {
+    if (space.photo) return space;
+    const needle = space.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const photo = photos.find(
+      (p) => p.caption && new RegExp(`\\b${needle}\\b`, "i").test(p.caption)
+    );
+    if (!photo) return space;
     return {
-      ...room,
-      photo: url,
-      ...(gallery?.caption ? { photoCaption: gallery.caption } : {}),
+      ...space,
+      photo: photo.url,
+      ...(photo.caption ? { photoCaption: photo.caption } : {}),
     };
   });
-  return attachRoomPhotos(withGuestyPhotos, media.photos);
+}
+
+/**
+ * Living rooms, kitchen, baths and the rest of Guesty's layout, each with
+ * the photo Guesty assigned to that space when it has one.
+ */
+export function buildLayoutSpaces(
+  media: GuestyListingMedia,
+  spaces: GuestyRawSpace[] | null | undefined,
+  roomPhotos?: GuestyRawRoomPhoto[] | null
+): GuestyLayoutSpace[] {
+  if (!spaces?.length) return [];
+  const withPhotos = attachLayoutCaptions(
+    assignGuestySpacePhotos(normalizeGuestyLayoutSpaces(spaces), media, roomPhotos),
+    media.photos
+  );
+  return withPhotos.filter((space) => space.photo || LAYOUT_WITHOUT_PHOTO.has(space.type));
 }
 
 /** "1 king bed, 2 single beds" (Airbnb style). */
@@ -421,7 +534,27 @@ export function guestySleepingLayout(media: GuestyListingMedia) {
         ? { photo: { url: room.photo, alt: room.photoCaption || room.name } }
         : {}),
     })),
+    layout: guestyLayoutRooms(media),
   };
+}
+
+function layoutRoomDetails(room: GuestyLayoutSpace): string {
+  if (/bathroom/i.test(room.name)) return "";
+  if (room.type === "FULL_BATHROOM") return "Full bathroom";
+  if (room.type === "HALF_BATHROOM") return "Half bathroom";
+  return "";
+}
+
+/** Living room, kitchen, baths and other Guesty spaces for the home tour. */
+export function guestyLayoutRooms(media: GuestyListingMedia) {
+  return (media.layout ?? []).map((room) => ({
+    name: room.name,
+    details: layoutRoomDetails(room),
+    type: room.type,
+    ...(room.photo
+      ? { photo: { url: room.photo, alt: room.photoCaption || room.name } }
+      : {}),
+  }));
 }
 
 /** Header numbers ("8 Guests · 2 Bedrooms ...") from Guesty when it has them. */

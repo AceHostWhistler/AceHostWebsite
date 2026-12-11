@@ -10,7 +10,7 @@ import { writeupBodyClass, writeupLabelClass, writeupMeasureClass } from "./writ
 import { useRouter } from "next/router";
 import type { ListingWriteupContent } from "./types";
 import { useGuestyMedia } from "./GuestyMediaContext";
-import { guestyBedroomLayout, guestySleepingLayout } from "@/lib/guesty/media";
+import { guestyBedroomLayout, guestyLayoutRooms, guestySleepingLayout } from "@/lib/guesty/media";
 import {
   listingPageShowsVipConcierge,
   writeupWithoutVipConcierge,
@@ -35,16 +35,25 @@ export default function ListingWriteup({
   const slugFromQuery = typeof router.query.slug === "string" ? router.query.slug : undefined;
   const slugFromPath = router.asPath.match(/\/listings\/([^/?#]+)/)?.[1];
   const slug = slugFromQuery ?? slugFromPath;
-  // Guesty is the source of truth for beds: replace the written layout.
+  // Guesty is the source of truth for beds and the rest of the home layout.
   const guesty = useGuestyMedia();
-  const merged: ListingWriteupContent = guesty?.sleeping?.length
-    ? { ...writtenContent, bedrooms: guestySleepingLayout(guesty) }
-    : guesty?.rooms.length
-      ? {
-          ...writtenContent,
-          bedrooms: guestyBedroomLayout(guesty, writtenContent.bedrooms?.title),
-        }
-      : writtenContent;
+  let bedrooms = writtenContent.bedrooms;
+  if (guesty?.sleeping?.length) {
+    bedrooms = guestySleepingLayout(guesty);
+  } else if (guesty?.rooms.length) {
+    bedrooms = guestyBedroomLayout(guesty, writtenContent.bedrooms?.title);
+  }
+  if (guesty?.layout?.length) {
+    bedrooms = {
+      title: bedrooms?.title ?? "Where you'll sleep",
+      floors: bedrooms?.floors ?? [],
+      ...bedrooms,
+      layout: guestyLayoutRooms(guesty),
+    };
+  }
+  const merged: ListingWriteupContent = bedrooms
+    ? { ...writtenContent, bedrooms }
+    : writtenContent;
   const content = listingPageShowsVipConcierge(slug)
     ? merged
     : writeupWithoutVipConcierge(merged);

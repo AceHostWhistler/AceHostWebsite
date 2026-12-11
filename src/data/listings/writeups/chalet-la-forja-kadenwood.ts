@@ -7,14 +7,9 @@ const chaletLaForjaWriteup: ListingWriteupContent = {
       "Perfect for one or two families wanting exceptional space, privacy and service.",
     ],
     highlights: [
-      "10,000+ sq. ft.",
-      "Dining table seats 14",
       "True ski-in / ski-out",
       "Heated outdoor pool",
       "Private hot tub",
-      "Private Kadenwood Gondola",
-      "Daily winter butler",
-      "Housekeeping every other day",
     ],
   },
   residence: {
@@ -32,7 +27,7 @@ const chaletLaForjaWriteup: ListingWriteupContent = {
     ],
   },
   location: {
-    title: "Location & Ski Access",
+    title: "Location and ski access",
     imageSide: "left",
     image: {
       photoIndex: 1,
@@ -184,7 +179,7 @@ const chaletLaForjaWriteup: ListingWriteupContent = {
       "If you need something else, let us know and we will arrange it. Optional third-party services are charged separately unless specifically stated as included with your reservation.",
   },
   other: {
-    title: "Other details",
+    title: "Other things to note",
     guestAccess: [
       "Guests have access to the entire private home, including the heated pool, hot tub, sauna, garage, gym and all other amenities.",
     ],
