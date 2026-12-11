@@ -8,6 +8,7 @@ export const DISPLAY_CURRENCIES = [
   { code: "GBP", flag: "🇬🇧", label: "British pound" },
   { code: "AUD", flag: "🇦🇺", label: "Australian dollar" },
   { code: "JPY", flag: "🇯🇵", label: "Japanese yen" },
+  { code: "MXN", flag: "🇲🇽", label: "Mexican peso" },
 ] as const;
 export type DisplayCurrency = (typeof DISPLAY_CURRENCIES)[number]["code"];
 
@@ -61,6 +62,16 @@ export function useDisplayCurrency() {
     const code = converted ? currency : "CAD";
     const value = converted ? cad * rate! : cad;
     const d = code === "JPY" ? 0 : decimals;
+    // Calendar cells are ~36px wide: converted prices show the bare number (the
+    // currency tag at the top of the panel names it), shortened past 10,000 (111K).
+    // A bare "$" would read as CAD, and "MX$"/"US$" prefixes don't fit.
+    if (opts.compact && converted) {
+      return new Intl.NumberFormat("en-CA", {
+        ...(value >= 10_000
+          ? { notation: "compact" as const, maximumSignificantDigits: 3 }
+          : { maximumFractionDigits: 0 }),
+      }).format(value);
+    }
     return new Intl.NumberFormat("en-CA", {
       style: "currency",
       currency: code,
