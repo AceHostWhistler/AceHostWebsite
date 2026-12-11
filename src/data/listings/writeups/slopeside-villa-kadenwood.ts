@@ -19,6 +19,10 @@ const slopesideVillaWriteup: ListingWriteupContent = {
       "Private Kadenwood Gondola",
     ],
   },
+  walkthrough: {
+    reelId: "DPnLgGCEdVe",
+    title: "Slope Side Chalet walkthrough",
+  },
   residence: {
     title: "The Residence",
     imageSide: "right",

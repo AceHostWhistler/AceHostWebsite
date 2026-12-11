@@ -22,6 +22,10 @@ const hearthstonePenthouseWriteup: ListingWriteupContent = {
       "Sleeps up to 7 guests",
     ],
   },
+  walkthrough: {
+    reelId: "DPW-9ZyAUHe",
+    title: "Hearthstone penthouse walkthrough",
+  },
   residence: {
     title: "The Residence",
     imageSide: "right",
