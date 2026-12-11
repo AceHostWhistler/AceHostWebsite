@@ -13,7 +13,7 @@ export default function PageCoverBackground({ src }: PageCoverBackgroundProps) {
       <img
         src={src}
         alt=""
-        fetchPriority="high"
+        fetchpriority="high"
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover object-center brightness-[0.55] animate-kenburns motion-reduce:animate-none"
         aria-hidden="true"

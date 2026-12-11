@@ -159,8 +159,8 @@ function PropertyImages({
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-      {images.map((img) => (
-        <BlogImage key={img.src} src={img.src} alt={img.alt} />
+      {images.map((img, index) => (
+        <BlogImage key={`${img.src}-${index}`} src={img.src} alt={img.alt} />
       ))}
     </div>
   );

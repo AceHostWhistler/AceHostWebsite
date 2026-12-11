@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
 import {
-  getPropertyAirbnbLink,
   getPropertyContactLink,
   shouldUseContactForBooking,
 } from "@/data/propertyAirbnbLinks";
@@ -224,11 +223,6 @@ export default function Properties({
     imagePriority?: boolean;
   }) => {
     const propertyUrl = getPropertyListingPath(property);
-
-    const airbnbLink = getPropertyAirbnbLink(
-      property.id,
-      property.airbnbLink
-    );
     const useContact = shouldUseContactForBooking(
       property.id,
       property.contactLink,
@@ -252,19 +246,9 @@ export default function Properties({
             className="object-cover"
           />
 
-          {/* Book Now Button in bottom-right corner */}
+          {/* Book Now opens the listing, where guests choose Book direct or Airbnb. */}
           <div className="pointer-events-auto absolute bottom-4 right-4 z-20">
-            {airbnbLink && !useContact ? (
-              <a
-                href={airbnbLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="relative z-20 bg-black text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-gray-800 transition-colors"
-              >
-                Book Now
-              </a>
-            ) : useContact ? (
+            {useContact ? (
               <Link
                 href={getPropertyContactLink(property.id, property.contactLink)}
                 className="relative z-20 bg-black text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-gray-800 transition-colors"
@@ -470,9 +454,9 @@ export default function Properties({
                     restaurant reservations, and share our favourite local spots.
                   </p>
                   <p>
-                    Book through the Airbnb links below, or contact us directly
-                    for exact pricing, more details about a property or help
-                    finding additional chalet options.
+                    Use Book Now on a property to choose Book direct or Airbnb,
+                    or contact us for exact pricing, more details about a home
+                    or help finding additional chalet options.
                   </p>
                   <p className="pt-2 text-sm text-stone-600">
                     All prices are in Canadian Dollars (CAD) &amp; not in (USD).

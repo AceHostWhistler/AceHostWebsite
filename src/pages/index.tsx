@@ -17,7 +17,6 @@ import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { FaUser, FaBed, FaBath } from "react-icons/fa";
 import { Users, Bed, Bath, MapPin } from "lucide-react";
 import {
-  getPropertyAirbnbLink,
   getPropertyContactLink,
   shouldUseContactForBooking,
 } from "@/data/propertyAirbnbLinks";
@@ -60,8 +59,6 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
     // Directly use the property's link or contactLink as primary link
     let cardLink = property.link || `/listings/${property.id}`;
     
-    // For display or booking links
-    const airbnbLink = getPropertyAirbnbLink(property.id, property.airbnbLink);
     const useContact = shouldUseContactForBooking(
       property.id,
       property.contactLink,
@@ -110,20 +107,11 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
               >
                 Contact Us
               </Link>
-            ) : airbnbLink ? (
-              <a
-                href={airbnbLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="relative z-20 bg-black text-white px-5 py-2.5 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors"
-              >
-                Book Now
-              </a>
             ) : (
               <Link
                 href={cardLink}
                 className="relative z-20 bg-black text-white px-5 py-2.5 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors"
+                onClick={(e) => e.stopPropagation()}
               >
                 Book Now
               </Link>

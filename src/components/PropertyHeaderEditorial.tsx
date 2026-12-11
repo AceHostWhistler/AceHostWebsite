@@ -169,7 +169,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
   compact = true,
 }) => {
   const router = useRouter();
-  const [cleanPath] = (router.asPath || "/").split("?");
+  const [cleanPath] = (router.asPath || "/").split(/[?#]/);
   const canonicalPath =
     cleanPath.endsWith("/") && cleanPath !== "/"
       ? cleanPath.slice(0, -1)

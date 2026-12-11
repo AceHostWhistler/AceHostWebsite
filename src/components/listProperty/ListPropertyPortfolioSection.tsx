@@ -7,7 +7,6 @@ import PropertyCoverImage, {
 import type { PropertyFeature } from "@/data/properties/catalog";
 import { getPropertyListingPath } from "@/data/properties/listingPath";
 import {
-  getPropertyAirbnbLink,
   getPropertyContactLink,
   shouldUseContactForBooking,
 } from "@/data/propertyAirbnbLinks";
@@ -35,7 +34,6 @@ function PropertyShowcaseCard({
   imagePriority?: boolean;
 }) {
   const href = getPropertyListingPath(property);
-  const airbnbLink = getPropertyAirbnbLink(property.id, property.airbnbLink);
   const useContact = shouldUseContactForBooking(
     property.id,
     property.contactLink,
@@ -63,16 +61,6 @@ function PropertyShowcaseCard({
             >
               Contact Us
             </Link>
-          ) : airbnbLink ? (
-            <a
-              href={airbnbLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="bg-stone-950 text-white px-5 py-2.5 rounded-md text-[1.03rem] font-medium hover:bg-stone-800 transition-colors"
-            >
-              Book Now
-            </a>
           ) : (
             <Link
               href={href}

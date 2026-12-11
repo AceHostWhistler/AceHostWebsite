@@ -133,7 +133,7 @@ const PropertyHeader: React.FC<PropertyHeaderProps> = ({
   onMorePhotosClick,
 }) => {
   const router = useRouter();
-  const [cleanPath] = (router.asPath || "/").split("?");
+  const [cleanPath] = (router.asPath || "/").split(/[?#]/);
   const canonicalPath =
     cleanPath.endsWith("/") && cleanPath !== "/"
       ? cleanPath.slice(0, -1)

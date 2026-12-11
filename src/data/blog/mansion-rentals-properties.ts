@@ -43,7 +43,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
         alt: "Two Cedars Whistler mansion rental in Kadenwood",
       },
       {
-        src: listingPhotos("two-cedars-kadenwood", [14])[0],
+        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792796087/production/69c579abb700542380959599/l8uiwu6h6r8eogiobjam.jpg",
         alt: "Two Cedars home theatre and entertainment space",
       },
     ],
@@ -63,7 +63,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
         alt: "Chalet La Forja luxury Whistler mansion with heated pool",
       },
       {
-        src: listingPhotos("chalet-la-forja-kadenwood", [6])[0],
+        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/d1220a17-7f12-4f-JxGN6",
         alt: "Chalet La Forja main living room and mountain views",
       },
     ],
@@ -83,7 +83,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
         alt: "The Mountaintop luxury ski-in ski-out rental in Whistler",
       },
       {
-        src: listingPhotos("luxury-ski-in-ski-out-7-bedroom-kadenwood", [4])[0],
+        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792002533/production/69c579abb700542380959599/braudmwvfl6ixskltar6.jpg",
         alt: "The Mountaintop hot tub and mountain views",
       },
     ],
@@ -123,7 +123,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
         alt: "TimberVue eight-bedroom Whistler luxury chalet",
       },
       {
-        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790533902/production/69c579abb700542380959599/l6p5hmnhndqiltfl64jn.jpg",
+        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792693167/production/69c579abb700542380959599/bmcitmuif9vznqkx9krp.jpg",
         alt: "TimberVue dining room and main living area",
       },
     ],
