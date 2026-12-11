@@ -8,7 +8,7 @@ export const ACEHOST_AIRBNB_PROFILE_URL =
 
 export const TRUST_STATS = [
   { value: "4.92", label: "Guest Rating on Airbnb" },
-  { value: "1150+", label: "Airbnb Guest Reviews" },
+  { value: "1,175+", label: "Airbnb Guest Reviews" },
   { value: "Superhost", label: "Airbnb Status" },
   { value: "Premier Host", label: "Vrbo Status" },
   { value: "Local", label: "Whistler-Based Team" },
