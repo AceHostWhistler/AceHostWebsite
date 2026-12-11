@@ -17,7 +17,7 @@ export const META = {
 };
 
 export const HERO = {
-  src: "/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/Raven_Crest_snow_drone_cleaned.jpg",
+  src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792775378/production/69c579abb700542380959599/sey29bjvyagzx9cirrax.jpg",
   alt: "Aerial view of Whistler Village and Blueberry in winter snow",
 };
 
@@ -26,7 +26,7 @@ export const OG_IMAGE =
 
 export const IMAGES = {
   alpineTerrain: {
-    src: "/photos/properties/Falcon/Falcon new best cover fire.jpeg",
+    src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg",
     alt: "Snow-covered alpine terrain at Whistler Blackcomb",
     caption:
       "With terrain stretching from the valley to more than 2,280 metres, weather can be dramatically different across Whistler Blackcomb's elevation range.",
@@ -36,39 +36,39 @@ export const IMAGES = {
     alt: "Heavy snowfall and powder skiing in Whistler British Columbia",
   },
   coastMountains: {
-    src: "/photos/properties/Timber Haven John Harris/Drone Timber cover snow 2.png",
+    src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790533902/production/69c579abb700542380959599/l6p5hmnhndqiltfl64jn.jpg",
     alt: "Pacific storm clouds over the Coast Mountains near Whistler",
   },
   alpineValley: {
-    src: "/photos/properties/Falcon/Falcon Newest edit snow 1.jpg",
+    src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973281/production/69c579abb700542380959599/ihug6d8lgth9arzzu7bo.jpg",
     alt: "Whistler alpine terrain overlooking the valley in winter",
   },
   worldComparison: {
-    src: "/photos/properties/Chalet La Forja/New cover forja snow.png",
+    src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg",
     alt: "Whistler Blackcomb alpine skiing during winter",
   },
   villageSnow: {
-    src: "/photos/properties/Valhalla Unit 33 Village/Northlands Outdoor snow.png",
+    src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1779649151/production/69c579abb700542380959599/ilp4g29kwtlv5dszdypw.jpg",
     alt: "Whistler Village covered in fresh snow during winter",
   },
   ctaChalet: {
-    src: "/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png",
+    src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg",
     alt: "Luxury Whistler vacation home in winter",
   },
   marquiseWinterExterior: {
-    src: "/photos/properties/Marquise 2-bed/Marquise-15.jpg",
+    src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791832163/production/69c579abb700542380959599/yvzpkwotsjvzxmvcblzu.jpg",
     alt: "Whistler vacation residence with deep winter snow on the surrounding landscape",
   },
   marquiseSnowyDeck: {
-    src: "/photos/properties/Marquise 2-bed/Marquise-14.jpg",
+    src: "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee1b693df70013935fe3/d0a9193b-8c3f-43-jADRz",
     alt: "Snow-covered deck and winter scenery at a Whistler area home",
   },
   graniteCourtWinter: {
-    src: "/photos/properties/John 3-bed Granite Court/Granite_snow_reno_edit_1_cleaned.jpg",
+    src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794611625/production/69c579abb700542380959599/y6t8hqr947glxnw04c5h.jpg",
     alt: "Snowy forest views from the renovated Granite Court living room in Whistler Village",
   },
   falconSnowExterior: {
-    src: "/photos/properties/Falcon/Outdoor shot falcon zoomed out.webp",
+    src: "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edbfaafb260014c4a3d5/fb79f522-86d7-46-wVZbZ",
     alt: "Luxury Whistler home surrounded by snow-covered trees and mountains",
   },
 } as const;

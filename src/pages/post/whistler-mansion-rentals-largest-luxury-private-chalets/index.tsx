@@ -13,12 +13,13 @@ import {
   MANSION_RENTAL_PROPERTIES,
   MANSION_RENTAL_ITEM_LIST,
 } from "@/data/blog/mansion-rentals-properties";
+import { absoluteUrl } from "@/lib/seo/absoluteUrl";
 
 const SLUG = "whistler-mansion-rentals-largest-luxury-private-chalets";
 const CANONICAL_URL = `https://www.acehost.ca/post/${SLUG}`;
 const HERO =
-  "/photos/properties/Panoramic Estate/01-2923 Ancient Cedars-01.jpg";
-const HERO_URL = `https://www.acehost.ca${encodeURI(HERO)}`;
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/6254e0a6-ac37-4d-hkUZW";
+const HERO_URL = absoluteUrl(HERO);
 const PUBLISH_DATE = "August 1, 2026";
 const ISO_MOD = "2026-08-01T12:00:00-07:00";
 

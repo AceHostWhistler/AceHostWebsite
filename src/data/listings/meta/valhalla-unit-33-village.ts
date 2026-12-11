@@ -1,11 +1,9 @@
 import type { ListingData } from "../types";
 
-const base = "/photos/properties/Valhalla Unit 33 Village";
-
 const listing: ListingData = {
   slug: "valhalla-unit-33-village",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/photos/properties/Valhalla Unit 33 Village/Valhalla snow edit 1.jpeg"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1791777993/production/69c579abb700542380959599/p6vpsnsrvy6adnhh3olz.jpg"],
   seo: {
     title: "Whistler Village - Private Hot Tub - Walk to Hill | AceHost",
     description:
@@ -29,7 +27,7 @@ const listing: ListingData = {
     "@context": "https://schema.org/",
     "@type": "Product",
     name: "Whistler Village - Private Hot Tub - Walk to Hill",
-    image: `${base}/Valhalla snow edit 1.jpeg`,
+    image: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791777993/production/69c579abb700542380959599/p6vpsnsrvy6adnhh3olz.jpg",
     description:
       "Stay in the centre of main Whistler Village at Valhalla, a rare 3-bedroom townhouse with your own private hot tub. Walk to the ski hill, Marketplace, Olympic Plaza and the Village Stroll.",
     sku: "valhalla-unit-33-village",

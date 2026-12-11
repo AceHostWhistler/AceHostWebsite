@@ -3,7 +3,7 @@ import type { ListingData } from "../types";
 const listing: ListingData = {
   slug: "luxury-ski-in-ski-out-7-bedroom-kadenwood",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/photos/properties/2919 Heritage/Mountaintop.png"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg"],
   seo: {
     title: "The Mountaintop | Kadenwood Ski In Ski Out | Views - AceHost",
     description: "Set high above Creekside in exclusive Kadenwood, The Mountaintop is a 7,500 sq. ft. ski-in/ski-out estate designed for groups of 16 or more. The home offers panoramic mountain views, seven bedrooms, a chef's kitchen and exceptional entertaining spaces. After skiing, relax in the private hot tub, extra-large outdoor sauna or steam room, then gather around the fire pits, wet bar, ping-pong table or two 90-inch TVs. Private Kadenwood Gondola access makes reaching Creekside effortless.",

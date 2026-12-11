@@ -21,7 +21,7 @@ export const EXCERPT =
   "Make more of your Whistler ski holiday with spa days, mountain fondue, forest adventures, art, family activities and a scenic day trip to Pemberton.";
 
 export const HERO = {
-  src: "/photos/properties/Pinnacle Ridge 23/Snowy Whistler Balcony Hot Tub-1.png",
+  src: "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6ac5161c4fabca00137ede5d/66e5a253-14c3-4e-tO4Z6",
   alt: "Covered outdoor hot tub on a snowy Whistler balcony looking toward snow-laden pine trees",
   caption:
     "A rest-day view from Pinnacle Ridge 23: an outdoor hot tub facing snow-covered forest.",
@@ -31,7 +31,7 @@ const POST_PHOTOS = "/photos/post/whistler-winter-activities-beyond-skiing";
 
 export const IMAGES = {
   sauna: {
-    src: "/photos/properties/Two Cedars New/Sauna snow two cedars.jpeg",
+    src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792796845/production/69c579abb700542380959599/xljx1jx1yruq4u0h08l2.jpg",
     alt: "Cedar outdoor sauna beside a snow-covered patio and forest at Two Cedars in Kadenwood",
     caption:
       "The outdoor sauna at Two Cedars in Kadenwood, a quiet rest-day option when you want to stay home.",
@@ -92,13 +92,13 @@ export const IMAGES = {
       "AI illustration. Inspired by family snow tubing, not a photograph of the bubly Tube Park.",
   },
   stay: {
-    src: "/photos/properties/Two Cedars New/Two cedars new edit snow living 14.jpg",
+    src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792796092/production/69c579abb700542380959599/r5ed9jpqzswl3u5ijehl.jpg",
     alt: "Open living room at Two Cedars in Kadenwood with snow visible through tall windows",
     caption:
       "Two Cedars in Kadenwood, one of the AceHost homes that works well when the day is about staying in as much as heading out.",
   },
   mountaintop: {
-    src: "/photos/properties/2919 Heritage/Mountaintop living snow18.png",
+    src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg",
     alt: "Living room at The Mountaintop in Kadenwood with snowy forest visible through large windows",
     caption:
       "The Mountaintop in Kadenwood, a strong fit for a ski holiday with proper downtime between mountain days.",

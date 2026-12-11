@@ -3,7 +3,7 @@ import type { ListingData } from "../types";
 const listing: ListingData = {
   slug: "the-nest-ski-in-ski-out",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/photos/properties/Wolverine Crescent/01 - 20251220 A7M4 01 A1_01116-Edit.jpg"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7eddb5662030013a49fd8/46d7502c-ffed-46-RghO-"],
   seo: {
     title: "The Nest | Ski-In-Out | 5BR | Prime Spot | Hot Tub",
     description: "Welcome to The Nest, a newly renovated 5-bedroom mountain home in Whistler’s peaceful Nordic neighbourhood, ideally positioned between Creekside and Whistler Village. Enjoy mountain views, beautiful sunsets, spacious living areas, high-end furnishings and a private hot tub after a day on the slopes. Ski access is only a short walk away, with the option to ski back toward the home, while Creekside Village, restaurants, cafés, groceries and the gondola are just a few minutes away by car.",

@@ -1,12 +1,7 @@
 import type { ListingData } from "../types";
 
-const base = "/photos/properties/Greyhawk 2 bedroom";
-
-function greyhawkPhoto(seq: string, shot: string) {
-  return `${base}/58.01 - Greyhawk - 302 - 3317 Ptarmigan pl, Whistler - ${seq} - 20261204 A7M4 04 ${shot}.jpg`;
-}
-
-export const GREYHAWK_COVER = greyhawkPhoto("02", "A1_05241");
+export const GREYHAWK_COVER =
+  "https://assets.guesty.com/f/A1SU01M99DV4HVFHHR60MGBHHEDSET/v1";
 
 // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
 export const GREYHAWK_PHOTOS = [GREYHAWK_COVER];

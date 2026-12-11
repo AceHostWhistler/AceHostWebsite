@@ -1,8 +1,6 @@
 import type { ListingData } from "../types";
 
-const base = "/photos/properties/Snowberry";
-
-export const SNOWBERRY_COVER = `${base}/01.jpg`;
+export const SNOWBERRY_COVER = "https://assets.guesty.com/f/A1SU01M9BWE90W2ER9T1HJG2DNEMAZ/v1";
 
 // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
 export const SNOWBERRY_PHOTOS = [SNOWBERRY_COVER];

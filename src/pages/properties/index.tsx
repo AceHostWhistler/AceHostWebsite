@@ -409,7 +409,7 @@ export default function Properties({
                   <div className="relative grid grid-cols-3 gap-3 sm:gap-4">
                     <div className="relative aspect-square w-full overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
                       <PropertyCoverImage
-                        src="/photos/properties/Falcon/Falcon new best cover fire.jpeg"
+                        src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg"
                         alt="Falcon luxury chalet living room in Whistler"
                         priority
                         variant="hero"
@@ -417,7 +417,7 @@ export default function Properties({
                     </div>
                     <div className="relative aspect-square w-full overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
                       <PropertyCoverImage
-                        src="/photos/properties/Panoramic Estate/20241127 MM4P 01 0225-Edit.jpg"
+                        src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/746b3563-35b5-48-cLVp2"
                         alt="Luxury Whistler chalet at Panoramic Estate"
                         priority
                         variant="hero"
@@ -425,7 +425,7 @@ export default function Properties({
                     </div>
                     <div className="relative aspect-square w-full overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
                       <PropertyCoverImage
-                        src="/photos/properties/Two Cedars New/OSA_AncientCW1129.jpg"
+                        src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/566dc7a5-5f14-4f-DraMB"
                         alt="Two Cedars luxury chalet in Whistler"
                         priority
                         variant="hero"

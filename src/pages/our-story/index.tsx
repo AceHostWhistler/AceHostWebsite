@@ -139,7 +139,7 @@ const OurStory = () => {
             <div className="lg:col-span-7">
               <div className="relative overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15 aspect-[4/3] lg:aspect-video">
                 <Image
-                  src="/high-quality/property-gallery/3445-Heron-Place/20241125 A7M3 02 A1_05891.webp"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/64905a45-2942-4a-Lxli1"
                   alt="Whistler mountain view, AceHost luxury vacation rentals"
                   fill
                   className="object-cover"

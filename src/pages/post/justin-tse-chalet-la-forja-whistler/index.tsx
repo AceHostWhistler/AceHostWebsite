@@ -13,14 +13,15 @@ import type { Whistler28Property } from "@/data/blog/whistler-28-places-properti
 import VideoEmbedFrame from "@/components/VideoEmbedFrame";
 import { buildYouTubeEmbedUrl } from "@/lib/videoEmbeds";
 import { airbnbButtonBlog } from "@/lib/airbnbButtonStyles";
+import { absoluteUrl } from "@/lib/seo/absoluteUrl";
 
 const SLUG = "justin-tse-chalet-la-forja-whistler";
 const CANONICAL_URL = `${SITE_URL}/post/${SLUG}`;
 const YOUTUBE_ID = "cNHhE2B8Zeo";
 
 const PHOTOS = {
-  hero: "/photos/properties/Chalet La Forja/New cover forja snow.png",
-  greatRoom: "/photos/properties/Chalet La Forja/New cover forja snow.png",
+  hero: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg",
+  greatRoom: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg",
   justinEntrance:
     "/photos/post/justin-tse-chalet-la-forja-whistler/justin-la-forja-entrance.png",
   justinOffice:
@@ -29,8 +30,8 @@ const PHOTOS = {
     "/photos/post/justin-tse-chalet-la-forja-whistler/justin-la-forja-kitchen.png",
   justinSnow:
     "/photos/post/justin-tse-chalet-la-forja-whistler/justin-whistler-snow.png",
-  skiExterior: "/photos/properties/Chalet La Forja/Forja-3 copy.jpg",
-  ctaExterior: "/photos/properties/Chalet La Forja/New cover forja snow.png",
+  skiExterior: "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/e3636bd5-1bf2-4e-FsAXm",
+  ctaExterior: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg",
 } as const;
 
 const PUBLISH_DATE = "July 31, 2026";
@@ -54,7 +55,7 @@ const KADENWOOD_BOOKING_PROPERTIES: Whistler28Property[] = kadenwoodProperties.m
       ? {
           ...property,
           image:
-            "/photos/properties/Chalet La Forja/New cover forja snow.png",
+            "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg",
         }
       : property
 );
@@ -157,7 +158,7 @@ function YouTubeEmbed() {
 
 export default function BlogPost() {
   const currentArticleLink = `/post/${SLUG}`;
-  const heroUrl = `${SITE_URL}${encodeURI(PHOTOS.hero)}`;
+  const heroUrl = absoluteUrl(PHOTOS.hero, SITE_URL);
 
   return (
     <>

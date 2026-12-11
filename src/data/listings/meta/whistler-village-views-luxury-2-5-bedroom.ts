@@ -3,7 +3,7 @@ import type { ListingData } from "../types";
 const listing: ListingData = {
   slug: "whistler-village-views-luxury-2-5-bedroom",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/photos/properties/whistler-village-views-luxury-2-5-bedroom/Whistler Village Views Cover.jpg"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/846b5e3f-a04b-4d-TbM-C"],
   seo: {
     title: "Tyndall - Luxury 2 bedroom, Main Whistler Village - AceHost",
     description: "Freshly renovated 2.5-bedroom Tyndall Stone Lodge retreat overlooking Olympic Plaza. King bed in the master, queen bottom bunk and single top bunk in bedroom 2, A/C, in-suite laundry, pool and hot tub, guaranteed underground parking, and walk to gondolas.",

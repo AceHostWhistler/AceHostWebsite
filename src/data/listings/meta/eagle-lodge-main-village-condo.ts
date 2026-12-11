@@ -1,8 +1,6 @@
 import type { ListingData } from "../types";
 
-const base = "/photos/properties/Eagle Lodge 238";
-
-export const EAGLE_LODGE_COVER = `${base}/Eagle edit 1.png`;
+export const EAGLE_LODGE_COVER = "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792473996/production/69c579abb700542380959599/ueuurmmintesdpwm1rdz.jpg";
 
 const AIRBNB_LINK =
   "https://www.airbnb.ca/rooms/1776955453586628651?guests=1&adults=1&s=67&unique_share_id=d783b88f-c389-425b-9d1e-371e0ddde809";
@@ -10,7 +8,7 @@ const AIRBNB_LINK =
 const listing: ListingData = {
   slug: "eagle-lodge-main-village-condo",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/photos/properties/Eagle Lodge 238/Eagle edit 1.png"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1792473996/production/69c579abb700542380959599/ueuurmmintesdpwm1rdz.jpg"],
   seo: {
     title: "Eagle Lodge | Main Village Condo | Walk to Lifts | Free Parking - AceHost",
     description:

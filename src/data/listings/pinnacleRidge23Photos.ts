@@ -1,10 +1,7 @@
-export const PINNACLE_RIDGE_23_PHOTO_DIR =
-  "/photos/properties/Pinnacle Ridge 23";
 
-const D = PINNACLE_RIDGE_23_PHOTO_DIR;
 
 export const PINNACLE_RIDGE_23_COVER =
-  `${D}/Pinnacle_new_cover_gondola_above_home_cleaned.jpg`;
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792197239/production/69c579abb700542380959599/zecifomcygkc4cfnxtcn.jpg";
 
 /** Cover first, then numbered gallery photos, then remaining named images. */
 // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).

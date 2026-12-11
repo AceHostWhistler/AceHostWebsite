@@ -21,7 +21,7 @@ const SLUG = "whistler-condos-ski-in-ski-out-vs-village";
 const PUBLISH_DATE = "October 10, 2026";
 const READ_TIME = "8 min read";
 const HERO =
-  "/photos/properties/Woodrun 2-bed/01 - 20261008 A7M3 04 A1_00668.jpg";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791749749/production/69c579abb700542380959599/m4eragljthh6yj66otmm.jpg";
 
 const RELATED = allArticles.filter((article) =>
   [
@@ -327,7 +327,7 @@ export default function WhistlerCondosSkiVsVillagePost() {
                 still a Village stay, not a slopeside one.
               </p>
               <SectionImage
-                src="/photos/properties/whistler-village-views-luxury-2-5-bedroom/01 - 20250707 A7M3 01 A1_07036.jpg"
+                src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/e25f27e9-ad9c-4f-HHCsd"
                 alt="Renovated living and dining area in a Whistler Village condo"
                 caption="Village condos trade a longer lift walk for restaurants, groceries and a pedestrian evening."
               />
@@ -350,7 +350,7 @@ export default function WhistlerCondosSkiVsVillagePost() {
                 Stroll, but you are not isolated from town.
               </p>
               <SectionImage
-                src="/photos/properties/The Aspens/4800-Spearhead-Drive-4.JPG"
+                src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edfb7a29690013d5cee8/b17709be-cab0-40-pgK57"
                 alt="Aerial view of Upper Village condos beside Blackcomb ski runs"
                 caption="Upper Village and Blackcomb favour ski convenience, with the main Village still walkable from many buildings."
               />
@@ -373,7 +373,7 @@ export default function WhistlerCondosSkiVsVillagePost() {
                 every property that lists Creekside in the name.
               </p>
               <SectionImage
-                src="/photos/properties/Bluffs Unit 4/Bluffs drone.jpg"
+                src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1779813450/production/69c579abb700542380959599/pjkvlqmfg5w4zpmcs5bv.jpg"
                 alt="Taluswood condos on the mountainside above Creekside and Alpha Lake"
                 caption="Taluswood's Bluffs sits above Creekside. Ski access is on the mountain. Creekside shops are a short drive."
               />

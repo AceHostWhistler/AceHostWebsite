@@ -387,7 +387,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg"
                   alt="Two Cedars luxury chalet in Kadenwood, Whistler"
                   fill
                   className="object-cover"
@@ -426,7 +426,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Timber Haven John Harris/Drone Timber cover snow 2.png"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790533902/production/69c579abb700542380959599/l6p5hmnhndqiltfl64jn.jpg"
                   alt="TimberVue luxury chalet in Kadenwood, Whistler"
                   fill
                   className="object-cover"
@@ -466,7 +466,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Woodrun 2-bed/Woodrun snow 1.jpg"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1791749749/production/69c579abb700542380959599/m4eragljthh6yj66otmm.jpg"
                   alt="Woodrun Lodge ski-in ski-out penthouse on Blackcomb Mountain"
                   fill
                   className="object-cover"

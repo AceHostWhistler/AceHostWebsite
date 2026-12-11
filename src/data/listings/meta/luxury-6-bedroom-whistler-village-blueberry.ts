@@ -1,8 +1,6 @@
 import type { ListingData } from "../types";
 
-const base = "/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry";
-
-export const BLUEBERRY_306_COVER = `${base}/New cover blueberry snow best.jpg`;
+export const BLUEBERRY_306_COVER = "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1";
 
 // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
 export const BLUEBERRY_306_PHOTOS = [BLUEBERRY_306_COVER];

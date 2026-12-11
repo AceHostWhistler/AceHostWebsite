@@ -3,7 +3,7 @@ import type { ListingData } from "../types";
 const listing: ListingData = {
   slug: "golf-course-views-luxury-4-bed-whistler-village",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/photos/properties/Muirfield Golf Course/Muirfield drone snow.png"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee39c00b65001421d9cd/d36c96bd-0e32-46-BFrgX"],
   seo: {
     title: "Nicklaus North | 4-Bedroom Chalet | Golf Course Views - AceHost",
     description: "Nicklaus North 4-bedroom chalet with golf course views of Hole 14. Sleeps 8 guests with 6 beds and 3.5 bathrooms. Private hot tub, media room, wood-burning fireplace, and chef's kitchen.",

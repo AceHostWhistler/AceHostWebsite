@@ -7,10 +7,11 @@ import Footer from "@/components/Footer";
 import { BlogGuestyInlineBanner } from "@/components/blog/BlogGuestyBookingCtas";
 import BlogRelatedArticles from "@/components/BlogRelatedArticles";
 import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
+import { absoluteUrl } from "@/lib/seo/absoluteUrl";
 
 const HERO_IMAGE =
-  "/photos/properties/Raven_s Nest 3-Bedroom/20241125 A7M3 01 A1_05424.jpg";
-const HERO_IMAGE_URL = `https://www.acehost.ca${encodeURI(HERO_IMAGE)}`;
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6abfdec56dadb30011145d50/ee7445cf-b6bb-4c-bWsh8";
+const HERO_IMAGE_URL = absoluteUrl(HERO_IMAGE);
 
 const PropertyManagementBlog = () => {
   const currentArticleLink = "/post/highlighting-the-importance-of-a-property-management-company-for-your-whistler-investment-home";
@@ -281,7 +282,7 @@ const PropertyManagementBlog = () => {
 
                 <div className="relative aspect-video rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Two Cedars New/24-2934 Ancient Cedars-24.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/a18a9df1-725d-43-abcTK"
                     alt="Luxury Whistler property investment opportunity"
                     fill
                     className="object-cover"

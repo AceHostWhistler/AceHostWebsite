@@ -7,23 +7,24 @@ import Footer from "@/components/Footer";
 import { BlogGuestyInlineBanner } from "@/components/blog/BlogGuestyBookingCtas";
 import BlogRelatedArticles from "@/components/BlogRelatedArticles";
 import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
+import { absoluteUrl } from "@/lib/seo/absoluteUrl";
 
 const SLUG = "is-owning-a-vacation-rental-in-whistler-worth-it-2026";
 
 const COVER_IMAGE =
-  "/photos/properties/303-Tyndall Lodge/01 - 20260107 A7M4 01 A1_03798.jpg";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee615213a20013c3f31d/14f643e5-1680-4d-OtSfG";
 const IMG_RAVEN_NEAR_TOP =
-  "/photos/properties/Raven_s Nest 3-Bedroom/20241125 A7M3 01 A1_05349.jpg";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6abfdec56dadb30011145d50/72b33b0a-9dfc-43-iq5Dm";
 const LEGACY_HERO = `/photos/post/${SLUG}/hero.jpg`;
 const IMG_TYNDALL_02 =
-  "/photos/properties/303-Tyndall Lodge/02 - 20260107 A7M4 01 A1_03433.jpg";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee615213a20013c3f31d/52441533-7cbd-44-wN6Ns";
 const IMG_3BED_VILLAGE =
-  "/photos/properties/3-Bed PH Whistler Village/snowy-room-blinds-only Hearthstone.png";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1795033212/production/69c579abb700542380959599/g4vnnaxra0sz3zgmgbkn.jpg";
 const IMG_JOHN_GRANITE =
-  "/photos/properties/John 3-bed Granite Court/Granite_snow_reno_edit_1_cleaned.jpg";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794611625/production/69c579abb700542380959599/y6t8hqr947glxnw04c5h.jpg";
 
 const absImageUrl = (publicPath: string) =>
-  `https://www.acehost.ca${encodeURI(publicPath)}`;
+  absoluteUrl(publicPath);
 const HERO_URL = absImageUrl(COVER_IMAGE);
 const PUBLISH_DATE = "April 23, 2026";
 const ISO_MOD = "2026-04-23T10:00:00-07:00";

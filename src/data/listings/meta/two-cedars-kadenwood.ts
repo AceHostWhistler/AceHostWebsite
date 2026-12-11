@@ -3,7 +3,7 @@ import type { ListingData } from "../types";
 const listing: ListingData = {
   slug: "two-cedars-kadenwood",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg"],
   seo: {
     title: "Two Cedars - Ski in-Ski out, Kadenwood Estate | AceHost",
     description:

@@ -1,13 +1,11 @@
 import type { ListingData } from "../types";
 
-const base = "/photos/properties/Northlands Symphony 29";
-
-export const NORTHLANDS_SYMPHONY_COVER = `${base}/Symphony snow 3.jpg`;
+export const NORTHLANDS_SYMPHONY_COVER = "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee574992b800159b89a7/1ea84bea-50f1-4a-eVggU";
 
 const listing: ListingData = {
   slug: "northlands-walk-to-village-slopes-luxury-4-bed",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/photos/properties/Northlands Symphony 29/Symphony snow 3.jpg"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee574992b800159b89a7/1ea84bea-50f1-4a-eVggU"],
   seo: {
     title: "Symphony - Walk to village & slopes - Luxury 4-bed | AceHost",
     description:

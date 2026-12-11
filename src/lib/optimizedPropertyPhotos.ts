@@ -3,10 +3,6 @@
  * Falls back to the original when no optimized version exists.
  */
 
-import {
-  getCotswoldsFullSrc,
-  getCotswoldsGallerySrc,
-} from "@/data/cotswoldsPhotos";
 import optimizedFolders from "@/data/optimizedPropertyFolders.json";
 import photoManifest from "@/data/optimizedPhotoManifest.json";
 
@@ -16,10 +12,6 @@ const optimizedFolderSet = new Set<string>(optimizedFolders.folders);
 
 const galleryManifest = photoManifest.gallery as Record<string, string>;
 const fullManifest = photoManifest.full as Record<string, string>;
-
-function isCotswoldsPath(src: string): boolean {
-  return src.includes("Cotswolds UK - Soho Farm House");
-}
 
 function getPropertyFolder(src: string): string | null {
   if (!src.startsWith(PHOTO_PREFIX)) return null;
@@ -61,14 +53,12 @@ export function filterListingPhotos(photos: readonly string[]): string[] {
 }
 
 export function getGalleryPhotoSrc(src: string): string {
-  if (isCotswoldsPath(src)) return getCotswoldsGallerySrc(src);
   if (!isOptimizedFolder(src)) return src;
   const optimized = resolveOptimizedSrc(src, "gallery");
   return galleryManifest[src] ? optimized : src;
 }
 
 export function getFullPhotoSrc(src: string): string {
-  if (isCotswoldsPath(src)) return getCotswoldsFullSrc(src);
   if (!isOptimizedFolder(src)) return src;
   const optimized = resolveOptimizedSrc(src, "full");
   return fullManifest[src] ? optimized : src;

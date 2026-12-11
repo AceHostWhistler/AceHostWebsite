@@ -3,7 +3,7 @@ import type { ListingData } from "../types";
 const listing: ListingData = {
   slug: "whispering-pines-ski-in-ski-out",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/photos/properties/The Aspens/Aspens drone shot.jpeg"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1791925752/production/69c579abb700542380959599/s3ofmmwodtb6oyilhlx5.jpg"],
   seo: {
     title: "The Aspens | On-Hill Ski-In/Out | Hot Tubs | 2 BDR - AceHost",
     description: "Ground-floor ski-in/ski-out at The Aspens on Blackcomb Mountain. Sleeps 6 guests across 2 bedrooms, 4 beds and 2 bathrooms, including a living-room pullout sofa. Closest unit to pool and three hot tubs, king primary suite, twin bedroom, patio BBQ, and easy walk to Upper Village and Whistler Village.",

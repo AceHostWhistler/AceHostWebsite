@@ -1,16 +1,14 @@
 import type { ListingData } from "../types";
 
-const base = "/photos/properties/Gables 11 Thi";
-
 export const ALPINE_ESCAPE_AIRBNB_LINK =
   "https://www.airbnb.ca/rooms/1803047052383490890?guests=1&adults=1&s=67&unique_share_id=a96591df-1eb8-4d11-b26f-6f279e07d0cd";
 
-export const ALPINE_ESCAPE_COVER = `${base}/Gables snow edit 3.jpg`;
+export const ALPINE_ESCAPE_COVER = "https://assets.guesty.com/image/upload/w_1600,q_auto/v1793742831/production/69c579abb700542380959599/wgl5ebxkaocmhtmw88s0.jpg";
 
 const listing: ListingData = {
   slug: "alpine-escape-ski-in-out-whistler-village",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/photos/properties/Gables 11 Thi/Gables snow edit 3.jpg"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1793742831/production/69c579abb700542380959599/wgl5ebxkaocmhtmw88s0.jpg"],
   seo: {
     title: "Alpine Escape | Ski-In/Out | Whistler Village | AceHost",
     description:

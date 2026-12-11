@@ -1,12 +1,12 @@
 import type { ListingData } from "../types";
 
 export const HEARTHSTONE_COVER =
-  "/photos/properties/3-Bed PH Whistler Village/snowy-room-blinds-only Hearthstone.png";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1795033212/production/69c579abb700542380959599/g4vnnaxra0sz3zgmgbkn.jpg";
 
 const listing: ListingData = {
   slug: "whistler-village-penthouse",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/photos/properties/3-Bed PH Whistler Village/snowy-room-blinds-only Hearthstone.png"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1795033212/production/69c579abb700542380959599/g4vnnaxra0sz3zgmgbkn.jpg"],
   seo: {
     title: "Whistler Village Penthouse 4-Bed - Ski in Ski out | AceHost",
     description:

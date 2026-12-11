@@ -3,7 +3,7 @@ import type { ListingData } from "../types";
 const listing: ListingData = {
   slug: "luxe-cozy-3-bed-whistler-village",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/photos/properties/Cozy Luxe 3-Bed in Whistler Village/01-1 4668 Blackcomb Way 01-Edit.jpg"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1780585503/production/69c579abb700542380959599/w0y8xpptsb5rkvdjhazt.jpg"],
   seo: {
     title: "Blackcomb Pines | Luxe 3-Bedroom | Blackcomb - AceHost",
     description: "Experience Whistler luxury in this stunning 3-bedroom, 2.5-bathroom townhome in Blackcomb. This end unit offers an ideal mountain retreat with easy access to trails and a ski-in location for the perfect getaway. Sleeps 6 guests.",

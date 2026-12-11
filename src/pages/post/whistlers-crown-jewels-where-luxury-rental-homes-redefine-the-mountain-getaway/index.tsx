@@ -92,7 +92,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg"
                     alt="Luxury ski chalet exterior with mountain views"
                     fill
                     className="object-cover"
@@ -100,7 +100,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/2919 Heritage/Mountaintop.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg"
                     alt="Interior of a luxury Whistler ski chalet"
                     fill
                     className="object-cover"
@@ -117,7 +117,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg"
                   alt="Two Cedars luxury chalet in Kadenwood, Whistler"
                   fill
                   className="object-cover"
@@ -152,7 +152,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Timber Haven John Harris/Drone Timber cover snow 2.png"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790533902/production/69c579abb700542380959599/l6p5hmnhndqiltfl64jn.jpg"
                   alt="TimberVue luxury chalet in Kadenwood, Whistler"
                   fill
                   className="object-cover"
@@ -187,7 +187,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Chalet La Forja/New cover forja snow.png"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg"
                   alt="Chalet La Forja luxury vacation home in Kadenwood, Whistler"
                   fill
                   className="object-cover"
@@ -222,7 +222,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Slopeside Kadenwood/01-2945 Slope Side 01.jpg"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/e42c1f81-64f3-4c-hP3vy"
                   alt="Slope Side Chalet luxury property in Kadenwood, Whistler"
                   fill
                   className="object-cover"
@@ -257,7 +257,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Falcon/Falcon new best cover fire.jpeg"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg"
                   alt="Falcon luxury chalet in Blueberry Hill, Whistler"
                   fill
                   className="object-cover"
@@ -292,7 +292,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Pinnacle Ridge 23/Pinnacle_new_cover_gondola_above_home_cleaned.jpg"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1792197239/production/69c579abb700542380959599/zecifomcygkc4cfnxtcn.jpg"
                   alt="Pinnacle Ridge 23 ski-in ski-out townhome with gondola views"
                   fill
                   className="object-cover"
@@ -332,7 +332,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Woodrun 2-bed/Woodrun snow 1.jpg"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1791749749/production/69c579abb700542380959599/m4eragljthh6yj66otmm.jpg"
                   alt="Woodrun Lodge ski-in ski-out penthouse on Blackcomb Mountain"
                   fill
                   className="object-cover"
@@ -373,7 +373,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Marquise 2-bed/Marquise-1.jpg"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee1b693df70013935fe3/d83bc351-56d2-42--40IX"
                   alt="Marquise 2-bedroom condo in Whistler Upper Village"
                   fill
                   className="object-cover"
@@ -408,7 +408,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Eagle Lodge 238/Eagle edit 1.png"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1792473996/production/69c579abb700542380959599/ueuurmmintesdpwm1rdz.jpg"
                   alt="Eagle Lodge renovated 1-bedroom condo in Whistler Village"
                   fill
                   className="object-cover"
@@ -448,7 +448,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Panoramic Estate/Panoramic Estate.jpg"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/fd5cb387-6d76-47-m1S6P"
                   alt="Panoramic Estate luxury chalet in Kadenwood, Whistler"
                   fill
                   className="object-cover"
@@ -483,7 +483,7 @@ export default function BlogPost() {
               </h3>
               <div className="relative aspect-[16/9] mb-6 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/3445-Heron-Place/Heron new cover phto snow light.png"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790556274/production/69c579abb700542380959599/m1bziawjt1pow4dpvnjw.jpg"
                   alt="Heron Views luxury chalet in Whistler Village area"
                   fill
                   className="object-cover"
@@ -515,7 +515,7 @@ export default function BlogPost() {
 
               <div className="relative aspect-[16/9] my-10 rounded-lg overflow-hidden">
                 <Image
-                  src="/photos/properties/Chalet La Forja/New cover forja snow.png"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg"
                   alt="Luxury chalet in Whistler with mountain views"
                   fill
                   className="object-cover"

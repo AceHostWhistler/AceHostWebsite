@@ -1,8 +1,6 @@
 import type { ListingData } from "../types";
 
-const base = "/photos/properties/Falcon";
-
-export const FALCON_COVER = `${base}/Falcon new best cover fire.jpeg`;
+export const FALCON_COVER = "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg";
 
 // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
 export const FALCON_PHOTOS = [FALCON_COVER];

@@ -11,13 +11,13 @@ import { allArticles } from "@/utils/blogArticles";
 const SLUG = "can-foreigners-buy-property-in-whistler";
 const CANONICAL_URL = `https://www.acehost.ca/post/${SLUG}`;
 const COVER_IMAGE =
-  "/photos/properties/Pinnacle Ridge 23/Pinnacle_new_cover_gondola_above_home_cleaned.jpg";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792197239/production/69c579abb700542380959599/zecifomcygkc4cfnxtcn.jpg";
 const IMG_MOUNTAINTOP =
-  "/photos/properties/2919 Heritage/Mountaintop.png";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg";
 const IMG_RAVEN_INTERIOR =
-  "/photos/properties/Raven_s Nest 3-Bedroom/20241125 A7M3 01 A1_05349.jpg";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6abfdec56dadb30011145d50/72b33b0a-9dfc-43-iq5Dm";
 const IMG_TWO_CEDARS =
-  "/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg";
 const PUBLISH_DATE = "September 10, 2026";
 const LAST_REVIEWED = "September 10, 2026";
 const ISO_MOD = "2026-09-10T10:00:00-07:00";

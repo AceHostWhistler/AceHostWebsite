@@ -7,12 +7,13 @@ import Footer from "@/components/Footer";
 import { BlogGuestyInlineBanner } from "@/components/blog/BlogGuestyBookingCtas";
 import BlogRelatedArticles from "@/components/BlogRelatedArticles";
 import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
+import { absoluteUrl } from "@/lib/seo/absoluteUrl";
 
 const SLUG =
   "self-managing-vs-hiring-a-whistler-property-manager-what-owners-need-to-know";
 const HERO =
-  "/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/New cover blueberry snow best.jpg";
-const HERO_URL = `https://www.acehost.ca${HERO.replace(/ /g, "%20")}`;
+  "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1";
+const HERO_URL = absoluteUrl(HERO);
 const PUBLISH_DATE = "April 23, 2026";
 const ISO_MOD = "2026-04-23T14:00:00-07:00";
 
@@ -98,7 +99,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg"
                     alt="Premium Whistler vacation home presentation"
                     fill
                     className="object-cover"

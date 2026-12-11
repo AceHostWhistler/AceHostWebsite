@@ -31,7 +31,7 @@ export const allArticles: Article[] = [
     readTime: "8 min read",
     link: "/post/whistler-condos-ski-in-ski-out-vs-village",
     coverImage:
-      "/photos/properties/Woodrun 2-bed/Woodrun snow 1.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791749749/production/69c579abb700542380959599/m4eragljthh6yj66otmm.jpg",
     publishedAt: "2026-10-10T16:00:00.000Z",
     headline: "Whistler Condos: Ski-In Ski-Out vs. Village Stays",
     keywords: [
@@ -94,7 +94,7 @@ export const allArticles: Article[] = [
     readTime: "18 min read",
     link: "/post/whistler-winter-activities-beyond-skiing",
     coverImage:
-      "/photos/properties/Pinnacle Ridge 23/Snowy Whistler Balcony Hot Tub-1.png",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6ac5161c4fabca00137ede5d/66e5a253-14c3-4e-tO4Z6",
     publishedAt: "2026-10-28T21:35:00.000Z",
     modifiedAt: "2026-10-28T21:35:00.000Z",
     headline: "The Best Things to Do in Whistler Beyond Skiing",
@@ -132,7 +132,7 @@ export const allArticles: Article[] = [
     readTime: "7 min read",
     link: "/post/whistler-snow-report-october-28-2026",
     coverImage:
-      "/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg",
     publishedAt: "2026-10-28T17:00:00.000Z",
     modifiedAt: "2026-10-28T17:00:00.000Z",
     headline:
@@ -158,7 +158,7 @@ export const allArticles: Article[] = [
       "AceHost is a Whistler property management company with local expertise across major Phase 1 buildings and neighbourhoods. Request a rental revenue estimate.",
     readTime: "14 min read",
     link: "/post/whistler-property-management-buildings-neighbourhoods",
-    coverImage: "/photos/properties/2919 Heritage/Mountaintop.png",
+    coverImage: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg",
     publishedAt: "2026-09-19T17:00:00.000Z",
     modifiedAt: "2026-09-20T01:40:00.000Z",
     headline:
@@ -188,7 +188,7 @@ export const allArticles: Article[] = [
     readTime: "12 min read",
     link: "/post/justin-tse-chalet-la-forja-whistler",
     coverImage:
-      "/photos/properties/Chalet La Forja/New cover forja snow.png",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg",
     publishedAt: "2026-07-31T19:00:00.000Z",
     headline: "Justin Tse's Luxury Whistler Experience with AceHost in Kadenwood",
   },
@@ -201,7 +201,7 @@ export const allArticles: Article[] = [
     readTime: "28 min read",
     link: "/post/whistler-weather-forecast-2026-2027-winter",
     coverImage:
-      "/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/Raven_Crest_snow_drone_cleaned.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792775378/production/69c579abb700542380959599/sey29bjvyagzx9cirrax.jpg",
     publishedAt: "2026-08-26T17:00:00.000Z",
     modifiedAt: "2026-09-17T17:00:00.000Z",
     headline: "Whistler snow forecast 2026 2027 Winter: Snow Report and El Niño Forecast",
@@ -224,7 +224,7 @@ export const allArticles: Article[] = [
     readTime: "14 min read",
     link: "/post/can-foreigners-buy-property-in-whistler",
     coverImage:
-      "/photos/properties/Pinnacle Ridge 23/Pinnacle_new_cover_gondola_above_home_cleaned.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792197239/production/69c579abb700542380959599/zecifomcygkc4cfnxtcn.jpg",
     publishedAt: "2026-09-10T17:00:00.000Z",
     modifiedAt: "2026-09-10T17:00:00.000Z",
     headline:
@@ -248,7 +248,7 @@ export const allArticles: Article[] = [
     readTime: "12 min read",
     link: "/post/can-you-airbnb-your-whistler-home-zoning-licensing-nightly-rental-rules",
     coverImage:
-      "/photos/properties/3445-Heron-Place/Heron new cover phto snow light.png",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790556274/production/69c579abb700542380959599/m1bziawjt1pow4dpvnjw.jpg",
     publishedAt: "2026-08-01T17:00:00.000Z",
     headline: "Can You Airbnb Your Whistler Home? Zoning, Licensing and Nightly Rental Rules Explained",
   },
@@ -260,7 +260,7 @@ export const allArticles: Article[] = [
     readTime: "15 min read",
     link: "/post/whistler-mansion-rentals-largest-luxury-private-chalets",
     coverImage:
-      "/photos/properties/Panoramic Estate/01-2923 Ancient Cedars-01.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/6254e0a6-ac37-4d-hkUZW",
     publishedAt: "2026-08-01T19:00:00.000Z",
     headline: "Whistler's Most Impressive Airbnb Homes: Large Luxury Chalets, Mansions and Ski-In/Ski-Out Estates",
   },
@@ -272,7 +272,7 @@ export const allArticles: Article[] = [
     readTime: "20 min read",
     link: "/post/where-to-stay-in-whistler-winter",
     coverImage:
-      "/photos/properties/Falcon/Falcon new best cover fire.jpeg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg",
     publishedAt: "2026-07-28T19:00:00.000Z",
     headline: "Where to Stay in Whistler in Winter: The Best Neighbourhood for Every Type of Ski Trip",
   },
@@ -284,7 +284,7 @@ export const allArticles: Article[] = [
     readTime: "22 min read",
     link: "/post/28-best-places-to-stay-in-whistler",
     coverImage:
-      "/photos/properties/The Aspens/Aspens drone shot.jpeg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791925752/production/69c579abb700542380959599/s3ofmmwodtb6oyilhlx5.jpg",
     publishedAt: "2026-07-26T17:00:00.000Z",
     headline: "From Village Condos to $20 Million Chalets: 28 Incredible Places to Stay in Whistler",
   },
@@ -296,7 +296,7 @@ export const allArticles: Article[] = [
     readTime: "13 min read",
     link: "/post/fifa-vancouver-whistler-the-luxury-whistler-fifa-experience",
     coverImage:
-      "/photos/properties/Valhalla Unit 33 Village/Valhalla snow edit 1.jpeg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791777993/production/69c579abb700542380959599/p6vpsnsrvy6adnhh3olz.jpg",
     publishedAt: "2026-05-01T16:30:00.000Z",
   },
   {
@@ -307,7 +307,7 @@ export const allArticles: Article[] = [
     readTime: "15 min read",
     link: "/post/is-owning-a-vacation-rental-in-whistler-worth-it-2026",
     coverImage:
-      "/photos/properties/303-Tyndall Lodge/01 - 20260107 A7M4 01 A1_03798.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee615213a20013c3f31d/14f643e5-1680-4d-OtSfG",
     publishedAt: "2026-04-23T17:00:00.000Z",
   },
   {
@@ -318,7 +318,7 @@ export const allArticles: Article[] = [
     readTime: "14 min read",
     link: "/post/best-time-to-visit-whistler-for-luxury-travelers",
     coverImage:
-      "/photos/properties/2919 Heritage/Mountaintop living snow18.png",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg",
     publishedAt: "2026-04-24T19:00:00.000Z",
   },
   {
@@ -329,7 +329,7 @@ export const allArticles: Article[] = [
     readTime: "12 min read",
     link: "/post/self-managing-vs-hiring-a-whistler-property-manager-what-owners-need-to-know",
     coverImage:
-      "/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/New cover blueberry snow best.jpg",
+      "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1",
     publishedAt: "2026-04-23T21:00:00.000Z",
   },
   {
@@ -340,7 +340,7 @@ export const allArticles: Article[] = [
     readTime: "16 min read",
     link: "/post/best-luxury-airbnb-ski-in-ski-out-vacation-rentals-in-whistler-for-large-groups",
     coverImage:
-      "/photos/properties/Falcon/Falcon new best cover fire.jpeg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg",
     publishedAt: "2026-04-23T19:00:00.000Z",
   },
   {
@@ -450,7 +450,7 @@ export const allArticles: Article[] = [
     readTime: "15 min read",
     link: "/post/highlighting-the-importance-of-a-property-management-company-for-your-whistler-investment-home",
     coverImage:
-      "/photos/properties/Raven_s Nest 3-Bedroom/20241125 A7M3 01 A1_05424.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6abfdec56dadb30011145d50/ee7445cf-b6bb-4c-bWsh8",
     publishedAt: "2024-11-24T08:00:00.000Z",
   },
   {
@@ -538,7 +538,7 @@ export const allArticles: Article[] = [
     readTime: "13 min read",
     link: "/post/luxury-property-management-investment-opportunities-in-whistler",
     coverImage:
-      "/photos/properties/Timber Haven John Harris/Drone Timber cover snow 2.png",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790533902/production/69c579abb700542380959599/l6p5hmnhndqiltfl64jn.jpg",
     publishedAt: "2024-09-25T07:00:00.000Z",
     headline: "AceHost Whistler Property Management Services",
   },

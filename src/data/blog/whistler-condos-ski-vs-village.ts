@@ -43,7 +43,7 @@ export const FEATURED_PROPERTIES = [
     name: "Ski-In Ski-Out Penthouse | Pool - Hot Tub - Views",
     building: "Woodrun Lodge, Blackcomb",
     href: "/listings/woodrun-2-bed",
-    image: "/photos/properties/Woodrun 2-bed/Woodrun snow 1.jpg",
+    image: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791749749/production/69c579abb700542380959599/m4eragljthh6yj66otmm.jpg",
     imageAlt:
       "Woodrun Lodge penthouse living area with vaulted timber ceilings and mountain views",
     caption: "Top-floor penthouse at Woodrun Lodge on Blackcomb Mountain.",
@@ -61,7 +61,7 @@ export const FEATURED_PROPERTIES = [
     name: "The Aspens | On-Hill Ski-In/Out | Hot Tubs | 2 BDR",
     building: "The Aspens, Blackcomb",
     href: "/listings/whispering-pines-ski-in-ski-out",
-    image: "/photos/properties/The Aspens/Aspens drone shot.jpeg",
+    image: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791925752/production/69c579abb700542380959599/s3ofmmwodtb6oyilhlx5.jpg",
     imageAlt:
       "Ground-floor ski-in ski-out condo at The Aspens on Blackcomb Mountain",
     caption: "Ground-floor unit at The Aspens, steps from Blackcomb terrain.",
@@ -80,7 +80,7 @@ export const FEATURED_PROPERTIES = [
     building: "Tyndall Stone Lodge, Whistler Village",
     href: "/listings/whistler-village-views-luxury-2-5-bedroom",
     image:
-      "/photos/properties/whistler-village-views-luxury-2-5-bedroom/Whistler Village Views Cover.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/846b5e3f-a04b-4d-TbM-C",
     imageAlt:
       "Renovated Tyndall Stone Lodge condo overlooking Olympic Plaza in Whistler Village",
     caption: "Tyndall Stone Lodge overlooks Olympic Plaza in the main Village.",
@@ -98,7 +98,7 @@ export const FEATURED_PROPERTIES = [
     name: "Eagle Lodge | Main Village Condo | Walk to Lifts | Free Parking",
     building: "Eagle Lodge, Town Plaza",
     href: "/listings/eagle-lodge-main-village-condo",
-    image: "/photos/properties/Eagle Lodge 238/Eagle edit 1.png",
+    image: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792473996/production/69c579abb700542380959599/ueuurmmintesdpwm1rdz.jpg",
     imageAlt:
       "Renovated Eagle Lodge 1-bedroom condo in Town Plaza, Whistler Village",
     caption: "Eagle Lodge 238 sits on the Village Stroll in Town Plaza.",
@@ -117,7 +117,7 @@ export const FEATURED_PROPERTIES = [
     building: "Le Chamois, Upper Village",
     href: "/listings/ski-in-ski-out-walk-to-lifts-2-bed",
     image:
-      "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-5.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edf41d961d0014d821ba/5f9647e8-dce0-4b-0lXW4",
     imageAlt:
       "Le Chamois condo at the base of Blackcomb Mountain in Upper Village",
     caption:
@@ -136,7 +136,7 @@ export const FEATURED_PROPERTIES = [
     name: "Bluffs | Luxury 2 Bed Ski in Ski out | Views",
     building: "The Bluffs, Taluswood (above Creekside)",
     href: "/listings/bluffs-unit-4-taluswood",
-    image: "/photos/properties/Bluffs Unit 4/6.jpeg",
+    image: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792856185/production/69c579abb700542380959599/sjxevojk3uaiikfdskos.jpg",
     imageAlt:
       "Bluffs Unit 4 living area with mountain views in Taluswood, Whistler",
     caption:

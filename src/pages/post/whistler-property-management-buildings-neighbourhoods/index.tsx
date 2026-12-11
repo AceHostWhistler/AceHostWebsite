@@ -13,12 +13,12 @@ import { airbnbButtonBlog } from "@/lib/airbnbButtonStyles";
 import BlogBulletList from "@/components/blog/BlogBulletList";
 
 const SLUG = "whistler-property-management-buildings-neighbourhoods";
-const HERO = "/photos/properties/2919 Heritage/Mountaintop.png";
+const HERO = "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg";
 const VILLAGE_IMAGE =
-  "/photos/properties/Valhalla Unit 33 Village/New Valhalla Hot tub.jpg";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1793994786/production/69c579abb700542380959599/xaftv4u4h64be2aunqy4.jpg";
 const UPPER_VILLAGE_IMAGE =
-  "/photos/properties/The Aspens/Aspens drone shot.jpeg";
-const CREEKSIDE_IMAGE = "/photos/properties/Bluffs Unit 4/Bluffs drone.jpg";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791925752/production/69c579abb700542380959599/s3ofmmwodtb6oyilhlx5.jpg";
+const CREEKSIDE_IMAGE = "https://assets.guesty.com/image/upload/w_1600,q_auto/v1779813450/production/69c579abb700542380959599/pjkvlqmfg5w4zpmcs5bv.jpg";
 const CTA_IMAGE = "/photos/homepage/WhistlerVacationRental.jpg";
 const PUBLISH_DATE = "September 2026";
 const ISO_MOD = "2026-09-19T17:00:00-07:00";
@@ -219,7 +219,7 @@ const FEATURED_PROPERTIES = [
     listingHref: "/listings/valhalla-unit-33-village",
     airbnbHref: "https://www.airbnb.ca/rooms/1693450379764005787",
     imageSrc:
-      "/photos/properties/Valhalla Unit 33 Village/Valhalla snow edit 1.jpeg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791777993/production/69c579abb700542380959599/p6vpsnsrvy6adnhh3olz.jpg",
     imageAlt: "Living room inside the Valhalla Peaks townhouse in Whistler Village North",
   },
   {
@@ -227,7 +227,7 @@ const FEATURED_PROPERTIES = [
     label: "On-hill ski-in ski-out condo on Blackcomb",
     listingHref: "/listings/whispering-pines-ski-in-ski-out",
     airbnbHref: "https://www.airbnb.com/rooms/1072474554447345991",
-    imageSrc: "/photos/properties/The Aspens/Aspens drone shot.jpeg",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791925752/production/69c579abb700542380959599/s3ofmmwodtb6oyilhlx5.jpg",
     imageAlt: "The Aspens ski-in ski-out condo on Blackcomb Mountain",
   },
   {
@@ -236,7 +236,7 @@ const FEATURED_PROPERTIES = [
     listingHref: "/listings/woodrun-2-bed",
     airbnbHref:
       "https://www.airbnb.ca/rooms/1793052831212188813?guests=1&adults=1&s=67&unique_share_id=4f348638-18e8-466a-8f34-a14692786d25",
-    imageSrc: "/photos/properties/Woodrun 2-bed/Woodrun snow 1.jpg",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791749749/production/69c579abb700542380959599/m4eragljthh6yj66otmm.jpg",
     imageAlt: "Woodrun Lodge ski-in ski-out penthouse on Blackcomb Mountain",
   },
   {
@@ -246,7 +246,7 @@ const FEATURED_PROPERTIES = [
     airbnbHref:
       "https://www.airbnb.ca/rooms/1786522789927072620?guests=1&adults=1&s=67&unique_share_id=1ad241f6-75d1-46d5-9f48-9edb942d47f4",
     imageSrc:
-      "/photos/properties/Pinnacle Ridge 23/Pinnacle_new_cover_gondola_above_home_cleaned.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792197239/production/69c579abb700542380959599/zecifomcygkc4cfnxtcn.jpg",
     imageAlt: "Pinnacle Ridge 23 ski-in ski-out townhome with gondola views",
   },
   {
@@ -255,7 +255,7 @@ const FEATURED_PROPERTIES = [
     listingHref: "/listings/luxury-3-bed-stunning-views",
     airbnbHref: "https://www.airbnb.ca/rooms/1461637483646115205",
     imageSrc:
-      "/photos/properties/Luxury 3-Bed | Stunning Views/04 - 20250707 A7M3 03 A1_07325.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792106168/production/69c579abb700542380959599/yeg8qzdhz0g3wgtjbi17.jpg",
     imageAlt: "Marquise penthouse living area with mountain views in the Upper Village",
   },
   {
@@ -264,7 +264,7 @@ const FEATURED_PROPERTIES = [
     listingHref: "/listings/whistler-village-views-luxury-2-5-bedroom",
     airbnbHref: "https://www.airbnb.ca/rooms/50025973",
     imageSrc:
-      "/photos/properties/whistler-village-views-luxury-2-5-bedroom/Whistler Village Views Cover.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/846b5e3f-a04b-4d-TbM-C",
     imageAlt: "Tyndall Stone Lodge condo in the centre of Whistler Village",
   },
   {
@@ -273,7 +273,7 @@ const FEATURED_PROPERTIES = [
     listingHref: "/listings/eagle-lodge-main-village-condo",
     airbnbHref:
       "https://www.airbnb.ca/rooms/1776955453586628651?guests=1&adults=1&s=67&unique_share_id=d783b88f-c389-425b-9d1e-371e0ddde809",
-    imageSrc: "/photos/properties/Eagle Lodge 238/Eagle edit 1.png",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792473996/production/69c579abb700542380959599/ueuurmmintesdpwm1rdz.jpg",
     imageAlt: "Eagle Lodge condo in Town Plaza, Whistler Village",
   },
   {
@@ -281,7 +281,7 @@ const FEATURED_PROPERTIES = [
     label: "Luxury Creekside ski-in ski-out property",
     listingHref: "/listings/bluffs-unit-4-taluswood",
     airbnbHref: "https://www.airbnb.com/rooms/1693549013411163327",
-    imageSrc: "/photos/properties/Bluffs Unit 4/6.jpeg",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792856185/production/69c579abb700542380959599/sjxevojk3uaiikfdskos.jpg",
     imageAlt: "Taluswood Bluffs living space with mountain views in Whistler Creekside",
   },
 ];

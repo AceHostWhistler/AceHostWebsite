@@ -11,14 +11,15 @@ import BlogRelatedArticles from "@/components/BlogRelatedArticles";
 import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
 import BlogSeoHead from "@/components/blog/BlogSeoHead";
 import { isHiddenFromBlogs } from "@/data/blog/hiddenFromBlogs";
+import { absoluteUrl } from "@/lib/seo/absoluteUrl";
 
 const SLUG = "fifa-vancouver-whistler-the-luxury-whistler-fifa-experience";
 const PUBLISH_DATE = "May 1, 2026";
 const ISO_MODIFIED = "2026-05-01T09:30:00-07:00";
 const CANONICAL_URL = `https://www.acehost.ca/post/${SLUG}`;
 const HERO_IMAGE =
-  "/photos/properties/Valhalla Unit 33 Village/Valhalla snow edit 1.jpeg";
-const HERO_IMAGE_URL = `https://www.acehost.ca${encodeURI(HERO_IMAGE)}`;
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791777993/production/69c579abb700542380959599/p6vpsnsrvy6adnhh3olz.jpg";
+const HERO_IMAGE_URL = absoluteUrl(HERO_IMAGE);
 
 const META = {
   title:
@@ -40,10 +41,10 @@ const kadenwoodHomes: FeaturedProperty[] = [
     description:
       "A spectacular luxury home and one of the most exciting options for FIFA travellers wanting privacy, panoramic mountain views, and a truly elevated Whistler stay.",
     photos: [
-      "/photos/properties/2919 Heritage/Mountaintop.png",
-      "/photos/properties/2919 Heritage/Mountaintop Snow cover.png",
-      "/photos/properties/2919 Heritage/Mountaintop living snow 5.png",
-      "/photos/properties/2919 Heritage/Mountaintop living snow 10.png",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee68085e450014cad5f8/ce92a22e-beb2-47-EGd9B",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/1599369454342102375?guests=1&adults=1&s=67&unique_share_id=07a4f082-1dec-4a06-bf97-05638b3b71ef",
@@ -53,10 +54,10 @@ const kadenwoodHomes: FeaturedProperty[] = [
     description:
       "One of the most impressive homes in Whistler, perfect for guests wanting a statement home with a luxury feel throughout.",
     photos: [
-      "/photos/properties/Chalet La Forja/New cover forja snow.png",
-      "/photos/properties/Chalet La Forja/Forja-3 copy.jpg",
-      "/photos/properties/Chalet La Forja/IMG_1414 2.JPG",
-      "/photos/properties/Chalet La Forja/hero00002.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/e3636bd5-1bf2-4e-FsAXm",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/c6cd5b53-da9f-45-1ZCzG",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/2d602b8f-19ee-4f-ZxQxN",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/52655503?guests=1&adults=1&s=67&unique_share_id=f1bb5c2c-51f9-4a82-9aa4-670fb8caa71d",
@@ -66,10 +67,10 @@ const kadenwoodHomes: FeaturedProperty[] = [
     description:
       "A stunning luxury home with dramatic views, ideal for groups wanting privacy, scale, and a true high-end Whistler stay.",
     photos: [
-      "/photos/properties/Panoramic Estate/01-2923 Ancient Cedars-01.jpg",
-      "/photos/properties/Panoramic Estate/02-2923 Ancient Cedars-02.jpg",
-      "/photos/properties/Panoramic Estate/03-2923 Ancient Cedars-03.jpg",
-      "/photos/properties/Panoramic Estate/04-2923 Ancient Cedars-04.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/6254e0a6-ac37-4d-hkUZW",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/fd5cb387-6d76-47-m1S6P",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/35fcacaa-d2d3-42-L9clC",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/562bdbf6-e082-48-1gMQT",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/1104637821836596397?guests=1&adults=1&s=67&unique_share_id=67164555-993c-40dc-b188-23ffe0755654",
@@ -79,10 +80,10 @@ const kadenwoodHomes: FeaturedProperty[] = [
     description:
       "A beautiful Kadenwood option that blends a warm mountain feel with elevated design and privacy.",
     photos: [
-      "/photos/properties/Slopeside Kadenwood/01-2945 Slope Side 01.jpg",
-      "/photos/properties/Slopeside Kadenwood/02-2945 Kadenwood Dr 02.jpg",
-      "/photos/properties/Slopeside Kadenwood/03-2945 Kadenwood Dr 03.jpg",
-      "/photos/properties/Slopeside Kadenwood/04-2945 Kadenwood Dr 04.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/e42c1f81-64f3-4c-hP3vy",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/e42c1f81-64f3-4c-hP3vy",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/33414be0-d21d-4c-blHQ2",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/e42c1f81-64f3-4c-hP3vy",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/826226399590812184?guests=1&adults=1&s=67&unique_share_id=aab7fbd3-669a-461d-b913-c15cf257b4c0",
@@ -95,10 +96,10 @@ const luxuryHomesBeyondKadenwood: FeaturedProperty[] = [
     description:
       "A renovated 6-bedroom mountain home sitting slopeside on Blackcomb's main ski run, with ski access about a 2-minute walk from the door, a private outdoor hot tub, and both Upper Village and Whistler Village walking distance. Sleeps 14.",
     photos: [
-      "/photos/properties/Pinnacle Ridge 23/Pinnacle_new_cover_gondola_above_home_cleaned.jpg",
-      "/photos/properties/Pinnacle Ridge 23/Snowy Whistler Balcony Hot Tub-1.png",
-      "/photos/properties/Pinnacle Ridge 23/Warm interior, snowy Whistler views-2.png",
-      "/photos/properties/Pinnacle Ridge 23/45 - DJI_20261004163547_0103_D.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792197239/production/69c579abb700542380959599/zecifomcygkc4cfnxtcn.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6ac5161c4fabca00137ede5d/66e5a253-14c3-4e-tO4Z6",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792197239/production/69c579abb700542380959599/zecifomcygkc4cfnxtcn.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792197239/production/69c579abb700542380959599/zecifomcygkc4cfnxtcn.jpg",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/1786522789927072620?guests=1&adults=1&s=67&unique_share_id=1ad241f6-75d1-46d5-9f48-9edb942d47f4",
@@ -108,11 +109,11 @@ const luxuryHomesBeyondKadenwood: FeaturedProperty[] = [
     description:
       "A standout luxury home option for larger groups wanting space, comfort, and a beautiful setting for a Whistler summer stay.",
     photos: [
-      "/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/New cover blueberry snow best.jpg",
-      "/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/Blueberry balcony shot.png",
-      "/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/Deck snow shot blueberry.png",
-      "/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/Raven_Crest_snow_drone_cleaned.jpg",
-      "/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/Raven_Crest_snow_drone_1_cleaned.jpg",
+      "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1",
+      "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792775875/production/69c579abb700542380959599/xugelvkbypu03qlrvhan.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792775378/production/69c579abb700542380959599/sey29bjvyagzx9cirrax.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792775378/production/69c579abb700542380959599/eogiscwnukzu09f2eefh.jpg",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/1551638001847968788?guests=1&adults=1&s=67&unique_share_id=ff68258e-d89f-4493-8e79-fd85820e6872",
@@ -122,10 +123,10 @@ const luxuryHomesBeyondKadenwood: FeaturedProperty[] = [
     description:
       "A gorgeous chalet with strong design appeal, great views, and the type of elevated mountain atmosphere that works beautifully for FIFA travellers.",
     photos: [
-      "/photos/properties/Falcon/Falcon new best cover fire.jpeg",
-      "/photos/properties/Falcon/Outdoor shot falcon zoomed out.webp",
-      "/photos/properties/Falcon/Outdoor shot falcon.webp",
-      "/photos/properties/Falcon/Falcon new best cover fire.jpeg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edbfaafb260014c4a3d5/fb79f522-86d7-46-wVZbZ",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/18060329?preview_for_ml=true&source_impression_id=p3_1684112119_tL0LL7QnYLFGOCBI",
@@ -135,10 +136,10 @@ const luxuryHomesBeyondKadenwood: FeaturedProperty[] = [
     description:
       "Beautifully positioned and well designed, this is a great option for guests wanting a high-end Whistler stay close to everything.",
     photos: [
-      "/photos/properties/3445-Heron-Place/Heron new cover phto snow light.png",
-      "/photos/properties/3445-Heron-Place/20241125 A7M3 02 A1_05831-Edit.jpg",
-      "/photos/properties/3445-Heron-Place/20241125 A7M3 02 A1_05851.jpg",
-      "/photos/properties/3445-Heron-Place/20241125 A7M3 02 A1_05891.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790556274/production/69c579abb700542380959599/m1bziawjt1pow4dpvnjw.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790556274/production/69c579abb700542380959599/m1bziawjt1pow4dpvnjw.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/e031a3cc-6621-4e-zupWD",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/64905a45-2942-4a-Lxli1",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/1168163637007998550?guests=1&adults=1&s=67&unique_share_id=8227e964-920d-4bc0-8073-13043963151f",
@@ -151,10 +152,10 @@ const condoTownhomeOptions: FeaturedProperty[] = [
     description:
       "A great option for guests wanting central convenience, extra space, and easy access to everything Whistler has to offer.",
     photos: [
-      "/photos/properties/John 3-bed Granite Court/Granite_snow_reno_edit_1_cleaned.jpg",
-      "/photos/properties/John 3-bed Granite Court/Granite snow reno edit 9.jpg",
-      "/photos/properties/John 3-bed Granite Court/Granite snow reno edit 2.jpg",
-      "/photos/properties/John 3-bed Granite Court/30 - 20251125 A7M4 01 A1_02187.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794611625/production/69c579abb700542380959599/y6t8hqr947glxnw04c5h.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794611609/production/69c579abb700542380959599/fmsh3frs1fefjhb8mdgx.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794611568/production/69c579abb700542380959599/pwzamsrd0wppxmza4fw0.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1788561302/production/69c579abb700542380959599/tpgpnlooivplalbq6bhk.jpg",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/1565322561889624431?guests=1&adults=1&s=67&unique_share_id=bcb85131-d1b0-4d39-9975-7580fd94a5d9",
@@ -164,10 +165,10 @@ const condoTownhomeOptions: FeaturedProperty[] = [
     description:
       "A classic Whistler option for those who want comfort, convenience, and a clean mountain stay. Sleeps 6 guests across 2 bedrooms and 4 beds, including a living-room pullout sofa.",
     photos: [
-      "/photos/properties/The Aspens/Aspens drone shot.jpeg",
-      "/photos/properties/The Aspens/4800-Spearhead-Drive-4.JPG",
-      "/photos/properties/The Aspens/4800-Spearhead-Drive-5.JPG",
-      "/photos/properties/The Aspens/4800-Spearhead-Drive-6.JPG",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791925752/production/69c579abb700542380959599/s3ofmmwodtb6oyilhlx5.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edfb7a29690013d5cee8/b17709be-cab0-40-pgK57",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791925752/production/69c579abb700542380959599/s3ofmmwodtb6oyilhlx5.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791925752/production/69c579abb700542380959599/s3ofmmwodtb6oyilhlx5.jpg",
     ],
     bookUrl:
       "https://www.airbnb.com/rooms/1072474554447345991?guests=1&adults=1&s=67&unique_share_id=e556b35c-05b5-40b6-91e1-5304ffafc23b",
@@ -177,10 +178,10 @@ const condoTownhomeOptions: FeaturedProperty[] = [
     description:
       "A luxury Woodrun Lodge penthouse on Blackcomb with true ski-in/ski-out access, vaulted timber ceilings, mountain views, a gas fireplace, and a year-round pool, hot tub, gym and sauna. Sleeps 7, with 2 free parking spots.",
     photos: [
-      "/photos/properties/Woodrun 2-bed/Woodrun snow 1.jpg",
-      "/photos/properties/Woodrun 2-bed/01 - 20261008 A7M3 04 A1_00668.jpg",
-      "/photos/properties/Woodrun 2-bed/Woodrun snow 2.jpg",
-      "/photos/properties/Woodrun 2-bed/9.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791749749/production/69c579abb700542380959599/m4eragljthh6yj66otmm.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791749749/production/69c579abb700542380959599/m4eragljthh6yj66otmm.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791749748/production/69c579abb700542380959599/gdwdlne1to4iok3w8lzu.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791749750/production/69c579abb700542380959599/yvpidxvyw5yubtgpaytt.jpg",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/1793052831212188813?guests=1&adults=1&s=67&unique_share_id=4f348638-18e8-466a-8f34-a14692786d25",
@@ -190,10 +191,10 @@ const condoTownhomeOptions: FeaturedProperty[] = [
     description:
       "A strong option for couples or smaller groups wanting a comfortable and well-located Whistler experience.",
     photos: [
-      "/photos/properties/Marquise 2-bed/Marquise-1.jpg",
-      "/photos/properties/Marquise 2-bed/Marquise-2.jpg",
-      "/photos/properties/Marquise 2-bed/Marquise-3.jpg",
-      "/photos/properties/Marquise 2-bed/Marquise-4.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee1b693df70013935fe3/d83bc351-56d2-42--40IX",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee1b693df70013935fe3/1eee18b2-0f56-4e-sqW_i",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee1b693df70013935fe3/1eee18b2-0f56-4e-sqW_i",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee1b693df70013935fe3/1eee18b2-0f56-4e-sqW_i",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/1370367404602078616?guests=1&adults=1&s=67&unique_share_id=eb381b39-e67d-44ea-9d7c-2de2e1b5fa20",
@@ -203,9 +204,9 @@ const condoTownhomeOptions: FeaturedProperty[] = [
     description:
       "A practical and well-positioned 2-bedroom option for guests who want convenience without sacrificing quality.",
     photos: [
-      "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-5.jpg",
-      "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-2.jpg",
-      "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-3.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edf41d961d0014d821ba/5f9647e8-dce0-4b-0lXW4",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edf41d961d0014d821ba/903d5eb2-04d5-44-HJHXT",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edf41d961d0014d821ba/5f9647e8-dce0-4b-0lXW4",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/1015303987589924725?guests=1&adults=1&s=67&unique_share_id=1d282b7d-e5fc-4539-b272-d5d4809bf789",
@@ -228,10 +229,10 @@ const condoTownhomeOptions: FeaturedProperty[] = [
     description:
       "A 3-bedroom Taluswood ski-in/ski-out retreat with a King suite, bunk room, shared hot tub and elevated views. Just a 2 to 3-minute walk to the ski access bridge, then a quick 3 to 4-minute ski to the Creekside Gondola. Sleeps up to 10 guests.",
     photos: [
-      "/photos/properties/Bluffs Unit 8/ChatGPT Image Sep 4, 2026, 04_35_38 PM (8).png",
-      "/photos/properties/Bluffs Unit 8/Bluffs 8 drone snow.avif",
-      "/photos/properties/Bluffs Unit 8/Bluffs 8 Master.png",
-      "/photos/properties/Bluffs Unit 8/Hot tub snow bluffs.png",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1788565388/production/69c579abb700542380959599/lxyxtvbida92wonpyguq.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1788565388/production/69c579abb700542380959599/lxyxtvbida92wonpyguq.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6a7769e0a039d20013c16855/92a5aadd-3470-46-AumDY",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6a7769e0a039d20013c16855/2b415f14-aa77-46-91u4I",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/1747927495845801389?guests=1&adults=1&s=67&unique_share_id=99456c1e-0b4a-4b30-933f-0c8270cc0adb",
@@ -241,10 +242,10 @@ const condoTownhomeOptions: FeaturedProperty[] = [
     description:
       "A polished and comfortable option for guests wanting village convenience with a more upscale feel.",
     photos: [
-      "/photos/properties/whistler-village-views-luxury-2-5-bedroom/Whistler Village Views Cover.jpg",
-      "/photos/properties/whistler-village-views-luxury-2-5-bedroom/01 - 20250707 A7M3 01 A1_07036.jpg",
-      "/photos/properties/whistler-village-views-luxury-2-5-bedroom/02 - 20250707 A7M3 01 A1_07154.jpg",
-      "/photos/properties/whistler-village-views-luxury-2-5-bedroom/03 - 20250707 A7M3 01 A1_07045.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/846b5e3f-a04b-4d-TbM-C",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/e25f27e9-ad9c-4f-HHCsd",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/741251f5-3ecf-4c-koHk7",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/3029bc28-12b3-40--Z5hT",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/50025973?preview_for_ml=true&source_impression_id=p3_1699290307_SHcNx7EoXySmn6j5",
@@ -254,10 +255,10 @@ const condoTownhomeOptions: FeaturedProperty[] = [
     description:
       "A renovated 1-bedroom Town Plaza condo in the centre of Whistler Village. Walk about 7 minutes to the gondolas, with restaurants, shops and Olympic Plaza just outside, plus a brand-new shared hot tub and gym and free underground parking.",
     photos: [
-      "/photos/properties/Eagle Lodge 238/Eagle edit 1.png",
-      "/photos/properties/Eagle Lodge 238/Eagle Lodge View.jpeg",
-      "/photos/properties/Eagle Lodge 238/Eagle edit 9.png",
-      "/photos/properties/Eagle Lodge 238/Eagle edit 2.png",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792473996/production/69c579abb700542380959599/ueuurmmintesdpwm1rdz.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792472425/production/69c579abb700542380959599/uamil3tuaoscreo2y38p.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1789743239/production/69c579abb700542380959599/q8kirtphmu2ttpenwx0h.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1789743238/production/69c579abb700542380959599/fswxyolvcdi2ewk3nane.jpg",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/1776955453586628651?guests=1&adults=1&s=67&unique_share_id=d783b88f-c389-425b-9d1e-371e0ddde809",
@@ -267,10 +268,10 @@ const condoTownhomeOptions: FeaturedProperty[] = [
     description:
       "A strong choice for families or small groups looking for great views, comfort, and a relaxed summer base in Whistler.",
     photos: [
-      "/photos/properties/Luxury 3-Bed | Stunning Views/04 - 20250707 A7M3 03 A1_07325.jpg",
-      "/photos/properties/Luxury 3-Bed | Stunning Views/01 - 20250707 A7M3 03 A1_07650-Edit.jpg",
-      "/photos/properties/Luxury 3-Bed | Stunning Views/02 - 20250707 A7M3 02 A1_07212.jpg",
-      "/photos/properties/Luxury 3-Bed | Stunning Views/03 - 20250707 A7M3 03 A1_07314.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792106168/production/69c579abb700542380959599/yeg8qzdhz0g3wgtjbi17.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee287f004800149f7b12/4cbace59-fbb8-43-npAV7",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee287f004800149f7b12/6a2947f2-072b-43-V4lRh",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1788454184/production/69c579abb700542380959599/d0xab62jebdwfdguzgin.jpg",
     ],
     bookUrl:
       "https://www.airbnb.ca/rooms/1461637483646115205?guests=1&adults=1&s=67&unique_share_id=9b6640b9-138d-4627-bea4-cb2155e32c72",
@@ -325,7 +326,7 @@ export default function BlogPost() {
       item: {
         "@type": "LodgingBusiness",
         name: property.name,
-        image: `https://www.acehost.ca${encodeURI(property.photos[0])}`,
+        image: absoluteUrl(property.photos[0]),
         url: property.bookUrl.startsWith("http")
           ? property.bookUrl
           : `https://www.acehost.ca${property.bookUrl}`,

@@ -16,11 +16,12 @@ import {
 } from "@/data/blog/whistler-28-places-properties";
 import { isHiddenFromBlogs } from "@/data/blog/hiddenFromBlogs";
 import { airbnbButtonBlog } from "@/lib/airbnbButtonStyles";
+import { absoluteUrl } from "@/lib/seo/absoluteUrl";
 
 const SLUG = "28-best-places-to-stay-in-whistler";
 const CANONICAL_URL = `https://www.acehost.ca/post/${SLUG}`;
-const HERO = "/photos/properties/The Aspens/Aspens drone shot.jpeg";
-const HERO_URL = `https://www.acehost.ca${encodeURI(HERO)}`;
+const HERO = "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791925752/production/69c579abb700542380959599/s3ofmmwodtb6oyilhlx5.jpg";
+const HERO_URL = absoluteUrl(HERO);
 const PUBLISH_DATE = "July 26, 2026";
 const ISO_MOD = "2026-07-26T10:00:00-07:00";
 const CONTACT_URL = "https://www.acehost.ca/contact";
@@ -139,7 +140,7 @@ export default function BlogPost() {
       item: {
         "@type": "LodgingBusiness",
         name: property.name,
-        image: `https://www.acehost.ca${encodeURI(property.image)}`,
+        image: absoluteUrl(property.image),
         url: property.contactOnly
           ? CONTACT_URL
           : property.bookUrl ?? `https://www.acehost.ca${property.listingHref}`,

@@ -3,7 +3,7 @@ import type { ListingData } from "../types";
 const listing: ListingData = {
   slug: "cozy-lakefront-whistler-condo-mountain-view",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/photos/properties/Nick North 2-Bed/02 - 20251006 A7M4 03 A1_03248-Edit-Edit.jpg"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1792105585/production/69c579abb700542380959599/gfatswvyrzrruwyotbcd.jpg"],
   seo: {
     title: "Cozy Lakefront Whistler Condo | Mountain View - AceHost",
     description:

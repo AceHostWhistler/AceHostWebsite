@@ -8,15 +8,16 @@ import BlogRelatedArticles from "@/components/BlogRelatedArticles";
 import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
 import BlogSeoHead from "@/components/blog/BlogSeoHead";
 import { allArticles } from "@/utils/blogArticles";
+import { absoluteUrl } from "@/lib/seo/absoluteUrl";
 
 const SLUG =
   "can-you-airbnb-your-whistler-home-zoning-licensing-nightly-rental-rules";
 const CANONICAL_URL = `https://www.acehost.ca/post/${SLUG}`;
 const HERO =
-  "/photos/properties/3445-Heron-Place/Heron new cover phto snow light.png";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790556274/production/69c579abb700542380959599/m1bziawjt1pow4dpvnjw.jpg";
 const SUPPORTING_IMAGE =
-  "/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/Blueberry new reno living room snow 2.jpg";
-const HERO_URL = `https://www.acehost.ca${encodeURI(HERO)}`;
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794604184/production/69c579abb700542380959599/pzkfbp1j18kok7dxlzef.jpg";
+const HERO_URL = absoluteUrl(HERO);
 const PUBLISH_DATE = "August 1, 2026";
 const ISO_MOD = "2026-08-01T10:00:00-07:00";
 

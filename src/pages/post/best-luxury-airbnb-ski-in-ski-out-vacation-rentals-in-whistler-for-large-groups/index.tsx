@@ -17,7 +17,7 @@ import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
 
 const SLUG = "best-luxury-airbnb-ski-in-ski-out-vacation-rentals-in-whistler-for-large-groups";
 const HERO =
-  "/photos/properties/Falcon/Falcon new best cover fire.jpeg";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg";
 const HERO_URL = "https://www.acehost.ca" + HERO;
 const PUBLISH_DATE = "April 23, 2026";
 const ISO_MOD = "2026-04-23T12:00:00-07:00";
@@ -178,7 +178,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg"
                     alt="Two Cedars Kadenwood exterior"
                     fill
                     className="object-cover"
@@ -186,7 +186,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Two Cedars New/24-2934 Ancient Cedars-24.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/a18a9df1-725d-43-abcTK"
                     alt="Two Cedars living area"
                     fill
                     className="object-cover"
@@ -194,7 +194,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Two Cedars New/14-2934 Ancient Cedars-14.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/21a25ea5-5048-4f-3lZWr"
                     alt="Two Cedars hot tub and deck"
                     fill
                     className="object-cover"
@@ -202,7 +202,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Two Cedars New/05-2934 Ancient Cedars-05.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/c797253a-cf41-45--GdRn"
                     alt="Two Cedars dining and gathering space"
                     fill
                     className="object-cover"
@@ -235,7 +235,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Chalet La Forja/New cover forja snow.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg"
                     alt="Chalet La Forja exterior Kadenwood"
                     fill
                     className="object-cover"
@@ -243,7 +243,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Chalet La Forja/07-2950 Heritage Peaks Trail-07.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/5f0d07ca-9178-4e-tD3Pc"
                     alt="Chalet La Forja heated pool and outdoor terrace"
                     fill
                     className="object-cover"
@@ -251,7 +251,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Chalet La Forja/22-2950 Heritage Peaks Trail-22.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/3f6b6883-7f1b-48-psfvv"
                     alt="Chalet La Forja gourmet kitchen"
                     fill
                     className="object-cover"
@@ -259,7 +259,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Chalet La Forja/31-2950 Heritage Peaks Trail-31.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/380fbcbc-b6c1-4f-GeZng"
                     alt="Chalet La Forja main living space"
                     fill
                     className="object-cover"
@@ -292,7 +292,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Timber Haven John Harris/Drone Timber cover snow 2.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790533902/production/69c579abb700542380959599/l6p5hmnhndqiltfl64jn.jpg"
                     alt="TimberVue Kadenwood exterior and setting"
                     fill
                     className="object-cover"
@@ -300,7 +300,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Timber Haven John Harris/Living timber snow 13.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1792691927/production/69c579abb700542380959599/pteeo937p0wzy2irfenn.jpg"
                     alt="TimberVue great room"
                     fill
                     className="object-cover"
@@ -308,7 +308,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Timber Haven John Harris/20 - 20260506 A7M4 02 A1_09946.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790533902/production/69c579abb700542380959599/l6p5hmnhndqiltfl64jn.jpg"
                     alt="TimberVue hot tub and deck"
                     fill
                     className="object-cover"
@@ -316,7 +316,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Timber Haven John Harris/Hot Tub Timber Haven Snow.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1779301632/production/69c579abb700542380959599/xocins3dggetk44rc1pv.jpg"
                     alt="TimberVue kitchen and dining"
                     fill
                     className="object-cover"
@@ -351,7 +351,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/2919 Heritage/Mountaintop.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg"
                     alt="The Mountaintop at Kadenwood exterior"
                     fill
                     className="object-cover"
@@ -359,7 +359,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/2919 Heritage/Mountaintop living snow 5.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg"
                     alt="The Mountaintop chef kitchen and dining area"
                     fill
                     className="object-cover"
@@ -367,7 +367,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/2919 Heritage/Mountaintop Snow cover.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee68085e450014cad5f8/ce92a22e-beb2-47-EGd9B"
                     alt="The Mountaintop Kadenwood estate in snow"
                     fill
                     className="object-cover"
@@ -375,7 +375,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/2919 Heritage/Mountaintop living snow 10.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg"
                     alt="The Mountaintop outdoor hot tub and mountain views"
                     fill
                     className="object-cover"
@@ -408,7 +408,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Panoramic Estate/Panoramic Estate.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/fd5cb387-6d76-47-m1S6P"
                     alt="Panoramic Estate Kadenwood"
                     fill
                     className="object-cover"
@@ -416,7 +416,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Panoramic Estate/15-2923 Ancient Cedars-15.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/fd5cb387-6d76-47-m1S6P"
                     alt="Panoramic Estate great room with mountain views"
                     fill
                     className="object-cover"
@@ -424,7 +424,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Panoramic Estate/20241127 MM4P 01 0225-Edit.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/746b3563-35b5-48-cLVp2"
                     alt="Panoramic Estate open kitchen and dining area"
                     fill
                     className="object-cover"
@@ -432,7 +432,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Panoramic Estate/20-2923 Ancient Cedars-20.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/265d4f89-8717-40-ES6It"
                     alt="Panoramic Estate media room and lounge"
                     fill
                     className="object-cover"
@@ -465,7 +465,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Slopeside Kadenwood/01-2945 Slope Side 01.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/e42c1f81-64f3-4c-hP3vy"
                     alt="Slope Side Chalet Kadenwood"
                     fill
                     className="object-cover"
@@ -473,7 +473,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Slopeside Kadenwood/13-2945 Kadenwood Dr 13.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/5a4ddf70-6f96-4a-M_QRS"
                     alt="Slope Side Chalet hot tub"
                     fill
                     className="object-cover"
@@ -481,7 +481,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Slopeside Kadenwood/10-2945 Kadenwood Dr 10.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/16b6ee6c-bbba-44-ukQY8"
                     alt="Slope Side Chalet fitness area"
                     fill
                     className="object-cover"
@@ -489,7 +489,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Slopeside Kadenwood/08-2945 Kadenwood Dr 08.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/1b70af25-08e4-42-1xddO"
                     alt="Slope Side Chalet main living room"
                     fill
                     className="object-cover"
@@ -521,7 +521,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Pinnacle Ridge 23/Pinnacle_new_cover_gondola_above_home_cleaned.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1792197239/production/69c579abb700542380959599/zecifomcygkc4cfnxtcn.jpg"
                     alt="Pinnacle Ridge 23 ski-in ski-out townhome with gondola views"
                     fill
                     className="object-cover"
@@ -529,7 +529,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Pinnacle Ridge 23/Snowy Whistler Balcony Hot Tub-1.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6ac5161c4fabca00137ede5d/66e5a253-14c3-4e-tO4Z6"
                     alt="Pinnacle Ridge 23 private hot tub in the snow"
                     fill
                     className="object-cover"
@@ -537,7 +537,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Pinnacle Ridge 23/Warm interior, snowy Whistler views-2.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1792197239/production/69c579abb700542380959599/zecifomcygkc4cfnxtcn.jpg"
                     alt="Pinnacle Ridge 23 living area"
                     fill
                     className="object-cover"
@@ -545,7 +545,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Pinnacle Ridge 23/45 - DJI_20261004163547_0103_D.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1792197239/production/69c579abb700542380959599/zecifomcygkc4cfnxtcn.jpg"
                     alt="Aerial view of Pinnacle Ridge 23 on Blackcomb"
                     fill
                     className="object-cover"
@@ -590,7 +590,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/3445-Heron-Place/Heron new cover phto snow light.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790556274/production/69c579abb700542380959599/m1bziawjt1pow4dpvnjw.jpg"
                     alt="Heron Views chalet exterior"
                     fill
                     className="object-cover"
@@ -598,7 +598,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/3445-Heron-Place/20241125 A7M3 02 A1_05891.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/64905a45-2942-4a-Lxli1"
                     alt="Mountain view from Heron Views"
                     fill
                     className="object-cover"
@@ -606,7 +606,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/3445-Heron-Place/Heron new cover phto snow light.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790556274/production/69c579abb700542380959599/m1bziawjt1pow4dpvnjw.jpg"
                     alt="Heron Views living room"
                     fill
                     className="object-cover"
@@ -614,7 +614,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/3445-Heron-Place/66-3445 Heron Place 51-Edit.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/fea6b35e-07e2-4c-FGunc"
                     alt="Heron Views outdoor deck"
                     fill
                     className="object-cover"
@@ -647,7 +647,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Falcon/Falcon new best cover fire.jpeg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg"
                     alt="Falcon living room on Blueberry Drive"
                     fill
                     className="object-cover"
@@ -655,7 +655,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Falcon/Hot tub sauna falcon snow.webp"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edbfaafb260014c4a3d5/f35f86df-8597-43-bUsiD"
                     alt="Falcon hot tub and barrel sauna in winter"
                     fill
                     className="object-cover"
@@ -663,7 +663,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Falcon/Falcon mirror edit.jpeg"
+                    src="https://assets.guesty.com/f/A1SU01M8HTSA22PBZ0FW11S20FJ0N7/v1"
                     alt="Falcon living room with fireplace"
                     fill
                     className="object-cover"
@@ -671,7 +671,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Falcon/24.04 - Falcon - 3595 Falcon Crescent, Whistler - 32 - 20261114 A7M4 01 A1_00717.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1794972637/production/69c579abb700542380959599/hrxlovkzeaxgvlhyqv3l.jpg"
                     alt="Falcon main-floor bedroom"
                     fill
                     className="object-cover"
@@ -705,7 +705,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/New cover blueberry snow best.jpg"
+                    src="https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1"
                     alt="Luxury 6-bedroom Blueberry dining and living room in snow"
                     fill
                     className="object-cover"
@@ -713,7 +713,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/Blueberry new reno living room snow 2.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1794604184/production/69c579abb700542380959599/pzkfbp1j18kok7dxlzef.jpg"
                     alt="Luxury 6-bedroom Blueberry living room fireplace and snow views"
                     fill
                     className="object-cover"
@@ -721,7 +721,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/Master bedroom Blueberry 306 new art 1.jpg"
+                    src="https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1"
                     alt="Luxury 6-bedroom primary suite"
                     fill
                     className="object-cover"
@@ -729,7 +729,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/New cover blueberry best 2.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1794695317/production/69c579abb700542380959599/h32ib1jox2dsc35wdqmf.jpg"
                     alt="Luxury 6-bedroom kitchen and dining space"
                     fill
                     className="object-cover"

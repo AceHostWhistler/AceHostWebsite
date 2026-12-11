@@ -59,7 +59,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
     headline: true,
     images: [
       {
-        src: "/photos/properties/Chalet La Forja/New cover forja snow.png",
+        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg",
         alt: "Chalet La Forja luxury Whistler mansion with heated pool",
       },
       {
@@ -79,7 +79,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
     headline: true,
     images: [
       {
-        src: "/photos/properties/2919 Heritage/Mountaintop.png",
+        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg",
         alt: "The Mountaintop luxury ski-in ski-out rental in Whistler",
       },
       {
@@ -99,11 +99,11 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
     headline: true,
     images: [
       {
-        src: "/photos/properties/Panoramic Estate/Panoramic Estate.jpg",
+        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/fd5cb387-6d76-47-m1S6P",
         alt: "Panoramic Estate luxury rental in Kadenwood Whistler",
       },
       {
-        src: "/photos/properties/Panoramic Estate/20241127 MM4P 01 0225-Edit.jpg",
+        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/746b3563-35b5-48-cLVp2",
         alt: "Panoramic Estate open kitchen and living space with mountain views",
       },
     ],
@@ -119,11 +119,11 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
     headline: true,
     images: [
       {
-        src: "/photos/properties/Timber Haven John Harris/Drone Timber cover snow 2.png",
+        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790533902/production/69c579abb700542380959599/l6p5hmnhndqiltfl64jn.jpg",
         alt: "TimberVue eight-bedroom Whistler luxury chalet",
       },
       {
-        src: "/photos/properties/Timber Haven John Harris/Timber new dining table snow 5.jpg",
+        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790533902/production/69c579abb700542380959599/l6p5hmnhndqiltfl64jn.jpg",
         alt: "TimberVue dining room and main living area",
       },
     ],
@@ -138,7 +138,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
     standout: "7,800 sq ft log chalet, 14-person hot tub, theatre and golf-course views",
     images: [
       {
-        src: "/photos/properties/3445-Heron-Place/36-3445 Heron Place 36.jpg",
+        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790556274/production/69c579abb700542380959599/m1bziawjt1pow4dpvnjw.jpg",
         alt: "Heron Views large log chalet rental in Whistler",
       },
     ],
@@ -153,7 +153,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
     standout: "Hot tub, barrel sauna, central air conditioning, fireplace and mountain views",
     images: [
       {
-        src: "/photos/properties/Falcon/Falcon new best cover fire.jpeg",
+        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg",
         alt: "Falcon seven-bedroom Whistler chalet with hot tub and sauna",
       },
     ],
@@ -168,7 +168,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
     standout: "Ten beds, newly renovated bathrooms, ski storage and EV parking",
     images: [
       {
-        src: "/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/New cover blueberry snow best.jpg",
+        src: "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1",
         alt: "Luxury six-bedroom Whistler vacation rental in Blueberry",
       },
     ],
@@ -183,7 +183,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
     standout: "Five beds, 400 m to the gondola, steam shower and lake views",
     images: [
       {
-        src: "/photos/properties/Luxe 3-bed Scandinave/1-2 2221 Gondola Way 26.jpg",
+        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee16e3e492001423db5d/3920cd7b-c928-47-NfCrz",
         alt: "Luxe five-bed Creekside Whistler ski rental",
       },
     ],
@@ -198,7 +198,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
     standout: "Slopeside on Blackcomb's main ski run, about a 2-minute walk from the door to ski, private hot tub, and both villages walking distance. Sleeps 14",
     images: [
       {
-        src: "/photos/properties/Pinnacle Ridge 23/Pinnacle_new_cover_gondola_above_home_cleaned.jpg",
+        src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792197239/production/69c579abb700542380959599/zecifomcygkc4cfnxtcn.jpg",
         alt: "Pinnacle Ridge 23 ski-in ski-out townhome with gondola views",
       },
     ],

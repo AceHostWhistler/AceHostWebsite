@@ -4,12 +4,12 @@ import {
 } from "../bluffsUnit8AirbnbLink";
 
 export const BLUFFS_UNIT_8_COVER =
-  "/photos/properties/Bluffs Unit 8/ChatGPT Image Sep 4, 2026, 04_35_38 PM (8).png";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1788565388/production/69c579abb700542380959599/lxyxtvbida92wonpyguq.jpg";
 
 const listing: ListingData = {
   slug: "bluffs-unit-8-taluswood",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/photos/properties/Bluffs Unit 8/ChatGPT Image Sep 4, 2026, 04_35_38 PM (8).png"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1788565388/production/69c579abb700542380959599/lxyxtvbida92wonpyguq.jpg"],
   seo: {
     title:
       "Bluffs Penthouse - Luxe 3 Bedrooms - Ski in Ski out | AceHost",

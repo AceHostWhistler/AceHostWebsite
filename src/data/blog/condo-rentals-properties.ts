@@ -24,7 +24,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     airbnbHref:
       "https://www.airbnb.ca/rooms/1461637483646115205?guests=1&adults=1&s=67&unique_share_id=9b6640b9-138d-4627-bea4-cb2155e32c72",
     listingHref: "/listings/luxury-3-bed-stunning-views",
-    imageSrc: "/photos/properties/Luxury 3-Bed | Stunning Views/04 - 20250707 A7M3 03 A1_07325.jpg",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792106168/production/69c579abb700542380959599/yeg8qzdhz0g3wgtjbi17.jpg",
     imageAlt: "Marquise Penthouse Whistler condo with Fairmont views",
   },
   {
@@ -41,7 +41,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
       "https://www.airbnb.ca/rooms/50025973?guests=1&adults=1&s=67&unique_share_id=04ceb090-1b8e-4e32-972f-d616b380a0a8",
     listingHref: "/listings/whistler-village-views-luxury-2-5-bedroom",
     imageSrc:
-      "/photos/properties/whistler-village-views-luxury-2-5-bedroom/Whistler Village Views Cover.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/846b5e3f-a04b-4d-TbM-C",
     imageAlt: "Tyndall Stone Lodge luxe 2 bedroom Whistler Village condo",
   },
   {
@@ -57,7 +57,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     airbnbHref:
       "https://www.airbnb.ca/rooms/1776955453586628651?guests=1&adults=1&s=67&unique_share_id=d783b88f-c389-425b-9d1e-371e0ddde809",
     listingHref: "/listings/eagle-lodge-main-village-condo",
-    imageSrc: "/photos/properties/Eagle Lodge 238/Eagle edit 1.png",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792473996/production/69c579abb700542380959599/ueuurmmintesdpwm1rdz.jpg",
     imageAlt: "Eagle Lodge renovated 1-bedroom Whistler Village condo with fireplace",
   },
   {
@@ -73,7 +73,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     airbnbHref:
       "https://www.airbnb.ca/rooms/1300258964918876012?guests=1&adults=1&s=67&unique_share_id=d7c3a27e-f05e-498b-a7dd-da59b54af9bf",
     listingHref: "/listings/ravens-nest-ski-in-ski-out-views",
-    imageSrc: "/photos/properties/Raven_s Nest 3-Bedroom/20241125 A7M3 01 A1_05349.jpg",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6abfdec56dadb30011145d50/72b33b0a-9dfc-43-iq5Dm",
     imageAlt: "Raven's Nest ski-in/ski-out chalet with hot tub and mountain views",
   },
   {
@@ -89,7 +89,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     airbnbHref:
       "https://www.airbnb.com/rooms/1072474554447345991?guests=1&adults=1&s=67&unique_share_id=e556b35c-05b5-40b6-91e1-5304ffafc23b",
     listingHref: "/listings/whispering-pines-ski-in-ski-out",
-    imageSrc: "/photos/properties/The Aspens/Aspens drone shot.jpeg",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791925752/production/69c579abb700542380959599/s3ofmmwodtb6oyilhlx5.jpg",
     imageAlt: "The Aspens | 2-Bed Ski in/Out condo in Upper Village",
   },
   {
@@ -105,7 +105,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     airbnbHref:
       "https://www.airbnb.ca/rooms/1793052831212188813?guests=1&adults=1&s=67&unique_share_id=4f348638-18e8-466a-8f34-a14692786d25",
     listingHref: "/listings/woodrun-2-bed",
-    imageSrc: "/photos/properties/Woodrun 2-bed/Woodrun snow 1.jpg",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791749749/production/69c579abb700542380959599/m4eragljthh6yj66otmm.jpg",
     imageAlt: "Woodrun Lodge ski-in ski-out penthouse on Blackcomb Mountain",
   },
   {
@@ -121,7 +121,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     airbnbHref:
       "https://www.airbnb.ca/rooms/1803047052383490890?guests=1&adults=1&s=67&unique_share_id=a96591df-1eb8-4d11-b26f-6f279e07d0cd",
     listingHref: "/listings/alpine-escape-ski-in-out-whistler-village",
-    imageSrc: "/photos/properties/Gables 11 Thi/Gables snow edit 3.jpg",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1793742831/production/69c579abb700542380959599/wgl5ebxkaocmhtmw88s0.jpg",
     imageAlt: "Gables 11 Alpine Escape dining and living room with snowy Village views",
   },
   {
@@ -138,7 +138,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
       "https://www.airbnb.ca/rooms/1786522789927072620?guests=1&adults=1&s=67&unique_share_id=1ad241f6-75d1-46d5-9f48-9edb942d47f4",
     listingHref: "/listings/pinnacle-ridge-23",
     imageSrc:
-      "/photos/properties/Pinnacle Ridge 23/Pinnacle_new_cover_gondola_above_home_cleaned.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792197239/production/69c579abb700542380959599/zecifomcygkc4cfnxtcn.jpg",
     imageAlt: "Pinnacle Ridge 23 ski-in ski-out townhome with gondola views",
   },
   {
@@ -154,7 +154,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     airbnbHref:
       "https://www.airbnb.ca/rooms/1015303987589924725?guests=1&adults=1&s=67&unique_share_id=1d282b7d-e5fc-4539-b272-d5d4809bf789",
     listingHref: "/listings/ski-in-ski-out-walk-to-lifts-2-bed",
-    imageSrc: "/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-5.jpg",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edf41d961d0014d821ba/5f9647e8-dce0-4b-0lXW4",
     imageAlt: "Le Chamois ski-in ski-out condo at Blackcomb base",
   },
   {
@@ -170,7 +170,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     airbnbHref:
       "https://www.airbnb.ca/rooms/1370367404602078616?guests=1&adults=1&s=67&unique_share_id=eb381b39-e67d-44ea-9d7c-2de2e1b5fa20",
     listingHref: "/listings/marquise-2-bed-ski-in-ski-out",
-    imageSrc: "/photos/properties/Marquise 2-bed/Marquise-15.jpg",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791832163/production/69c579abb700542380959599/yvzpkwotsjvzxmvcblzu.jpg",
     imageAlt: "Marquise 2 Bed ski-in ski-out condo on Blackcomb",
   },
   {
@@ -187,7 +187,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
       "https://www.airbnb.ca/rooms/1551638001847968788?guests=1&adults=1&s=67&unique_share_id=ff68258e-d89f-4493-8e79-fd85820e6872",
     listingHref: "/listings/luxury-6-bedroom-whistler-village-blueberry",
     imageSrc:
-      "/photos/properties/Luxury 6-Bedroom | Whistler Village | Blueberry/New cover blueberry snow best.jpg",
+      "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1",
     imageAlt: "Luxury six-bedroom Ravencrest condo rental in Blueberry Hill Whistler",
   },
   {
@@ -203,7 +203,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     airbnbHref:
       "https://www.airbnb.ca/rooms/1693450379764005787?guests=1&adults=1&s=67&unique_share_id=bd20bf84-b138-4958-9dc8-9128130a2028",
     listingHref: "/listings/valhalla-unit-33-village",
-    imageSrc: "/photos/properties/Valhalla Unit 33 Village/Valhalla snow edit 1.jpeg",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791777993/production/69c579abb700542380959599/p6vpsnsrvy6adnhh3olz.jpg",
     imageAlt: "Valhalla Peaks luxury 3-bed Whistler Village condo with private hot tub",
   },
   {
@@ -220,7 +220,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
       "https://www.airbnb.ca/rooms/1471251206220643818?guests=1&adults=1&s=67&unique_share_id=0ec28644-49fa-4b63-9276-7e5f5c6a1153",
     listingHref: "/listings/whistler-village-penthouse",
     imageSrc:
-      "/photos/properties/3-Bed PH Whistler Village/snowy-room-blinds-only Hearthstone.png",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1795033212/production/69c579abb700542380959599/g4vnnaxra0sz3zgmgbkn.jpg",
     imageAlt: "Whistler Village penthouse with private hot tub near the gondola",
   },
   {
@@ -236,7 +236,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     airbnbHref:
       "https://www.airbnb.ca/rooms/1595039212030139605?guests=1&adults=1&s=67&unique_share_id=dc75c08b-e1ae-46ae-8b17-0587b742fa45",
     listingHref: "/listings/whistler-village-penthouse-3-bdr-walk-to-ski",
-    imageSrc: "/optimized/303-Tyndall-Lodge/new-cover.jpg",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee615213a20013c3f31d/c6fd319c-158c-47-bc3Tj",
     imageAlt: "Whistler Village Tyndall Lodge penthouse walk to ski",
   },
   {
@@ -253,7 +253,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
       "https://www.airbnb.ca/rooms/1566952897757488737?guests=1&adults=1&s=67&unique_share_id=70d8a9c5-be29-49cb-a1de-03c1e0ec667b",
     listingHref: "/listings/northlands-walk-to-village-slopes-luxury-4-bed",
     imageSrc:
-      "/photos/properties/Northlands Symphony 29/Symphony snow 3.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794028881/production/69c579abb700542380959599/llxlecw8sfksxz5hse40.jpg",
     imageAlt: "Northlands Symphony luxury 4-bed village condo walk to slopes",
   },
   {
@@ -269,7 +269,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     airbnbHref:
       "https://www.airbnb.com/rooms/1693549013411163327?guests=1&adults=1&s=67&unique_share_id=759d2f0b-5f96-4039-b45f-18a842fc59f7",
     listingHref: "/listings/bluffs-unit-4-taluswood",
-    imageSrc: "/photos/properties/Bluffs Unit 4/6.jpeg",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792856185/production/69c579abb700542380959599/sjxevojk3uaiikfdskos.jpg",
     imageAlt: "Bluffs luxury ski-in ski-out Creekside condo with mountain views",
   },
   {
@@ -285,7 +285,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     airbnbHref:
       "https://www.airbnb.ca/rooms/1747927495845801389?guests=1&adults=1&s=67&unique_share_id=99456c1e-0b4a-4b30-933f-0c8270cc0adb",
     listingHref: "/listings/bluffs-unit-8-taluswood",
-    imageSrc: "/photos/properties/Bluffs Unit 8/ChatGPT Image Sep 4, 2026, 04_35_38 PM (8).png",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1788565388/production/69c579abb700542380959599/lxyxtvbida92wonpyguq.jpg",
     imageAlt: "Bluffs #8 luxury 3-bed ski-in ski-out condo in Taluswood Whistler",
   },
   {
@@ -302,7 +302,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
       "https://www.airbnb.ca/rooms/1305524887656641858?guests=1&adults=1&s=67&unique_share_id=23663c37-e33a-445b-a53c-6f927f30d084",
     listingHref: "/listings/cozy-lakefront-whistler-condo-mountain-view",
     imageSrc:
-      "/photos/properties/Nick North 2-Bed/02 - 20251006 A7M4 03 A1_03248-Edit-Edit.jpg",
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ecea5213a20013c3a66e/3c596057-001e-42-bFJtF",
     imageAlt: "Cozy lakefront Whistler condo at Nicklaus North with mountain views",
   },
   {
@@ -316,7 +316,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
       "Contact AceHost for availability and booking details on this Upper Village favorite.",
     ],
     listingHref: "/listings/marquise-2-bed-ski-in-ski-out",
-    imageSrc: "/photos/properties/Marquise 2-bed/Marquise-1.jpg",
+    imageSrc: "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee1b693df70013935fe3/d83bc351-56d2-42--40IX",
     imageAlt: "Blackcomb Greens luxury townhouse in Upper Village Whistler",
   },
 ];

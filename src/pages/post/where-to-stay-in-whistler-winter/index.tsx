@@ -20,11 +20,12 @@ import {
   type ResolvedWinterProperty,
   type WinterNeighbourhoodPropertyRef,
 } from "@/data/blog/whistler-winter-neighbourhoods";
+import { absoluteUrl } from "@/lib/seo/absoluteUrl";
 
 const SLUG = "where-to-stay-in-whistler-winter";
 const CANONICAL_URL = `https://www.acehost.ca/post/${SLUG}`;
-const HERO = "/photos/properties/Falcon/Falcon new best cover fire.jpeg";
-const HERO_URL = `https://www.acehost.ca${encodeURI(HERO)}`;
+const HERO = "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg";
+const HERO_URL = absoluteUrl(HERO);
 const PUBLISH_DATE = "July 28, 2026";
 const ISO_MOD = "2026-07-28T12:00:00-07:00";
 
@@ -419,7 +420,7 @@ export default function BlogPost() {
                 without worrying about driving or parking.
               </p>
               <SectionImage
-                src="/photos/properties/Valhalla Unit 33 Village/Valhalla snow edit 1.jpeg"
+                src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1791777993/production/69c579abb700542380959599/p6vpsnsrvy6adnhh3olz.jpg"
                 alt="Luxury Whistler Village townhome interior with mountain views"
               />
               <h3>Great for Ski Lessons</h3>
@@ -471,7 +472,7 @@ export default function BlogPost() {
                 restaurants, shops and mountain access.
               </p>
               <SectionImage
-                src="/photos/properties/Raven_s Nest 3-Bedroom/20241125 A7M3 01 A1_05349.jpg"
+                src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6abfdec56dadb30011145d50/72b33b0a-9dfc-43-iq5Dm"
                 alt="Ski-in ski-out Blackcomb area home with mountain views in Whistler"
               />
               <p>
@@ -508,11 +509,11 @@ export default function BlogPost() {
                 essentials guests need during a winter holiday.
               </p>
               <SectionImage
-                src="/photos/properties/Bluffs Unit 4/6.jpeg"
+                src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1792856185/production/69c579abb700542380959599/sjxevojk3uaiikfdskos.jpg"
                 alt="Luxury Creekside ski-access home in Whistler Taluswood"
               />
               <SectionImage
-                src="/photos/properties/Bluffs Unit 8/ChatGPT Image Sep 4, 2026, 04_35_38 PM (8).png"
+                src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1788565388/production/69c579abb700542380959599/lxyxtvbida92wonpyguq.jpg"
                 alt="Bluffs #8 luxury 3-bed ski-in ski-out condo in Taluswood Creekside"
               />
               <h3>Creekside Also Has Ski Lessons</h3>
@@ -553,11 +554,11 @@ export default function BlogPost() {
                 luxury amenities and incredible views.
               </p>
               <SectionImage
-                src="/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png"
+                src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg"
                 alt="Two Cedars luxury Kadenwood chalet in winter snow"
               />
               <SectionImage
-                src="/photos/properties/Panoramic Estate/Panoramic Estate.jpg"
+                src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/fd5cb387-6d76-47-m1S6P"
                 alt="Panoramic Estate luxury Kadenwood home in Whistler"
               />
               <p>
@@ -615,7 +616,7 @@ export default function BlogPost() {
                 more space than most properties located directly in Whistler Village.
               </p>
               <SectionImage
-                src="/photos/properties/Falcon/Falcon new best cover fire.jpeg"
+                src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg"
                 alt="Falcon luxury chalet in Blueberry Whistler with mountain views"
               />
               <p>
@@ -641,7 +642,7 @@ export default function BlogPost() {
                 turns into a peaceful, snow-covered residential retreat.
               </p>
               <SectionImage
-                src="/photos/properties/Nick North 2-Bed/02 - 20251006 A7M4 03 A1_03248-Edit-Edit.jpg"
+                src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ecea5213a20013c3a66e/3c596057-001e-42-bFJtF"
                 alt="Nicklaus North lakefront condo with mountain views in winter"
               />
               <p>

@@ -31,7 +31,7 @@ export default function BlogPost() {
               </div>
               <div className="relative w-full aspect-[16/9] mb-8 rounded-xl overflow-hidden">
                 <Image
-                  src="/photos/properties/Timber Haven John Harris/Drone Timber cover snow 2.png"
+                  src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790533902/production/69c579abb700542380959599/l6p5hmnhndqiltfl64jn.jpg"
                   alt="Luxury Whistler property managed by AceHost"
                   fill
                   className="object-cover"

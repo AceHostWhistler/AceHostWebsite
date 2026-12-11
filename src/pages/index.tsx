@@ -73,7 +73,7 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
       property.id === "cotswolds-uk-soho-farm-house" &&
       !guestyCards[property.link];
     const coverSrc = isCotswolds
-      ? "/photos/properties/Cotswolds UK - Soho Farm House/224A8292.jpg"
+      ? "https://assets.guesty.com/image/upload/w_1600,q_auto/v1784565170/production/69c579abb700542380959599/na2kg3eetec5s06qjs5a.jpg"
       : property.image;
     const locationLabel =
       property.locationFilter === "whistler"
@@ -288,7 +288,7 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
       title: "Property Management",
       description:
         "Full-service vacation rental management in Whistler for luxury homes and beyond. We handle guest management and property maintenance, and use our Airbnb SuperHost and Premier VRBO status plus modern marketing to increase your bookings.",
-      image: "/photos/properties/2919 Heritage/Mountaintop living snow 3.png",
+      image: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg",
       linkText: "Explore Our Management",
       href: "/list-property",
     },

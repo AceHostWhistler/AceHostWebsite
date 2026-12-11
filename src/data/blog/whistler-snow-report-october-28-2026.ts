@@ -29,7 +29,7 @@ export const EL_NINO_GUIDE_PATH =
   "/post/whistler-weather-forecast-2026-2027-winter";
 
 export const HERO = {
-  src: "/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png",
+  src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg",
   alt: "Snow around a luxury Whistler home in winter, an illustrative AceHost photo",
   caption:
     "An AceHost Whistler winter photo. This image is illustrative and was not captured as a verified record of October 28, 2026 alpine conditions.",

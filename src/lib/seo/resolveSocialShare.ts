@@ -17,7 +17,7 @@ function shareCover(imagePath: string | undefined): string {
 type StaticPageMeta = Omit<SocialSharePayload, "type">;
 
 const MOUNTAINTOP_COVER_IMAGE =
-  "/photos/properties/2919 Heritage/Mountaintop.png";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg";
 
 const STATIC_PAGES: Record<string, StaticPageMeta> = {
   "/": {

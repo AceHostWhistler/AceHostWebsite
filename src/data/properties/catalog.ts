@@ -156,7 +156,7 @@ const BEDORA_PLACE: PropertyFeature = {
 const COTSWOLDS_UK: PropertyFeature = {
   id: "cotswolds-uk-soho-farm-house",
   name: "Luxury Retreat Near Soho Farmhouse | Pool & Tennis · Brandy's Farmhouse",
-  images: ["/photos/properties/Cotswolds UK - Soho Farm House/224A8292.jpg"],
+  images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1784565170/production/69c579abb700542380959599/na2kg3eetec5s06qjs5a.jpg"],
   guests: 15,
   bedrooms: 8,
   beds: 8,
@@ -248,7 +248,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "two-cedars",
             name: "Two Cedars - Ski in-Ski out, Kadenwood Estate",
-            images: ["/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg"],
             guests: 17,
             bedrooms: 7,
             beds: 12,
@@ -284,7 +284,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "chalet-la-forja",
             name: "Chalet La Forja - Ski in Ski out Kadenwood Estate",
-            images: ["/photos/properties/Chalet La Forja/New cover forja snow.png"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg"],
             guests: 16,
             bedrooms: 9,
             beds: 16,
@@ -322,7 +322,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "luxury-ski-in-ski-out-7-bedroom-kadenwood",
             name: "The Mountaintop | Kadenwood Ski In Ski Out | Views",
-            images: ["/photos/properties/2919 Heritage/Mountaintop.png"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg"],
             guests: 16,
             bedrooms: 7,
             beds: 8,
@@ -358,7 +358,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "panoramic-estate",
             name: "Panoramic Estate | Kadenwood | Ski In Ski Out",
-            images: ["/photos/properties/Panoramic Estate/Panoramic Estate.jpg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/fd5cb387-6d76-47-m1S6P"],
             guests: 17,
             bedrooms: 8,
             beds: 11,
@@ -395,7 +395,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "slopeside-villa",
             name: "Slope Side Chalet | Ski-In/Out | Hot Tub | Views",
-            images: ["/photos/properties/Slopeside Kadenwood/01-2945 Slope Side 01.jpg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/e42c1f81-64f3-4c-hP3vy"],
             guests: 16,
             bedrooms: 7,
             beds: 12,
@@ -434,7 +434,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "timbervue-luxury-ski-in-ski-out-kadenwood",
             name: "TimberVue - Luxury Ski in Ski out - Kadenwood",
-            images: ["/photos/properties/Timber Haven John Harris/Drone Timber cover snow 2.png"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1790533902/production/69c579abb700542380959599/l6p5hmnhndqiltfl64jn.jpg"],
             guests: 16,
             bedrooms: 8,
             beds: 11,
@@ -476,7 +476,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "heron-views-whistler",
             name: "Heron Views | Whistler Village | Stunning Views",
-            images: ["/photos/properties/3445-Heron-Place/Heron new cover phto snow light.png"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1790556274/production/69c579abb700542380959599/m1bziawjt1pow4dpvnjw.jpg"],
             guests: 11,
             bedrooms: 5,
             beds: 6,
@@ -660,7 +660,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "bluffs-unit-8",
             name: "Bluffs Penthouse - Luxe 3 Bedrooms - Ski in Ski out",
-            images: ["/photos/properties/Bluffs Unit 8/ChatGPT Image Sep 4, 2026, 04_35_38 PM (8).png"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1788565388/production/69c579abb700542380959599/lxyxtvbida92wonpyguq.jpg"],
             guests: 10,
             bedrooms: 3,
             beds: 7,
@@ -767,7 +767,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "valhalla-unit-33-village",
             name: "Whistler Village - Private Hot Tub - Walk to Hill",
-            images: ["/photos/properties/Valhalla Unit 33 Village/Valhalla snow edit 1.jpeg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1791777993/production/69c579abb700542380959599/p6vpsnsrvy6adnhh3olz.jpg"],
             guests: 8,
             bedrooms: 3,
             bathrooms: 3,
@@ -804,7 +804,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "whistler-village-penthouse-3-bdr",
             name: "Whistler Village Penthouse - 3 BDR - Walk to Ski",
-            images: ["/optimized/303-Tyndall-Lodge/new-cover.jpg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee615213a20013c3f31d/c6fd319c-158c-47-bc3Tj"],
             guests: 8,
             bedrooms: 3,
             bathrooms: 2,
@@ -840,7 +840,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "whistler-village-penthouse",
             name: "Whistler Village Penthouse 4-Bed - Ski in Ski out",
-            images: ["/photos/properties/3-Bed PH Whistler Village/snowy-room-blinds-only Hearthstone.png"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1795033212/production/69c579abb700542380959599/g4vnnaxra0sz3zgmgbkn.jpg"],
             guests: 7,
             bedrooms: 2,
             bathrooms: 2,
@@ -911,7 +911,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "golf-course-views",
             name: "Nicklaus North | 4-Bedroom Chalet | Golf Course Views",
-            images: ["/photos/properties/Muirfield Golf Course/Muirfield drone snow.png"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee39c00b65001421d9cd/d36c96bd-0e32-46-BFrgX"],
             guests: 8,
             bedrooms: 4,
             bathrooms: 3.5,
@@ -947,7 +947,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "ravens-nest",
             name: "Raven Nest | Ski-In Ski-Out | Hot Tub | Views",
-            images: ["/photos/properties/Raven_s Nest 3-Bedroom/20241125 A7M3 01 A1_05349.jpg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6abfdec56dadb30011145d50/72b33b0a-9dfc-43-iq5Dm"],
             guests: 8,
             bedrooms: 4,
             beds: 4,
@@ -1055,7 +1055,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "whispering-pines",
             name: "The Aspens | On-Hill Ski-In/Out | Hot Tubs | 2 BDR",
-            images: ["/photos/properties/The Aspens/Aspens drone shot.jpeg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1791925752/production/69c579abb700542380959599/s3ofmmwodtb6oyilhlx5.jpg"],
             guests: 6,
             bedrooms: 2,
             bathrooms: 2,
@@ -1089,7 +1089,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "marquise-2-bed",
             name: "Marquise 2 Bed | Ski-In/Ski-Out | Whistler Village",
-            images: ["/photos/properties/Marquise 2-bed/Marquise-15.jpg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1791832163/production/69c579abb700542380959599/yvzpkwotsjvzxmvcblzu.jpg"],
             guests: 4,
             bedrooms: 1,
             bathrooms: 1,
@@ -1123,7 +1123,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "the-nest",
             name: "The Nest | Ski-In-Out | 5BR | Prime Spot | Hot Tub",
-            images: ["/photos/properties/Wolverine Crescent/01 - 20251220 A7M4 01 A1_01116-Edit.jpg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7eddb5662030013a49fd8/46d7502c-ffed-46-RghO-"],
             guests: 11,
             bedrooms: 5,
             beds: 7,
@@ -1155,7 +1155,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "ski-in-ski-out-walk-to-lifts-2-bed",
             name: "Le Chamois | Ski-In/Out | 2 Bed | Blackcomb",
-            images: ["/photos/properties/ski-in-ski-out-walk-to-lifts-2-bed/Le chamois-5.jpg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edf41d961d0014d821ba/5f9647e8-dce0-4b-0lXW4"],
             guests: 4,
             bedrooms: 1,
             bathrooms: 2,
@@ -1183,7 +1183,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "whistler-village-views-luxury-2-5-bedroom",
             name: "Tyndall - Luxury 2 bedroom, Main Whistler Village",
-            images: ["/photos/properties/whistler-village-views-luxury-2-5-bedroom/Whistler Village Views Cover.jpg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/846b5e3f-a04b-4d-TbM-C"],
             guests: 6,
             bedrooms: 2.5,
             bathrooms: 2,
@@ -1219,7 +1219,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "cozy-lakefront-whistler-condo",
             name: "Cozy Lakefront Whistler Condo | Mountain View",
-            images: ["/photos/properties/Nick North 2-Bed/02 - 20251006 A7M4 03 A1_03248-Edit-Edit.jpg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ecea5213a20013c3a66e/3c596057-001e-42-bFJtF"],
             guests: 7,
             bedrooms: 2,
             bathrooms: 2,
@@ -1328,7 +1328,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "vancouver-house-corner",
             name: "Yaletown Tower Suite | Views, Pool + Free Parking",
-            images: ["/photos/properties/vancouver-house/645adc4aca79d22167763483_Vancouver_House-03.jpg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edec5662030013a4a17c/9bbc1546-5ea2-48-sjaSt"],
             guests: 4,
             bedrooms: 2,
             beds: 2,
@@ -1510,7 +1510,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "luxury-3-bed-stunning-views",
             name: "Marquise Penthouse | Ski-In Ski-Out | Views",
-            images: ["/photos/properties/Luxury 3-Bed | Stunning Views/04 - 20250707 A7M3 03 A1_07325.jpg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1792106168/production/69c579abb700542380959599/yeg8qzdhz0g3wgtjbi17.jpg"],
             guests: 6,
             bedrooms: 2,
             bathrooms: 2,
@@ -1545,7 +1545,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "bluffs-unit-4",
             name: "Bluffs - Luxury 2 Bed Ski in Ski out - Views!",
-            images: ["/photos/properties/Bluffs Unit 4/6.jpeg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1792856185/production/69c579abb700542380959599/sjxevojk3uaiikfdskos.jpg"],
             guests: 6,
             bedrooms: 2,
             bathrooms: 2,
@@ -1581,7 +1581,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "squamish-retreat",
             name: "Squamish Retreat With The Best View!",
-            images: ["/photos/properties/Squamish/16 - 20251104 A7M4 01 A1_06655.jpg"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ece2693df70013935013/b0b165dd-1d87-4d-KI1Uk"],
             guests: 8,
             bedrooms: 3,
             bathrooms: 3,
@@ -1616,7 +1616,7 @@ export const propertyCategories: PropertyCategory[] = [
           {
             id: "eagle-lodge-main-village-condo",
             name: "Eagle Lodge | Main Village Condo | Walk to Lifts | Free Parking",
-            images: ["/photos/properties/Eagle Lodge 238/Eagle edit 1.png"],
+            images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1792473996/production/69c579abb700542380959599/ueuurmmintesdpwm1rdz.jpg"],
             guests: 4,
             bedrooms: 1,
             beds: 2,

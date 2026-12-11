@@ -216,7 +216,7 @@ const LuxuryChristmasRentals = () => {
 
                 <div className="my-6 relative aspect-[16/9] rounded-xl overflow-hidden shadow-md">
                   <Image
-                    src="/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg"
                     alt="Two Cedars luxury estate in Kadenwood"
                     fill
                     className="object-cover"
@@ -315,7 +315,7 @@ const LuxuryChristmasRentals = () => {
 
                 <div className="my-6 relative aspect-[16/9] rounded-xl overflow-hidden shadow-md">
                   <Image
-                    src="/photos/properties/Timber Haven John Harris/Drone Timber cover snow 2.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790533902/production/69c579abb700542380959599/l6p5hmnhndqiltfl64jn.jpg"
                     alt="TimberVue luxury chalet in Kadenwood"
                     fill
                     className="object-cover"
@@ -527,7 +527,7 @@ const LuxuryChristmasRentals = () => {
 
                 <div className="my-6 relative aspect-[16/9] rounded-xl overflow-hidden shadow-md">
                   <Image
-                    src="/photos/properties/3445-Heron-Place/Heron new cover phto snow light.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790556274/production/69c579abb700542380959599/m1bziawjt1pow4dpvnjw.jpg"
                     alt="Modern Alpine Residence"
                     fill
                     className="object-cover"
@@ -591,7 +591,7 @@ const LuxuryChristmasRentals = () => {
 
                 <div className="my-6 relative aspect-[16/9] rounded-xl overflow-hidden shadow-md">
                   <Image
-                    src="/photos/properties/Falcon/Falcon new best cover fire.jpeg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg"
                     alt="Luxury Ski Chalet"
                     fill
                     className="object-cover"

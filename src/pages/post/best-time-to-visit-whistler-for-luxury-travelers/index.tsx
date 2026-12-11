@@ -15,7 +15,7 @@ const IMG_RESTAURANT = "/Screenshot 2026-04-23 at 5.17.44\u202fPM.png";
 const IMG_SUMMER_VILLAGE = "/Screenshot 2026-04-23 at 5.18.12\u202fPM.png";
 
 const HERO =
-  "/photos/properties/2919 Heritage/Mountaintop living snow18.png";
+  "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg";
 const HERO_URL = new URL(HERO, "https://www.acehost.ca").href;
 const PUBLISH_DATE = "April 24, 2026";
 const ISO_MOD = "2026-04-24T12:00:00-07:00";
@@ -105,7 +105,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10 not-prose">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Two Cedars New/Two Cedars Cover photo snow.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg"
                     alt="Luxury ski-in ski-out chalet in Whistler Kadenwood"
                     fill
                     className="object-cover"
@@ -113,7 +113,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Chalet La Forja/New cover forja snow.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg"
                     alt="Chalet La Forja luxury vacation home Whistler"
                     fill
                     className="object-cover"
@@ -194,7 +194,7 @@ export default function BlogPost() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10 not-prose">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/2919 Heritage/Mountaintop.png"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg"
                     alt="The Mountaintop at Kadenwood ski-in ski-out luxury home"
                     fill
                     className="object-cover"
@@ -202,7 +202,7 @@ export default function BlogPost() {
                 </div>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
-                    src="/photos/properties/Panoramic Estate/Panoramic Estate.jpg"
+                    src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/fd5cb387-6d76-47-m1S6P"
                     alt="Panoramic Estate large luxury group chalet Whistler"
                     fill
                     className="object-cover"

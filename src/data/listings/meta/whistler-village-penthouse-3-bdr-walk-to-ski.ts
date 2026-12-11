@@ -3,7 +3,7 @@ import type { ListingData } from "../types";
 const listing: ListingData = {
   slug: "whistler-village-penthouse-3-bdr-walk-to-ski",
   // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
-  photos: ["/optimized/303-Tyndall-Lodge/new-cover.jpg"],
+  photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee615213a20013c3f31d/c6fd319c-158c-47-bc3Tj"],
   seo: {
     title: "Whistler Village Penthouse - 3 BDR - Walk to Ski - AceHost",
     description: "Penthouse in Tyndall Lodge in the heart of Whistler Village. 3 sleeping areas, 5 beds, 2 baths, loft bunk room, pool and hot tub access, and complimentary underground parking steps from Olympic Plaza.",

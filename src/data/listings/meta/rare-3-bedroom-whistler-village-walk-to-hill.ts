@@ -1,8 +1,6 @@
 import type { ListingData } from "../types";
 
-const base = "/photos/properties/John 3-bed Granite Court";
-
-export const GRANITE_COURT_COVER = `${base}/Granite_snow_reno_edit_1_cleaned.jpg`;
+export const GRANITE_COURT_COVER = "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794611625/production/69c579abb700542380959599/wfiihetrysberwwde6t9.jpg";
 
 // Fallback cover only: the gallery comes from Guesty (src/lib/guesty/listingMedia.ts).
 export const GRANITE_COURT_PHOTOS = [GRANITE_COURT_COVER];
