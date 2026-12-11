@@ -17,6 +17,15 @@ export type WriteupBedroom = {
   details: string;
 };
 
+/** A "Where you'll sleep" card (Guesty homes). */
+export type WriteupSleepingRoom = {
+  name: string;
+  /** "1 king bed, 2 single beds" */
+  details: string;
+  /** Room photo from Guesty's bedroom layout (a fixed image). */
+  photo?: { url: string; alt: string };
+};
+
 export type WriteupFloor = {
   label: string;
   note?: string;
@@ -46,6 +55,8 @@ export type ListingWriteupContent = {
     summary?: string;
     photos?: WriteupImage[];
     floors: WriteupFloor[];
+    /** Photo cards per room; replaces `floors` when present. */
+    sleeping?: WriteupSleepingRoom[];
     footnote?: string;
   };
   service?: {

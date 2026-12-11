@@ -1,4 +1,5 @@
 import WriteupHeading from "./WriteupHeading";
+import WriteupSleepingRooms from "./WriteupSleepingRooms";
 import { writeupLabelClass } from "./writeupStyles";
 import type { ListingWriteupContent } from "./types";
 
@@ -16,6 +17,10 @@ export default function WriteupBedroomLayout({
         <p className="mb-10 max-w-xl text-base leading-relaxed text-stone-700">
           {bedrooms.summary}
         </p>
+      ) : null}
+
+      {bedrooms.sleeping?.length ? (
+        <WriteupSleepingRooms rooms={bedrooms.sleeping} />
       ) : null}
 
       <div className="space-y-12">

@@ -14,6 +14,8 @@ export type GuestyBedType =
   | (string & {});
 
 export type GuestyPhoto = {
+  /** Guesty picture id (links a room's photo to the gallery). */
+  id?: string;
   /** Full-size image on assets.guesty.com */
   url: string;
   /** Guesty caption, when the owner wrote one */
@@ -27,12 +29,47 @@ export type GuestyRoom = {
   beds: { type: GuestyBedType; quantity: number }[];
 };
 
+/**
+ * A room for the "Where you'll sleep" cards: Guesty's room name, beds and
+ * the photo assigned to that room in Guesty's bedroom layout.
+ */
+export type GuestySleepingRoom = {
+  name: string;
+  beds: { type: GuestyBedType; quantity: number }[];
+  /** Guesty space id (links the room to its photos). */
+  spaceId?: string;
+  /** Room photo on assets.guesty.com; absent when Guesty has none. */
+  photo?: string;
+  /** Caption of that photo, when it has one. */
+  photoCaption?: string;
+};
+
+/** A room from Guesty's GET /properties/spaces/unit-type/{listingId}. */
+export type GuestyRawSpace = {
+  _id?: string;
+  name?: string;
+  /** BEDROOM, SHARED_SPACE, FULL_BATHROOM, ... */
+  type?: string;
+  roomNumber?: number;
+  /** Bed type -> count (Guesty's `beds` and `other` maps, merged). */
+  beds?: Record<string, number>;
+};
+
+/** A photo assigned to a room (GET /properties-api/room-photos/property/{id}). */
+export type GuestyRawRoomPhoto = {
+  spaceId: string;
+  photoId?: string;
+  photoUrl?: string;
+};
+
 export type GuestyListingMedia = {
   guestyId: string;
   /** In Guesty order: the first photo is the cover. */
   photos: GuestyPhoto[];
   /** Only rooms that have at least one bed. */
   rooms: GuestyRoom[];
+  /** Bedrooms (and shared spaces with beds), each with its photo when found. */
+  sleeping?: GuestySleepingRoom[];
   bedrooms?: number;
   beds?: number;
   bathrooms?: number;
@@ -42,7 +79,7 @@ export type GuestyListingMedia = {
 /** Raw fields read from Guesty's GET /listings (only what the site needs). */
 export type GuestyRawListing = {
   _id: string;
-  pictures?: { original?: string; large?: string; caption?: string }[];
+  pictures?: { _id?: string; original?: string; large?: string; caption?: string }[];
   listingRooms?: {
     roomNumber?: number;
     beds?: { type?: string; quantity?: number }[];
@@ -96,7 +133,11 @@ export function normalizeGuestyListing(raw: GuestyRawListing): GuestyListingMedi
     if (!url || !url.startsWith(GUESTY_IMAGE_HOST) || seen.has(url)) continue;
     seen.add(url);
     const caption = picture.caption?.replace(/\s+/g, " ").trim();
-    photos.push(caption ? { url, caption } : { url });
+    photos.push({
+      ...(picture._id ? { id: picture._id } : {}),
+      url,
+      ...(caption ? { caption } : {}),
+    });
   }
   const media: GuestyListingMedia = {
     guestyId: raw._id,
@@ -109,6 +150,193 @@ export function normalizeGuestyListing(raw: GuestyRawListing): GuestyListingMedi
     if (value !== undefined) media[key] = value;
   }
   return media;
+}
+
+// ---------------------------------------------------------------------------
+// Rooms and their photos ("Where you'll sleep")
+// ---------------------------------------------------------------------------
+
+/** Guesty's space rooms that sleep someone, named and ordered for display. */
+export function normalizeGuestySpaces(spaces: GuestyRawSpace[]): GuestySleepingRoom[] {
+  const toBeds = (map: GuestyRawSpace["beds"]) =>
+    Object.entries(map ?? {})
+      .filter(([, n]) => typeof n === "number" && n > 0)
+      .map(([type, quantity]) => ({ type: type as GuestyBedType, quantity }));
+  const sorted = [...spaces].sort((a, b) => (a.roomNumber ?? 0) - (b.roomNumber ?? 0));
+  const bedrooms = sorted.filter((s) => s.type === "BEDROOM");
+  const shared = sorted.filter((s) => s.type !== "BEDROOM" && toBeds(s.beds).length > 0);
+  const named = (list: GuestyRawSpace[], fallback: string) => {
+    const names = list.map((s) => s.name?.replace(/\s+/g, " ").trim() || fallback);
+    // "Bedroom", "Bedroom", ... (no numbers in Guesty): number them.
+    const counts = new Map<string, number>();
+    names.forEach((n) => counts.set(n, (counts.get(n) ?? 0) + 1));
+    return list.map((space, i) => ({
+      name: (counts.get(names[i]) ?? 0) > 1 ? `${names[i]} ${i + 1}` : names[i],
+      beds: toBeds(space.beds),
+      ...(space._id ? { spaceId: space._id } : {}),
+    }));
+  };
+  return [...named(bedrooms, "Bedroom"), ...named(shared, "Living area")];
+}
+
+const NUMBER_WORDS: Record<string, number> = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+};
+const NUM = "(\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)";
+const toNumber = (word: string) => NUMBER_WORDS[word.toLowerCase()] ?? Number(word);
+
+/** Words that make a caption about something other than the room itself. */
+const NOT_THE_ROOM =
+  /\b(bath(room)?s?|en[\s-]?suite|ensuite|closets?|hallway|shower|bathtub|tub|powder|toilet|vanity|exterior|drone|entrance|stair(s|case)?|laundry|mudroom|garage|balcony|patio|deck|sitting area|windows?|kitchen|dining)\b/i;
+const NEVER_A_ROOM = /\b(floor ?plan|day ?bed)\b/i;
+
+const BED_WORDS: [RegExp, string][] = [
+  [/\bking\b/i, "KING_BED"],
+  [/\bqueen\b/i, "QUEEN_BED"],
+  [/\b(double|full)(-size)?\s+beds?\b/i, "DOUBLE_BED"],
+  [/\b(twin|single)s?\b/i, "SINGLE_BED"],
+  [/\bbunks?\b/i, "BUNK_BED"],
+  [/\b(sofa[\s-]?beds?|pull[\s-]?out|murphy|sleeper)\b/i, "SOFA_BED"],
+];
+
+type RoomTarget = { room: number; rank: number };
+
+/** True when the words right after a room reference are about a bathroom, closet... */
+function followedByOtherSpace(after: string): boolean {
+  // Clause ends at punctuation or a dash with a space ("Bedroom 3- has"), not "walk-in".
+  const clause = after.split(/[.,;:|()]|[-–—]\s|\s[-–—]|\b(with|has|have|features?|featuring|includes?|located|and|is)\b/i)[0] ?? "";
+  const words = clause.trim().split(/\s+/).slice(0, 4).join(" ");
+  return NOT_THE_ROOM.test(words);
+}
+
+/** Which room a photo caption shows, if it clearly shows one. */
+function captionTarget(caption: string, rooms: GuestySleepingRoom[]): RoomTarget | null {
+  if (NEVER_A_ROOM.test(caption)) return null;
+  const bedroomIdx = rooms
+    .map((room, i) => ({ room, i }))
+    .filter(({ room }) => !/living|shared|lounge|den\b/i.test(room.name));
+  const byNumber = (n: number) =>
+    rooms.findIndex((r) => new RegExp(`bedroom\\s*#?\\s*${n}\\b`, "i").test(r.name));
+  const masterRoom = () => {
+    const i = rooms.findIndex((r) => /master|primary/i.test(r.name) && !/(master|primary)\s*#?\s*2/i.test(r.name));
+    return i >= 0 ? i : bedroomIdx[0]?.i ?? -1;
+  };
+
+  type Ref = { at: number; end: number; room: number; rank: number };
+  const refs: Ref[] = [];
+  const add = (re: RegExp, resolve: (m: RegExpExecArray) => number, rank: number) => {
+    const m = re.exec(caption);
+    if (m) refs.push({ at: m.index, end: m.index + m[0].length, room: resolve(m), rank });
+  };
+  add(/\b(second|2nd)\s+(master|primary)\b|\b(master|primary)\s*#\s*2\b/i, () => {
+    const i = rooms.findIndex((r) => /(master|primary)\s*#?\s*2/i.test(r.name));
+    return i >= 0 ? i : byNumber(2);
+  }, 1);
+  add(new RegExp(`\\bbed\\s?room\\s*#?\\s*${NUM}\\b`, "i"), (m) => byNumber(toNumber(m[1])), 1);
+  add(/\b(master|primary)(\s+bed\s?rooms?|\s+suite)?(\s*#?\s*1\b)?/i, masterRoom, 1);
+  add(/\bbunk\s*(bed\s*)?room\b/i, () => -2, 2);
+  add(/\b(sofa[\s-]?beds?|pull[\s-]?out|murphy|sleeper)\b/i, () => -2, 2);
+  add(/\b(bed\s?rooms?|beds?)\b/i, () => -2, 3);
+  add(/\bliving\s*(room|area)\b/i, () => {
+    const i = rooms.findIndex((r) => /living|shared|lounge/i.test(r.name));
+    return i;
+  }, 4);
+  if (!refs.length) return null;
+  refs.sort((a, b) => a.at - b.at || a.rank - b.rank);
+  const first = refs[0];
+  // "Bathroom 2. Ensuite to Bedroom 2", "Hallway to master bedroom": not the room.
+  if (NOT_THE_ROOM.test(caption.slice(0, first.at))) return null;
+  if (followedByOtherSpace(caption.slice(first.end))) return null;
+  if (first.room >= 0) return { room: first.room, rank: first.rank };
+  if (first.room === -1) return null;
+
+  // No room named: infer from the bed types the caption mentions, if only one room fits.
+  const wanted = BED_WORDS.filter(([re]) => re.test(caption)).map(([, type]) => type);
+  if (!wanted.length) return null;
+  const fits = rooms
+    .map((room, i) => ({ room, i }))
+    .filter(({ room }) =>
+      wanted.every((type) => {
+        const has = (t: string) => room.beds.some((b) => b.type === t);
+        // "Bunk bed with a queen on the bottom": Guesty lists just the bunk.
+        if (wanted.includes("BUNK_BED") && has("BUNK_BED") && type !== "KING_BED") return true;
+        if (type === "BUNK_BED") {
+          return has("BUNK_BED") || /bunk/i.test(room.name) ||
+            (has("SINGLE_BED") && (has("QUEEN_BED") || has("DOUBLE_BED")));
+        }
+        return has(type);
+      })
+    );
+  return fits.length === 1 ? { room: fits[0].i, rank: Math.max(first.rank, 2) } : null;
+}
+
+/**
+ * Pick a photo for each room from Guesty captions ("Bedroom 2", "Master
+ * bedroom", "Bunk room", "Living room sofa bed"...). Guesty's API does not
+ * link photos to rooms, so captions are the only link: a room whose photos
+ * are not captioned gets no photo.
+ */
+export function attachRoomPhotos(
+  rooms: GuestySleepingRoom[],
+  photos: GuestyPhoto[]
+): GuestySleepingRoom[] {
+  const best: (RoomTarget & { photo: number })[] = [];
+  photos.forEach((photo, index) => {
+    if (!photo.caption) return;
+    const target = captionTarget(photo.caption, rooms);
+    if (!target) return;
+    const current = best[target.room];
+    if (!current || target.rank < current.rank) best[target.room] = { ...target, photo: index };
+  });
+  return rooms.map((room, i) => {
+    if (room.photo || !best[i]) return room;
+    const photo = photos[best[i].photo];
+    return {
+      ...room,
+      photo: photo.url,
+      ...(photo.caption ? { photoCaption: photo.caption } : {}),
+    };
+  });
+}
+
+/**
+ * Rooms for the "Where you'll sleep" cards: Guesty's rooms (spaces), each
+ * with the first photo assigned to it in Guesty's bedroom layout. A room
+ * with no photo there falls back to a gallery photo whose caption names it.
+ * Without spaces, the listing's bed layout (listingRooms) is used.
+ */
+export function buildSleepingRooms(
+  media: GuestyListingMedia,
+  spaces: GuestyRawSpace[] | null | undefined,
+  roomPhotos?: GuestyRawRoomPhoto[] | null
+): GuestySleepingRoom[] {
+  const fromSpaces = spaces?.length ? normalizeGuestySpaces(spaces) : [];
+  const rooms: GuestySleepingRoom[] = fromSpaces.length
+    ? fromSpaces
+    : media.rooms.map((room) => ({ name: room.name, beds: room.beds }));
+  const byId = new Map(media.photos.filter((p) => p.id).map((p) => [p.id as string, p]));
+  const withGuestyPhotos = rooms.map((room) => {
+    const assigned = room.spaceId
+      ? (roomPhotos ?? []).find((p) => p.spaceId === room.spaceId && (p.photoId || p.photoUrl))
+      : undefined;
+    if (!assigned) return room;
+    const gallery = assigned.photoId ? byId.get(assigned.photoId) : undefined;
+    const url = gallery?.url ?? assigned.photoUrl;
+    if (!url) return room;
+    return {
+      ...room,
+      photo: url,
+      ...(gallery?.caption ? { photoCaption: gallery.caption } : {}),
+    };
+  });
+  return attachRoomPhotos(withGuestyPhotos, media.photos);
+}
+
+/** "1 king bed, 2 single beds" (Airbnb style). */
+export function describeBedsShort(beds: GuestyRoom["beds"]): string {
+  return beds
+    .map((bed) => `${bed.quantity} ${bedLabel(bed.type, bed.quantity).toLowerCase()}`)
+    .join(", ");
 }
 
 const BED_LABELS: Record<string, [string, string]> = {
@@ -169,6 +397,23 @@ export function guestyBedroomLayout(media: GuestyListingMedia, title = "Bedroom 
         })),
       },
     ],
+  };
+}
+
+/** "Where you'll sleep" section: one photo card per room. */
+export function guestySleepingLayout(media: GuestyListingMedia) {
+  const { summary } = guestyBedroomLayout(media);
+  return {
+    title: "Where you'll sleep",
+    summary,
+    floors: [],
+    sleeping: (media.sleeping ?? []).map((room) => ({
+      name: room.name,
+      details: describeBedsShort(room.beds),
+      ...(room.photo
+        ? { photo: { url: room.photo, alt: room.photoCaption || room.name } }
+        : {}),
+    })),
   };
 }
 

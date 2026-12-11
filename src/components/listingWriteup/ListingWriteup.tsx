@@ -9,7 +9,7 @@ import WriteupStayLists from "./WriteupStayLists";
 import { writeupBodyClass, writeupLabelClass, writeupMeasureClass } from "./writeupStyles";
 import type { ListingWriteupContent } from "./types";
 import { useGuestyMedia } from "./GuestyMediaContext";
-import { guestyBedroomLayout } from "@/lib/guesty/media";
+import { guestyBedroomLayout, guestySleepingLayout } from "@/lib/guesty/media";
 
 type ListingWriteupProps = {
   photos: string[];
@@ -28,12 +28,14 @@ export default function ListingWriteup({
 }: ListingWriteupProps) {
   // Guesty is the source of truth for beds: replace the written layout.
   const guesty = useGuestyMedia();
-  const content: ListingWriteupContent = guesty?.rooms.length
-    ? {
-        ...writtenContent,
-        bedrooms: guestyBedroomLayout(guesty, writtenContent.bedrooms?.title),
-      }
-    : writtenContent;
+  const content: ListingWriteupContent = guesty?.sleeping?.length
+    ? { ...writtenContent, bedrooms: guestySleepingLayout(guesty) }
+    : guesty?.rooms.length
+      ? {
+          ...writtenContent,
+          bedrooms: guestyBedroomLayout(guesty, writtenContent.bedrooms?.title),
+        }
+      : writtenContent;
   if (variant === "compact") {
     return <ListingWriteupCompact photos={photos} content={content} />;
   }

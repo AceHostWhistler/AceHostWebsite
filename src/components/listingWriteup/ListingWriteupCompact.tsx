@@ -1,4 +1,5 @@
 import LazyInstagramEmbed from "@/components/LazyInstagramEmbed";
+import WriteupSleepingRooms from "./WriteupSleepingRooms";
 import { writeupHeadingClass, writeupLabelClass } from "./writeupStyles";
 import type { ListingWriteupContent } from "./types";
 
@@ -122,6 +123,9 @@ export default function ListingWriteupCompact({
                 </p>
               ) : null}
             </div>
+            {content.bedrooms.sleeping?.length ? (
+              <WriteupSleepingRooms rooms={content.bedrooms.sleeping} />
+            ) : null}
             <div className="space-y-3">
               {content.bedrooms.floors.map((floor) => (
                 <div key={floor.label} className={cardClass}>

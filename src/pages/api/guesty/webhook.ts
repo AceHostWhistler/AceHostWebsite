@@ -96,8 +96,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(200).json({ ok: true, ignored: "unmapped listing" });
   }
 
-  // Fetch fresh data once, so the pages below all read the new cache.
-  await invalidateGuestyMedia();
+  // Fetch fresh photos once, so the pages below all read the new cache
+  // (each page re-reads its own rooms from Guesty as it re-renders).
+  await invalidateGuestyMedia(ref ? [ref.guestyId] : undefined);
   await getAllGuestyMedia();
 
   const pages = ref ? [ref.path] : GUESTY_LISTINGS.map((l) => l.path);

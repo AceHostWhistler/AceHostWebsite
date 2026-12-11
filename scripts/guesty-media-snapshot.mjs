@@ -3,6 +3,12 @@
  * Refresh src/data/guesty/mediaSnapshot.json: the photos and bed layout of
  * every Guesty listing in src/data/guestyListingMap.ts.
  *
+ * Also saves each listing's rooms ("spaces": names like "Master Bedroom 1"
+ * and their beds, GET /properties/spaces/unit-type/{id}) and the photos
+ * assigned to each room in Guesty's bedroom layout (GET
+ * /properties-api/room-photos/property/{id}), paced at about one request a
+ * second, well under Guesty's 15 req/s and 120 req/min.
+ *
  * The website reads Guesty live (ISR + webhook). This snapshot is only the
  * last-resort fallback used when Guesty and the shared cache are both
  * unreachable, so pages never render without photos. Refresh it now and then:
@@ -74,6 +80,7 @@ const { results } = await res.json();
 const listings = results.map((l) => ({
   _id: l._id,
   pictures: (l.pictures ?? []).map((p) => ({
+    _id: p._id,
     original: p.original,
     ...(p.caption?.trim() ? { caption: p.caption.trim() } : {}),
   })),
@@ -86,6 +93,45 @@ const listings = results.map((l) => ({
   bathrooms: l.bathrooms,
   accommodates: l.accommodates,
 }));
+
+// Rooms ("Where you'll sleep"): two requests per listing (rooms, then the
+// photos assigned to each room in Guesty), about one a second.
+const bearer = await cachedToken();
+const pause = () => new Promise((r) => setTimeout(r, 1100));
+const guestyGet = (pathname) =>
+  fetch(`https://open-api.guesty.com/v1${pathname}`, {
+    headers: { Accept: "application/json", Authorization: `Bearer ${bearer}` },
+  });
+for (const listing of listings) {
+  const res = await guestyGet(`/properties/spaces/unit-type/${listing._id}`);
+  if (res.ok) {
+    const json = await res.json();
+    listing.spaces = (json.spaces ?? []).map((s) => ({
+      _id: s._id,
+      name: s.name,
+      type: s.type,
+      roomNumber: s.roomNumber,
+      beds: Object.fromEntries(
+        Object.entries({ ...(s.beds ?? {}), ...(s.other ?? {}) }).filter(([, n]) => n > 0)
+      ),
+    }));
+  } else {
+    console.warn(`Spaces request failed for ${listing._id}: ${res.status}`);
+  }
+  await pause();
+  const photosRes = await guestyGet(`/properties-api/room-photos/property/${listing._id}`);
+  if (photosRes.ok) {
+    const json = await photosRes.json();
+    listing.roomPhotos = (json.roomPhotos ?? []).map((p) => ({
+      spaceId: p.spaceId,
+      photoId: p.photoId,
+      photoUrl: p.photoUrl,
+    }));
+  } else {
+    console.warn(`Room photos request failed for ${listing._id}: ${photosRes.status}`);
+  }
+  await pause();
+}
 
 await fs.mkdir(path.dirname(outFile), { recursive: true });
 await fs.writeFile(

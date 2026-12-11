@@ -16,10 +16,13 @@ import { GUESTY_LISTINGS, guestyListingForPath } from "@/data/guestyListingMap";
 import { guestyFetch, redisCommand, redisConfig } from "./client";
 import type { GuestyCardInfo, GuestyCardMap } from "./cards";
 import {
+  buildSleepingRooms,
   GUESTY_LISTING_FIELDS,
   normalizeGuestyListing,
   type GuestyListingMedia,
   type GuestyRawListing,
+  type GuestyRawRoomPhoto,
+  type GuestyRawSpace,
 } from "./media";
 
 /** ISR period for pages showing Guesty photos (the webhook is instant). */
@@ -69,10 +72,19 @@ async function writeRedis(value: CachedMedia): Promise<void> {
   ]).catch((err) => console.error("[guesty media] cache write failed", err));
 }
 
+type Snapshot = {
+  listings: (GuestyRawListing & {
+    spaces?: GuestyRawSpace[];
+    roomPhotos?: GuestyRawRoomPhoto[];
+  })[];
+};
+
+async function loadSnapshot(): Promise<Snapshot> {
+  return (await import("@/data/guesty/mediaSnapshot.json")).default as unknown as Snapshot;
+}
+
 async function readSnapshot(): Promise<MediaById> {
-  const snapshot = (await import("@/data/guesty/mediaSnapshot.json")).default as {
-    listings: GuestyRawListing[];
-  };
+  const snapshot = await loadSnapshot();
   const byId: MediaById = {};
   for (const raw of snapshot.listings) byId[raw._id] = normalizeGuestyListing(raw);
   return byId;
@@ -116,7 +128,139 @@ export async function getAllGuestyMedia(): Promise<MediaById> {
   return inflight;
 }
 
-/** Guesty photos and rooms for a website page, or null if it has no Guesty listing. */
+// ---------------------------------------------------------------------------
+// Rooms ("spaces": names like "Master Bedroom 1" and their beds) and the
+// photos assigned to each room in Guesty's bedroom layout
+// ---------------------------------------------------------------------------
+// Two Guesty requests per listing, so they are cached per listing for longer
+// than photos (rooms rarely change; the webhook clears them at once) and
+// fetched only for the page being rendered.
+
+const SPACES_KEY = (id: string) => `guesty:rooms:v2:${id}`;
+const SPACES_LAST_GOOD_KEY = (id: string) => `guesty:rooms:v2:last-good:${id}`;
+const SPACES_TTL_SEC = 6 * 60 * 60;
+const SPACES_MEMORY_TTL_MS = 15 * 60 * 1000;
+/** At most 4 spaces requests a second per instance: Guesty allows 15/s, 120/min. */
+const SPACES_MIN_GAP_MS = 250;
+
+/** A listing's rooms and the photos Guesty assigns to them. */
+export type GuestyRooms = { spaces: GuestyRawSpace[]; roomPhotos: GuestyRawRoomPhoto[] };
+type CachedSpaces = { fetchedAt: number } & GuestyRooms;
+const spacesMemory = new Map<string, CachedSpaces>();
+const spacesInflight = new Map<string, Promise<GuestyRooms | null>>();
+let spacesQueue: Promise<unknown> = Promise.resolve();
+
+type RawSpacesResponse = {
+  spaces?: (GuestyRawSpace & { other?: Record<string, number> })[];
+};
+
+function throttled<T>(task: () => Promise<T>): Promise<T> {
+  const run = spacesQueue.then(task);
+  spacesQueue = run
+    .catch(() => null)
+    .then(() => new Promise((resolve) => setTimeout(resolve, SPACES_MIN_GAP_MS)));
+  return run;
+}
+
+type RawRoomPhotosResponse = { roomPhotos?: GuestyRawRoomPhoto[] };
+
+async function fetchSpaces(guestyId: string): Promise<GuestyRooms> {
+  const json = await throttled(() =>
+    guestyFetch<RawSpacesResponse>(`/properties/spaces/unit-type/${guestyId}`)
+  );
+  const photos = await throttled(() =>
+    guestyFetch<RawRoomPhotosResponse>(`/properties-api/room-photos/property/${guestyId}`)
+  );
+  const roomPhotos = (photos.roomPhotos ?? [])
+    .filter((p) => p.spaceId && (p.photoId || p.photoUrl))
+    .map((p) => ({ spaceId: p.spaceId, photoId: p.photoId, photoUrl: p.photoUrl }));
+  const spaces = (json.spaces ?? []).map((space) => ({
+    _id: space._id,
+    name: space.name,
+    type: space.type,
+    roomNumber: space.roomNumber,
+    beds: Object.fromEntries(
+      Object.entries({ ...(space.beds ?? {}), ...(space.other ?? {}) }).filter(
+        ([, n]) => typeof n === "number" && n > 0
+      )
+    ),
+  }));
+  return { spaces, roomPhotos };
+}
+
+async function readRedisSpaces(key: string): Promise<GuestyRooms | null> {
+  if (!redisConfig()) return null;
+  try {
+    const raw = await redisCommand(["GET", key]);
+    if (typeof raw !== "string") return null;
+    const cached = JSON.parse(raw) as CachedSpaces;
+    return { spaces: cached.spaces ?? [], roomPhotos: cached.roomPhotos ?? [] };
+  } catch (err) {
+    console.error("[guesty spaces] cache read failed", err);
+    return null;
+  }
+}
+
+async function snapshotSpaces(guestyId: string): Promise<GuestyRooms | null> {
+  const listing = (await loadSnapshot()).listings.find((l) => l._id === guestyId);
+  return listing?.spaces
+    ? { spaces: listing.spaces, roomPhotos: listing.roomPhotos ?? [] }
+    : null;
+}
+
+async function loadSpaces(guestyId: string): Promise<GuestyRooms | null> {
+  const cached = await readRedisSpaces(SPACES_KEY(guestyId));
+  if (cached) return cached;
+  const offline =
+    (process.env.VERCEL && !redisConfig()) ||
+    // A build renders every page at once: use the last good copy, and let ISR
+    // fetch Guesty afterwards one page at a time.
+    process.env.NEXT_PHASE === "phase-production-build";
+  if (!offline) {
+    try {
+      const rooms = await fetchSpaces(guestyId);
+      if (redisConfig()) {
+        const json = JSON.stringify({ fetchedAt: Date.now(), ...rooms });
+        await Promise.all([
+          redisCommand(["SET", SPACES_KEY(guestyId), json, "EX", SPACES_TTL_SEC]),
+          redisCommand(["SET", SPACES_LAST_GOOD_KEY(guestyId), json]),
+        ]).catch((err) => console.error("[guesty spaces] cache write failed", err));
+      }
+      return rooms;
+    } catch (err) {
+      console.error("[guesty spaces] Guesty unreachable, using fallback", guestyId, err);
+    }
+  }
+  return (await readRedisSpaces(SPACES_LAST_GOOD_KEY(guestyId))) ?? snapshotSpaces(guestyId);
+}
+
+/** Guesty rooms of one listing (null if unknown: the page falls back to listingRooms). */
+export async function getGuestySpaces(guestyId: string): Promise<GuestyRooms | null> {
+  const memo = spacesMemory.get(guestyId);
+  if (memo && Date.now() - memo.fetchedAt < SPACES_MEMORY_TTL_MS) {
+    return { spaces: memo.spaces, roomPhotos: memo.roomPhotos };
+  }
+  let pending = spacesInflight.get(guestyId);
+  if (!pending) {
+    pending = loadSpaces(guestyId)
+      .catch((err) => {
+        console.error("[guesty spaces] lookup failed", guestyId, err);
+        return null;
+      })
+      .then((rooms) => {
+        if (rooms) spacesMemory.set(guestyId, { fetchedAt: Date.now(), ...rooms });
+        return rooms;
+      })
+      .finally(() => spacesInflight.delete(guestyId));
+    spacesInflight.set(guestyId, pending);
+  }
+  return pending;
+}
+
+/**
+ * Guesty photos, rooms and "Where you'll sleep" cards for a website page, or
+ * null if it has no Guesty listing.
+ */
 export async function getGuestyMediaForPath(
   path: string
 ): Promise<GuestyListingMedia | null> {
@@ -124,7 +268,12 @@ export async function getGuestyMediaForPath(
   if (!ref) return null;
   try {
     const media = (await getAllGuestyMedia())[ref.guestyId];
-    return media?.photos.length ? media : null;
+    if (!media?.photos.length) return null;
+    const rooms = await getGuestySpaces(ref.guestyId);
+    return {
+      ...media,
+      sleeping: buildSleepingRooms(media, rooms?.spaces, rooms?.roomPhotos),
+    };
   } catch (err) {
     console.error("[guesty media] lookup failed", path, err);
     return null;
@@ -156,11 +305,16 @@ export async function getGuestyCardInfo(): Promise<GuestyCardMap> {
   return out;
 }
 
-/** Drop the cached copy so the next render reads Guesty again (webhook). */
-export async function invalidateGuestyMedia(): Promise<void> {
+/**
+ * Drop the cached copy so the next render reads Guesty again (webhook).
+ * Rooms are cleared for the given listings (default: every mapped home).
+ */
+export async function invalidateGuestyMedia(guestyIds?: string[]): Promise<void> {
   memory = null;
+  const ids = guestyIds ?? GUESTY_LISTINGS.map((l) => l.guestyId);
+  ids.forEach((id) => spacesMemory.delete(id));
   if (redisConfig()) {
-    await redisCommand(["DEL", CACHE_KEY]).catch((err) =>
+    await redisCommand(["DEL", CACHE_KEY, ...ids.map(SPACES_KEY)]).catch((err) =>
       console.error("[guesty media] cache clear failed", err)
     );
   }
