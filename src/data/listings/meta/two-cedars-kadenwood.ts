@@ -26,6 +26,7 @@ const listing: ListingData = {
   photoAltPrefix: "Two Cedars",
   vimeoVideoId: "1224014246",
   vimeoTitle: "Two Cedars Summer Video",
+  vimeoHostedSrc: "/videos/two-cedars-tour.mp4",
 };
 
 export default listing;

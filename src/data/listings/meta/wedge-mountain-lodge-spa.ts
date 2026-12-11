@@ -73,6 +73,7 @@ const listing: ListingData = {
   photoAltPrefix: "Wedge Mountain Lodge & Spa - AceHost",
   vimeoVideoId: "982089217",
   vimeoTitle: "Wedge Mountain Lodge & Spa Property Walkthrough",
+  vimeoHostedSrc: "/videos/wedge-tour.mp4",
 };
 
 export default listing;

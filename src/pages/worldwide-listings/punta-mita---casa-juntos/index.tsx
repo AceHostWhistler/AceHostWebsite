@@ -168,6 +168,10 @@ const PuntaMitaCasaJuntos = () => {
               hash="a4f9e2ffdd"
               title="Punta Mita - Casa Juntos"
               className="rounded-lg shadow-lg"
+              clickToPlay
+              playLabel="Play video"
+              posterSrc={coverImage}
+              hostedSrc="/videos/punta-mita-tour.mp4"
             />
           </div>
 

@@ -21,6 +21,7 @@ const listing: ListingData = {
   photoAltPrefix: "The Mountaintop in Kadenwood",
   vimeoVideoId: "1174594797",
   vimeoTitle: "2919 Heritage Peaks Trail - Mountaintop Kadenwood - AceHost",
+  vimeoHostedSrc: "/videos/mountaintop-tour.mp4",
 };
 
 export default listing;

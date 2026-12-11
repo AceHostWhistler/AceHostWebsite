@@ -375,6 +375,7 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
                       clickToPlay
                       playLabel="Play video"
                       posterSrc="/videos/acehost-experience-poster.jpg"
+                      hostedSrc="/videos/acehost-experience.mp4"
                       className="w-full"
                     />
                   </div>
