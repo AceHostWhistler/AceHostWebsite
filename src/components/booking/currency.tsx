@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 
 /** Currencies guests can view prices in. Payment is always charged in CAD. */
 export const DISPLAY_CURRENCIES = [
-  { code: "CAD", flag: "🇨🇦", label: "Canadian dollar" },
-  { code: "USD", flag: "🇺🇸", label: "US dollar" },
-  { code: "EUR", flag: "🇪🇺", label: "Euro" },
-  { code: "GBP", flag: "🇬🇧", label: "British pound" },
-  { code: "AUD", flag: "🇦🇺", label: "Australian dollar" },
-  { code: "JPY", flag: "🇯🇵", label: "Japanese yen" },
-  { code: "MXN", flag: "🇲🇽", label: "Mexican peso" },
+  { code: "CAD", flag: "🇨🇦", label: "Canadian dollar", inPhrase: "Canadian dollars" },
+  { code: "USD", flag: "🇺🇸", label: "US dollar", inPhrase: "US dollars" },
+  { code: "EUR", flag: "🇪🇺", label: "Euro", inPhrase: "euros" },
+  { code: "GBP", flag: "🇬🇧", label: "British pound", inPhrase: "British pounds" },
+  { code: "AUD", flag: "🇦🇺", label: "Australian dollar", inPhrase: "Australian dollars" },
+  { code: "JPY", flag: "🇯🇵", label: "Japanese yen", inPhrase: "Japanese yen" },
+  { code: "MXN", flag: "🇲🇽", label: "Mexican peso", inPhrase: "Mexican pesos" },
 ] as const;
 export type DisplayCurrency = (typeof DISPLAY_CURRENCIES)[number]["code"];
 
@@ -66,7 +66,7 @@ export function useDisplayCurrency() {
   const converted = currency !== "CAD" && !!rate;
 
   /** Format a CAD amount in the display currency (falls back to CAD until rates load). */
-  const fmt = (cad: number, decimals = 0, opts: { compact?: boolean } = {}) => {
+  const fmt = (cad: number, decimals = 0, opts: { compact?: boolean; withCode?: boolean } = {}) => {
     const code = converted ? currency : "CAD";
     const value = converted ? cad * rate! : cad;
     const d = code === "JPY" ? 0 : decimals;
@@ -80,16 +80,22 @@ export function useDisplayCurrency() {
           : { maximumFractionDigits: 0 }),
       }).format(value);
     }
-    return new Intl.NumberFormat("en-CA", {
+    const formatted = new Intl.NumberFormat("en-CA", {
       style: "currency",
       currency: code,
-      currencyDisplay: opts.compact ? "narrowSymbol" : "symbol",
+      currencyDisplay: "narrowSymbol",
       minimumFractionDigits: d,
       maximumFractionDigits: d,
     }).format(value);
+    const showCode = opts.withCode || converted;
+    return showCode ? `${formatted} ${code}` : formatted;
   };
 
   return { currency, setCurrency, converted, fmt };
+}
+
+export function currencyLabel(code: string): string {
+  return DISPLAY_CURRENCIES.find((c) => c.code === code)?.inPhrase ?? code;
 }
 
 /** Small pill-style currency picker. */

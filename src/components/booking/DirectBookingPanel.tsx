@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
 import { CheckCircle2, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { addDaysISO, formatDate, formatMoney, nights, todayISO, toISO } from "./dates";
-import { CurrencyPicker, useDisplayCurrency } from "./currency";
+import { currencyLabel, CurrencyPicker, useDisplayCurrency } from "./currency";
 import { BookDirectReasons, DatesConfirmedNote, GoogleReviewsCard, LiveSyncNote } from "./BookingTrust";
 import { listingIncludesVipConcierge } from "@/data/listings/vipConcierge";
 
@@ -101,10 +101,14 @@ export default function DirectBookingPanel({
   const wireEmail = quote?.payment?.wireEmail ?? FALLBACK_EMAIL;
   const cardAvailable = !!quote?.payment?.card;
   const method: PayMethod = cardAvailable || !WIRE_ENABLED ? (WIRE_ENABLED ? payMethod : "card") : "wire";
-  const { fmt, converted } = useDisplayCurrency();
+  const { fmt, converted, currency } = useDisplayCurrency();
   // While choosing dates prices can show in the guest's currency; at payment they're always CAD.
   const atPayment = step === "details";
-  const money = (n: number) => (atPayment || !quote ? formatMoney(n, quote?.currency ?? "CAD", 2) : fmt(n, 2));
+  const money = (n: number) =>
+    atPayment || !quote
+      ? `${formatMoney(n, quote?.currency ?? "CAD", 2)} CAD`
+      : fmt(n, 2, { withCode: true });
+  const cadExact = (n: number) => `${formatMoney(n, quote?.currency ?? "CAD", 2)} CAD`;
   const cardFeeAmount = method === "card" && quote?.payment ? quote.payment.cardFee : 0;
   const grandTotal = quote ? quote.total + cardFeeAmount : 0;
   const dueToday =
@@ -564,19 +568,26 @@ export default function DirectBookingPanel({
                   {payPlan === "deposit" && quote.payment?.canSplit && (
                     <div className="mt-2 flex justify-between border-t border-stone-200 pt-2 text-sm font-semibold text-stone-900">
                       <span>Due today</span>
-                      <span>{formatMoney(quote.payment.depositNow, quote.currency, 2)}</span>
+                      <span>{money(quote.payment.depositNow)}</span>
                     </div>
                   )}
                   {converted && !atPayment ? (
                     <p className="mt-1 text-right text-[11px] leading-snug text-stone-500">
-                      Approximate conversion. You&apos;ll pay{" "}
-                      <strong className="font-semibold text-stone-700">{formatMoney(dueToday, quote.currency, 2)} CAD</strong>
-                      {payPlan === "deposit" && quote.payment?.canSplit ? " today" : ""}
+                      {`This total is in ${currencyLabel(currency)}, as an approximate conversion. Reservations will be charged in CAD. Exact amount${payPlan === "deposit" && quote.payment?.canSplit ? " due today" : ""}: `}
+                      <strong className="font-semibold text-stone-700">{cadExact(dueToday)}</strong>.
                     </p>
                   ) : (
                     <p className="mt-0.5 text-right text-[11px] leading-snug text-stone-500">
-                      {atPayment ? "You'll be charged in Canadian dollars (CAD)" : "Prices in Canadian dollars (CAD)"}
-                      {atPayment && converted && <> · ≈ {fmt(cadTotal, 0)}</>}
+                      Reservations will be charged in CAD.
+                      {atPayment ? (
+                        <>
+                          {" "}
+                          Exact amount:{" "}
+                          <strong className="font-semibold text-stone-700">{cadExact(dueToday)}</strong>.
+                        </>
+                      ) : (
+                        " Prices are in Canadian dollars."
+                      )}
                     </p>
                   )}
 
