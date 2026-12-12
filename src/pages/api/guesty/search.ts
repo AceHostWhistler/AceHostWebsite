@@ -1,7 +1,5 @@
-import { sweepExpiredHolds } from "@/lib/guesty/holds";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
-import { searchAvailable, type SearchResult } from "@/lib/guesty/booking";
 import { sendError } from "@/lib/guesty/api";
 import { searchWebsiteDirect, websiteDirectForPath } from "@/lib/websiteDirect/booking";
 
@@ -13,18 +11,16 @@ const Query = z.object({
 
 /** GET /api/guesty/search?checkIn=YYYY-MM-DD&checkOut=YYYY-MM-DD&guests=4 */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  await sweepExpiredHolds().catch((err) => console.error("[guesty search] hold sweep", err));
   if (req.method !== "GET") return res.status(405).end();
   try {
     const { checkIn, checkOut, guests } = Query.parse(req.query);
-    let direct: SearchResult[] = [];
-    try {
-      direct = await searchWebsiteDirect(checkIn, checkOut, guests);
-    } catch (err) {
+    const direct = await searchWebsiteDirect(checkIn, checkOut, guests).catch((err) => {
       console.error("[website-direct search]", err);
-    }
-    let guesty: SearchResult[] = [];
+      return [];
+    });
+    let guesty: typeof direct = [];
     try {
+      const { searchAvailable } = await import("@/lib/guesty/booking");
       guesty = await searchAvailable(checkIn, checkOut, guests);
     } catch (err) {
       console.error("[guesty search]", err);

@@ -9,18 +9,12 @@ import {
   WEBSITE_DIRECT_LISTINGS,
   type WebsiteDirectListing,
 } from "@/data/listings/websiteDirectBookings";
-import {
-  DATES_UNAVAILABLE_MESSAGE,
-  nightsBetween,
-  stayIsBookable,
-  validateStay,
-  type CalendarDay,
-  type Quote,
-  type SearchResult,
-} from "@/lib/guesty/booking";
 import { GuestyError, redisCommand, redisTryLock, redisUnlock } from "@/lib/guesty/client";
 
 export { websiteDirectBySlug, websiteDirectForPath };
+
+const DATES_UNAVAILABLE_MESSAGE = "Sorry, your dates are no longer available.";
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 const TAXES = [
   { title: "MRDT", rate: 0.03 },
@@ -30,10 +24,99 @@ const TAXES = [
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
+export type CalendarDay = {
+  date: string;
+  available: boolean;
+  price: number;
+  currency: string;
+  minNights: number;
+  cta: boolean;
+  ctd: boolean;
+};
+
+type Quote = {
+  quoteId: string;
+  listingId: string;
+  checkIn: string;
+  checkOut: string;
+  ratePlanId: string;
+  expiresAt: string;
+  currency: string;
+  lines: { title: string; amount: number; isTax: boolean }[];
+  total: number;
+};
+
+export type WebsiteDirectSearchHit = {
+  path: string;
+  guestyId: string;
+  nickname: string;
+  title: string;
+  guests: number;
+  bedrooms: number;
+  currency: string;
+  nights: number;
+  accommodationTotal: number;
+  averageNightly: number;
+};
+
 function addDays(date: string, days: number): string {
   const d = new Date(`${date}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
+}
+
+function nightsBetween(checkIn: string, checkOut: string): number {
+  return Math.round(
+    (Date.parse(`${checkOut}T00:00:00Z`) - Date.parse(`${checkIn}T00:00:00Z`)) / 86400000
+  );
+}
+
+function propertyToday(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Vancouver",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+function isRealDate(s: string): boolean {
+  if (!ISO.test(s)) return false;
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+}
+
+function validateStay(checkIn: string, checkOut: string) {
+  if (!isRealDate(checkIn) || !isRealDate(checkOut)) {
+    throw new GuestyError("Please choose valid dates", 400);
+  }
+  const nights = nightsBetween(checkIn, checkOut);
+  if (nights < 1) throw new GuestyError("Check-out must be after check-in", 400);
+  if (nights > 90) throw new GuestyError("Stays over 90 nights: please contact us", 400);
+  if (checkIn < propertyToday()) throw new GuestyError("Check-in date is in the past", 400);
+  if (checkIn > addDays(propertyToday(), 730)) {
+    throw new GuestyError("We take bookings up to two years ahead: please contact us", 400);
+  }
+  return nights;
+}
+
+function stayIsBookable(
+  days: CalendarDay[],
+  checkIn: string,
+  checkOut: string
+): { ok: boolean; reason?: string } {
+  const nights = nightsBetween(checkIn, checkOut);
+  const byDate = new Map(days.map((d) => [d.date, d]));
+  for (let i = 0; i < nights; i++) {
+    const day = byDate.get(addDays(checkIn, i));
+    if (!day || !day.available) return { ok: false, reason: "unavailable" };
+  }
+  const first = byDate.get(checkIn);
+  if (!first) return { ok: false, reason: "unavailable" };
+  if (first.cta) return { ok: false, reason: "no_arrival" };
+  if (byDate.get(checkOut)?.ctd) return { ok: false, reason: "no_departure" };
+  if (nights < first.minNights) return { ok: false, reason: `min_nights:${first.minNights}` };
+  return { ok: true };
 }
 
 function eachDate(from: string, to: string): string[] {
@@ -190,9 +273,9 @@ export async function searchWebsiteDirect(
   checkIn: string,
   checkOut: string,
   guests: number
-): Promise<SearchResult[]> {
+): Promise<WebsiteDirectSearchHit[]> {
   const nights = nightsBetween(checkIn, checkOut);
-  const out: SearchResult[] = [];
+  const out: WebsiteDirectSearchHit[] = [];
   for (const listing of WEBSITE_DIRECT_LISTINGS) {
     if (guests > listing.guests) continue;
     try {
