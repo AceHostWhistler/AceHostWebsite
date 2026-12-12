@@ -368,7 +368,7 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
                   />
                   <div className="relative overflow-hidden rounded-2xl bg-black shadow-2xl ring-1 ring-white/15">
                     <VimeoEmbed
-                      videoId="1122267050"
+                      videoId="1254821781"
                       title="The AceHost Whistler Vacation Experience"
                       priority
                       loop
