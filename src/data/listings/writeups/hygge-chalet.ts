@@ -27,7 +27,7 @@ const hyggeChaletWriteup: ListingWriteupContent = {
     title: "The Residence",
     imageSide: "right",
     image: {
-      photoIndex: 12,
+      photoIndex: 0,
       alt: "Hygge Chalet living room in winter",
     },
     paragraphs: [

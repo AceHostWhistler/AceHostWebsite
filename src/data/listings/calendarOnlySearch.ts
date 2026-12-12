@@ -5,6 +5,6 @@ export const CALENDAR_ONLY_SEARCH_CARDS: Record<
 > = {
   "/listings/hygge-chalet": {
     name: "Hygge Chalet",
-    image: "/photos/properties/Hygge Chalet/01.jpg",
+    image: "/photos/properties/Hygge Chalet/14.jpg",
   },
 };

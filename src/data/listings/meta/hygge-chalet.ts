@@ -5,7 +5,7 @@ const listing: ListingData = {
   calendarOnly: true,
   galleryPreserveOrder: true,
   photos: [
-    "/photos/properties/Hygge Chalet/01.jpg",
+    "/photos/properties/Hygge Chalet/14.jpg",
     "/photos/properties/Hygge Chalet/02.jpg",
     "/photos/properties/Hygge Chalet/03.jpg",
     "/photos/properties/Hygge Chalet/04.jpg",
@@ -18,7 +18,6 @@ const listing: ListingData = {
     "/photos/properties/Hygge Chalet/11.jpg",
     "/photos/properties/Hygge Chalet/12.jpg",
     "/photos/properties/Hygge Chalet/13.jpg",
-    "/photos/properties/Hygge Chalet/14.jpg",
     "/photos/properties/Hygge Chalet/15.jpg",
     "/photos/properties/Hygge Chalet/16.jpg",
     "/photos/properties/Hygge Chalet/17.jpg",
