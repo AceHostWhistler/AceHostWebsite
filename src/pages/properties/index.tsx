@@ -34,6 +34,7 @@ import PropertyCoverImage, {
 } from "@/components/PropertyCoverImage";
 import {
   PROPERTY_CATEGORY_FILTERS,
+  PROPERTY_CARDS_ID,
   PROPERTY_OPTIONS_ID,
 } from "@/data/properties/propertyFilters";
 import {
@@ -98,19 +99,19 @@ export default function Properties({
   }, [queryCategoryId]);
 
   useEffect(() => {
-    if (!router.isReady || !router.asPath.includes(`#${PROPERTY_OPTIONS_ID}`)) {
+    if (!router.isReady || !router.asPath.includes(`#${PROPERTY_CARDS_ID}`)) {
       return;
     }
 
-    const scrollToOptions = () => {
-      document.getElementById(PROPERTY_OPTIONS_ID)?.scrollIntoView({
+    const scrollToCards = () => {
+      document.getElementById(PROPERTY_CARDS_ID)?.scrollIntoView({
         behavior: "smooth",
         block: "start",
       });
     };
 
     const frame = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(scrollToOptions);
+      window.requestAnimationFrame(scrollToCards);
     });
 
     return () => window.cancelAnimationFrame(frame);
@@ -497,7 +498,10 @@ export default function Properties({
         </section>
 
         {/* Filters and Properties Grid */}
-        <section className="py-12 bg-white">
+        <section
+          id={PROPERTY_CARDS_ID}
+          className="scroll-mt-24 bg-white py-12 sm:scroll-mt-28"
+        >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             {/* Property Listings */}
             <div className="w-full">

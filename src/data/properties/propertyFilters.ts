@@ -13,11 +13,13 @@ export type PropertyCategoryFilterId =
   (typeof PROPERTY_CATEGORY_FILTERS)[number]["id"];
 
 export const PROPERTY_OPTIONS_ID = "property-options";
+/** First row of listing cards on /properties. Nav dropdowns land here. */
+export const PROPERTY_CARDS_ID = "property-cards";
 
 export function propertyCategoryHref(
   id: PropertyCategoryFilterId,
   options?: { scrollToOptions?: boolean }
 ) {
   const path = `/properties?category=${id}`;
-  return options?.scrollToOptions ? `${path}#${PROPERTY_OPTIONS_ID}` : path;
+  return options?.scrollToOptions ? `${path}#${PROPERTY_CARDS_ID}` : path;
 }
