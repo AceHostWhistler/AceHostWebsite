@@ -14,7 +14,7 @@ const listing: ListingData = {
       "bedrooms": 5,
       "bathrooms": 4.5,
       "beds": 7,
-      "priceRange": "From $4,500 per night",
+      "priceRange": "$2,500-$4,000 per night",
       "airbnbLink": "https://www.airbnb.ca/rooms/763259660349118016?adults=1&s=67&unique_share_id=9ff40f9c-5df1-4dc9-a556-8e8f97c11370"
   },
   galleryTitle: "The Nest | Ski-In-Out | 5BR | Prime Spot | Hot Tub",
