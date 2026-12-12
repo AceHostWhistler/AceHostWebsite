@@ -28,6 +28,7 @@ const EXCLUDED_ROUTES = new Set([
   '/about',
   '/blog',
   '/post/whistlers-winter-outlook-2024-from-el-nino-challenges-to-la-nina-promises',
+  '/listings/hygge-chalet',
 ]);
 
 function getListingSlugs() {
@@ -90,10 +91,13 @@ function getAllPages() {
 
 function getListingRoutes() {
   const today = new Date().toISOString().split('T')[0];
-  return getListingSlugs().map((slug) => ({
-    route: `/listings/${slug}`,
-    lastmod: today,
-  }));
+  return getListingSlugs()
+    .map((slug) => `/listings/${slug}`)
+    .filter((route) => !EXCLUDED_ROUTES.has(route))
+    .map((route) => ({
+      route,
+      lastmod: today,
+    }));
 }
 
 function dedupePages(pages) {

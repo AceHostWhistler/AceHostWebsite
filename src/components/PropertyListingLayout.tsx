@@ -204,6 +204,9 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
       <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
+        {seo.noindex ? (
+          <meta key="robots" name="robots" content="noindex, follow" />
+        ) : null}
         {seo.keywords && <meta name="keywords" content={seo.keywords} />}
         {coverShareUrl ? (
           <meta key="og:image" property="og:image" content={coverShareUrl} />

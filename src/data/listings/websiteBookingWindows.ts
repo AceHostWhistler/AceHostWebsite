@@ -15,6 +15,12 @@ export const WEBSITE_BOOKING_WINDOWS: Record<string, WebsiteBookingWindow> = {
     lastNight: "2027-01-01",
     minNights: 5,
   },
+  // Hygge Chalet: Dec 28 to Jan 7 checkout, 6-night minimum.
+  "6b1d96205681900015036d61": {
+    firstNight: "2026-12-28",
+    lastNight: "2027-01-06",
+    minNights: 6,
+  },
 };
 
 function addDays(date: string, days: number): string {

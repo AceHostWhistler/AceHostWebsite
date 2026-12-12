@@ -294,6 +294,7 @@ export async function getGuestyCardInfo(): Promise<GuestyCardMap> {
   }
   const out: GuestyCardMap = {};
   for (const ref of GUESTY_LISTINGS) {
+    if (ref.calendarOnly) continue;
     const media = byId[ref.guestyId];
     const cover = media?.photos[0]?.url;
     if (!media || !cover) continue;

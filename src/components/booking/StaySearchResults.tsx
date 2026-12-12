@@ -7,6 +7,7 @@ import { useDisplayCurrency } from "./currency";
 import { getAllCatalogProperties } from "@/data/properties/catalog";
 import { getPropertyListingPath } from "@/data/properties/listingPath";
 import { GUESTY_LISTINGS } from "@/data/guestyListingMap";
+import { CALENDAR_ONLY_SEARCH_CARDS } from "@/data/listings/calendarOnlySearch";
 
 export type Stay = { checkIn: string; checkOut: string; guests: number };
 
@@ -29,9 +30,10 @@ function searchCards(): Record<string, Card> {
   const cards: Record<string, Card> = {};
   for (const g of GUESTY_LISTINGS) {
     const p = byPath.get(g.path);
+    const extra = CALENDAR_ONLY_SEARCH_CARDS[g.path];
     cards[g.path] = {
-      name: p?.name ?? g.nickname.replace(/^[A-Z]+ - /, ""),
-      image: p?.images?.[0] ?? null,
+      name: p?.name ?? extra?.name ?? g.nickname.replace(/^[A-Z]+ - /, ""),
+      image: p?.images?.[0] ?? extra?.image ?? null,
     };
   }
   return (cardCache = cards);

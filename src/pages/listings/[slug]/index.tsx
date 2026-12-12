@@ -55,7 +55,9 @@ export const getStaticProps: GetStaticProps<ListingPageProps> = async (
     "@/lib/guesty/listingMedia"
   );
   const path = `/listings/${slug}`;
-  const guesty = await getGuestyMediaForPath(path);
+  const guesty = listingData.calendarOnly
+    ? null
+    : await getGuestyMediaForPath(path);
 
   return {
     props: {

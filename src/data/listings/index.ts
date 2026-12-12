@@ -26,6 +26,8 @@ import Greyhawk2BedroomWhistlerVillageDetails from "./details/greyhawk-2-bedroom
 import greyhawk_2_bedroom_whistler_villageMeta from "./meta/greyhawk-2-bedroom-whistler-village";
 import HeronViewsWhistlerVillageDetails from "./details/heron-views-whistler-village";
 import heron_views_whistler_villageMeta from "./meta/heron-views-whistler-village";
+import HyggeChaletDetails from "./details/hygge-chalet";
+import hygge_chaletMeta from "./meta/hygge-chalet";
 import Luxe5BedScandinaveRetreatDetails from "./details/luxe-5-bed-scandinave-retreat";
 import luxe_5_bed_scandinave_retreatMeta from "./meta/luxe-5-bed-scandinave-retreat";
 import LuxeCozy3BedWhistlerVillageDetails from "./details/luxe-cozy-3-bed-whistler-village";
@@ -101,6 +103,7 @@ export const listingSlugs = [
   "golf-course-views-luxury-4-bed-whistler-village",
   "greyhawk-2-bedroom-whistler-village",
   "heron-views-whistler-village",
+  "hygge-chalet",
   "luxe-5-bed-scandinave-retreat",
   "luxe-cozy-3-bed-whistler-village",
   "luxury-3-bed-stunning-views",
@@ -147,6 +150,7 @@ export const listings: Record<string, ListingEntry> = {
   "golf-course-views-luxury-4-bed-whistler-village": { ...golf_course_views_luxury_4_bed_whistler_villageMeta, Details: GolfCourseViewsLuxury4BedWhistlerVillageDetails },
   "greyhawk-2-bedroom-whistler-village": { ...greyhawk_2_bedroom_whistler_villageMeta, Details: Greyhawk2BedroomWhistlerVillageDetails },
   "heron-views-whistler-village": { ...heron_views_whistler_villageMeta, Details: HeronViewsWhistlerVillageDetails },
+  "hygge-chalet": { ...hygge_chaletMeta, Details: HyggeChaletDetails },
   "luxe-5-bed-scandinave-retreat": { ...luxe_5_bed_scandinave_retreatMeta, Details: Luxe5BedScandinaveRetreatDetails },
   "luxe-cozy-3-bed-whistler-village": { ...luxe_cozy_3_bed_whistler_villageMeta, Details: LuxeCozy3BedWhistlerVillageDetails },
   "luxury-3-bed-stunning-views": { ...luxury_3_bed_stunning_viewsMeta, Details: Luxury3BedStunningViewsDetails },

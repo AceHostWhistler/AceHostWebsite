@@ -18,12 +18,16 @@ export interface ListingSeo {
   title: string;
   description: string;
   keywords?: string;
+  /** Hide from search engines. Used for calendar-only homes. */
+  noindex?: boolean;
 }
 
 export interface ListingData {
   slug: string;
   photos: string[];
   seo: ListingSeo;
+  /** Bookable from date search only. No property card, no sitemap, local photos. */
+  calendarOnly?: boolean;
   header: ListingHeader;
   /** Bullet-list highlights shown in editorial header (optional) */
   amenities?: string[];
