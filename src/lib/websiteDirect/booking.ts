@@ -44,6 +44,7 @@ type Quote = {
   currency: string;
   lines: { title: string; amount: number; isTax: boolean }[];
   total: number;
+  cancellationPolicy?: string;
 };
 
 export type WebsiteDirectSearchHit = {
