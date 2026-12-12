@@ -544,14 +544,14 @@ export default function DirectBookingPanel({
                         <input type="radio" name="payPlan" className="mt-1" checked={payPlan === "full"} onChange={() => setPayPlan("full")} />
                         <span>
                           <span className="block font-medium text-stone-900">Pay in full</span>
-                          <span className="block text-xs text-stone-600">{formatMoney(quote.payment.totalWithCard, quote.currency, 2)} today</span>
+                          <span className="block text-xs text-stone-600">{cadExact(quote.payment.totalWithCard)} today</span>
                         </span>
                       </label>
                       <label className={`flex cursor-pointer gap-3 rounded-lg bg-white p-3 ring-1 ${payPlan === "deposit" ? "ring-stone-900" : "ring-stone-200"}`}>
                         <input type="radio" name="payPlan" className="mt-1" checked={payPlan === "deposit"} onChange={() => setPayPlan("deposit")} />
                         <span>
                           <span className="block font-medium text-stone-900">
-                            Pay {formatMoney(quote.payment.depositNow, quote.currency, 2)} today, then {formatMoney(quote.payment.balance, quote.currency, 2)} on {quote.payment.balanceDueDate ? formatDate(quote.payment.balanceDueDate, { month: "short", day: "numeric", year: "numeric" }) : "the scheduled date"}
+                            Pay {cadExact(quote.payment.depositNow)} today, then {cadExact(quote.payment.balance)} on {quote.payment.balanceDueDate ? formatDate(quote.payment.balanceDueDate, { month: "short", day: "numeric", year: "numeric" }) : "the scheduled date"}
                           </span>
                           <span className="block text-xs text-stone-600">
                             49% now. The remaining 51% is charged automatically 30 days before arrival, using the card you save at checkout.
@@ -578,16 +578,14 @@ export default function DirectBookingPanel({
                     </p>
                   ) : (
                     <p className="mt-0.5 text-right text-[11px] leading-snug text-stone-500">
-                      Reservations will be charged in CAD.
+                      This total is in Canadian dollars.
                       {atPayment ? (
                         <>
                           {" "}
-                          Exact amount:{" "}
+                          Reservations will be charged in CAD. Exact amount:{" "}
                           <strong className="font-semibold text-stone-700">{cadExact(dueToday)}</strong>.
                         </>
-                      ) : (
-                        " Prices are in Canadian dollars."
-                      )}
+                      ) : null}
                     </p>
                   )}
 
@@ -617,8 +615,8 @@ export default function DirectBookingPanel({
                           <div className="rounded-lg bg-white p-3 ring-1 ring-stone-900">
                             <span className="block font-medium text-stone-900">
                               {payPlan === "deposit" && quote.payment?.canSplit
-                                ? `Pay ${formatMoney(quote.payment.depositNow, quote.currency, 2)} today by card`
-                                : `Pay ${formatMoney(grandTotal, quote.currency, 2)} today by card`}
+                                ? `Pay ${cadExact(quote.payment.depositNow)} today by card`
+                                : `Pay ${cadExact(grandTotal)} today by card`}
                             </span>
                             <span className="block text-xs text-stone-600">
                               Secure checkout with Stripe. We check the dates again right before taking payment.
@@ -665,7 +663,7 @@ export default function DirectBookingPanel({
                         {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                         {method === "card"
                           ? payPlan === "deposit" && quote.payment?.canSplit
-                            ? `Continue to pay ${formatMoney(quote.payment.depositNow, quote.currency, 2)}`
+                            ? `Continue to pay ${cadExact(quote.payment.depositNow)}`
                             : "Continue to secure payment"
                           : "Hold dates & pay by wire"}
                       </button>
