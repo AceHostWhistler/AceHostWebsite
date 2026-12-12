@@ -256,7 +256,7 @@ export async function searchAvailable(
         available: JSON.stringify({ checkIn, checkOut, minOccupancy: guests }),
       },
     });
-    const candidates = res.results.filter((r) => {
+    const candidates = (res.results ?? []).filter((r) => {
       const ref = guestyListingById(r._id);
       return ref && inDateSearch(ref);
     });

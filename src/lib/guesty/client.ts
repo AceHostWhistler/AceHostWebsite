@@ -82,8 +82,14 @@ export async function redisUnlock(key: string, token: string): Promise<void> {
   ]).catch((err) => console.error("[guesty] unlock failed", err));
 }
 
-function isFresh(t: CachedToken | null): t is CachedToken {
-  return !!t && t.expiresAt - EXPIRY_MARGIN_MS > Date.now();
+function isFresh(t: CachedToken | null, marginMs = EXPIRY_MARGIN_MS): t is CachedToken {
+  return !!t && t.expiresAt - marginMs > Date.now();
+}
+
+/** Env JWT is still usable. On Vercel this is the shared token; do not mint another. */
+function envTokenStillValid(): CachedToken | null {
+  const t = envToken();
+  return t && t.expiresAt > Date.now() + 30_000 ? t : null;
 }
 
 /**
@@ -174,6 +180,16 @@ async function requestNewToken(): Promise<CachedToken> {
 
 async function getToken(forceRefresh = false): Promise<string> {
   if (!forceRefresh && isFresh(memoryToken)) return memoryToken.accessToken;
+
+  // Vercel has no shared Redis here. GUESTY_ACCESS_TOKEN is the one token
+  // every instance should use. Minting on each cold start burns Guesty's
+  // 5 tokens/day and takes the live calendar down.
+  const envValid = envTokenStillValid();
+  if (envValid && !useLocalTokenFile()) {
+    memoryToken = envValid;
+    return envValid.accessToken;
+  }
+
   if (!forceRefresh) {
     const shared = await readSharedToken();
     if (isFresh(shared)) {
@@ -224,7 +240,15 @@ export async function guestyFetch<T = unknown>(
     });
 
     if ((res.status === 401 || res.status === 403) && attempt === 0) {
-      // Token revoked/expired early: drop caches and retry once with a new one.
+      // Do not mint a replacement while the env JWT is still valid: that
+      // burns Guesty's 5 tokens/day and leaves every other instance 401ing.
+      if (envTokenStillValid() && !useLocalTokenFile()) {
+        const msg =
+          (safeJson(await res.text()) as { error?: { message?: string }; message?: string } | null)
+            ?.error?.message ||
+          "Guesty rejected the site access token";
+        throw new GuestyError(typeof msg === "string" ? msg : "Guesty unauthorized", res.status);
+      }
       memoryToken = null;
       await redisCommand(["DEL", CACHE_KEY]).catch(() => null);
       await fs.unlink(LOCAL_CACHE_FILE).catch(() => null);
