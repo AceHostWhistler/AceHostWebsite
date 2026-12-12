@@ -35,6 +35,8 @@ export async function scheduleBalanceInvoice(args: ScheduleArgs): Promise<string
     metadata: {
       guestyReservationId: args.metadata.guestyReservationId ?? "",
       guestyConfirmationCode: args.metadata.guestyConfirmationCode ?? "",
+      websiteDirect: args.metadata.websiteDirect ?? "",
+      websiteConfirmationCode: args.metadata.websiteConfirmationCode ?? "",
       property: args.metadata.property ?? "",
       checkIn: args.metadata.checkIn ?? "",
       checkOut: args.metadata.checkOut ?? "",
@@ -117,9 +119,29 @@ export async function recordBalancePayment(invoice: {
 }): Promise<void> {
   const m = invoice.metadata ?? {};
   if (m.paymentPlan !== BALANCE_META_PLAN) return;
-  if (m.guestyBalanceRecorded === "1") return;
+  if (m.guestyBalanceRecorded === "1" || m.websiteBalanceRecorded === "1") return;
   const reservationId = m.guestyReservationId;
-  if (!reservationId) return;
+  if (!reservationId) {
+    if (m.websiteDirect !== "1") return;
+    const stripe = getStripe();
+    const currency = (invoice.currency ?? "cad").toUpperCase();
+    const piId =
+      typeof invoice.payment_intent === "string"
+        ? invoice.payment_intent
+        : invoice.payment_intent?.id;
+    await stripe.invoices.update(invoice.id, { metadata: { websiteBalanceRecorded: "1" } });
+    await emailTeam(
+      `Website-only booking balance PAID - ${m.property} - ${m.checkIn} to ${m.checkOut}`,
+      `<h2>Remaining 51% received</h2>
+       <p>Website-only confirmation <strong>${esc(m.websiteConfirmationCode || "")}</strong>.
+       This stay is not in Guesty.</p>
+       <p><strong>Property:</strong> ${esc(m.property ?? "")}<br/>
+       <strong>Dates:</strong> ${esc(m.checkIn ?? "")} to ${esc(m.checkOut ?? "")}<br/>
+       <strong>Paid:</strong> ${money(fromMinor(invoice.amount_paid ?? 0), currency)}<br/>
+       <strong>Stripe:</strong> ${esc(piId ?? invoice.id)}</p>`
+    );
+    return;
+  }
 
   const stayBalance = Number(m.stayBalance);
   const amount = Number.isFinite(stayBalance) && stayBalance > 0 ? stayBalance : fromMinor(invoice.amount_paid ?? 0);

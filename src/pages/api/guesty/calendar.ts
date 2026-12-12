@@ -4,6 +4,7 @@ import { z } from "zod";
 import { getCalendar } from "@/lib/guesty/booking";
 import { guestyListingForPath } from "@/data/guestyListingMap";
 import { sendError } from "@/lib/guesty/api";
+import { getWebsiteDirectCalendar, websiteDirectForPath } from "@/lib/websiteDirect/booking";
 
 const Query = z.object({
   path: z.string().startsWith("/"),
@@ -17,10 +18,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (req.method !== "GET") return res.status(405).end();
   try {
     const { path, from, to } = Query.parse(req.query);
-    const listing = guestyListingForPath(path);
-    if (!listing) return res.status(404).json({ error: "No live calendar for this property" });
     const span = (Date.parse(to) - Date.parse(from)) / 86400000;
     if (span < 0 || span > 400) return res.status(400).json({ error: "Invalid date range" });
+    const direct = websiteDirectForPath(path);
+    if (direct) {
+      const days = await getWebsiteDirectCalendar(direct, from, to);
+      res.setHeader("Cache-Control", "private, no-store");
+      return res.status(200).json({ days });
+    }
+    const listing = guestyListingForPath(path);
+    if (!listing) return res.status(404).json({ error: "No live calendar for this property" });
     const days = await getCalendar(listing.guestyId, from, to);
     res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     return res.status(200).json({ days });

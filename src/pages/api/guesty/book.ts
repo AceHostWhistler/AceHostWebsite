@@ -7,6 +7,7 @@ import {
   WEBSITE_SOURCE,
 } from "@/lib/guesty/booking";
 import { guestyListingForPath } from "@/data/guestyListingMap";
+import { websiteDirectForPath } from "@/data/listings/websiteDirectBookings";
 import { BookBody, clientIp, sendError, throttled } from "@/lib/guesty/api";
 import { BOOKINGS_EMAIL } from "@/lib/payments";
 
@@ -32,6 +33,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       return res.status(429).json({ error: "Too many booking attempts. Please contact us directly." });
     }
 
+    if (websiteDirectForPath(body.path)) {
+      return res.status(403).json({ error: "Please book this stay by card." });
+    }
     const listing = guestyListingForPath(body.path);
     if (!listing) return res.status(404).json({ error: "This property can't be booked online" });
 

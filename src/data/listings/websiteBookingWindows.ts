@@ -1,6 +1,6 @@
 /**
- * Website-only stay windows. Guesty remains the price source for those
- * nights; dates outside the window are closed on the website calendar.
+ * Website-only stay windows on Guesty-backed calendars.
+ * Holiday stays that never touch Guesty live in websiteDirectBookings.ts.
  */
 export type WebsiteBookingWindow = {
   firstNight: string;
@@ -8,20 +8,7 @@ export type WebsiteBookingWindow = {
   minNights: number;
 };
 
-export const WEBSITE_BOOKING_WINDOWS: Record<string, WebsiteBookingWindow> = {
-  // The Nest: holiday window only, checkout by 2 Jan 2027.
-  "69d7eddb5662030013a49fd8": {
-    firstNight: "2026-12-17",
-    lastNight: "2027-01-01",
-    minNights: 5,
-  },
-  // Hygge Chalet: Dec 28 to Jan 7 checkout, 6-night minimum.
-  "6b1d96205681900015036d61": {
-    firstNight: "2026-12-28",
-    lastNight: "2027-01-06",
-    minNights: 6,
-  },
-};
+export const WEBSITE_BOOKING_WINDOWS: Record<string, WebsiteBookingWindow> = {};
 
 function addDays(date: string, days: number): string {
   const d = new Date(`${date}T00:00:00Z`);

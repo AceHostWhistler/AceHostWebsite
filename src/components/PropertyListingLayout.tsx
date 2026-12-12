@@ -18,6 +18,7 @@ import {
   guestyListsVipConcierge,
 } from "@/lib/guesty/listingCopy";
 import { guestyListingForPath } from "@/data/guestyListingMap";
+import { websiteDirectForPath } from "@/data/listings/websiteDirectBookings";
 import type { ListingData } from "@/data/listings/types";
 import {
   editorialGalleryGridClass,
@@ -76,7 +77,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
     videoUrl,
   } = listing;
   const listingPath = `/listings/${listing.slug}`;
-  const hasLiveBooking = !!guestyListingForPath(listingPath);
+  const hasLiveBooking = !!guestyListingForPath(listingPath) || !!websiteDirectForPath(listingPath);
   const guestyTitle = guestyListingTitle(guesty?.title);
   const header = {
     ...guestyHeaderCounts(writtenHeader, guesty),

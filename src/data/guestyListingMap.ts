@@ -25,7 +25,6 @@ export const GUESTY_LISTINGS: GuestyListingRef[] = [
   { path: "/listings/golf-course-views-luxury-4-bed-whistler-village", guestyId: "69d7ee39c00b65001421d9cd", nickname: "M - 8129 MuirfieldCr" },
   { path: "/listings/greyhawk-2-bedroom-whistler-village", guestyId: "6b0b3afd5d111a0013650498", nickname: "C - Greyhawk # 302" },
   { path: "/listings/heron-views-whistler-village", guestyId: "69d7ee0ae517f80014e3b54b", nickname: "M - Heron Views" },
-  { path: "/listings/hygge-chalet", guestyId: "6b1d96205681900015036d61", nickname: "M - Hygge Chalet", calendarOnly: true },
   { path: "/listings/luxe-5-bed-scandinave-retreat", guestyId: "69d7ee16e3e492001423db5d", nickname: "C - Sundance # 2" },
   { path: "/listings/luxe-cozy-3-bed-whistler-village", guestyId: "69d7ee105662030013a4a3e4", nickname: "C - Forest Creek # 1" },
   { path: "/listings/luxury-3-bed-stunning-views", guestyId: "69d7ee287f004800149f7b12", nickname: "C - Marquise # 507" },

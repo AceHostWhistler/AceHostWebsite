@@ -15,6 +15,11 @@ import {
   recordBalancePayment,
   scheduleBalanceInvoice,
 } from "@/lib/stripeBalance";
+import {
+  bookWebsiteDirectStay,
+  releaseWebsiteDirectStay,
+  websiteDirectBySlug,
+} from "@/lib/websiteDirect/booking";
 
 /** Stripe needs the exact raw bytes to verify the signature. */
 export const config = { api: { bodyParser: false } };
@@ -74,6 +79,17 @@ function paymentIntent(obj: Stripe.PaymentIntent | string | null | undefined) {
 
 async function onCheckoutCompleted(session: Stripe.Checkout.Session) {
   const m = session.metadata ?? {};
+  if (m.websiteDirect === "1") {
+    const stripe = getStripe();
+    const full = await stripe.checkout.sessions.retrieve(session.id, {
+      expand: ["payment_intent.payment_method"],
+    });
+    const meta = { ...m, ...(full.metadata ?? {}) };
+    const pi = paymentIntent(full.payment_intent);
+    if (!pi) throw new Error("checkout session has no payment intent");
+    await finalizeWebsiteDirectStay(full, pi, meta);
+    return;
+  }
   if (!m.guestyListingId && !m.guestyReservationId) return;
 
   const stripe = getStripe();
@@ -95,6 +111,181 @@ async function onCheckoutCompleted(session: Stripe.Checkout.Session) {
   if (!pi) throw new Error("checkout session has no payment intent");
 
   await finalizeAuthorizedStay(full, pi, meta);
+}
+
+async function finalizeWebsiteDirectStay(
+  session: Stripe.Checkout.Session,
+  pi: Stripe.PaymentIntent,
+  m: Stripe.Metadata
+) {
+  const stripe = getStripe();
+  if (m.bookingState === "unavailable") return;
+  if (m.bookingState === "confirmed" && m.websiteConfirmationCode) {
+    await recordWebsiteDirectPayment(session, pi, m);
+    return;
+  }
+  if (pi.status === "canceled") {
+    await stripe.checkout.sessions.update(session.id, {
+      metadata: { ...m, bookingState: "unavailable" },
+    });
+    return;
+  }
+
+  const listing = websiteDirectBySlug(m.websiteDirectSlug || "");
+  const checkIn = m.checkIn;
+  const checkOut = m.checkOut;
+  const guests = Number(m.guests);
+  const email =
+    m.guestEmail ||
+    session.customer_details?.email ||
+    session.customer_email ||
+    "";
+  if (!listing || !checkIn || !checkOut || !guests || !m.firstName || !m.lastName || !email) {
+    throw new Error("checkout session is missing website-direct booking fields");
+  }
+
+  let confirmationCode = m.websiteConfirmationCode || "";
+  if (!confirmationCode) {
+    try {
+      const booked = await bookWebsiteDirectStay({
+        listing,
+        checkIn,
+        checkOut,
+        guests,
+        email,
+        sessionId: session.id,
+      });
+      confirmationCode = booked.stay.confirmationCode;
+      await stripe.checkout.sessions.update(session.id, {
+        metadata: {
+          ...m,
+          websiteConfirmationCode: confirmationCode,
+          bookingState: "booked",
+        },
+      });
+      await stripe.paymentIntents.update(pi.id, {
+        metadata: { websiteConfirmationCode: confirmationCode, websiteDirect: "1" },
+      });
+    } catch (err) {
+      if (!isAvailabilityError(err)) throw err;
+      await voidOrRefund(pi);
+      await stripe.checkout.sessions.update(session.id, {
+        metadata: { ...m, bookingState: "unavailable" },
+      });
+      await emailTeam(
+        `Card not charged: dates no longer available - ${m.property} - ${m.checkIn} to ${m.checkOut}`,
+        `<h2>A guest reached checkout after the dates were taken</h2>
+         <p>We did not charge the card. The guest will see: <em>${esc(DATES_UNAVAILABLE_MESSAGE)}</em></p>
+         <p>This stay is website-only and is not in Guesty.</p>
+         <p><strong>Property:</strong> ${esc(m.property ?? "")}<br/>
+         <strong>Dates:</strong> ${esc(m.checkIn ?? "")} to ${esc(m.checkOut ?? "")}, ${esc(m.guests ?? "")} guests<br/>
+         <strong>Guest:</strong> ${esc(session.customer_details?.name ?? `${m.firstName ?? ""} ${m.lastName ?? ""}`)} ${esc(email)}</p>`,
+        email
+      );
+      return;
+    }
+  }
+
+  if (pi.status === "requires_capture") {
+    try {
+      await stripe.paymentIntents.capture(pi.id);
+    } catch (err) {
+      await releaseWebsiteDirectStay(listing.slug, session.id).catch((e) =>
+        console.error("[stripe webhook] could not release website-direct stay after failed capture", session.id, e)
+      );
+      await stripe.checkout.sessions.update(session.id, {
+        metadata: { ...m, websiteConfirmationCode: "", bookingState: "pending" },
+      });
+      throw err;
+    }
+    const captured = await stripe.paymentIntents.retrieve(pi.id, { expand: ["payment_method"] });
+    Object.assign(pi, captured);
+  }
+
+  if (pi.status !== "succeeded") {
+    throw new Error(`payment intent ${pi.id} is ${pi.status} after capture`);
+  }
+
+  await stripe.checkout.sessions.update(session.id, {
+    metadata: {
+      ...m,
+      websiteConfirmationCode: confirmationCode,
+      bookingState: "confirmed",
+    },
+  });
+
+  await recordWebsiteDirectPayment(session, pi, {
+    ...m,
+    websiteConfirmationCode: confirmationCode,
+  });
+}
+
+async function recordWebsiteDirectPayment(
+  session: Stripe.Checkout.Session,
+  pi: Stripe.PaymentIntent,
+  m: Stripe.Metadata
+) {
+  const confirmationCode = m.websiteConfirmationCode;
+  if (!confirmationCode) return;
+  const stripe = getStripe();
+  const currency = (session.currency ?? "cad").toUpperCase();
+  const paid = (session.amount_total ?? pi.amount_received ?? 0) / 100;
+  const stayTotal = Number(m.stayTotal) || paid;
+  const stayNow = Number(m.stayNow) || stayTotal;
+  const fee = Number(m.cardFee) || 0;
+  const plan = m.paymentPlan === "deposit" ? "deposit" : "full";
+
+  if (!pi.metadata?.websitePaymentEmailed) {
+    await emailTeam(
+      `Website-only booking PAID - ${m.property} - ${m.checkIn} to ${m.checkOut}`,
+      `<h2>Card payment received (website only, not in Guesty)</h2>
+       <p>Confirmation <strong>${esc(confirmationCode)}</strong>. This stay is on the website backend only.
+       Do not look for it in Guesty.</p>
+       <p><strong>Property:</strong> ${esc(m.property ?? "")}<br/>
+       <strong>Dates:</strong> ${esc(m.checkIn ?? "")} to ${esc(m.checkOut ?? "")}, ${esc(m.guests ?? "")} guests<br/>
+       <strong>Plan:</strong> ${plan === "deposit" ? `49% today, 51% on ${esc(m.balanceDueDate || "scheduled date")}` : "paid in full"}<br/>
+       <strong>Paid today:</strong> ${money(paid, currency)} (stay ${money(stayNow, currency)} + card fee share)<br/>
+       <strong>Guest:</strong> ${esc(session.customer_details?.name ?? "")} ${esc(session.customer_details?.email ?? "")}</p>`,
+      session.customer_details?.email ?? undefined
+    );
+    await stripe.paymentIntents.update(pi.id, { metadata: { websitePaymentEmailed: "1" } });
+  }
+
+  const remainingMinor = Number(m.remaining) || 0;
+  if (plan === "deposit" && remainingMinor > 0 && !pi.metadata?.balanceInvoiceId) {
+    const customerId = typeof session.customer === "string" ? session.customer : session.customer?.id;
+    const pm = pi.payment_method;
+    const paymentMethodId = typeof pm === "string" ? pm : pm && !("deleted" in pm && pm.deleted) ? pm.id : null;
+    if (!customerId) {
+      await emailTeam(
+        `ACTION NEEDED: ${m.property} deposit paid but card could not be saved`,
+        `<p>The 49% deposit was paid, but Stripe did not return a customer id so the remaining 51%
+         cannot be charged automatically. Please send the guest a payment link for
+         ${money(fromMinor(remainingMinor), currency)} due ${esc(m.balanceDueDate || "")}.</p>
+         <p>Website-only confirmation <strong>${esc(confirmationCode)}</strong> (not in Guesty).</p>`
+      );
+    } else {
+      const invoiceId = await scheduleBalanceInvoice({
+        customerId,
+        paymentMethodId,
+        remainingMinor,
+        currency: (session.currency ?? "cad").toLowerCase(),
+        dueDate: m.balanceDueDate,
+        metadata: m,
+        description: `Remaining 51% for ${m.property ?? "AceHost stay"} ${m.checkIn} to ${m.checkOut}`,
+      });
+      await stripe.paymentIntents.update(pi.id, { metadata: { balanceInvoiceId: invoiceId } });
+      if (!paymentMethodId) {
+        await emailTeam(
+          `ACTION NEEDED: no saved card for ${m.property} balance due ${m.balanceDueDate}`,
+          `<p>Deposit paid, but the card could not be saved for an automatic charge.
+           A Stripe invoice will be emailed on ${esc(m.balanceDueDate || "the due date")}
+           with a secure link for the remaining ${money(fromMinor(remainingMinor), currency)}.</p>
+           <p>Website-only confirmation <strong>${esc(confirmationCode)}</strong> (not in Guesty).</p>`
+        );
+      }
+    }
+  }
 }
 
 async function finalizeAuthorizedStay(

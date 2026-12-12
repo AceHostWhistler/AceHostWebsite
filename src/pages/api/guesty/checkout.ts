@@ -4,6 +4,7 @@ import { z } from "zod";
 import { createQuote, nightsBetween, WEBSITE_SOURCE } from "@/lib/guesty/booking";
 import { guestyListingForPath } from "@/data/guestyListingMap";
 import { BookBody, clientIp, sendError, throttled } from "@/lib/guesty/api";
+import { createWebsiteDirectQuote, websiteDirectForPath } from "@/lib/websiteDirect/booking";
 import {
   BALANCE_DAYS_BEFORE,
   balanceDueDate,
@@ -57,10 +58,13 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
   if (throttled(clientIp(req))) {
     return res.status(429).json({ error: "Too many booking attempts. Please contact us directly." });
   }
+  const direct = websiteDirectForPath(body.path);
   const listing = guestyListingForPath(body.path);
-  if (!listing) return res.status(404).json({ error: "This property can't be booked online" });
+  if (!direct && !listing) return res.status(404).json({ error: "This property can't be booked online" });
 
-  const quote = await createQuote(listing.guestyId, body.checkIn, body.checkOut, body.guests);
+  const quote = direct
+    ? await createWebsiteDirectQuote(direct, body.checkIn, body.checkOut, body.guests)
+    : await createQuote(listing!.guestyId, body.checkIn, body.checkOut, body.guests);
   const fee = cardFee(quote.total);
   const grand = Math.round((quote.total + fee) * 100) / 100;
   const plan = body.paymentPlan === "deposit" && canOfferSplit(body.checkIn) ? "deposit" : "full";
@@ -74,10 +78,10 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
     `${(req.headers["x-forwarded-proto"] as string) || "http"}://${req.headers.host}`;
   const nights = nightsBetween(body.checkIn, body.checkOut);
   const currency = quote.currency.toLowerCase();
-  const metadata = {
+  const displayName = direct ? direct.nickname : listing!.nickname;
+  const metadata: Record<string, string> = {
     bookingState: "pending",
-    guestyListingId: listing.guestyId,
-    property: listing.nickname,
+    property: displayName,
     path: body.path,
     checkIn: body.checkIn,
     checkOut: body.checkOut,
@@ -96,9 +100,12 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
     remaining: plan === "deposit" ? toMinor(parts.later).toString() : "0",
     balanceDueDate: plan === "deposit" ? balanceDueDate(body.checkIn) : "",
     source: WEBSITE_SOURCE,
+    ...(direct
+      ? { websiteDirect: "1", websiteDirectSlug: direct.slug }
+      : { guestyListingId: listing!.guestyId }),
   };
 
-  const nickname = listing.nickname.replace(/^[A-Z]+ - /, "");
+  const nickname = displayName.replace(/^[A-Z]+ - /, "");
   const due = plan === "deposit" ? balanceDueDate(body.checkIn) : "";
   const lineName =
     plan === "deposit"
@@ -117,7 +124,10 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
     excluded_payment_method_types: ["klarna", "affirm", "afterpay_clearpay"],
     customer_email: body.email,
     ...(plan === "deposit" ? { customer_creation: "always" as const } : {}),
-    client_reference_id: metaValue(`${listing.guestyId}:${body.checkIn}:${body.checkOut}`, 200),
+    client_reference_id: metaValue(
+      `${direct ? direct.slug : listing!.guestyId}:${body.checkIn}:${body.checkOut}`,
+      200
+    ),
     expires_at: Math.floor(Date.now() / 1000) + STRIPE_MIN_SESSION_MINUTES * 60 + 60,
     line_items: [
       {
@@ -136,7 +146,7 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
     payment_intent_data: {
       capture_method: "manual",
       metadata,
-      description: `AceHost ${listing.nickname} ${body.checkIn} to ${body.checkOut}`,
+      description: `AceHost ${displayName} ${body.checkIn} to ${body.checkOut}`,
       ...(plan === "deposit" ? { setup_future_usage: "off_session" as const } : {}),
     },
     ...(plan === "deposit"
@@ -166,7 +176,8 @@ async function status(req: NextApiRequest, res: NextApiResponse) {
     pending: s.status === "complete" && !paid && !datesUnavailable,
     datesUnavailable,
     status: s.status,
-    confirmationCode: s.metadata?.guestyConfirmationCode || null,
+    confirmationCode:
+      s.metadata?.websiteConfirmationCode || s.metadata?.guestyConfirmationCode || null,
     checkIn: s.metadata?.checkIn ?? null,
     checkOut: s.metadata?.checkOut ?? null,
     guests: Number(s.metadata?.guests) || null,

@@ -8,6 +8,7 @@ import { getAllCatalogProperties } from "@/data/properties/catalog";
 import { getPropertyListingPath } from "@/data/properties/listingPath";
 import { GUESTY_LISTINGS } from "@/data/guestyListingMap";
 import { CALENDAR_ONLY_SEARCH_CARDS } from "@/data/listings/calendarOnlySearch";
+import { WEBSITE_DIRECT_LISTINGS } from "@/data/listings/websiteDirectBookings";
 
 export type Stay = { checkIn: string; checkOut: string; guests: number };
 
@@ -34,6 +35,14 @@ function searchCards(): Record<string, Card> {
     cards[g.path] = {
       name: p?.name ?? extra?.name ?? g.nickname.replace(/^[A-Z]+ - /, ""),
       image: p?.images?.[0] ?? extra?.image ?? null,
+    };
+  }
+  for (const d of WEBSITE_DIRECT_LISTINGS) {
+    if (cards[d.path]) continue;
+    const extra = CALENDAR_ONLY_SEARCH_CARDS[d.path];
+    cards[d.path] = {
+      name: extra?.name ?? d.nickname,
+      image: extra?.image ?? null,
     };
   }
   return (cardCache = cards);
