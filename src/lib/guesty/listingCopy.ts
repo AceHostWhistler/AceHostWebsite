@@ -21,6 +21,30 @@ export function guestyParagraphs(text?: string): string[] {
     .filter(Boolean);
 }
 
+export function guestyListingTitle(title?: string): string | undefined {
+  const text = title?.replace(/\s+/g, " ").trim();
+  return text || undefined;
+}
+
+export function acehostPageTitle(listingTitle: string): string {
+  return /\bacehost\b/i.test(listingTitle)
+    ? listingTitle
+    : `${listingTitle} - AceHost`;
+}
+
+/**
+ * Airbnb "The space" often also dumps bedroom layouts and "Location & Getting
+ * Around". Those already have their own sections on the site.
+ */
+export function guestFacingSpace(space?: string): string | undefined {
+  if (!space?.trim()) return undefined;
+  const cut = space.search(
+    /\n\s*(Location\s*&\s*Getting Around|UPPER LEVEL|MID[- ]LEVEL|LOWER LEVEL|Bathroom Layout|Bedroom Layout)\b/i
+  );
+  const kept = (cut >= 0 ? space.slice(0, cut) : space).trim();
+  return kept || undefined;
+}
+
 function guestyCopyHaystack(guesty: GuestyListingMedia): string {
   const d = guesty.description;
   return [d?.summary, d?.notes, d?.interaction, d?.access, d?.space]
@@ -87,15 +111,34 @@ export function writeupFromGuesty(
   const access = guestyParagraphs(guesty.description.access);
   const notes = guestyParagraphs(guesty.description.notes);
   const hasOther = access.length || notes.length || content.other?.registration?.length;
+  const summary = guestyParagraphs(guesty.description.summary);
+  const space = guestyParagraphs(guestFacingSpace(guesty.description.space));
+  const neighborhood = guestyParagraphs(guesty.description.neighborhood);
+  const transit = guestyParagraphs(guesty.description.transit);
 
   return {
     ...content,
     intro: {
       ...content.intro,
+      paragraphs: summary.length ? summary : content.intro.paragraphs,
       highlights: guestyListsVipConcierge(guesty)
         ? content.intro.highlights
         : withoutVipConciergeCopy(content.intro.highlights),
     },
+    residence:
+      space.length && content.residence
+        ? { ...content.residence, paragraphs: space }
+        : space.length
+          ? { title: "The Residence", paragraphs: space }
+          : content.residence,
+    location:
+      neighborhood.length && content.location
+        ? { ...content.location, paragraphs: neighborhood }
+        : neighborhood.length
+          ? { title: content.location?.title ?? "Location", paragraphs: neighborhood }
+          : content.location,
+    locationGroups: neighborhood.length ? undefined : content.locationGroups,
+    gettingAround: transit.length ? { paragraphs: transit } : content.gettingAround,
     stay:
       included.length || request.length
         ? {

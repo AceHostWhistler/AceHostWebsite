@@ -74,6 +74,8 @@ export type GuestyRawRoomPhoto = {
 
 export type GuestyListingMedia = {
   guestyId: string;
+  /** Guest-facing listing title from Guesty (the Airbnb/direct-booking title). */
+  title?: string;
   /** In Guesty order: the first photo is the cover. */
   photos: GuestyPhoto[];
   /** Only rooms that have at least one bed. */
@@ -104,6 +106,7 @@ export type GuestyListingMedia = {
 /** Raw fields read from Guesty's GET /listings (only what the site needs). */
 export type GuestyRawListing = {
   _id: string;
+  title?: string;
   pictures?: { _id?: string; original?: string; large?: string; caption?: string }[];
   listingRooms?: {
     roomNumber?: number;
@@ -127,7 +130,7 @@ export type GuestyRawListing = {
 };
 
 export const GUESTY_LISTING_FIELDS =
-  "_id pictures listingRooms bedrooms beds bathrooms accommodates amenities publicDescription";
+  "_id title pictures listingRooms bedrooms beds bathrooms accommodates amenities publicDescription";
 
 const GUESTY_IMAGE_HOST = "https://assets.guesty.com/";
 
@@ -180,6 +183,8 @@ export function normalizeGuestyListing(raw: GuestyRawListing): GuestyListingMedi
     photos,
     rooms: normalizeGuestyRooms(raw.listingRooms),
   };
+  const title = raw.title?.replace(/\s+/g, " ").trim();
+  if (title) media.title = title;
   // Leave missing numbers out entirely: page props cannot hold `undefined`.
   for (const key of ["bedrooms", "beds", "bathrooms", "accommodates"] as const) {
     const value = finiteNumber(raw[key]);

@@ -29,8 +29,8 @@ import {
 /** ISR period for pages showing Guesty photos (the webhook is instant). */
 export const GUESTY_MEDIA_REVALIDATE_SEC = 900;
 
-const CACHE_KEY = "guesty:media:v2";
-const LAST_GOOD_KEY = "guesty:media:v2:last-good";
+const CACHE_KEY = "guesty:media:v3";
+const LAST_GOOD_KEY = "guesty:media:v3:last-good";
 const CACHE_TTL_SEC = 300;
 const MEMORY_TTL_MS = 60 * 1000;
 
@@ -302,6 +302,9 @@ export async function getGuestyCardInfo(): Promise<GuestyCardMap> {
     if (media.bedrooms !== undefined) info.bedrooms = media.bedrooms;
     if (media.beds !== undefined) info.beds = media.beds;
     if (media.bathrooms !== undefined) info.bathrooms = media.bathrooms;
+    if (media.title) info.title = media.title;
+    const summary = media.description?.summary?.replace(/\s+/g, " ").trim();
+    if (summary) info.description = summary;
     out[ref.path] = info;
   }
   return out;

@@ -87,7 +87,7 @@ export const largeHomeProperties: Whistler28Property[] = [
   },
   {
     number: 8,
-    name: "Falcon | Whistler Village Chalet | Hot tub + Sauna",
+    name: "Falcon | Whistler Village Chalet | Hot tub & Sauna",
     description:
       "A spacious 7-bedroom Blueberry Hill chalet with a dining table seating 14, mountain views, central A/C, a private hot tub, outdoor sauna and a Route 6 bus stop steps from the door.",
     image: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg",

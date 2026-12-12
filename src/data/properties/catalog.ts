@@ -510,7 +510,7 @@ export const propertyCategories: PropertyCategory[] = [
 
           {
             id: "falcon-blueberry-drive",
-            name: "Falcon | Whistler Village Chalet | Hot tub + Sauna",
+            name: "Falcon | Whistler Village Chalet | Hot tub & Sauna",
             images: [FALCON_COVER],
             guests: 15,
             bedrooms: 7,

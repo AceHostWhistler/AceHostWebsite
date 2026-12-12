@@ -4,6 +4,8 @@
  */
 export type GuestyCardInfo = {
   cover: string;
+  title?: string;
+  description?: string;
   guests?: number;
   bedrooms?: number;
   beds?: number;
@@ -30,20 +32,29 @@ function withCounts<T extends CardCounts>(card: T, info: GuestyCardInfo): T {
   };
 }
 
-/** For catalog properties (`images[0]` is the card cover). */
-export function withGuestyCatalogCard<T extends CardCounts & { images: string[] }>(
-  property: T,
-  info: GuestyCardInfo | undefined
+function withCopy<T extends { name?: string; description?: string }>(
+  card: T,
+  info: GuestyCardInfo
 ): T {
+  return {
+    ...card,
+    ...(info.title ? { name: info.title } : {}),
+    ...(info.description ? { description: info.description } : {}),
+  };
+}
+
+/** For catalog properties (`images[0]` is the card cover). */
+export function withGuestyCatalogCard<
+  T extends CardCounts & { images: string[]; name?: string; description?: string },
+>(property: T, info: GuestyCardInfo | undefined): T {
   if (!info) return property;
-  return { ...withCounts(property, info), images: [info.cover] };
+  return { ...withCopy(withCounts(property, info), info), images: [info.cover] };
 }
 
 /** For homepage listings (`image` is the card cover). */
-export function withGuestyHomepageCard<T extends CardCounts & { image: string }>(
-  listing: T,
-  info: GuestyCardInfo | undefined
-): T {
+export function withGuestyHomepageCard<
+  T extends CardCounts & { image: string; name?: string },
+>(listing: T, info: GuestyCardInfo | undefined): T {
   if (!info) return listing;
-  return { ...withCounts(listing, info), image: info.cover };
+  return { ...withCopy(withCounts(listing, info), info), image: info.cover };
 }

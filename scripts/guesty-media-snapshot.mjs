@@ -26,7 +26,7 @@ const root = process.cwd();
 const mapFile = path.join(root, "src/data/guestyListingMap.ts");
 const outFile = path.join(root, "src/data/guesty/mediaSnapshot.json");
 const FIELDS =
-  "_id pictures listingRooms bedrooms beds bathrooms accommodates amenities publicDescription";
+  "_id title pictures listingRooms bedrooms beds bathrooms accommodates amenities publicDescription";
 
 async function loadEnvLocal() {
   try {
@@ -80,6 +80,7 @@ const { results } = await res.json();
 
 const listings = results.map((l) => ({
   _id: l._id,
+  ...(l.title?.trim() ? { title: l.title.replace(/\s+/g, " ").trim() } : {}),
   pictures: (l.pictures ?? []).map((p) => ({
     _id: p._id,
     original: p.original,

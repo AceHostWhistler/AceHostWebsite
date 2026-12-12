@@ -12,7 +12,11 @@ import ListingPhotoMosaic from "@/components/ListingPhotoMosaic";
 import Footer from "@/components/Footer";
 import VimeoEmbed from "@/components/VimeoEmbed";
 import DirectBookingPanel from "@/components/booking/DirectBookingPanel";
-import { guestyListsVipConcierge } from "@/lib/guesty/listingCopy";
+import {
+  acehostPageTitle,
+  guestyListingTitle,
+  guestyListsVipConcierge,
+} from "@/lib/guesty/listingCopy";
 import { guestyListingForPath } from "@/data/guestyListingMap";
 import type { ListingData } from "@/data/listings/types";
 import {
@@ -73,7 +77,15 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
   } = listing;
   const listingPath = `/listings/${listing.slug}`;
   const hasLiveBooking = !!guestyListingForPath(listingPath);
-  const header = guestyHeaderCounts(writtenHeader, guesty);
+  const guestyTitle = guestyListingTitle(guesty?.title);
+  const header = {
+    ...guestyHeaderCounts(writtenHeader, guesty),
+    ...(guestyTitle ? { title: guestyTitle } : {}),
+  };
+  const pageTitle = guestyTitle ? acehostPageTitle(guestyTitle) : seo.title;
+  const pageDescription =
+    guesty?.description?.summary?.replace(/\s+/g, " ").trim() || seo.description;
+  const displayGalleryTitle = guestyTitle ?? galleryTitle;
   const maxGuests =
     Number(String(header.guests).match(/\d+/)?.[0]) || undefined;
   // Guesty homes: exactly Guesty's photos, in Guesty's order, first = cover.
@@ -190,8 +202,8 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
   return (
     <>
       <Head>
-        <title>{seo.title}</title>
-        <meta name="description" content={seo.description} />
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
         {seo.keywords && <meta name="keywords" content={seo.keywords} />}
         {coverShareUrl ? (
           <meta key="og:image" property="og:image" content={coverShareUrl} />
@@ -220,6 +232,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
               __html: JSON.stringify({
                 ...structuredData,
                 image: coverShareUrl ?? structuredData.image,
+                ...(guestyTitle ? { name: guestyTitle } : {}),
               }),
             }}
           />
@@ -310,7 +323,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
           <div className="fixed inset-0 z-50 bg-black overflow-y-auto">
             <div className="sticky top-0 z-10 bg-black p-4 flex justify-between items-center">
               <h2 className="text-lg sm:text-xl text-white font-medium">
-                {galleryTitle} - All Photos
+                {displayGalleryTitle} - All Photos
               </h2>
               <button
                 onClick={closeAllPhotos}
