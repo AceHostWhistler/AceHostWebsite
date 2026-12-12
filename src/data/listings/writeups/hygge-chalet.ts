@@ -132,7 +132,7 @@ const hyggeChaletWriteup: ListingWriteupContent = {
       "Guests have full access to the entire chalet, including the hot tub, cedar barrel sauna, steam room, ski and boot room, and outdoor fire pits.",
     ],
     notes: [
-      "Holiday stay only: available Dec 28 to Jan 7, $7,000 per night, 6-night minimum.",
+      "Holiday stay only: available Dec 28 to Jan 7, $6,000 per night, 6-night minimum.",
       "Hot tub, cedar barrel sauna, fireplaces, fire pits, BBQ and air conditioning.",
       ACEHOST_SKI_PASS_NOTE,
       ACEHOST_REACH_OUT_NOTE,
