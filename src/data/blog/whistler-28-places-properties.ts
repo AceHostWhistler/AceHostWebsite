@@ -200,7 +200,7 @@ export const townhomeProperties: Whistler28Property[] = [
     image: "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7eddb5662030013a49fd8/46d7502c-ffed-46-RghO-",
     listingHref: "/listings/the-nest-ski-in-ski-out",
     bookUrl:
-      "https://www.airbnb.ca/rooms/763259660349118016?guests=1&adults=1&s=67&unique_share_id=b5240c14-ecb8-4f5a-9c3c-f3861874c7e0",
+      "https://www.airbnb.ca/rooms/763259660349118016?adults=1&s=67&unique_share_id=9ff40f9c-5df1-4dc9-a556-8e8f97c11370",
   },
   {
     number: 19,

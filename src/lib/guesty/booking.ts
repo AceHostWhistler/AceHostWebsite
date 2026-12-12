@@ -10,6 +10,10 @@ import {
   guestyListingById,
   type GuestyListingRef,
 } from "@/data/guestyListingMap";
+import {
+  applyWebsiteBookingWindow,
+  stayFitsWebsiteWindow,
+} from "@/data/listings/websiteBookingWindows";
 
 /** Source label every website booking carries in Guesty. */
 export const WEBSITE_SOURCE = "Website";
@@ -180,7 +184,9 @@ export async function getCalendar(
     ),
     getDirectMarkupPercent(guestyId),
   ]);
-  return days.map((d) => ({
+  return applyWebsiteBookingWindow(
+    guestyId,
+    days.map((d) => ({
       date: d.date,
       available:
         typeof d.allotment === "number" ? d.allotment > 0 : d.status === "available",
@@ -191,7 +197,8 @@ export async function getCalendar(
       minNights: d.minNights ?? 1,
       cta: !!d.cta,
       ctd: !!d.ctd,
-    }));
+    }))
+  );
 }
 
 /** Check a stay against the per-day calendar (Wheelhouse min nights etc.). */
@@ -414,6 +421,9 @@ export async function createQuote(
   guests: number
 ): Promise<Quote> {
   validateStay(checkIn, checkOut);
+  if (!stayFitsWebsiteWindow(guestyId, checkIn, checkOut)) {
+    throw new GuestyError(DATES_UNAVAILABLE_MESSAGE, 400);
+  }
   // Guesty quotes any guest count, so enforce the home's maximum here.
   const capacity = await listingCapacity(guestyId);
   if (capacity && guests > capacity) {
