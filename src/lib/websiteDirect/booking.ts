@@ -10,6 +10,7 @@ import {
   type WebsiteDirectListing,
 } from "@/data/listings/websiteDirectBookings";
 import { GuestyError, redisCommand, redisTryLock, redisUnlock } from "@/lib/guesty/client";
+import { withWebsiteCardFee } from "@/lib/payments";
 
 export { websiteDirectBySlug, websiteDirectForPath };
 
@@ -195,7 +196,7 @@ export async function getWebsiteDirectCalendar(
       date,
       available:
         inWindow && nightlyRate(listing, date) > 0 && !nightIsTaken(stays, date, excludeSessionId),
-      price: nightlyRate(listing, date),
+      price: withWebsiteCardFee(nightlyRate(listing, date)),
       currency: listing.currency,
       minNights: inWindow ? listing.minNights : 1,
       cta: !inWindow || remaining < listing.minNights,
@@ -281,7 +282,9 @@ export async function searchWebsiteDirect(
     if (guests > listing.guests) continue;
     try {
       const quote = await createWebsiteDirectQuote(listing, checkIn, checkOut, guests);
-      const accommodation = quote.lines.find((l) => l.title === "Accommodation fare")?.amount ?? 0;
+      const accommodation = withWebsiteCardFee(
+        quote.lines.find((l) => l.title === "Accommodation fare")?.amount ?? 0
+      );
       out.push({
         path: listing.path,
         guestyId: `website:${listing.slug}`,

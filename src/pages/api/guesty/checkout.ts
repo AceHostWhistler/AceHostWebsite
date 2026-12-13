@@ -12,6 +12,7 @@ import {
   cardFee,
   cardFeePercent,
   cardPaymentsEnabled,
+  foldCardFeeIntoQuote,
   DEPOSIT_PERCENT,
   STRIPE_MIN_SESSION_MINUTES,
   getStripe,
@@ -62,16 +63,19 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
   const listing = guestyListingForPath(body.path);
   if (!direct && !listing) return res.status(404).json({ error: "This property can't be booked online" });
 
-  const quote = direct
+  const rawQuote = direct
     ? await createWebsiteDirectQuote(direct, body.checkIn, body.checkOut, body.guests)
     : await createQuote(listing!.guestyId, body.checkIn, body.checkOut, body.guests);
-  const fee = cardFee(quote.total);
-  const grand = Math.round((quote.total + fee) * 100) / 100;
+  // Guesty / website-direct stay total is what we record on the reservation.
+  // The same card-processing amount as before is folded into accommodation and charged on Stripe.
+  const fee = cardFee(rawQuote.total);
+  const quote = foldCardFeeIntoQuote(rawQuote);
+  const grand = quote.total;
   const plan = body.paymentPlan === "deposit" && canOfferSplit(body.checkIn) ? "deposit" : "full";
   const parts = splitMoney(grand);
   const chargeNow = plan === "deposit" ? parts.now : grand;
-  const stayParts = splitMoney(quote.total);
-  const stayNow = plan === "deposit" ? stayParts.now : quote.total;
+  const stayParts = splitMoney(rawQuote.total);
+  const stayNow = plan === "deposit" ? stayParts.now : rawQuote.total;
 
   const origin =
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
@@ -90,7 +94,7 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
     lastName: metaValue(body.lastName, 80),
     phone: metaValue(body.phone, 30),
     guestEmail: metaValue(body.email, 120),
-    stayTotal: quote.total.toFixed(2),
+    stayTotal: rawQuote.total.toFixed(2),
     stayNow: stayNow.toFixed(2),
     stayBalance: plan === "deposit" ? stayParts.later.toFixed(2) : "0",
     cardFee: fee.toFixed(2),
@@ -113,8 +117,8 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
       : `${nickname}: ${nights} nights`;
   const lineDesc =
     plan === "deposit"
-      ? `${body.checkIn} to ${body.checkOut}, ${body.guests} guests. Includes cleaning, taxes and a ${cardFeePercent()}% card fee. Remaining ${money(parts.later, quote.currency)} is charged automatically ${BALANCE_DAYS_BEFORE} days before arrival (${due}).`
-      : `${body.checkIn} to ${body.checkOut}, ${body.guests} guests. Includes cleaning, taxes and a ${cardFeePercent()}% card fee.`;
+      ? `${body.checkIn} to ${body.checkOut}, ${body.guests} guests. Includes cleaning and taxes. Remaining ${money(parts.later, quote.currency)} is charged automatically ${BALANCE_DAYS_BEFORE} days before arrival (${due}).`
+      : `${body.checkIn} to ${body.checkOut}, ${body.guests} guests. Includes cleaning and taxes.`;
 
   const session = await getStripe().checkout.sessions.create({
     mode: "payment",

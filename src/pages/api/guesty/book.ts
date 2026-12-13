@@ -105,7 +105,7 @@ async function notifyTeam(d: {
       <strong>Email:</strong> ${esc(d.email)}<br/>
       <strong>Phone:</strong> ${esc(d.phone)}</p>
       ${d.message ? `<p><strong>Message:</strong><br/>${esc(d.message).replace(/\n/g, "<br/>")}</p>` : ""}
-      ${d.booking.status === "reserved" ? `<p><em>Dates are held. The guest chose to <strong>pay by wire</strong> (no card fee) and was asked to email ${BOOKINGS_EMAIL} to arrange it. Confirm the reservation in Guesty once the wire arrives.</em></p>` : ""}
+      ${d.booking.status === "reserved" ? `<p><em>Dates are held. The guest chose to <strong>pay by wire</strong> and was asked to email ${BOOKINGS_EMAIL} to arrange it. Confirm the reservation in Guesty once the wire arrives.</em></p>` : ""}
     `,
   });
 }

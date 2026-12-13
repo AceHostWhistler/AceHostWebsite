@@ -230,9 +230,6 @@ async function recordWebsiteDirectPayment(
   const stripe = getStripe();
   const currency = (session.currency ?? "cad").toUpperCase();
   const paid = (session.amount_total ?? pi.amount_received ?? 0) / 100;
-  const stayTotal = Number(m.stayTotal) || paid;
-  const stayNow = Number(m.stayNow) || stayTotal;
-  const fee = Number(m.cardFee) || 0;
   const plan = m.paymentPlan === "deposit" ? "deposit" : "full";
 
   if (!pi.metadata?.websitePaymentEmailed) {
@@ -244,7 +241,7 @@ async function recordWebsiteDirectPayment(
        <p><strong>Property:</strong> ${esc(m.property ?? "")}<br/>
        <strong>Dates:</strong> ${esc(m.checkIn ?? "")} to ${esc(m.checkOut ?? "")}, ${esc(m.guests ?? "")} guests<br/>
        <strong>Plan:</strong> ${plan === "deposit" ? `49% today, 51% on ${esc(m.balanceDueDate || "scheduled date")}` : "paid in full"}<br/>
-       <strong>Paid today:</strong> ${money(paid, currency)} (stay ${money(stayNow, currency)} + card fee share)<br/>
+       <strong>Paid today:</strong> ${money(paid, currency)}<br/>
        <strong>Guest:</strong> ${esc(session.customer_details?.name ?? "")} ${esc(session.customer_details?.email ?? "")}</p>`,
       session.customer_details?.email ?? undefined
     );
@@ -427,7 +424,6 @@ async function recordStayPayment(
   const paid = (session.amount_total ?? pi.amount_received ?? 0) / 100;
   const stayTotal = Number(m.stayTotal) || paid;
   const stayNow = Number(m.stayNow) || stayTotal;
-  const fee = Number(m.cardFee) || 0;
   const plan = m.paymentPlan === "deposit" ? "deposit" : "full";
   const piId = pi.id;
 
@@ -438,8 +434,8 @@ async function recordStayPayment(
       confirmationCode: m.guestyConfirmationCode || undefined,
       note:
         plan === "deposit"
-          ? `49% deposit paid by card on acehost.ca via Stripe (${piId}). Guest paid ${money(paid, currency)} incl. card fee. Remaining stay ${money(Number(m.stayBalance) || 0, currency)} due ${m.balanceDueDate || `${BALANCE_DAYS_BEFORE} days before arrival`}.`
-          : `Paid in full by card on acehost.ca via Stripe (${piId}). Guest paid ${money(paid, currency)} incl. ${m.cardFeePercent ?? ""}% card processing fee of ${money(fee, currency)}.`,
+          ? `49% deposit paid by card on acehost.ca via Stripe (${piId}). Guest paid ${money(paid, currency)}. Remaining stay ${money(Number(m.stayBalance) || 0, currency)} due ${m.balanceDueDate || `${BALANCE_DAYS_BEFORE} days before arrival`}.`
+          : `Paid in full by card on acehost.ca via Stripe (${piId}). Guest paid ${money(paid, currency)}.`,
     });
     await stripe.paymentIntents.update(pi.id, { metadata: { guestyPaymentRecorded: "1" } });
 
@@ -451,7 +447,7 @@ async function recordStayPayment(
        <p><strong>Property:</strong> ${esc(m.property ?? "")}<br/>
        <strong>Dates:</strong> ${esc(m.checkIn ?? "")} to ${esc(m.checkOut ?? "")}, ${esc(m.guests ?? "")} guests<br/>
        <strong>Plan:</strong> ${plan === "deposit" ? `49% today, 51% on ${esc(m.balanceDueDate || "scheduled date")}` : "paid in full"}<br/>
-       <strong>Paid today:</strong> ${money(paid, currency)} (stay ${money(stayNow, currency)} + card fee share)<br/>
+       <strong>Paid today:</strong> ${money(paid, currency)}<br/>
        <strong>Guest:</strong> ${esc(session.customer_details?.name ?? "")} ${esc(session.customer_details?.email ?? "")}</p>`,
       session.customer_details?.email ?? undefined
     );

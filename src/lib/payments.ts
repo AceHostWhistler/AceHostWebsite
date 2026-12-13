@@ -4,7 +4,7 @@
  * Env:
  *   STRIPE_SECRET_KEY      sk_test_… / sk_live_…  (card payments are off without it)
  *   STRIPE_WEBHOOK_SECRET  whsec_… for /api/stripe/webhook
- *   CARD_FEE_PERCENT       card processing fee passed to the guest (default 3)
+ *   CARD_FEE_PERCENT       folded into website accommodation (default 3); never shown as its own line
  */
 import Stripe from "stripe";
 import nodemailer from "nodemailer";
@@ -38,6 +38,40 @@ export function cardFeePercent(): number {
 
 export function cardFee(total: number): number {
   return Math.round(total * cardFeePercent()) / 100;
+}
+
+function roundMoney(n: number): number {
+  return Math.round(n * 100) / 100;
+}
+
+/** Nightly rate shown on the website calendar (same % as the folded accommodation amount). */
+export function withWebsiteCardFee(price: number): number {
+  const pct = cardFeePercent();
+  return pct ? roundMoney(price * (1 + pct / 100)) : price;
+}
+
+type QuoteLike = {
+  total: number;
+  lines: { title: string; amount: number; isTax: boolean }[];
+};
+
+/**
+ * Keep collecting the card-processing amount, but show it as accommodation.
+ * Guesty / Airbnb rates are untouched; this only changes the website quote.
+ */
+export function foldCardFeeIntoQuote<T extends QuoteLike>(quote: T): T {
+  const fee = cardFee(quote.total);
+  if (!fee) return quote;
+  let folded = false;
+  const lines = quote.lines.map((line) => {
+    if (line.title !== "Accommodation fare") return line;
+    folded = true;
+    return { ...line, amount: roundMoney(line.amount + fee) };
+  });
+  if (!folded) {
+    lines.unshift({ title: "Accommodation fare", amount: fee, isTax: false });
+  }
+  return { ...quote, lines, total: roundMoney(quote.total + fee) };
 }
 
 /** First card charge when the guest splits. Remainder is auto-charged later. */
@@ -93,16 +127,15 @@ export type CardQuote = {
 
 /** Display figures for the booking panel. Checkout recomputes from a fresh quote. */
 export function cardQuote(stayTotal: number, checkIn: string): CardQuote {
-  const fee = cardFee(stayTotal);
-  const totalWithCard = Math.round((stayTotal + fee) * 100) / 100;
-  const split = splitMoney(totalWithCard);
+  const total = roundMoney(stayTotal);
+  const split = splitMoney(total);
   const due = balanceDueDate(checkIn);
   const canSplit = due > pacificToday();
   return {
     card: cardPaymentsEnabled(),
-    cardFeePercent: cardFeePercent(),
-    cardFee: fee,
-    totalWithCard,
+    cardFeePercent: 0,
+    cardFee: 0,
+    totalWithCard: total,
     depositPercent: DEPOSIT_PERCENT,
     depositNow: split.now,
     balance: split.later,

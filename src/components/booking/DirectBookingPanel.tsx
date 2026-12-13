@@ -34,7 +34,7 @@ type Quote = {
 };
 type PayPlan = "full" | "deposit";
 type PayMethod = "card" | "wire";
-/** Wire payments are paused for now: card only (with the card fee). */
+/** Wire payments are paused for now: card only. */
 const WIRE_ENABLED = false;
 const FALLBACK_EMAIL = "ben@acehost.ca";
 const SESSION_KEY = "acehost:checkoutSession";
@@ -109,8 +109,7 @@ export default function DirectBookingPanel({
       ? `${formatMoney(n, quote?.currency ?? "CAD", 2)} CAD`
       : fmt(n, 2, { withCode: true });
   const cadExact = (n: number) => `${formatMoney(n, quote?.currency ?? "CAD", 2)} CAD`;
-  const cardFeeAmount = method === "card" && quote?.payment ? quote.payment.cardFee : 0;
-  const grandTotal = quote ? quote.total + cardFeeAmount : 0;
+  const grandTotal = quote ? quote.total : 0;
   const dueToday =
     method === "card" && quote?.payment && payPlan === "deposit" && quote.payment.canSplit
       ? quote.payment.depositNow
@@ -527,12 +526,6 @@ export default function DirectBookingPanel({
                       <span>{money(quote.lines.filter((l) => l.isTax).reduce((s, l) => s + l.amount, 0))}</span>
                     </div>
                   )}
-                  {method === "card" && quote.payment && quote.payment.cardFee > 0 && (
-                    <div className="flex justify-between py-0.5 text-stone-700">
-                      <span>Card processing fee ({quote.payment.cardFeePercent}%)</span>
-                      <span>{money(quote.payment.cardFee)}</span>
-                    </div>
-                  )}
                   <div className="mt-2 flex justify-between border-t border-stone-200 pt-2 text-base font-semibold text-stone-900">
                     <span>Total</span>
                     <span>{money(grandTotal)}</span>
@@ -634,7 +627,7 @@ export default function DirectBookingPanel({
                             <input type="radio" name="pay" className="mt-1" checked={method === "card"} onChange={() => setPayMethod("card")} />
                             <span>
                               <span className="block font-medium text-stone-900">
-                                Pay by card (+{quote.payment!.cardFeePercent}% fee)
+                                Pay by card
                               </span>
                               <span className="block text-xs text-stone-600">
                                 Secure checkout with Stripe. Your booking is confirmed as soon as you pay.
@@ -648,7 +641,7 @@ export default function DirectBookingPanel({
                           <span>
                             <span className="block font-medium text-stone-900">Pay by wire (email us)</span>
                             <span className="block text-xs text-stone-600">
-                              No card fee. We hold your dates, then you email {wireEmail} to arrange the wire.
+                              We hold your dates, then you email {wireEmail} to arrange the wire.
                             </span>
                           </span>
                         </label>

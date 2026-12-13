@@ -14,6 +14,7 @@ import {
   applyWebsiteBookingWindow,
   stayFitsWebsiteWindow,
 } from "@/data/listings/websiteBookingWindows";
+import { withWebsiteCardFee } from "@/lib/payments";
 
 /** Source label every website booking carries in Guesty. */
 export const WEBSITE_SOURCE = "Website";
@@ -190,9 +191,10 @@ export async function getCalendar(
       date: d.date,
       available:
         typeof d.allotment === "number" ? d.allotment > 0 : d.status === "available",
-      // The calendar returns base prices; quotes add the "Direct reservations"
-      // markup set in Guesty, so show nightly prices with it applied.
-      price: applyMarkup(d.price, markup),
+      // Calendar returns base prices. Quotes add Guesty's "Direct reservations"
+      // markup, then the website folds card processing into accommodation, so
+      // nightly prices include both (Airbnb / other channels stay cheaper).
+      price: withWebsiteCardFee(applyMarkup(d.price, markup)),
       currency: d.currency,
       minNights: d.minNights ?? 1,
       cta: !!d.cta,

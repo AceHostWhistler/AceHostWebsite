@@ -3,7 +3,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { createQuote } from "@/lib/guesty/booking";
 import { guestyListingForPath } from "@/data/guestyListingMap";
 import { sendError, StayBody } from "@/lib/guesty/api";
-import { cardQuote } from "@/lib/payments";
+import { cardQuote, foldCardFeeIntoQuote } from "@/lib/payments";
 import { createWebsiteDirectQuote, websiteDirectForPath } from "@/lib/websiteDirect/booking";
 
 
@@ -16,16 +16,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const direct = websiteDirectForPath(path);
     const listing = guestyListingForPath(path);
     if (!direct && !listing) return res.status(404).json({ error: "This property can't be booked online" });
-    const quote = direct
-      ? await createWebsiteDirectQuote(direct, checkIn, checkOut, guests)
-      : await createQuote(listing!.guestyId, checkIn, checkOut, guests);
+    const quote = foldCardFeeIntoQuote(
+      direct
+        ? await createWebsiteDirectQuote(direct, checkIn, checkOut, guests)
+        : await createQuote(listing!.guestyId, checkIn, checkOut, guests)
+    );
     // quoteId/ratePlanId stay server-side; booking re-quotes to get a fresh price.
     return res.status(200).json({
       currency: quote.currency,
       lines: quote.lines,
       total: quote.total,
       cancellationPolicy: quote.cancellationPolicy,
-      // Display only: /checkout recomputes fees and the split from a fresh quote.
+      // Display only: /checkout recomputes the split from a fresh quote.
       payment: cardQuote(quote.total, checkIn),
     });
   } catch (err) {
