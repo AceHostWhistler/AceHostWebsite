@@ -1,7 +1,7 @@
 import { sweepExpiredHolds } from "@/lib/guesty/holds";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
-import { getCalendar } from "@/lib/guesty/booking";
+import { getDisplayCalendar } from "@/lib/guesty/booking";
 import { guestyListingForPath } from "@/data/guestyListingMap";
 import { sendError } from "@/lib/guesty/api";
 import { getWebsiteDirectCalendar, websiteDirectForPath } from "@/lib/websiteDirect/booking";
@@ -28,9 +28,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
     const listing = guestyListingForPath(path);
     if (!listing) return res.status(404).json({ error: "No live calendar for this property" });
-    const days = await getCalendar(listing.guestyId, from, to);
-    res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
-    return res.status(200).json({ days });
+    const { days, live } = await getDisplayCalendar(listing.guestyId, from, to);
+    res.setHeader(
+      "Cache-Control",
+      live ? "public, s-maxage=60, stale-while-revalidate=300" : "public, s-maxage=30"
+    );
+    return res.status(200).json({ days, live });
   } catch (err) {
     return sendError(res, err);
   }

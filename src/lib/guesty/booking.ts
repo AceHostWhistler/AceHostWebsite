@@ -4,6 +4,7 @@
  * reservations all come from / go to Guesty.
  */
 import { guestyFetch, GuestyError, redisTryLock, redisUnlock } from "./client";
+import { sharedStore } from "./sharedStore";
 import {
   GUESTY_LISTINGS,
   inDateSearch,
@@ -145,6 +146,16 @@ export function applyMarkup(price: number, pct: number): number {
 export async function getDirectMarkupPercent(guestyId: string): Promise<number> {
   const hit = markupCache.get(guestyId);
   if (hit && Date.now() - hit.at < MARKUP_TTL_MS) return hit.pct;
+  // Shared between servers: a search would otherwise need one quote per home
+  // on every new server, and Guesty allows 120 requests a minute.
+  const store = process.env.VERCEL ? sharedStore() : null;
+  const key = `guesty:markup:${guestyId}`;
+  const shared = await store?.get<{ at: number; pct: number }>(key).catch(() => null);
+  if (shared && Date.now() - shared.at < MARKUP_TTL_MS) {
+    markupCache.set(guestyId, shared);
+    return shared.pct;
+  }
+  const lastKnown = hit ?? shared ?? null;
   try {
     // ignore* flags: this quote only reads settings, it never books anything.
     const day = addDays(new Date().toISOString().slice(0, 10), 60);
@@ -162,10 +173,12 @@ export async function getDirectMarkupPercent(guestyId: string): Promise<number> 
       },
     });
     rememberMarkup(guestyId, q.rates?.ratePlans?.[0]?.money?.money?.settingsSnapshot?.markup);
+    // Kept for a day as the last known value; it only counts as current for MARKUP_TTL_MS.
+    await store?.set(key, markupCache.get(guestyId), 86400).catch(() => undefined);
   } catch (err) {
     console.error("[guesty] could not read Direct markup", guestyId, err);
     // Keep the last known value (or 0) and retry after a minute.
-    markupCache.set(guestyId, { at: Date.now() - MARKUP_TTL_MS + 60_000, pct: hit?.pct ?? 0 });
+    markupCache.set(guestyId, { at: Date.now() - MARKUP_TTL_MS + 60_000, pct: lastKnown?.pct ?? 0 });
   }
   return markupCache.get(guestyId)!.pct;
 }
@@ -185,6 +198,42 @@ export async function getCalendar(
     ),
     getDirectMarkupPercent(guestyId),
   ]);
+  return toCalendarDays(guestyId, days, markup);
+}
+
+/**
+ * Calendar for a home's page. If Guesty is briefly unreachable, shows the last
+ * copy (at most LAST_GOOD_SEC old) instead of an error. Display only: prices
+ * and dates are always confirmed with Guesty before a card is charged.
+ */
+export async function getDisplayCalendar(
+  guestyId: string,
+  startDate: string,
+  endDate: string
+): Promise<{ days: CalendarDay[]; live: boolean }> {
+  const key = `guesty:calendar:${guestyId}`;
+  const store = process.env.VERCEL ? sharedStore() : null;
+  try {
+    const days = await getCalendar(guestyId, startDate, endDate);
+    // Only the booking panel's long range is worth keeping; save it every few minutes.
+    if (store && nightsBetween(startDate, endDate) > 300 && days.length) {
+      await cached(`saved:${key}`, LAST_GOOD_SAVE_MS, () =>
+        store.set(key, days, LAST_GOOD_SEC).then(() => true)
+      ).catch((err) => console.error("[guesty] could not save calendar copy", guestyId, err));
+    }
+    return { days, live: true };
+  } catch (err) {
+    const saved = store ? await store.get<CalendarDay[]>(key).catch(() => null) : null;
+    const days = saved?.filter((d) => d.date >= startDate && d.date <= endDate);
+    if (!days?.length) throw err;
+    console.error("[guesty] calendar unreachable, showing the last copy", guestyId, err);
+    return { days, live: false };
+  }
+}
+const LAST_GOOD_SEC = 6 * 60 * 60;
+const LAST_GOOD_SAVE_MS = 15 * 60 * 1000;
+
+function toCalendarDays(guestyId: string, days: RawDay[], markup: number): CalendarDay[] {
   return applyWebsiteBookingWindow(
     guestyId,
     days.map((d) => ({
@@ -253,7 +302,9 @@ export async function searchAvailable(
   guests: number
 ): Promise<SearchResult[]> {
   const nights = validateStay(checkIn, checkOut);
-  return cached(`search:${checkIn}:${checkOut}:${guests}`, 120_000, async () => {
+  const key = `search:${checkIn}:${checkOut}:${guests}`;
+  let incomplete = false;
+  const results = await cached(key, 120_000, async () => {
     const res = await guestyFetch<{ results: RawListing[] }>("/listings", {
       query: {
         limit: 100,
@@ -288,7 +339,20 @@ export async function searchAvailable(
             averageNightly: Math.round(check.nightlyTotal / nights),
           });
         } catch (err) {
+          // Offer it without a price rather than silently hiding the home.
           console.error("[guesty] calendar check failed", l._id, err);
+          incomplete = true;
+          out.push({
+            ...guestyListingById(l._id)!,
+            title: l.title ?? "",
+            guests: l.accommodates ?? 0,
+            bedrooms: l.bedrooms ?? 0,
+            currency: "CAD",
+            nights,
+            accommodationTotal: 0,
+            averageNightly: 0,
+            quoted: false,
+          });
         }
       }
     };
@@ -297,6 +361,8 @@ export async function searchAvailable(
     const order = new Map(GUESTY_LISTINGS.map((g, i) => [g.guestyId, i]));
     return out.sort((a, b) => order.get(a.guestyId)! - order.get(b.guestyId)!);
   });
+  if (incomplete) cache.delete(key);
+  return results;
 }
 
 /* ----------------------------------- quote ------------------------------- */
@@ -416,7 +482,12 @@ const FRIENDLY_ERRORS: Record<string, string> = {
 };
 
 export function isAvailabilityError(err: unknown): boolean {
-  return err instanceof GuestyError && err.status >= 400 && err.status < 500;
+  return err instanceof GuestyError && err.status >= 400 && err.status < 500 && !isAccessError(err);
+}
+
+/** Guesty refused or limited our access. Says nothing about the dates: try again later. */
+function isAccessError(err: GuestyError): boolean {
+  return [401, 403, 408, 429].includes(err.status);
 }
 
 export async function createQuote(
@@ -554,7 +625,7 @@ export async function createReservationFromQuote(
         ignoreBlocks: false,
       },
     }).catch((err) => {
-      if (err instanceof GuestyError && err.status < 500) {
+      if (isAvailabilityError(err)) {
         throw new GuestyError(DATES_UNAVAILABLE_MESSAGE, 400);
       }
       throw err;

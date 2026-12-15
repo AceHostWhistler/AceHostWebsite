@@ -60,6 +60,7 @@ sendgrid-setup.txt
 # Guesty dev token cache
 .guesty-token.json
 .guesty-mint-block.json
+.guesty-cache-*.json
 
 # Vercel import file (secrets)
 .env.vercel

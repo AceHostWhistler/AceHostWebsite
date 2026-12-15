@@ -1,6 +1,7 @@
 /**
- * Website-only holiday stays: local calendar and quote, Redis occupancy,
- * Stripe payment. No Guesty reservation.
+ * Website-only holiday stays: local calendar and quote, Stripe payment. No
+ * Guesty reservation. Stripe is the record of which dates are sold (see
+ * ./paidStays); Redis, when set up, is a second copy.
  */
 import { randomBytes } from "crypto";
 import {
@@ -10,7 +11,8 @@ import {
   type WebsiteDirectListing,
 } from "@/data/listings/websiteDirectBookings";
 import { GuestyError, redisCommand, redisTryLock, redisUnlock } from "@/lib/guesty/client";
-import { withWebsiteCardFee } from "@/lib/payments";
+import { cardPaymentsEnabled, withWebsiteCardFee } from "@/lib/payments";
+import { claimStay, forgetPaidStays, listStripeStays, type StripeStay } from "./paidStays";
 
 export { websiteDirectBySlug, websiteDirectForPath };
 
@@ -185,7 +187,32 @@ function rangesOverlap(aIn: string, aOut: string, bIn: string, bOut: string) {
   return aIn < bOut && bIn < aOut;
 }
 
-async function loadStays(slug: string): Promise<WebsiteDirectStay[]> {
+/**
+ * Sold stays. With `strict` (about to take a booking) the answer must come
+ * fresh from Stripe, or this throws. Otherwise (showing a calendar) a Stripe
+ * problem falls back to what this server last knew.
+ */
+async function loadStays(slug: string, strict = false): Promise<WebsiteDirectStay[]> {
+  const saved = await loadSavedStays(slug);
+  if (!cardPaymentsEnabled()) return saved;
+  let all: StripeStay[];
+  try {
+    all = await listStripeStays(strict);
+  } catch (err) {
+    if (strict) throw err;
+    console.error("[website-direct] Stripe occupancy read failed", slug, err);
+    return saved;
+  }
+  const known = new Set(all.map((s) => s.sessionId));
+  const stays = [
+    ...all.filter((s) => s.slug === slug && s.sold),
+    ...saved.filter((s) => !known.has(s.sessionId)),
+  ];
+  memoryStays.set(slug, stays);
+  return stays;
+}
+
+async function loadSavedStays(slug: string): Promise<WebsiteDirectStay[]> {
   try {
     const raw = await redisCommand(["GET", occupancyKey(slug)]);
     if (typeof raw === "string") {
@@ -384,7 +411,7 @@ export async function bookWebsiteDirectStay(args: {
   sessionId: string;
 }): Promise<{ quote: Quote; stay: WebsiteDirectStay }> {
   return withStayLock(args.listing.slug, async () => {
-    const paid = await loadStays(args.listing.slug);
+    const paid = await loadStays(args.listing.slug, true);
     const stays = occupancyFor(args.listing, paid);
     const existing = paid.find((s) => s.sessionId === args.sessionId);
     const quote = await createWebsiteDirectQuote(
@@ -413,6 +440,8 @@ export async function bookWebsiteDirectStay(args: {
       email: args.email,
       paidAt: new Date().toISOString(),
     };
+    // Throws "dates unavailable" if another guest got there first.
+    await claimStay(args.listing.slug, stay);
     await saveStays(args.listing.slug, [...paid, stay]);
     return { quote, stay };
   });
@@ -420,7 +449,8 @@ export async function bookWebsiteDirectStay(args: {
 
 export async function releaseWebsiteDirectStay(slug: string, sessionId: string): Promise<void> {
   await withStayLock(slug, async () => {
-    const stays = await loadStays(slug);
+    forgetPaidStays();
+    const stays = await loadSavedStays(slug);
     await saveStays(
       slug,
       stays.filter((s) => s.sessionId !== sessionId)
