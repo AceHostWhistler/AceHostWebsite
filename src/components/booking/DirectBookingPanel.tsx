@@ -5,6 +5,7 @@ import { addDaysISO, formatDate, formatMoney, nights, todayISO, toISO } from "./
 import { currencyLabel, CurrencyPicker, useDisplayCurrency } from "./currency";
 import { BookDirectReasons, DatesConfirmedNote, GoogleReviewsCard, LiveSyncNote } from "./BookingTrust";
 import { listingIncludesVipConcierge } from "@/data/listings/vipConcierge";
+import { airbnbStayUrl } from "@/lib/airbnbStay";
 
 type Day = {
   date: string;
@@ -64,18 +65,6 @@ function monthGrid(year: number, month: number): (string | null)[] {
  * Live Guesty calendar + direct booking. Selecting dates fetches a real
  * Guesty quote; submitting creates a "Website" reservation in Guesty.
  */
-function airbnbStayUrl(link: string, checkIn: string | null, checkOut: string | null, guests: number) {
-  try {
-    const u = new URL(link);
-    if (checkIn) u.searchParams.set("check_in", checkIn);
-    if (checkOut) u.searchParams.set("check_out", checkOut);
-    u.searchParams.set("adults", String(guests));
-    return u.toString();
-  } catch {
-    return link;
-  }
-}
-
 export default function DirectBookingPanel({
   path,
   propertyName,

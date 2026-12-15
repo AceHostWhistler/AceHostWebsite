@@ -9,6 +9,7 @@ import { getPropertyListingPath } from "@/data/properties/listingPath";
 import { GUESTY_LISTINGS } from "@/data/guestyListingMap";
 import { CALENDAR_ONLY_SEARCH_CARDS } from "@/data/listings/calendarOnlySearch";
 import { WEBSITE_DIRECT_LISTINGS } from "@/data/listings/websiteDirectBookings";
+import { airbnbStayUrl } from "@/lib/airbnbStay";
 
 export type Stay = { checkIn: string; checkOut: string; guests: number };
 
@@ -23,6 +24,7 @@ type Result = {
   accommodationTotal: number;
   averageNightly: number;
   quoted?: boolean;
+  airbnbLink?: string;
 };
 
 let cardCache: Record<string, Card> | null = null;
@@ -120,9 +122,9 @@ export default function StaySearchResults({
         <>
           {!live ? (
             <p className="mb-5 rounded-xl bg-amber-50 p-4 text-sm text-amber-950 ring-1 ring-amber-200">
-              Live calendars for most homes are briefly offline, so we cannot confirm which of these
-              dates are free. Nest and Hygge can still be booked here when they match. For every other
-              home, open it and email us these dates. We will confirm availability and the direct rate.
+              Live AceHost calendars for most homes are briefly offline. Nest and Hygge can still be
+              booked here when they match. For every other home, book these dates on Airbnb, or email
+              us and we will confirm a direct rate.
             </p>
           ) : null}
           <p className="mb-5 text-sm text-stone-600">
@@ -135,44 +137,68 @@ export default function StaySearchResults({
             {results.map((r) => {
               const card = cards[r.path];
               const quoted = r.quoted !== false && r.averageNightly > 0;
+              const airbnb = r.airbnbLink
+                ? airbnbStayUrl(r.airbnbLink, checkIn, checkOut, guests)
+                : null;
               return (
                 <li key={r.path}>
-                  <Link
-                    href={`${r.path}${stayQuery}#book`}
-                    className="group block overflow-hidden rounded-xl bg-white ring-1 ring-stone-200 transition hover:shadow-lg"
-                  >
-                    <div className={PROPERTY_CARD_FRAME_CLASS}>
-                      {card?.image ? (
-                        <PropertyCoverImage
-                          src={card.image}
-                          alt={card.name}
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      ) : null}
-                    </div>
-                    <div className="p-4">
-                      <h3 className="font-semibold text-stone-900">{card?.name ?? r.title}</h3>
-                      <p className="mt-1 flex items-center gap-4 text-sm text-stone-600">
-                        <span className="flex items-center gap-1"><Users className="h-4 w-4" aria-hidden="true" /> {r.guests}</span>
-                        <span className="flex items-center gap-1"><BedDouble className="h-4 w-4" aria-hidden="true" /> {r.bedrooms} BR</span>
-                      </p>
-                      {quoted ? (
-                        <>
-                          <p className="mt-3 text-stone-900">
-                            <span className="text-lg font-semibold">{converted ? "≈ " : ""}{fmt(r.averageNightly)}</span>
-                            <span className="text-sm text-stone-600"> / night avg</span>
-                          </p>
-                          <p className="text-xs text-stone-500">
-                            {fmt(r.accommodationTotal)} for {r.nights} nights before discounts, fees &amp; taxes
-                          </p>
-                        </>
-                      ) : (
-                        <p className="mt-3 text-sm text-stone-600">
-                          Enquire about these dates. We will confirm if the home is free and send the direct rate.
+                  <div className="overflow-hidden rounded-xl bg-white ring-1 ring-stone-200 transition hover:shadow-lg">
+                    <Link href={`${r.path}${stayQuery}#book`} className="group block">
+                      <div className={PROPERTY_CARD_FRAME_CLASS}>
+                        {card?.image ? (
+                          <PropertyCoverImage
+                            src={card.image}
+                            alt={card.name}
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                        ) : null}
+                      </div>
+                      <div className={quoted ? "p-4" : "p-4 pb-0"}>
+                        <h3 className="font-semibold text-stone-900">{card?.name ?? r.title}</h3>
+                        <p className="mt-1 flex items-center gap-4 text-sm text-stone-600">
+                          <span className="flex items-center gap-1"><Users className="h-4 w-4" aria-hidden="true" /> {r.guests}</span>
+                          <span className="flex items-center gap-1"><BedDouble className="h-4 w-4" aria-hidden="true" /> {r.bedrooms} BR</span>
                         </p>
-                      )}
-                    </div>
-                  </Link>
+                        {quoted ? (
+                          <>
+                            <p className="mt-3 text-stone-900">
+                              <span className="text-lg font-semibold">{converted ? "≈ " : ""}{fmt(r.averageNightly)}</span>
+                              <span className="text-sm text-stone-600"> / night avg</span>
+                            </p>
+                            <p className="text-xs text-stone-500">
+                              {fmt(r.accommodationTotal)} for {r.nights} nights before discounts, fees &amp; taxes
+                            </p>
+                          </>
+                        ) : (
+                          <p className="mt-3 text-sm text-stone-600">
+                            {airbnb
+                              ? "Book these dates on Airbnb, or enquire and we will confirm a direct rate."
+                              : "Enquire about these dates. We will confirm if the home is free and send the direct rate."}
+                          </p>
+                        )}
+                      </div>
+                    </Link>
+                    {!quoted ? (
+                      <div className="flex flex-wrap gap-2 p-4 pt-3">
+                        {airbnb ? (
+                          <a
+                            href={airbnb}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700"
+                          >
+                            Book on Airbnb
+                          </a>
+                        ) : null}
+                        <Link
+                          href={`${r.path}${stayQuery}#book`}
+                          className="rounded-full px-4 py-2 text-sm font-medium text-stone-900 ring-1 ring-stone-300 hover:bg-stone-100"
+                        >
+                          Enquire
+                        </Link>
+                      </div>
+                    ) : null}
+                  </div>
                 </li>
               );
             })}
