@@ -15,8 +15,11 @@ const API_BASE = "https://open-api.guesty.com/v1";
 const TOKEN_URL = "https://open-api.guesty.com/oauth2/token";
 const CACHE_KEY = "guesty:open-api:token";
 const LOCAL_CACHE_FILE = path.join(process.cwd(), ".guesty-token.json");
+const MINT_BLOCK_FILE = path.join(process.cwd(), ".guesty-mint-block.json");
 /** Refresh this long before Guesty's stated expiry. */
 const EXPIRY_MARGIN_MS = 10 * 60 * 1000;
+/** Skip further OAuth mints until this time after a 429. */
+let mintBlockedUntil = 0;
 
 type CachedToken = { accessToken: string; expiresAt: number };
 
@@ -140,16 +143,32 @@ async function writeSharedToken(t: CachedToken): Promise<void> {
   }
 }
 
+async function readMintBlock(): Promise<void> {
+  if (mintBlockedUntil > Date.now()) return;
+  try {
+    const raw = await fs.readFile(MINT_BLOCK_FILE, "utf8");
+    const until = (JSON.parse(raw) as { until?: number }).until;
+    if (typeof until === "number") mintBlockedUntil = until;
+  } catch {
+    /* no block file */
+  }
+}
+
+async function blockMinting(seconds: number): Promise<void> {
+  mintBlockedUntil = Date.now() + Math.max(60, seconds) * 1000;
+  if (!useLocalTokenFile()) return;
+  try {
+    await fs.writeFile(MINT_BLOCK_FILE, JSON.stringify({ until: mintBlockedUntil }), { mode: 0o600 });
+  } catch (err) {
+    console.error("[guesty] could not persist mint block", err);
+  }
+}
+
 async function requestNewToken(): Promise<CachedToken> {
   const clientId = process.env.GUESTY_CLIENT_ID;
   const clientSecret = process.env.GUESTY_CLIENT_SECRET;
   if (!clientId || !clientSecret) {
     throw new GuestyError("GUESTY_CLIENT_ID / GUESTY_CLIENT_SECRET not set", 500);
-  }
-  if (!useLocalTokenFile() && !redisConfig()) {
-    console.warn(
-      "[guesty] No Redis configured: each serverless instance will request its own token and may exhaust Guesty's 5 tokens/day limit."
-    );
   }
   const res = await fetch(TOKEN_URL, {
     method: "POST",
@@ -169,6 +188,11 @@ async function requestNewToken(): Promise<CachedToken> {
     access_token?: string;
     expires_in?: number;
   };
+  if (res.status === 429) {
+    const wait = Number(res.headers.get("retry-after") || res.headers.get("ratelimit-reset") || "3600");
+    await blockMinting(Number.isFinite(wait) ? wait : 3600);
+    throw new GuestyError(`Guesty token request failed (${res.status})`, res.status);
+  }
   if (!res.ok || !json.access_token) {
     throw new GuestyError(`Guesty token request failed (${res.status})`, res.status);
   }
@@ -181,11 +205,20 @@ async function requestNewToken(): Promise<CachedToken> {
 async function getToken(forceRefresh = false): Promise<string> {
   if (!forceRefresh && isFresh(memoryToken)) return memoryToken.accessToken;
 
-  // Vercel has no shared Redis here. GUESTY_ACCESS_TOKEN is the one token
-  // every instance should use. Minting on each cold start burns Guesty's
-  // 5 tokens/day and takes the live calendar down.
+  // Vercel has no shared Redis. GUESTY_ACCESS_TOKEN is the one token every
+  // instance must use. Minting on cold starts burns Guesty's daily cap and
+  // takes date search down to website-only homes (Nest / Hygge).
+  if (!useLocalTokenFile()) {
+    const env = envToken();
+    if (env) {
+      memoryToken = env;
+      return env.accessToken;
+    }
+    throw new GuestyError("GUESTY_ACCESS_TOKEN is not set", 502);
+  }
+
   const envValid = envTokenStillValid();
-  if (envValid && !useLocalTokenFile()) {
+  if (!forceRefresh && envValid) {
     memoryToken = envValid;
     return envValid.accessToken;
   }
@@ -197,6 +230,12 @@ async function getToken(forceRefresh = false): Promise<string> {
       return shared.accessToken;
     }
   }
+
+  await readMintBlock();
+  if (Date.now() < mintBlockedUntil) {
+    throw new GuestyError("Guesty token request failed (429)", 429);
+  }
+
   if (!inflightToken) {
     inflightToken = requestNewToken()
       .then(async (t) => {
@@ -240,9 +279,8 @@ export async function guestyFetch<T = unknown>(
     });
 
     if ((res.status === 401 || res.status === 403) && attempt === 0) {
-      // Do not mint a replacement while the env JWT is still valid: that
-      // burns Guesty's 5 tokens/day and leaves every other instance 401ing.
-      if (envTokenStillValid() && !useLocalTokenFile()) {
+      // On Vercel never mint a replacement. One shared env JWT is the quota.
+      if (!useLocalTokenFile() && envToken()) {
         const msg =
           (safeJson(await res.text()) as { error?: { message?: string }; message?: string } | null)
             ?.error?.message ||
