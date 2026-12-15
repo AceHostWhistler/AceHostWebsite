@@ -698,15 +698,15 @@ export default function BlogPost() {
                 airbnbHref={AIRBNB.falcon}
               />
 
-              {/* 9 Luxury 6 bed */}
+              {/* 9 Luxury 5 bed Blueberry */}
               <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-4">
-                10. Luxury 6-Bedroom | Whistler Village | Blueberry
+                10. Luxury 5 Bedroom - Whistler Village - Blueberry
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
                     src="https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1"
-                    alt="Luxury 6-bedroom Blueberry dining and living room in snow"
+                    alt="Luxury 5-bedroom Blueberry dining and living room in snow"
                     fill
                     className="object-cover"
                   />
@@ -714,7 +714,7 @@ export default function BlogPost() {
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
                     src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1794604184/production/69c579abb700542380959599/pzkfbp1j18kok7dxlzef.jpg"
-                    alt="Luxury 6-bedroom Blueberry living room fireplace and snow views"
+                    alt="Luxury 5-bedroom Blueberry living room fireplace and snow views"
                     fill
                     className="object-cover"
                   />
@@ -722,7 +722,7 @@ export default function BlogPost() {
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
                     src="https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1"
-                    alt="Luxury 6-bedroom primary suite"
+                    alt="Luxury 5-bedroom primary suite"
                     fill
                     className="object-cover"
                   />
@@ -730,7 +730,7 @@ export default function BlogPost() {
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
                   <Image
                     src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1794695317/production/69c579abb700542380959599/h32ib1jox2dsc35wdqmf.jpg"
-                    alt="Luxury 6-bedroom kitchen and dining space"
+                    alt="Luxury 5-bedroom kitchen and dining space"
                     fill
                     className="object-cover"
                   />
@@ -739,16 +739,15 @@ export default function BlogPost() {
               <p>
                 This is another really solid choice for large groups who want a spacious Whistler
                 Airbnb without jumping into the very biggest estate category. It sleeps 12
-                guests with 6 bedrooms, 10 beds, and 3 bathrooms. Bathroom renovation completed
-                November 22, 2026, with new RH vanities and glass instead of curtains.
+                guests with 5 bedrooms, 6 beds, and 3 bathrooms.
               </p>
               <p>
-                It is practical, comfortable, and easy for family trips. Six bedrooms give everyone
-                more privacy, and the larger bed count makes it flexible for kids, teens, and mixed
+                It is practical, comfortable, and easy for family trips. Five bedrooms give everyone
+                more privacy, and the six-bed layout makes it flexible for kids, teens, and mixed
                 family groups.
               </p>
               <p>
-                <strong>Why families love it:</strong> 6-bedroom layout, good sleeping flexibility,
+                <strong>Why families love it:</strong> 5-bedroom layout, good sleeping flexibility,
                 and a great fit for larger family vacations.
               </p>
               <CtaBlock

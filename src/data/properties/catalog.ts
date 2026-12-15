@@ -17,6 +17,7 @@ import {
 import { NORTHLANDS_SYMPHONY_COVER } from "../listings/meta/northlands-walk-to-village-slopes-luxury-4-bed";
 import {
   BLUEBERRY_306_COVER,
+  BLUEBERRY_306_TITLE,
 } from "../listings/meta/luxury-6-bedroom-whistler-village-blueberry";
 import {
   GRANITE_COURT_COVER,
@@ -585,17 +586,16 @@ export const propertyCategories: PropertyCategory[] = [
 
           {
             id: "luxury-6-bedroom-blueberry",
-            name: "Luxury 6-Bedroom - Whistler Village - Blueberry",
+            name: BLUEBERRY_306_TITLE,
             images: [BLUEBERRY_306_COVER],
             guests: 12,
-            bedrooms: 6,
-            beds: 10,
+            bedrooms: 5,
+            beds: 6,
             bathrooms: 3,
             location: "Blueberry Hill, Whistler",
             description:
-              "Welcome to this beautifully renovated 6-bedroom retreat in Whistler's peaceful Blueberry Hill neighbourhood. Designed with Restoration Hardware and Rove Concepts furnishings, the home sleeps 12 across 10 beds and offers forest views, premium Puffy mattresses, ski and bike storage, summer A/C, and free EV charging. Whistler Village, the ski lifts and nearby lakes are only a 3 to 4 minute drive away, combining a quiet residential setting with exceptionally convenient access for families and groups.",
+              "Welcome to this beautifully renovated 5-bedroom retreat in Whistler's peaceful Blueberry Hill neighbourhood. Designed with Restoration Hardware and Rove Concepts furnishings, the home sleeps 12 across 6 beds and offers forest views, premium Puffy mattresses, ski and bike storage, summer A/C, and free EV charging. Whistler Village, the ski lifts and nearby lakes are only a 3 to 4 minute drive away, combining a quiet residential setting with exceptionally convenient access for families and groups.",
             features: [
-              "Newly Renovated Bathrooms",
               "Forest Views",
               "Summer Air Conditioning",
               "Luxury Mattresses",
@@ -607,9 +607,8 @@ export const propertyCategories: PropertyCategory[] = [
             ],
             highlights: [
               "Prestigious Blueberry Hill Location",
-              "Newly renovated bathrooms",
               "Restoration Hardware Furnishings",
-              "10 Beds for 12 Guests",
+              "6 Beds for 12 Guests",
               "3 to 4 Min Drive to Village",
             ],
             priceRange: "$750-1800 per night Summer",

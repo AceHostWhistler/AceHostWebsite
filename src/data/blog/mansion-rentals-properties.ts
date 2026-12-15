@@ -159,17 +159,17 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
     ],
   },
   {
-    name: "Luxury 6-Bedroom",
+    name: "Luxury 5 Bedroom",
     listingHref: "/listings/luxury-6-bedroom-whistler-village-blueberry",
     airbnbHref: listingAirbnb("luxury-6-bedroom-whistler-village-blueberry"),
     area: "Blueberry",
-    bedrooms: 6,
+    bedrooms: 5,
     guests: 12,
-    standout: "Ten beds, newly renovated bathrooms, ski storage and EV parking",
+    standout: "Six beds, ski storage and EV parking",
     images: [
       {
         src: "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1",
-        alt: "Luxury six-bedroom Whistler vacation rental in Blueberry",
+        alt: "Luxury five-bedroom Whistler vacation rental in Blueberry",
       },
     ],
   },

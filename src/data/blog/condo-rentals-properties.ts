@@ -174,21 +174,21 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     imageAlt: "Marquise 2 Bed ski-in ski-out condo on Blackcomb",
   },
   {
-    name: "Luxury 6-Bedroom | Whistler Village | Blueberry",
+    name: "Luxury 5 Bedroom - Whistler Village - Blueberry",
     priceRange: "$750-$1,800 per night Summer | $1,200-$2,600 Winter (seasonal)",
     stats:
-      "Sleeps 12 | 6 Bedrooms | 10 Beds | 3 Bathrooms | Blueberry Hill | EV Charging | Forest Views | Summer A/C",
+      "Sleeps 12 | 5 Bedrooms | 6 Beds | 3 Bathrooms | Blueberry Hill | EV Charging | Forest Views | Summer A/C",
     paragraphs: [
-      "Welcome to this beautifully renovated 6-bedroom retreat in Whistler's peaceful Blueberry Hill neighbourhood. Designed with Restoration Hardware and Rove Concepts furnishings, the home sleeps 12 across 10 beds and offers forest views, premium Puffy mattresses, ski and bike storage, summer A/C, and free EV charging.",
-      "Whistler Village, the ski lifts and nearby lakes are only a 3 to 4 minute drive away. Bathroom renovation completed November 22, 2026, with new RH vanities and glass instead of curtains. Two garage parking spots (a rare find), free Level 2 EV charging, and a shuttle out front every 15 minutes keep the stay practical.",
-      "Choose Blueberry 306 when your group wants six bedrooms and a quieter residential setting, with the Village and gondolas still just a few minutes away.",
+      "Welcome to this beautifully renovated 5-bedroom retreat in Whistler's peaceful Blueberry Hill neighbourhood. Designed with Restoration Hardware and Rove Concepts furnishings, the home sleeps 12 across 6 beds and offers forest views, premium Puffy mattresses, ski and bike storage, summer A/C, and free EV charging.",
+      "Whistler Village, the ski lifts and nearby lakes are only a 3 to 4 minute drive away. Two garage parking spots (a rare find), free Level 2 EV charging, and a shuttle out front every 15 minutes keep the stay practical.",
+      "Choose Blueberry 306 when your group wants five bedrooms and a quieter residential setting, with the Village and gondolas still just a few minutes away.",
     ],
     airbnbHref:
       "https://www.airbnb.ca/rooms/1551638001847968788?guests=1&adults=1&s=67&unique_share_id=ff68258e-d89f-4493-8e79-fd85820e6872",
     listingHref: "/listings/luxury-6-bedroom-whistler-village-blueberry",
     imageSrc:
       "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1",
-    imageAlt: "Luxury six-bedroom Ravencrest condo rental in Blueberry Hill Whistler",
+    imageAlt: "Luxury five-bedroom Ravencrest condo rental in Blueberry Hill Whistler",
   },
   {
     name: "Whistler Village - Private Hot Tub - Walk to Hill",

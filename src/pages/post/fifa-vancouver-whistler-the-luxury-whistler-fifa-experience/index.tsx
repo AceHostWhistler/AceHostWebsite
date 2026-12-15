@@ -105,7 +105,7 @@ const luxuryHomesBeyondKadenwood: FeaturedProperty[] = [
       "https://www.airbnb.ca/rooms/1786522789927072620?guests=1&adults=1&s=67&unique_share_id=1ad241f6-75d1-46d5-9f48-9edb942d47f4",
   },
   {
-    name: "Luxury 6-Bedroom | Whistler",
+    name: "Luxury 5 Bedroom - Whistler Village - Blueberry",
     description:
       "A standout luxury home option for larger groups wanting space, comfort, and a beautiful setting for a Whistler summer stay.",
     photos: [

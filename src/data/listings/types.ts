@@ -28,6 +28,8 @@ export interface ListingData {
   seo: ListingSeo;
   /** Bookable from date search only. No property card, no sitemap, local photos. */
   calendarOnly?: boolean;
+  /** Use website title, counts and writeup instead of Guesty listing copy. Photos still come from Guesty. */
+  preferWebsiteCopy?: boolean;
   header: ListingHeader;
   /** Bullet-list highlights shown in editorial header (optional) */
   amenities?: string[];

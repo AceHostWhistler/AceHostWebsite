@@ -97,9 +97,9 @@ export const largeHomeProperties: Whistler28Property[] = [
   },
   {
     number: 9,
-    name: "Luxury 6-Bedroom | Whistler Village | Blueberry",
+    name: "Luxury 5 Bedroom - Whistler Village - Blueberry",
     description:
-      "A renovated six-bedroom Blueberry Hill retreat sleeping 12, with new RH bathroom vanities and glass (completed November 22, 2026), forest views, summer A/C, free EV charging, and a 3 to 4 minute drive to the Village.",
+      "A renovated five-bedroom Blueberry Hill retreat sleeping 12 across 6 beds, with forest views, summer A/C, free EV charging, and a 3 to 4 minute drive to the Village.",
     image:
       "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1",
     listingHref: "/listings/luxury-6-bedroom-whistler-village-blueberry",

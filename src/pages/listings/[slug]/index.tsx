@@ -55,9 +55,22 @@ export const getStaticProps: GetStaticProps<ListingPageProps> = async (
     "@/lib/guesty/listingMedia"
   );
   const path = `/listings/${slug}`;
-  const guesty = listingData.calendarOnly
+  let guesty = listingData.calendarOnly
     ? null
     : await getGuestyMediaForPath(path);
+  if (listingData.preferWebsiteCopy && guesty) {
+    const { title: _title, description: _description, sleeping: _sleeping, rooms: _rooms, ...rest } =
+      guesty;
+    guesty = {
+      ...rest,
+      sleeping: [],
+      rooms: [],
+      bedrooms: Number(listingData.header.bedrooms) || rest.bedrooms,
+      beds: Number(listingData.header.beds) || rest.beds,
+      bathrooms: Number(listingData.header.bathrooms) || rest.bathrooms,
+      accommodates: Number(listingData.header.guests) || rest.accommodates,
+    };
+  }
 
   return {
     props: {
