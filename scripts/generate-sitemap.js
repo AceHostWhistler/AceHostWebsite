@@ -28,6 +28,7 @@ const EXCLUDED_ROUTES = new Set([
   '/about',
   '/blog',
   '/post/whistlers-winter-outlook-2024-from-el-nino-challenges-to-la-nina-promises',
+  '/listings/hygge-chalet',
 ]);
 
 function getListingSlugs() {

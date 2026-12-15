@@ -150,6 +150,16 @@ export const listingAmenities: Record<string, string[]> = {
     "Theatre room & wet bar",
     "Blueberry Hill",
   ],
+  "hygge-chalet": [
+    "White Gold, walk to Village",
+    "Sleeps 22 · 10 bedrooms + flex",
+    "10 bathrooms",
+    "Hot tub under a gazebo",
+    "Cedar barrel sauna",
+    "Primary suite steam room",
+    "Professional kitchen",
+    "3-night minimum, 4 nights Thu to Sat",
+  ],
   "luxe-cozy-3-bed-whistler-village": [
     "Blackcomb, Whistler",
     "Ski-in / ski-out",

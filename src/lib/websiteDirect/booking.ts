@@ -131,6 +131,40 @@ function nightlyRate(listing: WebsiteDirectListing, date: string): number {
   return listing.bands.find((b) => date >= b.firstNight && date <= b.lastNight)?.nightly ?? 0;
 }
 
+function minNightsForDate(listing: WebsiteDirectListing, date: string): number {
+  let min = listing.minNights;
+  if (listing.weekendArrivalMinNights) {
+    const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
+    if (weekday === 4 || weekday === 5 || weekday === 6) {
+      min = Math.max(min, listing.weekendArrivalMinNights);
+    }
+  }
+  const band = listing.minNightBands?.find(
+    (b) => date >= b.firstNight && date <= b.lastNight
+  );
+  if (band) min = Math.max(min, band.minNights);
+  return min;
+}
+
+function heldOccupancy(listing: WebsiteDirectListing): WebsiteDirectStay[] {
+  return (listing.heldStays ?? []).map((stay) => ({
+    confirmationCode: `HELD-${listing.slug}-${stay.checkIn}`,
+    sessionId: `held:${listing.slug}:${stay.checkIn}`,
+    checkIn: stay.checkIn,
+    checkOut: stay.checkOut,
+    guests: 0,
+    email: "",
+    paidAt: "",
+  }));
+}
+
+function occupancyFor(
+  listing: WebsiteDirectListing,
+  paid: WebsiteDirectStay[]
+): WebsiteDirectStay[] {
+  return [...heldOccupancy(listing), ...paid];
+}
+
 export type WebsiteDirectStay = {
   confirmationCode: string;
   sessionId: string;
@@ -188,18 +222,19 @@ export async function getWebsiteDirectCalendar(
   endDate: string,
   excludeSessionId?: string
 ): Promise<CalendarDay[]> {
-  const stays = await loadStays(listing.slug);
+  const stays = occupancyFor(listing, await loadStays(listing.slug));
   return eachDate(startDate, endDate).map((date) => {
     const inWindow = date >= listing.firstNight && date <= listing.lastNight;
     const remaining = nightsBetween(date, addDays(listing.lastNight, 1));
+    const minNights = inWindow ? minNightsForDate(listing, date) : 1;
     return {
       date,
       available:
         inWindow && nightlyRate(listing, date) > 0 && !nightIsTaken(stays, date, excludeSessionId),
       price: withWebsiteCardFee(nightlyRate(listing, date)),
       currency: listing.currency,
-      minNights: inWindow ? listing.minNights : 1,
-      cta: !inWindow || remaining < listing.minNights,
+      minNights,
+      cta: !inWindow || remaining < minNights,
       ctd: false,
     };
   });
@@ -349,8 +384,9 @@ export async function bookWebsiteDirectStay(args: {
   sessionId: string;
 }): Promise<{ quote: Quote; stay: WebsiteDirectStay }> {
   return withStayLock(args.listing.slug, async () => {
-    const stays = await loadStays(args.listing.slug);
-    const existing = stays.find((s) => s.sessionId === args.sessionId);
+    const paid = await loadStays(args.listing.slug);
+    const stays = occupancyFor(args.listing, paid);
+    const existing = paid.find((s) => s.sessionId === args.sessionId);
     const quote = await createWebsiteDirectQuote(
       args.listing,
       args.checkIn,
@@ -377,7 +413,7 @@ export async function bookWebsiteDirectStay(args: {
       email: args.email,
       paidAt: new Date().toISOString(),
     };
-    await saveStays(args.listing.slug, [...stays, stay]);
+    await saveStays(args.listing.slug, [...paid, stay]);
     return { quote, stay };
   });
 }
