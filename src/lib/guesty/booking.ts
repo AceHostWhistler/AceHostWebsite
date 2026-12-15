@@ -235,6 +235,8 @@ export type SearchResult = GuestyListingRef & {
   nights: number;
   accommodationTotal: number;
   averageNightly: number;
+  /** False when this card is a catalog fallback, not a live Guesty quote. */
+  quoted?: boolean;
 };
 
 type RawListing = {

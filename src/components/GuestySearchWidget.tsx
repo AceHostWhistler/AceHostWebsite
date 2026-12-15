@@ -68,7 +68,7 @@ export default function GuestySearchWidget({
         <div ref={resultsRef} className="mt-6 scroll-mt-28 border-t border-stone-200 pt-6">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h3 className="text-left text-lg font-semibold tracking-tight text-stone-900">
-              Available for your dates
+              Homes for these dates
             </h3>
             <CurrencyPicker className="ml-auto mr-3" />
             <button

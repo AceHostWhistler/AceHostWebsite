@@ -45,6 +45,7 @@ type Props = {
   propertyName: string;
   maxGuests?: number;
   includeVipConcierge?: boolean;
+  airbnbLink?: string;
 };
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
@@ -63,11 +64,24 @@ function monthGrid(year: number, month: number): (string | null)[] {
  * Live Guesty calendar + direct booking. Selecting dates fetches a real
  * Guesty quote; submitting creates a "Website" reservation in Guesty.
  */
+function airbnbStayUrl(link: string, checkIn: string | null, checkOut: string | null, guests: number) {
+  try {
+    const u = new URL(link);
+    if (checkIn) u.searchParams.set("check_in", checkIn);
+    if (checkOut) u.searchParams.set("check_out", checkOut);
+    u.searchParams.set("adults", String(guests));
+    return u.toString();
+  } catch {
+    return link;
+  }
+}
+
 export default function DirectBookingPanel({
   path,
   propertyName,
   maxGuests = 20,
   includeVipConcierge,
+  airbnbLink,
 }: Props) {
   const router = useRouter();
   const today = todayISO();
@@ -303,6 +317,16 @@ export default function DirectBookingPanel({
 
   // Keep the #book section so "Book direct" buttons still land somewhere useful.
   if (calError) {
+    const stayBit =
+      checkIn && checkOut
+        ? `${formatDate(checkIn)} to ${formatDate(checkOut, { month: "short", day: "numeric", year: "numeric" })}, ${guests} guests`
+        : "";
+    const mailSubject = stayBit
+      ? `Direct booking: ${propertyName} (${stayBit})`
+      : `Direct booking: ${propertyName}`;
+    const mailBody = stayBit
+      ? `Hi,\n\nI would like to book ${propertyName} for ${stayBit}.\n\nThank you.`
+      : `Hi,\n\nI would like to book ${propertyName}.\n\nThank you.`;
     return (
       <section id="book" className="mx-auto mb-16 max-w-6xl scroll-mt-28 px-4 sm:px-6" aria-labelledby="book-heading">
         <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:p-8">
@@ -310,8 +334,9 @@ export default function DirectBookingPanel({
             Availability &amp; direct booking
           </h2>
           <p className="mt-2 text-sm text-stone-600">
-            {`The live calendar for ${propertyName} couldn't load just now. Try again, or email us and we'll confirm your dates and direct rate.`}
+            {`The live calendar for ${propertyName} couldn't load just now. Email us these dates and we'll confirm availability and the direct rate.`}
           </p>
+          {stayBit ? <p className="mt-2 text-sm font-medium text-stone-900">{stayBit}</p> : null}
           <div className="mt-4 flex flex-wrap gap-3">
             <button
               type="button"
@@ -321,11 +346,21 @@ export default function DirectBookingPanel({
               Try again
             </button>
             <a
-              href={`mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(`Direct booking: ${propertyName}`)}`}
+              href={`mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`}
               className="rounded-full px-5 py-2.5 text-sm font-medium text-stone-900 ring-1 ring-stone-300 hover:bg-stone-100"
             >
               Email {FALLBACK_EMAIL}
             </a>
+            {airbnbLink ? (
+              <a
+                href={airbnbStayUrl(airbnbLink, checkIn, checkOut, guests)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full px-5 py-2.5 text-sm font-medium text-stone-900 ring-1 ring-stone-300 hover:bg-stone-100"
+              >
+                Check on Airbnb
+              </a>
+            ) : null}
           </div>
         </div>
       </section>

@@ -22,6 +22,7 @@ type Result = {
   nights: number;
   accommodationTotal: number;
   averageNightly: number;
+  quoted?: boolean;
 };
 
 let cardCache: Record<string, Card> | null = null;
@@ -58,6 +59,7 @@ export default function StaySearchResults({
   const cards = useMemo(searchCards, []);
   const { fmt, converted } = useDisplayCurrency();
   const [results, setResults] = useState<Result[] | null>(null);
+  const [live, setLive] = useState(true);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(Boolean(checkIn && checkOut));
   const onSettledRef = useRef(onSettled);
@@ -77,6 +79,7 @@ export default function StaySearchResults({
       .then(async (r) => {
         const j = await r.json();
         if (!r.ok) throw new Error(j.error || "Search failed");
+        setLive(j.live !== false);
         setResults(j.results);
       })
       .catch((e) => {
@@ -115,14 +118,23 @@ export default function StaySearchResults({
         </div>
       ) : results ? (
         <>
+          {!live ? (
+            <p className="mb-5 rounded-xl bg-amber-50 p-4 text-sm text-amber-950 ring-1 ring-amber-200">
+              Live calendars for most homes are briefly offline, so we cannot confirm which of these
+              dates are free. Nest and Hygge can still be booked here when they match. For every other
+              home, open it and email us these dates. We will confirm availability and the direct rate.
+            </p>
+          ) : null}
           <p className="mb-5 text-sm text-stone-600">
-            {results.length} {results.length === 1 ? "home" : "homes"} available ·{" "}
+            {results.length} {results.length === 1 ? "home" : "homes"}
+            {live ? " available" : ""} ·{" "}
             {formatDate(checkIn)} – {formatDate(checkOut, { month: "short", day: "numeric", year: "numeric" })} ·{" "}
             {guests} {guests === 1 ? "guest" : "guests"}
           </p>
           <ul className="grid gap-6 text-left sm:grid-cols-2 lg:grid-cols-3">
             {results.map((r) => {
               const card = cards[r.path];
+              const quoted = r.quoted !== false && r.averageNightly > 0;
               return (
                 <li key={r.path}>
                   <Link
@@ -144,13 +156,21 @@ export default function StaySearchResults({
                         <span className="flex items-center gap-1"><Users className="h-4 w-4" aria-hidden="true" /> {r.guests}</span>
                         <span className="flex items-center gap-1"><BedDouble className="h-4 w-4" aria-hidden="true" /> {r.bedrooms} BR</span>
                       </p>
-                      <p className="mt-3 text-stone-900">
-                        <span className="text-lg font-semibold">{converted ? "≈ " : ""}{fmt(r.averageNightly)}</span>
-                        <span className="text-sm text-stone-600"> / night avg</span>
-                      </p>
-                      <p className="text-xs text-stone-500">
-                        {fmt(r.accommodationTotal)} for {r.nights} nights before discounts, fees &amp; taxes
-                      </p>
+                      {quoted ? (
+                        <>
+                          <p className="mt-3 text-stone-900">
+                            <span className="text-lg font-semibold">{converted ? "≈ " : ""}{fmt(r.averageNightly)}</span>
+                            <span className="text-sm text-stone-600"> / night avg</span>
+                          </p>
+                          <p className="text-xs text-stone-500">
+                            {fmt(r.accommodationTotal)} for {r.nights} nights before discounts, fees &amp; taxes
+                          </p>
+                        </>
+                      ) : (
+                        <p className="mt-3 text-sm text-stone-600">
+                          Enquire about these dates. We will confirm if the home is free and send the direct rate.
+                        </p>
+                      )}
                     </div>
                   </Link>
                 </li>

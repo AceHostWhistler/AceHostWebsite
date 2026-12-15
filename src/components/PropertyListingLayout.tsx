@@ -317,6 +317,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
               propertyName={header.title}
               maxGuests={maxGuests}
               includeVipConcierge={guestyListsVipConcierge(guesty)}
+              airbnbLink={header.airbnbLink}
             />
           )}
 
