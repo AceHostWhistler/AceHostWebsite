@@ -107,7 +107,7 @@ const luxuryHomesBeyondKadenwood: FeaturedProperty[] = [
   {
     name: "Luxury 5 Bedroom - Whistler Village - Blueberry",
     description:
-      "A standout luxury home option for larger groups wanting space, comfort, and a beautiful setting for a Whistler summer stay.",
+      "A renovated five-bedroom Blueberry Hill retreat sleeping 12 across 6 beds, with Restoration Hardware furnishings, forest views, summer A/C, free EV charging, and a 3 to 4 minute drive to the Village.",
     photos: [
       "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1",
       "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1",

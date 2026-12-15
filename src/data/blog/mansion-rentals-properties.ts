@@ -159,7 +159,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
     ],
   },
   {
-    name: "Luxury 5 Bedroom",
+    name: "Luxury 5 Bedroom - Whistler Village - Blueberry",
     listingHref: "/listings/luxury-6-bedroom-whistler-village-blueberry",
     airbnbHref: listingAirbnb("luxury-6-bedroom-whistler-village-blueberry"),
     area: "Blueberry",

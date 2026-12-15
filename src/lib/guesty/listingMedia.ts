@@ -13,6 +13,7 @@
  * committed snapshot (src/data/guesty/mediaSnapshot.json).
  */
 import { GUESTY_LISTINGS, guestyListingForPath } from "@/data/guestyListingMap";
+import blueberry306Meta from "@/data/listings/meta/luxury-6-bedroom-whistler-village-blueberry";
 import { guestyFetch, redisCommand, redisConfig } from "./client";
 import type { GuestyCardInfo, GuestyCardMap } from "./cards";
 import {
@@ -283,6 +284,13 @@ export async function getGuestyMediaForPath(
 }
 
 
+function listingPathPrefersWebsiteCopy(path: string): boolean {
+  return (
+    path === `/listings/${blueberry306Meta.slug}` &&
+    Boolean(blueberry306Meta.preferWebsiteCopy)
+  );
+}
+
 /** Cover photo and counts for every property card, keyed by website path. */
 export async function getGuestyCardInfo(): Promise<GuestyCardMap> {
   let byId: MediaById;
@@ -299,13 +307,16 @@ export async function getGuestyCardInfo(): Promise<GuestyCardMap> {
     const cover = media?.photos[0]?.url;
     if (!media || !cover) continue;
     const info: GuestyCardInfo = { cover };
-    if (media.accommodates !== undefined) info.guests = media.accommodates;
-    if (media.bedrooms !== undefined) info.bedrooms = media.bedrooms;
-    if (media.beds !== undefined) info.beds = media.beds;
-    if (media.bathrooms !== undefined) info.bathrooms = media.bathrooms;
-    if (media.title) info.title = media.title;
-    const summary = media.description?.summary?.replace(/\s+/g, " ").trim();
-    if (summary) info.description = summary;
+    // Airbnb/website copy wins for homes marked preferWebsiteCopy. Keep Guesty photos.
+    if (!listingPathPrefersWebsiteCopy(ref.path)) {
+      if (media.accommodates !== undefined) info.guests = media.accommodates;
+      if (media.bedrooms !== undefined) info.bedrooms = media.bedrooms;
+      if (media.beds !== undefined) info.beds = media.beds;
+      if (media.bathrooms !== undefined) info.bathrooms = media.bathrooms;
+      if (media.title) info.title = media.title;
+      const summary = media.description?.summary?.replace(/\s+/g, " ").trim();
+      if (summary) info.description = summary;
+    }
     out[ref.path] = info;
   }
   return out;
