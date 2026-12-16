@@ -105,7 +105,7 @@ const slopesideVillaWriteup: ListingWriteupContent = {
           {
             name: "Bedroom 5",
             details:
-              "Bunk bed with bottom double and top twin. Ensuite bathroom with shower. Next to Bedroom 6.",
+              "Bunk bed with bottom Queen and top twin. Ensuite bathroom with shower. Next to Bedroom 6.",
           },
           {
             name: "Bedroom 6",

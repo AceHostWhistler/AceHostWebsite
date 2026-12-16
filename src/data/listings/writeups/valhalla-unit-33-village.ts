@@ -80,10 +80,6 @@ const valhallaWriteup: ListingWriteupContent = {
             details:
               "Twin-over-twin bunk bed plus an additional single bed, with another bathroom nearby. A practical setup for children, teens or friends travelling together.",
           },
-          {
-            name: "Living room",
-            details: "Queen pull-out sofa for additional sleeping space.",
-          },
         ],
       },
     ],

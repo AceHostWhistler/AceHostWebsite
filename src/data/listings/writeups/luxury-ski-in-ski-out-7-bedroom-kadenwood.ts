@@ -74,7 +74,7 @@ const mountaintopWriteup: ListingWriteupContent = {
           {
             name: "Bedroom 2",
             details:
-              "King bed with a dresser. This bedroom uses the detached full bathroom on the main level, which includes a shower and single vanity.",
+              "King bed with a dresser and an ensuite bathroom, which includes a shower and single vanity.",
           },
           {
             name: "Bedroom 3",
@@ -95,12 +95,12 @@ const mountaintopWriteup: ListingWriteupContent = {
           {
             name: "Bedroom 5",
             details:
-              "King bed with access to the connected shared bathroom arrangement serving Bedrooms 5 and 6. The bathroom includes a shower and double vanity.",
+              "King bed with an ensuite bathroom, which includes a shower and double vanity.",
           },
           {
             name: "Bedroom 6, Bunk Room",
             details:
-              "Queen-over-queen bunk bed, providing two queen beds. This bedroom shares the connected bathroom arrangement with Bedroom 5.",
+              "Queen-over-queen bunk bed, providing two queen beds.",
           },
         ],
       },

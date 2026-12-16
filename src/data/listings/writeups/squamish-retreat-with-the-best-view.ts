@@ -37,7 +37,7 @@ const squamishRetreatWriteup: ListingWriteupContent = {
       "The dining area opens wide onto a covered deck, so meals can easily move outside. The kitchen has a gas range, stainless steel appliances, dishwasher, microwave, wine fridge and a large island with seating, along with the cookware and dishes you need for a proper group dinner.",
       "Warm up in the private infrared sauna after a day on the trails or the mountain. The games room has foosball, board games, a large sectional and a Smart TV, giving kids and friends their own place to hang out.",
       "Outside, enjoy two large patios with mountain views, outdoor dining, a gas BBQ and a fire table with seating.",
-      "A dedicated office area has a desk, ergonomic chair and monitor for your laptop, with 300 Mbps fibre Wi-Fi throughout the home. A washer and dryer, high chair and Pack 'n Play are also included.",
+      "A dedicated office area has a desk, ergonomic chair and monitor for your laptop, with 300 Mbps fibre Wi-Fi throughout the home. A washer and dryer, hair dryer, crib, high chair and Pack 'n Play are also included, along with towels, sheets, soap and toilet paper.",
     ],
   },
   location: {

@@ -6,7 +6,7 @@ const listing: ListingData = {
   photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg"],
   seo: {
     title: "Chalet La Forja - Ski in Ski out Kadenwood Estate | AceHost",
-    description: "Welcome to Chalet La Forja in Kadenwood, one of Whistler’s most prestigious luxury rentals. This 10,000+ sq. ft. ski-in/ski-out estate is designed for unforgettable family stays, with 9 bedrooms, expansive living spaces, a heated outdoor pool, hot tub, sauna, gym and private gondola access to Creekside. Perfect for one or two families wanting exceptional space, privacy and service. Housekeeping included every other day Daily Butler Included in Winter",
+    description: "Welcome to Chalet La Forja in Kadenwood, one of Whistler’s most prestigious luxury rentals. This 10,000+ sq. ft. ski-in/ski-out estate is designed for unforgettable family stays, with 9 bedrooms, expansive living spaces, a heated outdoor pool, hot tub, steam room, gym and private gondola access to Creekside. Perfect for one or two families wanting exceptional space, privacy and service. Housekeeping included every other day Daily Butler Included in Winter",
   },
   header:   {
       "title": "Chalet La Forja - Ski in Ski out Kadenwood Estate",

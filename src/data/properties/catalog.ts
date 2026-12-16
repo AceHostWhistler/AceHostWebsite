@@ -292,7 +292,7 @@ export const propertyCategories: PropertyCategory[] = [
             bathrooms: 8,
             location: "Kadenwood, Whistler",
             description:
-              "A 10,000-plus-square-foot Kadenwood estate with 9 bedrooms, ski-in/ski-out access, a heated pool, hot tub, sauna, gym, private gondola access, and winter butler service.",
+              "A 10,000-plus-square-foot Kadenwood estate with 9 bedrooms, ski-in/ski-out access, a heated pool, hot tub, steam room, gym, private gondola access, and winter butler service.",
             features: [
               "Private Hot Tub",
               "Heated Outdoor Pool",

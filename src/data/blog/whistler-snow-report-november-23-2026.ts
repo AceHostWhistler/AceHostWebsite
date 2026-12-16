@@ -267,7 +267,7 @@ export const SKI_ACCESS_PROPERTIES: StayProperty[] = [
     width: 1200,
     height: 902,
     alt: "Chalet La Forja exterior at dusk with a heated outdoor pool and illuminated living spaces.",
-    body: "A spacious Kadenwood estate with a heated outdoor pool, hot tub, sauna, gym and winter butler service. An inviting option for a special family ski holiday.",
+    body: "A spacious Kadenwood estate with a heated outdoor pool, hot tub, steam room, gym and winter butler service. An inviting option for a special family ski holiday.",
     listingLabel: "Explore Chalet La Forja",
     airbnbLabel: "Book Chalet La Forja on Airbnb",
   },

@@ -26,7 +26,7 @@ export const kadenwoodProperties: Whistler28Property[] = [
     number: 2,
     name: "Chalet La Forja - Ski in Ski out Kadenwood Estate",
     description:
-      "A nine-bedroom Kadenwood estate with a heated pool, hot tub, sauna, gym, ski access, housekeeping every other day, and daily winter butler service.",
+      "A nine-bedroom Kadenwood estate with a heated pool, hot tub, steam room, gym, ski access, housekeeping every other day, and daily winter butler service.",
     image: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790535475/production/69c579abb700542380959599/la8vtczwgdtidb0ukavx.jpg",
     listingHref: "/listings/chalet-la-forja-kadenwood",
     bookUrl:

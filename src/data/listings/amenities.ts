@@ -49,7 +49,7 @@ export const listingAmenities: Record<string, string[]> = {
     "Hot tub",
     "Daily winter butler service",
     "Housekeeping every other day",
-    "Sauna, steam shower & fitness gym",
+    "Steam room & fitness gym",
     "Private Kadenwood gondola",
     "Gourmet chef's kitchen",
     "Dining table seats 14",
@@ -148,6 +148,7 @@ export const listingAmenities: Record<string, string[]> = {
     "5 bedrooms · 6 beds · 5.5 baths",
     "14-person hot tub",
     "Theatre room & wet bar",
+    "Towels, sheets, soap & toilet paper",
     "Blueberry Hill",
   ],
   "hygge-chalet": [
@@ -313,7 +314,10 @@ export const listingAmenities: Record<string, string[]> = {
     "Ski / bike mud room",
     "Multiple patios",
     "45-minute drive to Whistler",
-    "A high chair and Pack 'n Play crib are included with the home rental.",
+    "BBQ",
+    "Hair dryer",
+    "Towels, sheets, soap & toilet paper",
+    "A crib, high chair and Pack 'n Play are included with the home rental.",
   ],
   "the-nest-ski-in-ski-out": [
     "Ski-in/ski-out – on a ski run",
@@ -365,6 +369,7 @@ export const listingAmenities: Record<string, string[]> = {
   "valhalla-unit-33-village": [
     "Village North, walk to lifts",
     "Private balcony hot tub",
+    "BBQ",
     "Keyless self check-in",
     "Gas fireplace",
     "Fully equipped kitchen",
