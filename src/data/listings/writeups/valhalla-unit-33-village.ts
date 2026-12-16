@@ -78,7 +78,7 @@ const valhallaWriteup: ListingWriteupContent = {
           {
             name: "Bedroom 3",
             details:
-              "Twin-over-twin bunk bed plus an additional single bed, with another bathroom nearby. A practical setup for children, teens or friends travelling together.",
+              "Bunk bed with a double bed on the bottom and a single bed on top, plus a single trundle bed that pulls out at floor level, with another bathroom nearby. A practical setup for children, teens or friends travelling together.",
           },
         ],
       },

@@ -95,12 +95,12 @@ const mountaintopWriteup: ListingWriteupContent = {
           {
             name: "Bedroom 5",
             details:
-              "King bed with an ensuite bathroom, which includes a shower and double vanity.",
+              "King bed with an ensuite bathroom, which includes a shower and double vanity and also opens into Bedroom 6.",
           },
           {
             name: "Bedroom 6, Bunk Room",
             details:
-              "Queen-over-queen bunk bed, providing two queen beds.",
+              "Queen-over-queen bunk bed, providing two queen beds. Direct access to the ensuite bathroom shared with Bedroom 5.",
           },
         ],
       },
