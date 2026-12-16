@@ -94,7 +94,7 @@ export default function BlogPost() {
   const publishDate = "October 15, 2025";
   const currentArticleLink = "/post/best-condo-rentals-in-whistler";
   const metaDescription =
-    "Discover Whistler's best condo and apartment rentals from AceHost, ski-in/ski-out units, village penthouses, Creekside retreats, and the five-bedroom Blueberry Ravencrest home for large groups.";
+    "Discover Whistler's best condo and apartment rentals from AceHost, ski-in/ski-out units, village penthouses, Creekside retreats, and the four-bedroom Blueberry Ravencrest home for large groups.";
 
   return (
     <>
@@ -130,7 +130,7 @@ export default function BlogPost() {
               <div className="bg-gray-50 p-6 rounded-lg mb-8">
                 <h2 className="text-xl font-semibold mb-2">Summary</h2>
                 <p className="text-gray-700">
-                  Thinking about a Whistler getaway but not sure where to stay? This guide showcases every AceHost condo rental in Whistler, from luxurious 3-bedroom stunners with panoramic views and village penthouses to ski-in/ski-out Blackcomb penthouses like Woodrun Lodge, Creekside retreats, and the five-bedroom Blueberry Ravencrest home for larger groups. We have hand-selected properties that offer the perfect blend of comfort, location, and that special Whistler magic to make your mountain vacation unforgettable!
+                  Thinking about a Whistler getaway but not sure where to stay? This guide showcases every AceHost condo rental in Whistler, from luxurious 3-bedroom stunners with panoramic views and village penthouses to ski-in/ski-out Blackcomb penthouses like Woodrun Lodge, Creekside retreats, and the four-bedroom Blueberry Ravencrest home for larger groups. We have hand-selected properties that offer the perfect blend of comfort, location, and that special Whistler magic to make your mountain vacation unforgettable!
                 </p>
               </div>
 
@@ -139,7 +139,7 @@ export default function BlogPost() {
               </p>
 
               <p className="font-medium text-xl mt-6 mb-8">
-                From slopeside gems like Woodrun Lodge&apos;s ski-in/ski-out penthouse to village-center sanctuaries, including large-group options like the five-bedroom Blueberry rental, here are all of AceHost&apos;s Whistler condo and apartment rentals:
+                From slopeside gems like Woodrun Lodge&apos;s ski-in/ski-out penthouse to village-center sanctuaries, including large-group options like the four-bedroom Blueberry rental, here are all of AceHost&apos;s Whistler condo and apartment rentals:
               </p>
 
               {CONDO_RENTAL_PROPERTIES.filter(
@@ -182,7 +182,7 @@ export default function BlogPost() {
               </ul>
 
               <p className="mt-6">
-                For most first-time visitors, staying in or near the Village provides the quintessential Whistler experience, putting everything from gondolas to grocery stores within walking distance. If ski access is your top priority, look for properties in Upper Village or with &quot;ski-in/ski-out&quot; in their descriptions. Larger groups should consider the five-bedroom Blueberry Ravencrest home or Northlands for extra beds and bathrooms without booking multiple units.
+                For most first-time visitors, staying in or near the Village provides the quintessential Whistler experience, putting everything from gondolas to grocery stores within walking distance. If ski access is your top priority, look for properties in Upper Village or with &quot;ski-in/ski-out&quot; in their descriptions. Larger groups should consider the four-bedroom Blueberry Ravencrest home or Northlands for extra beds and bathrooms without booking multiple units.
               </p>
 
               <h2 className="text-3xl font-bold text-gray-900 mt-16 mb-6">
@@ -201,7 +201,7 @@ export default function BlogPost() {
                   <strong>Kitchen Facilities:</strong> Save money and enjoy flexibility by preparing some meals in your fully equipped kitchen – especially helpful for families and longer stays.
                 </li>
                 <li>
-                  <strong>Value for Groups:</strong> When traveling with family or friends, condos often provide better value per person than booking multiple hotel rooms, and large layouts like the five-bedroom Blueberry rental can host entire reunions under one roof.
+                  <strong>Value for Groups:</strong> When traveling with family or friends, condos often provide better value per person than booking multiple hotel rooms, and large layouts like the four-bedroom Blueberry rental can host entire reunions under one roof.
                 </li>
                 <li>
                   <strong>Local Experience:</strong> Stay like a local with residential amenities and neighborhoods that hotels can&apos;t offer.
@@ -247,7 +247,7 @@ export default function BlogPost() {
                   Ready to Experience Whistler&apos;s Best Condo Rentals?
                 </h2>
                 <p className="mb-6">
-                  At AceHost, we specialize in connecting discerning travelers with Whistler&apos;s finest properties. From ski-in/ski-out couples&apos; retreats to village penthouses and the five-bedroom Blueberry home for large groups, our collection includes every exceptional condo and apartment rental we manage in Whistler.
+                  At AceHost, we specialize in connecting discerning travelers with Whistler&apos;s finest properties. From ski-in/ski-out couples&apos; retreats to village penthouses and the four-bedroom Blueberry home for large groups, our collection includes every exceptional condo and apartment rental we manage in Whistler.
                 </p>
                 <Link
                   href="https://www.acehost.ca/properties"

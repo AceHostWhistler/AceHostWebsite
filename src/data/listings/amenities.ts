@@ -189,7 +189,7 @@ export const listingAmenities: Record<string, string[]> = {
   ],
   "luxury-6-bedroom-whistler-village-blueberry": [
     "Blueberry neighbourhood",
-    "5 bedrooms · 6 beds · sleeps 12",
+    "4 bedrooms · 5 beds · sleeps 10",
     "Near Alta Lake and the Valley Trail",
     "Forest-view balcony",
     "Premium Puffy beds",

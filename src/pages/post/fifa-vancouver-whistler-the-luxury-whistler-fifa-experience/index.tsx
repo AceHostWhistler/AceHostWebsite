@@ -105,9 +105,9 @@ const luxuryHomesBeyondKadenwood: FeaturedProperty[] = [
       "https://www.airbnb.ca/rooms/1786522789927072620?guests=1&adults=1&s=67&unique_share_id=1ad241f6-75d1-46d5-9f48-9edb942d47f4",
   },
   {
-    name: "Luxury 5 Bedroom - Whistler Village - Blueberry",
+    name: "Luxury 4 Bedroom - Whistler Village - Blueberry",
     description:
-      "A renovated five-bedroom Blueberry Hill retreat sleeping 12 across 6 beds, with Restoration Hardware furnishings, forest views, summer A/C, free EV charging, and a 3 to 4 minute drive to the Village.",
+      "A renovated four-bedroom Blueberry Hill retreat sleeping 10 across 5 beds, with Restoration Hardware furnishings, forest views, summer A/C, free EV charging, and a 3 to 4 minute drive to the Village.",
     photos: [
       "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1",
       "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1",

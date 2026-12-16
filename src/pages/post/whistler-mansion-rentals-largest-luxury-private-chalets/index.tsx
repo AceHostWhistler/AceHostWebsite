@@ -625,14 +625,14 @@ export default function BlogPost() {
               />
 
               <h3 className="text-xl font-bold text-gray-900 mt-10 mb-3">
-                8. Luxury 5 Bedroom - Whistler Village - Blueberry
+                8. Luxury 4 Bedroom - Whistler Village - Blueberry
               </h3>
               <p className="text-gray-700 font-medium not-prose text-base mb-4">
-                12 guests | 5 bedrooms | 6 beds | 3 bathrooms
+                10 guests | 4 bedrooms | 5 beds | 3 bathrooms
               </p>
               <PropertyImages images={ALTERNATIVE_PROPERTIES[2].images} columns={1} />
               <p>
-                This renovated Ravencrest home gives a group five bedrooms and six
+                This renovated Ravencrest home gives a group four bedrooms and five
                 beds only a short drive from Whistler Village, the slopes and the
                 lakes. Restoration Hardware and Rove Concepts furnishings give the
                 interior a polished look, while the forest setting feels peaceful and
@@ -640,7 +640,7 @@ export default function BlogPost() {
               </p>
               <p>
                 Practical features include premium Puffy beds, ski and bike storage,
-                EV parking and a newer BBQ. The six-bed layout is particularly
+                EV parking and a newer BBQ. The five-bed layout is particularly
                 useful for families, ski groups and guests who do not want to rely
                 heavily on shared beds.
               </p>

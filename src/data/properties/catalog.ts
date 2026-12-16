@@ -588,13 +588,13 @@ export const propertyCategories: PropertyCategory[] = [
             id: "luxury-6-bedroom-blueberry",
             name: BLUEBERRY_306_TITLE,
             images: [BLUEBERRY_306_COVER],
-            guests: 12,
-            bedrooms: 5,
-            beds: 6,
+            guests: 10,
+            bedrooms: 4,
+            beds: 5,
             bathrooms: 3,
             location: "Blueberry Hill, Whistler",
             description:
-              "Welcome to this beautifully renovated 5-bedroom retreat in Whistler's peaceful Blueberry Hill neighbourhood. Designed with Restoration Hardware and Rove Concepts furnishings, the home sleeps 12 across 6 beds and offers forest views, premium Puffy mattresses, ski and bike storage, summer A/C, and free EV charging. Whistler Village, the ski lifts and nearby lakes are only a 3 to 4 minute drive away, combining a quiet residential setting with exceptionally convenient access for families and groups.",
+              "Welcome to this beautifully renovated 4-bedroom retreat in Whistler's peaceful Blueberry Hill neighbourhood. Designed with Restoration Hardware and Rove Concepts furnishings, the home sleeps 10 across 5 beds and offers forest views, premium Puffy mattresses, ski and bike storage, summer A/C, and free EV charging. Whistler Village, the ski lifts and nearby lakes are only a 3 to 4 minute drive away, combining a quiet residential setting with exceptionally convenient access for families and groups.",
             features: [
               "Forest Views",
               "Summer Air Conditioning",
@@ -608,7 +608,7 @@ export const propertyCategories: PropertyCategory[] = [
             highlights: [
               "Prestigious Blueberry Hill Location",
               "Restoration Hardware Furnishings",
-              "6 Beds for 12 Guests",
+              "5 Beds for 10 Guests",
               "3 to 4 Min Drive to Village",
             ],
             priceRange: "$750-1800 per night Summer",
