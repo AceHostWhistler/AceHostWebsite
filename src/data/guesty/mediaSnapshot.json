@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-16T17:01:10.942Z",
+ "fetchedAt": "2026-12-16T17:24:04.010Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -484,7 +484,7 @@
     {
      "_id": "6a0cad0d26159eb6779db918",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee105662030013a4a3e4/d4eb7996-eb78-48-9vzNC",
-     "caption": "Plenty of space!"
+     "caption": "Master bedroom with plenty of open floor space"
     },
     {
      "_id": "6a0cad0d26159eb6779db91c",
@@ -504,12 +504,12 @@
     {
      "_id": "6a0cad0c26159eb6779db90e",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee105662030013a4a3e4/b0b36409-42e8-4f-dfDbx",
-     "caption": "Spacious second bathroom with a large walk-in shower. To be used by bedrooms 2 + 3"
+     "caption": "Spacious second bathroom with a large walk-in shower. Used by Bedrooms 2 and 3"
     },
     {
      "_id": "6a0cad0d26159eb6779db91e",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee105662030013a4a3e4/93b3192b-a771-43-mRGZQ",
-     "caption": "Hallway"
+     "caption": "Front entryway with slate floor and bench"
     },
     {
      "_id": "6a0cad0d26159eb6779db922",
@@ -529,7 +529,7 @@
     {
      "_id": "6a0cad1026159eb6779db938",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee105662030013a4a3e4/52be3407-8a2a-45-D3QXg",
-     "caption": "Large capacity wash and dryer"
+     "caption": "Large capacity washer and dryer"
     }
    ],
    "listingRooms": [
@@ -918,7 +918,7 @@
     {
      "_id": "6a1e46d12f120d0014337fbf",
      "original": "https://assets.guesty.com/image/upload/v1780369086/production/69c579abb700542380959599/j0mq0oy3dw2xhmqsb6ss.jpg",
-     "caption": "Shared hot tub with the private complex"
+     "caption": "Shared hot tub, private to the complex"
     },
     {
      "_id": "6a1e48dabab15e00140e7033",
@@ -1517,7 +1517,7 @@
     {
      "_id": "6a7769e28963cc52517d6644",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6a7769e0a039d20013c16855/2b415f14-aa77-46-91u4I",
-     "caption": "Shared hot tub with the private complex"
+     "caption": "Shared hot tub, private to the complex"
     },
     {
      "_id": "6acbf432585289004a13b68f",
@@ -1642,7 +1642,7 @@
     {
      "_id": "6a7769e58963cc52517d6684",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6a7769e0a039d20013c16855/436325e8-165b-47-XUwvO",
-     "caption": "Washer Dryer"
+     "caption": "Washer and dryer"
     }
    ],
    "listingRooms": [
@@ -2090,12 +2090,12 @@
     {
      "_id": "6a0cac9526159eb6779db37a",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/64eb708e-0042-4c-6287r",
-     "caption": "Drone view of entire house. House includes indoor and outdoor Sonos speaker system controlled via built-into wall iPads"
+     "caption": "Drone view of entire house. House includes indoor and outdoor Sonos speaker system controlled via iPads built into the walls"
     },
     {
      "_id": "6a0cac9526159eb6779db358",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/d1220a17-7f12-4f-JxGN6",
-     "caption": "Bedroom 5: 6 x queen beds connected to large ensuite bathroom"
+     "caption": "Bedroom 5 with six Queen beds and a large ensuite bathroom"
     },
     {
      "_id": "6a0cac9526159eb6779db372",
@@ -2145,7 +2145,7 @@
     {
      "_id": "6a0cac9526159eb6779db35e",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/fd64e3d9-d47f-4d-4kAgn",
-     "caption": "Whisky bar"
+     "caption": "Whiskey bar"
     },
     {
      "_id": "6a0cac9526159eb6779db364",
@@ -2195,17 +2195,17 @@
     {
      "_id": "6a44ac511ca90e001383e9d3",
      "original": "https://assets.guesty.com/image/upload/v1782885360/production/69c579abb700542380959599/cath3dmlnfvgpgihys29.jpg",
-     "caption": "Master Bathroom. Bathtub, 2 sinks, Bidet, & shower behind to the sink. Automatic blackout blinds."
+     "caption": "Master bathroom with bathtub, two sinks, bidet and a shower behind the sinks. Automatic blackout blinds."
     },
     {
      "_id": "6a0cac9726159eb6779db3a0",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/fc980d68-f106-43-XWDdK",
-     "caption": "Master Bathroom. Bathtub, 2 sinks, Bidet, & shower behind to the sink. Automatic blackout blinds."
+     "caption": "Master bathroom with bathtub, two sinks, bidet and a shower behind the sinks. Automatic blackout blinds."
     },
     {
      "_id": "6a44ac511ca90e001383e9f5",
      "original": "https://assets.guesty.com/image/upload/v1782885361/production/69c579abb700542380959599/ne15mifnty2ovdwwgaee.jpg",
-     "caption": "Master Bathroom. Bathtub, 2 sinks, Bidet, & shower behind to the sink. Automatic blackout blinds."
+     "caption": "Master bathroom with bathtub, two sinks, bidet and a shower behind the sinks. Automatic blackout blinds."
     },
     {
      "_id": "6a0cac9726159eb6779db388",
@@ -2225,17 +2225,17 @@
     {
      "_id": "6a0cac9726159eb6779db396",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/ffbeb9b6-b1bf-45-QLHqP",
-     "caption": "Bedroom 6 with 2 twin beds and a king bed, shared bathroom with bedroom 7, access to bedroom 7 through this room"
+     "caption": "Bedroom 6 with two twin beds and a king bed. Shares a bathroom with Bedroom 8, which is accessed through this room"
     },
     {
      "_id": "6a0cac9726159eb6779db386",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/82d66f63-7b68-43-OMyEA",
-     "caption": "Bedroom 6 with two twin beds and a king bed, shared bathroom with bedroom 7."
+     "caption": "Bedroom 6 with two twin beds and a king bed. Shares a bathroom with Bedroom 8"
     },
     {
      "_id": "6a0cac9726159eb6779db39c",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/37bed73a-eb93-4b-o4ga6",
-     "caption": "Lower Bedroom 7: King\nShared bathroom with bedroom 6"
+     "caption": "Lower-level Bedroom 8 with King bed. Shares a bathroom with Bedroom 6"
     },
     {
      "_id": "6a0cac9726159eb6779db3a7",
@@ -2285,7 +2285,7 @@
     {
      "_id": "6a0cac9826159eb6779db3cb",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/9d0c3f81-65a5-41-DcXEM",
-     "caption": "Basement full spec gym"
+     "caption": "Fully equipped gym in the basement"
     },
     {
      "_id": "6a0cac9826159eb6779db3b8",
@@ -2310,12 +2310,12 @@
     {
      "_id": "6a0cac9826159eb6779db3c9",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/d6dc68bb-a849-46-KMFVC",
-     "caption": "Top of the line Nespresso Machine. Drip Coffee maker, espresso machine also available."
+     "caption": "Top-of-the-line Nespresso machine. Drip coffee maker and espresso machine also available."
     },
     {
      "_id": "6a0cac9826159eb6779db3b2",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/c6cd5b53-da9f-45-1ZCzG",
-     "caption": "Glass walled pool"
+     "caption": "Glass-walled pool"
     },
     {
      "_id": "6a0cac9826159eb6779db3ae",
@@ -2345,47 +2345,47 @@
     {
      "_id": "6a44acfbe3a0f00015cafea3",
      "original": "https://assets.guesty.com/image/upload/v1782885606/production/69c579abb700542380959599/u12plgtwitohvto2puec.jpg",
-     "caption": "Bathroom 3. Ensuite to bedroom 3."
+     "caption": "Bathroom 3. Ensuite to Bedroom 3."
     },
     {
      "_id": "6a44acfbe3a0f00015cafea4",
      "original": "https://assets.guesty.com/image/upload/v1782885606/production/69c579abb700542380959599/w5de8dzhmr6pnskxlwfb.jpg",
-     "caption": "Bathroom 4. Ensuite to bedroom 5."
+     "caption": "Bathroom 4. Ensuite to Bedroom 4."
     },
     {
      "_id": "6a44adb5a9ca510012d8a4d6",
      "original": "https://assets.guesty.com/image/upload/v1782885689/production/69c579abb700542380959599/prvdewb6ztschaohdast.jpg",
-     "caption": "Bathroom 5. Ensuite to bedroom 5 Bunk room."
+     "caption": "Bathroom 5. Ensuite to the Bedroom 5 bunk room."
     },
     {
      "_id": "6a44adb5a9ca510012d8a4d5",
      "original": "https://assets.guesty.com/image/upload/v1782885690/production/69c579abb700542380959599/ncdzhvmjboydeiyo4ocf.jpg",
-     "caption": "Bathroom 6. Located in the Games room, pool table, pool, hot tub floor. Steam room/shower + Bidet toilet."
+     "caption": "Bathroom 6 with steam shower and bidet toilet, on the same level as the games room, pool and hot tub"
     },
     {
      "_id": "6a44adb5a9ca510012d8a4d7",
      "original": "https://assets.guesty.com/image/upload/v1782885690/production/69c579abb700542380959599/bgx6gpsm00lmc5kqjqgx.jpg",
-     "caption": "Bathroom 6. Located in the Games room, pool table, pool, hot tub floor. Steam room/shower + Bidet toilet."
+     "caption": "Bathroom 6 with steam shower and bidet toilet, on the same level as the games room, pool and hot tub"
     },
     {
      "_id": "6a44aec60432fb001287ab44",
      "original": "https://assets.guesty.com/image/upload/v1782886011/production/69c579abb700542380959599/jxfrzxqs6ys5yqhzzads.jpg",
-     "caption": "Bathroom 7. Located on lower level. Shared ensuite between Jack & Jill bedroom 6 & 8."
+     "caption": "Bathroom 7 on the lower level, shared between Bedrooms 6 and 8"
     },
     {
      "_id": "6a44aec60432fb001287ab45",
      "original": "https://assets.guesty.com/image/upload/v1782886013/production/69c579abb700542380959599/cdc8svutaryd1f51ixti.jpg",
-     "caption": "Bathroom 7. Located on lower level. Shared ensuite between Jack & Jill bedroom 6 & 8."
+     "caption": "Bathroom 7 on the lower level, shared between Bedrooms 6 and 8"
     },
     {
      "_id": "6a44af209ec77f0013f70032",
      "original": "https://assets.guesty.com/image/upload/v1782886108/production/69c579abb700542380959599/cacrwkoekyv5arvo5i5q.jpg",
-     "caption": "Top floor bathroom. Located next to but not private ensuite to bedroom 9. This is the bathroom located closest to the kitchen, dining, & main living room."
+     "caption": "Bathroom next to Bedroom 9, shared with the kitchen, dining and living room level"
     },
     {
      "_id": "6a44abd390f0ba00143d70ff",
      "original": "https://assets.guesty.com/image/upload/v1782885302/production/69c579abb700542380959599/sobst7dpguwcvvrualk1.jpg",
-     "caption": "2 car garage + mudroom/ski room"
+     "caption": "Two-car garage with mudroom and ski room"
     },
     {
      "_id": "6a44abd390f0ba00143d7100",
@@ -2395,12 +2395,12 @@
     {
      "_id": "6a44af72464e4f0010f605aa",
      "original": "https://assets.guesty.com/image/upload/v1782886207/production/69c579abb700542380959599/zysrapugzakq677iwax9.jpg",
-     "caption": "Located on middle level. 2 washers 2 dryers. On lower level an additional washer + dryer is available for guest usage for a total of 3 washers + 3 dryers in the home."
+     "caption": "Located on middle level. 2 washers 2 dryers. On lower level an additional washer + dryer is available for guests, for a total of 3 washers + 3 dryers in the home."
     },
     {
      "_id": "6a0cac9526159eb6779db36a",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edccb6251600131cbcd4/06ace8f7-c772-41-SvnW3",
-     "caption": "Private Entrance Gate to Home"
+     "caption": "Private entrance gate to the home"
     },
     {
      "_id": "6a0cac9926159eb6779db3dd",
@@ -3422,7 +3422,7 @@
     {
      "_id": "6a0caf9672fcd500058b9233",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ecea5213a20013c3a66e/d24aaf7f-d1cc-4a-AvTvt",
-     "caption": "Master Bedroom Closet"
+     "caption": "Master bedroom closet"
     },
     {
      "_id": "6a0caf9672fcd500058b9223",
@@ -3844,7 +3844,7 @@
     {
      "_id": "6afd1e73671e8e00221fcc84",
      "original": "https://assets.guesty.com/image/upload/v1794973247/production/69c579abb700542380959599/ljnp7bqkjlkurlyoqtqm.jpg",
-     "caption": "Master Bedroom with private en suite bathroom"
+     "caption": "Master bedroom with private ensuite bathroom"
     },
     {
      "_id": "6ad95ccd35fbb0001a547ccb",
@@ -3959,12 +3959,12 @@
     {
      "_id": "6afd1e73671e8e00221fcc97",
      "original": "https://assets.guesty.com/image/upload/v1794973254/production/69c579abb700542380959599/pm89ak0alek3wo5k00xi.jpg",
-     "caption": "Wood burning living room fireplace"
+     "caption": "Wood-burning living room fireplace and TV"
     },
     {
      "_id": "6afd1e73671e8e00221fcc91",
      "original": "https://assets.guesty.com/image/upload/v1794973252/production/69c579abb700542380959599/qe4jg6acz7dcz2ix3wve.jpg",
-     "caption": "Wood burning living room fireplace"
+     "caption": "Wood-burning stone fireplace in the living room"
     },
     {
      "_id": "6afd13090bed1b0014d06f10",
@@ -4872,7 +4872,7 @@
     {
      "_id": "6a0cacfa26159eb6779db887",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/3e04a114-4dad-43-rAnDO",
-     "caption": "Christmas Tree installed for the holiday period"
+     "caption": "Christmas tree installed for the holiday period"
     },
     {
      "_id": "6a0cacf926159eb6779db862",
@@ -4947,7 +4947,7 @@
     {
      "_id": "6a0cacf926159eb6779db867",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/ae4fd0b5-842e-44-Krw3c",
-     "caption": "Beautiful king bed and bedside table lamps with USB & UBC adapter outlets."
+     "caption": "Master bedroom with king bed and bedside lamps with USB outlets"
     },
     {
      "_id": "6ab9f1eab406360076c7b721",
@@ -4957,12 +4957,12 @@
     {
      "_id": "6a0cacfc26159eb6779db89d",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/8789ec98-37e1-43-CACJF",
-     "caption": "Master bathroom walk-in shower and bathtub. \n*Please note the fireplace is not operational*"
+     "caption": "Master bathroom with walk-in shower and bathtub. Please note the fireplace is not operational."
     },
     {
      "_id": "6a0cacfc26159eb6779db8a1",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/d30fba3f-e248-4c-ghxMy",
-     "caption": "Master bedrooms private balcony sitting area, wake up and start your day with a 5* view."
+     "caption": "Master bedroom's private balcony sitting area. Wake up and start your day with a 5* view."
     },
     {
      "_id": "6a0cacfc26159eb6779db895",
@@ -4997,7 +4997,7 @@
     {
      "_id": "6a0cacfc26159eb6779db8ad",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/0f695c20-f40d-46-RkDw7",
-     "caption": "Lower decks stunning sunken firepit, deck chairs, cosy seating and sun loungers."
+     "caption": "Lower deck's stunning sunken firepit, deck chairs, cosy seating and sun loungers."
     },
     {
      "_id": "6a0cacfc26159eb6779db8a3",
@@ -5007,7 +5007,7 @@
     {
      "_id": "6a0cacfc26159eb6779db89f",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/8df93629-4cc1-41-C_RWW",
-     "caption": "The wet bar is located just off the kitchen with plenty of glassware and a drinks fridge. Prepare your favorite cocktails in the comfort of your charming chalet."
+     "caption": "Kitchen with gas cooktop, breakfast bar and wood cabinetry"
     },
     {
      "_id": "6a0cacfc26159eb6779db8a7",
@@ -5037,7 +5037,7 @@
     {
      "_id": "6a0cacfc26159eb6779db8a9",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/3903c505-cb1e-42-VdN1k",
-     "caption": "Basement living room with a Samsung Frame Large Smart TV. Direct access to the lower decks and hot tub."
+     "caption": "Basement living room with a Samsung Frame Large Smart TV. Direct access to the lower deck and hot tub."
     },
     {
      "_id": "6ab9f11f2308a90013d44b6c",
@@ -5052,7 +5052,7 @@
     {
      "_id": "6a0cacfe26159eb6779db8de",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/ab56313d-463f-45-sl8kh",
-     "caption": "Heron View is the home with the brown roof, a prime location in Blueberry Hill."
+     "caption": "Heron Views is the home with the brown roof, a prime location in Blueberry Hill."
     },
     {
      "_id": "6a0cacfe26159eb6779db8cb",
@@ -5087,7 +5087,7 @@
     {
      "_id": "6a0cacfe26159eb6779db8cd",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/3784b221-9b9c-40-ZOc7W",
-     "caption": "Bedroom 3's ensuite bathroom, is newly renovated with gold accent details and a large walk-in shower."
+     "caption": "Bedroom 3's ensuite bathroom is newly renovated with gold accent details and a large walk-in shower."
     },
     {
      "_id": "6a0cacfe26159eb6779db8c7",
@@ -5762,7 +5762,7 @@
     {
      "_id": "6a0cace226159eb6779db759",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edf41d961d0014d821ba/2708e77b-5c40-4e-mygmV",
-     "caption": "Master bedroom with queen bed and ensuite bathroom with a shower"
+     "caption": "Master bedroom with King bed and ensuite bathroom with a shower"
     },
     {
      "_id": "6a0cace226159eb6779db754",
@@ -5772,12 +5772,12 @@
     {
      "_id": "6a0cace126159eb6779db74a",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edf41d961d0014d821ba/3468bfc8-f2ad-4b-vGUGZ",
-     "caption": "Murphy double bed | Bedroom 2/living room"
+     "caption": "Double Murphy bed in the living room (Bedroom 2)"
     },
     {
      "_id": "6a0cace226159eb6779db75c",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edf41d961d0014d821ba/ccfce1d1-7562-49-SmnHo",
-     "caption": "Master bedroom ensuite bathroom with walk in shower"
+     "caption": "Master bedroom ensuite bathroom with walk-in shower"
     },
     {
      "_id": "6a0cace226159eb6779db756",
@@ -5787,7 +5787,7 @@
     {
      "_id": "6a0cace126159eb6779db748",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edf41d961d0014d821ba/d1175772-711b-4b-MbiCc",
-     "caption": "Living room, dining table and murphy bed folded up."
+     "caption": "Living room and dining table with the Murphy bed folded up"
     },
     {
      "_id": "6a0cace126159eb6779db740",
@@ -6748,7 +6748,7 @@
     {
      "_id": "6adb9b82d7c10a002914f5ed",
      "original": "https://assets.guesty.com/image/upload/v1792777076/production/69c579abb700542380959599/m8qrzrmxjiqvnvsjuzff.jpg",
-     "caption": "Office desk Bedroom 4"
+     "caption": "Office desk in Bedroom 4"
     },
     {
      "_id": "6adb99278e53b7002f916b71",
@@ -6783,17 +6783,17 @@
     {
      "_id": "6b17b2e48949f300ac6a26b6",
      "original": "https://assets.guesty.com/f/A1SU01M9A95HJJV5QP7Y5MCWY0RFY2/v1",
-     "caption": "Bathroom main floor living room. Shower and tub."
+     "caption": "Main-level bathroom with tub and shower"
     },
     {
      "_id": "6b0a7dca12fcd900149ebee0",
      "original": "https://assets.guesty.com/f/A1SU01M8GFPQ4KCAD94VP5H5SDZKAZ/v1",
-     "caption": "Master bathroom 1. Located on main floor"
+     "caption": "Master bathroom on the main level"
     },
     {
      "_id": "6b17b2e48949f300ac6a26bf",
      "original": "https://assets.guesty.com/f/A1SU01M9A95HYNA2TRAHH19WDBKVMQ/v1",
-     "caption": "Master Bathroom 1. Shower and tub."
+     "caption": "Master bathroom with tub and shower"
     },
     {
      "_id": "6b17b1c2e8d94000ab664c28",
@@ -6813,7 +6813,7 @@
     {
      "_id": "6a0cad5e26159eb6779dbcd3",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee497a29690013d5d43c/aeff3e90-3115-4f-bHI5g",
-     "caption": "Main entryway"
+     "caption": "Building lobby with stone fireplace"
     },
     {
      "_id": "6adb94f0dd5eb70011e6370a",
@@ -8008,12 +8008,12 @@
     {
      "_id": "6a0cad2626159eb6779db9ef",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee22b73d3b0012fc1a9f/6a6b33b2-1734-4d-P7lUA",
-     "caption": "Front entrance of main house"
+     "caption": "Front entrance of the main house"
     },
     {
      "_id": "6a0cad2626159eb6779db9d4",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee22b73d3b0012fc1a9f/fee0e733-d0a2-46-u-FK4",
-     "caption": "Living room next to Kitchen"
+     "caption": "Living room next to the kitchen"
     },
     {
      "_id": "6a0cad2626159eb6779db9d8",
@@ -8088,7 +8088,7 @@
     {
      "_id": "6a0cad2626159eb6779db9e5",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee22b73d3b0012fc1a9f/c30e5504-0646-47-ga6Li",
-     "caption": "Gas fire place"
+     "caption": "Gas fireplace"
     },
     {
      "_id": "6a0cad2626159eb6779db9f5",
@@ -8293,7 +8293,7 @@
     {
      "_id": "6a64f1353e91750014310ee9",
      "original": "https://assets.guesty.com/image/upload/v1785000211/production/69c579abb700542380959599/bdytavoxp8yxeg1h5gsi.jpg",
-     "caption": "Master Bathroom ensuite"
+     "caption": "Master ensuite bathroom"
     },
     {
      "_id": "6a64f1353e91750014310efc",
@@ -8323,12 +8323,12 @@
     {
      "_id": "6a63cd29e14a7b0013923713",
      "original": "https://assets.guesty.com/image/upload/v1784925433/production/69c579abb700542380959599/d9gkntavowwabsic4a3t.jpg",
-     "caption": "Upstairs Hallway to Bedroom 1, 2, 3, 4, & 5"
+     "caption": "Upstairs hallway to Bedrooms 1, 2, 3, 4 and 5"
     },
     {
      "_id": "6a63cd29e14a7b0013923714",
      "original": "https://assets.guesty.com/image/upload/v1784925435/production/69c579abb700542380959599/ypvuxcz5mci513czqqy5.jpg",
-     "caption": "Upstairs Hallway to Bedroom 1, 2, 3, 4, & 5"
+     "caption": "Upstairs hallway to Bedrooms 1, 2, 3, 4 and 5"
     },
     {
      "_id": "6a0cad2926159eb6779dbae1",
@@ -8338,7 +8338,7 @@
     {
      "_id": "6a5e4e5afbab060026daf523",
      "original": "https://assets.guesty.com/image/upload/v1784565127/production/69c579abb700542380959599/hcxjagx2gwlbwbgecvh6.jpg",
-     "caption": "Outdoor Parking for many vehicles. EV charger available with free charging."
+     "caption": "Outdoor parking for many vehicles, with free EV charging"
     },
     {
      "_id": "6b11a61559130600130b0f32",
@@ -8363,7 +8363,7 @@
     {
      "_id": "6ad05f3c16a1650030d3bbea",
      "original": "https://assets.guesty.com/image/upload/v1792040721/production/69c579abb700542380959599/jfvun6unwsfv2zrdakxx.jpg",
-     "caption": "Bedroom and room floor plan"
+     "caption": "Floor plan showing the bedrooms and living areas"
     }
    ],
    "listingRooms": [
@@ -9309,7 +9309,7 @@
     {
      "_id": "6a0cad6426159eb6779dbd19",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee4fcfcd4e0014959f5c/f224fa49-e0df-45-izBzo",
-     "caption": "Private entrance staircase to unit main floor."
+     "caption": "Private entrance staircase to the main floor"
     },
     {
      "_id": "6a0cad6526159eb6779dbd37",
@@ -9833,7 +9833,7 @@
     {
      "_id": "6acd30750a9bb6001111c6e6",
      "original": "https://assets.guesty.com/image/upload/v1791832163/production/69c579abb700542380959599/yvzpkwotsjvzxmvcblzu.jpg",
-     "caption": "Ski Hill/Walk to Village"
+     "caption": "Aerial view marking The Marquise and the ski-in/ski-out access"
     },
     {
      "_id": "6a0cad2126159eb6779db9b7",
@@ -9853,7 +9853,7 @@
     {
      "_id": "6adbace8954cd100136ae915",
      "original": "https://assets.guesty.com/image/upload/v1792781504/production/69c579abb700542380959599/rgzaxkf0mgymxnpthcr5.jpg",
-     "caption": "Queen comfy sofa bed in living room"
+     "caption": "Queen sofa bed in the living room"
     },
     {
      "_id": "6a0cad2026159eb6779db9ad",
@@ -9888,7 +9888,7 @@
     {
      "_id": "6acd31ab3fdd8a0010ab71b8",
      "original": "https://assets.guesty.com/image/upload/v1791832472/production/69c579abb700542380959599/ppwc0knmlrxdjyfaf4kl.jpg",
-     "caption": "Sofa bed living room"
+     "caption": "Living room sofa bed"
     },
     {
      "_id": "6a0cad2126159eb6779db9c5",
@@ -10279,7 +10279,7 @@
     {
      "_id": "6adbabbfa36e370012d879af",
      "original": "https://assets.guesty.com/image/upload/v1792781205/production/69c579abb700542380959599/mgyi0uhisfr7pnbf1l7d.jpg",
-     "caption": "Sofa Queen bed Living room"
+     "caption": "Living room with the Queen sofa bed pulled out"
     },
     {
      "_id": "6a0cad3239a3acae77711d2d",
@@ -11048,7 +11048,7 @@
     {
      "_id": "6b0b3b089f6c20820dfb5d64",
      "original": "https://assets.guesty.com/f/A1SU01M8HXX6DSYRF9EBR2WYZMCY9B/v1",
-     "caption": "Common area Sauna"
+     "caption": "Shared sauna in the building"
     },
     {
      "_id": "6b174307534b1000a3963bc5",
@@ -12498,7 +12498,7 @@
     {
      "_id": "6a0cacef26159eb6779db7ef",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/a35237bc-7ae1-43-6WcIp",
-     "caption": "Lounge TV room in the basement with bunk bed for sleeping with two queen beds and a queen Murphy bed that's on the wall to the left of the tv."
+     "caption": "Lounge TV room in the basement with bunk bed for sleeping with two queen beds and a queen Murphy bed that's on the wall to the left of the TV."
     },
     {
      "_id": "6a0cacee26159eb6779db7e5",
@@ -12508,17 +12508,17 @@
     {
      "_id": "6a0cacee26159eb6779db7e7",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/2df3c6e0-c3f6-4d-HgSm_",
-     "caption": "The media lounge space is located off the main living room with a tv."
+     "caption": "The media lounge space is located off the main living room with a TV."
     },
     {
      "_id": "6a0cacee26159eb6779db7db",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/e0d620c9-ca3f-40-5gT9l",
-     "caption": "Spacious and well lit dining room"
+     "caption": "Spacious and well-lit dining room"
     },
     {
      "_id": "6a0cacee26159eb6779db7d9",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/2ab3bf6b-70bf-44-JBmOE",
-     "caption": "Full kitchen well equipped with everyone you would need to cook up a delicious dinner."
+     "caption": "Full kitchen well equipped with everything you would need to cook up a delicious dinner."
     },
     {
      "_id": "6a0cacee26159eb6779db7d7",
@@ -12528,7 +12528,7 @@
     {
      "_id": "6a0cacee26159eb6779db7d0",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/b69e60ed-70bd-4f-CWRh5",
-     "caption": "High spec kitchen with a pantry located in the back."
+     "caption": "High-spec kitchen with a pantry located in the back."
     },
     {
      "_id": "6a0cacf026159eb6779db805",
@@ -12568,7 +12568,7 @@
     {
      "_id": "6a0cacf026159eb6779db7ff",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/baba84a8-1b49-4f-KJCG3",
-     "caption": "Modern and bright ensuite master bathroom with his and hers vanity, stand-alone bath tub, and walk-in shower."
+     "caption": "Modern and bright ensuite master bathroom with his and hers vanity, stand-alone bathtub, and walk-in shower."
     },
     {
      "_id": "6a0cacf226159eb6779db825",
@@ -12593,7 +12593,7 @@
     {
      "_id": "6a0cacf226159eb6779db81b",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/dc2c2fdb-de33-42-5BLr9",
-     "caption": "A beautiful bedroom with a queen bed and patio access to the hot tub. Both bedrooms share a bathroom with a walk-in shower located in between both rooms."
+     "caption": "A beautiful bedroom with a queen bed and patio access to the hot tub. Shares a bathroom with a walk-in shower with Bedroom 5."
     },
     {
      "_id": "6a0cacf226159eb6779db821",
@@ -12603,12 +12603,12 @@
     {
      "_id": "6a0cacf126159eb6779db812",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/5543d17f-f71b-49-1MzZg",
-     "caption": "Well-appointed room with a queen bed and shares a bathroom with a walk-in shower located in between both bedroom 5 and this room."
+     "caption": "Bedroom 5 with a queen bed. Shares a bathroom with a walk-in shower with Bedroom 6, located between the two rooms."
     },
     {
      "_id": "6a0cacf226159eb6779db81d",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/23f4a1a2-df84-4a-2gLh-",
-     "caption": "Gym equipment and space in the garage with a weight bench and a peloton."
+     "caption": "Gym equipment and space in the garage with a weight bench and a Peloton."
     },
     {
      "_id": "6a0cacf126159eb6779db817",
@@ -12703,7 +12703,7 @@
     {
      "_id": "6a312de7b99d40001cb37786",
      "original": "https://assets.guesty.com/image/upload/v1781607841/production/69c579abb700542380959599/sevdbrs9oczdrv03vgay.jpg",
-     "caption": "Located in the Suite (Bedroom 8)"
+     "caption": "Inside the Bedroom 8 suite"
     },
     {
      "_id": "6a0cacf526159eb6779db84b",
@@ -12718,7 +12718,7 @@
     {
      "_id": "6a4951b8a8a92100126fb9c4",
      "original": "https://assets.guesty.com/image/upload/v1783189850/production/69c579abb700542380959599/extcnlejn8ztmfs7kdmr.jpg",
-     "caption": "Bathroom 2, ensuite to Bedroom 2 (Primary # 2)"
+     "caption": "Bathroom 2, ensuite to Bedroom 2 (Primary 2)"
     },
     {
      "_id": "6a4951b8a8a92100126fb9c5",
@@ -12728,7 +12728,7 @@
     {
      "_id": "6a4951b8a8a92100126fb9c6",
      "original": "https://assets.guesty.com/image/upload/v1783189850/production/69c579abb700542380959599/zkasu7y7htckcpntpzkl.jpg",
-     "caption": "Full Bathroom 3, ensuite to the Bunk room (bedroom # 3)"
+     "caption": "Full Bathroom 3, ensuite to the bunk room (Bedroom 3)"
     },
     {
      "_id": "6a4951b8a8a92100126fb9c7",
@@ -12743,7 +12743,7 @@
     {
      "_id": "6a4951b8a8a92100126fb9c9",
      "original": "https://assets.guesty.com/image/upload/v1783189853/production/69c579abb700542380959599/n5bpxq45az7fpl2fpxcs.jpg",
-     "caption": "Full Bathroom 6, shared on the bottom floor, next to bedroom 7."
+     "caption": "Full Bathroom 6, shared on the bottom floor, next to Bedroom 7."
     },
     {
      "_id": "6a4951b8a8a92100126fb9ca",
@@ -12758,7 +12758,7 @@
     {
      "_id": "6a4951b8a8a92100126fb9cc",
      "original": "https://assets.guesty.com/image/upload/v1783189853/production/69c579abb700542380959599/y6cuqencicfqdeqz6uy3.jpg",
-     "caption": "Full Bathroom 5, shared between bedroom 5 & 6."
+     "caption": "Full Bathroom 5, shared between Bedrooms 5 and 6"
     },
     {
      "_id": "6a4951b8a8a92100126fb9cd",
@@ -14515,7 +14515,7 @@
     {
      "_id": "6abfe06f58f907887e306537",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6abfdec56dadb30011145d50/1cd74328-5216-4e-fW4_r",
-     "caption": "Featuring a plush king bed, ample storage, and an ensuite bathroom, enjoy breathtaking views."
+     "caption": "Bedroom with a plush king bed, ample storage, an ensuite bathroom and breathtaking views."
     },
     {
      "_id": "6abfe06e58f907887e30652d",
@@ -14525,7 +14525,7 @@
     {
      "_id": "6abfe06f58f907887e306531",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6abfdec56dadb30011145d50/70695200-3904-4c-uhYdc",
-     "caption": "Well lit modern high end full kitchen."
+     "caption": "Well-lit, modern, high-end kitchen."
     },
     {
      "_id": "6abfe06f58f907887e306540",
@@ -15078,7 +15078,7 @@
     {
      "_id": "6ac978fac42d7ccb503e1d92",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6ac978f88b7cc6002a6626b6/25c02ac8-93b1-49-E9BsV",
-     "caption": "Master Bedroom. Ensuite bathroom. 55 inch smart TV"
+     "caption": "Master bedroom with ensuite bathroom and 55-inch Smart TV"
     },
     {
      "_id": "6ad3cca21e9bfa00117d3893",
@@ -15088,7 +15088,7 @@
     {
      "_id": "6acbf0c19c4f020047e63668",
      "original": "https://assets.guesty.com/image/upload/v1791750326/production/69c579abb700542380959599/xcizs7jwphzahwvguwnt.jpg",
-     "caption": "Patio views with outdoor heater! \n\nAccess via living room."
+     "caption": "Private balcony with table, outdoor heater and snowy mountain views"
     },
     {
      "_id": "6acbeeb0585289004a13a31f",
@@ -15113,7 +15113,7 @@
     {
      "_id": "6ad820fafff71c001387ce58",
      "original": "https://assets.guesty.com/image/upload/v1792549082/production/69c579abb700542380959599/p3vxtoi6fe9rrt5mqdk9.jpg",
-     "caption": "Ski in Ski out Woodrun Lodge"
+     "caption": "Ski-in/ski-out trail beside Woodrun Lodge"
     },
     {
      "_id": "6acc0614ce2e5500507cbf19",
@@ -15208,7 +15208,7 @@
     {
      "_id": "6ac978fbc42d7ccb503e1da2",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6ac978f88b7cc6002a6626b6/fe6ce3e9-bf32-49-BvHfk",
-     "caption": "Patio views with outdoor heater!"
+     "caption": "Private balcony with table, outdoor heater and mountain views"
     },
     {
      "_id": "6ac978fdc42d7ccb503e1dd7",
@@ -15243,12 +15243,12 @@
     {
      "_id": "6ad82147403e770012205221",
      "original": "https://assets.guesty.com/image/upload/v1792549188/production/69c579abb700542380959599/p1byc2bt4old7vkiu0rg.jpg",
-     "caption": "Ski in Ski out Woodrun Lodge"
+     "caption": "Ski-in/ski-out Woodrun Lodge"
     },
     {
      "_id": "6b0b0f6164b18d00121271c1",
      "original": "https://assets.guesty.com/f/A1SU01M8HK8559XWBA3S741KHM05R1/v1",
-     "caption": "Boot dryer/mud room. Door leads to supplies closet/owner lockoff."
+     "caption": "Mud room with boot dryer, shelves and bench"
     },
     {
      "_id": "6acd0dcac3552f00123dad35",
@@ -15747,7 +15747,7 @@
     {
      "_id": "6a0caccc26159eb6779db626",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/e42c1f81-64f3-4c-hP3vy",
-     "caption": "Aerial shot of south facing backyard."
+     "caption": "Aerial shot of the south-facing backyard"
     },
     {
      "_id": "6a0caccc26159eb6779db629",
@@ -15782,12 +15782,12 @@
     {
      "_id": "6a0caccd26159eb6779db63f",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/e22faf15-dcd7-44-3fdH_",
-     "caption": "Living Room with Brand New TV"
+     "caption": "Living room with brand new TV"
     },
     {
      "_id": "6a0cacce26159eb6779db64b",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/f0e0064d-9eec-4c--6kIl",
-     "caption": "Master bedroom with smart tv & cable & fireplace."
+     "caption": "Master bedroom with Smart TV, cable and fireplace"
     },
     {
      "_id": "6a0caccd26159eb6779db63a",
@@ -15812,7 +15812,7 @@
     {
      "_id": "6a0cacce26159eb6779db650",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/1b70af25-08e4-42-1xddO",
-     "caption": "Outdoor patio with bbq, access via kitchen and living room"
+     "caption": "Outdoor patio with BBQ, access via kitchen and living room"
     },
     {
      "_id": "6a0caccd26159eb6779db645",
@@ -15837,7 +15837,7 @@
     {
      "_id": "6a0caccd26159eb6779db63c",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/42a14675-4a07-41-ToDXK",
-     "caption": "Exterior shot. Upper floor master bedroom windows, mid-floor dinning room windows, ground floor, hot tub patio and entrance to mud room"
+     "caption": "Exterior of the home: master bedroom windows on the upper floor, dining room in the middle, hot tub patio and mud room entrance below"
     },
     {
      "_id": "6a0caccd26159eb6779db634",
@@ -15852,7 +15852,7 @@
     {
      "_id": "6a0cacd026159eb6779db66c",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/3ea5ecb0-ba3b-4e-EU0I9",
-     "caption": "Master Bedroom. King bed, TV,  desk and chair with window."
+     "caption": "Master bedroom with King bed, TV, desk and chair by the window"
     },
     {
      "_id": "6a0caccf26159eb6779db65f",
@@ -15862,22 +15862,22 @@
     {
      "_id": "6a0cacd026159eb6779db679",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/e403e136-0185-4d-voG44",
-     "caption": "Bedroom 5. Located on the ground floor, it has a bunk bed with a bottom double  bed and a top twin bed with an ensuite bathroom with a shower. It is next to bedroom"
+     "caption": "Bedroom 5. Located on the ground floor, it has a bunk bed with a bottom double bed and a top twin bed, and an ensuite bathroom with a shower. It is next to Bedroom 6."
     },
     {
      "_id": "6a0caccf26159eb6779db666",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/e746c40b-db0f-48-8RJoZ",
-     "caption": "Bedroom 7- has a queen bed with an ensuite bathroom and shower. Direct access to the hot tub."
+     "caption": "Bedroom 7 has a queen bed with an ensuite bathroom and shower. Direct access to the hot tub."
     },
     {
      "_id": "6a0cacd026159eb6779db66f",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/8da2fd0a-b1d9-4f-5ZCAm",
-     "caption": "Bedroom 2- The room includes one queen and one twin bed with an ensuite shower. This floor is located one level below the upper. This room is accessed through the den room and next to bedroom 3."
+     "caption": "Bedroom 2 - The room includes one queen and one twin bed with an ensuite shower. This floor is located one level below the upper. This room is accessed through the den room and next to bedroom 3."
     },
     {
      "_id": "6a0cacd026159eb6779db68a",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/108cb063-2d4d-43-lNtKw",
-     "caption": "Bedroom 3-  has a single bed and a bunk bed with a twin bed on top and a queen below. Ensuite bathroom with a shower and bathtub."
+     "caption": "Bedroom 3 has a single bed and a bunk bed with a twin bed on top and a queen below. Ensuite bathroom with a shower and bathtub."
     },
     {
      "_id": "6a0cacd026159eb6779db668",
@@ -15887,7 +15887,7 @@
     {
      "_id": "6a0cacd026159eb6779db67c",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/1ad1655e-45d9-4e-bU7OC",
-     "caption": "View from dinning room patio"
+     "caption": "View from the dining room patio"
     },
     {
      "_id": "6a0cacd026159eb6779db672",
@@ -15902,7 +15902,7 @@
     {
      "_id": "6a0cacd026159eb6779db68c",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/d5cfaa25-50cd-49-IrKvy",
-     "caption": "Entrance into suite. Bedroom 2 and 3 area with private kitchen and living room"
+     "caption": "Entrance to the suite with Bedrooms 2 and 3, a private kitchen and living room"
     },
     {
      "_id": "6a0cacd026159eb6779db674",
@@ -15912,7 +15912,7 @@
     {
      "_id": "6a0cacd026159eb6779db686",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ede6cfcd4e0014958e94/1ba19668-e1e7-41-dgFlk",
-     "caption": "Fridge, and wine chiller"
+     "caption": "Fridge and wine chiller"
     },
     {
      "_id": "6a0caccf26159eb6779db664",
@@ -17601,7 +17601,7 @@
     {
      "_id": "6a999a83b7822e00125aaae9",
      "original": "https://assets.guesty.com/image/upload/v1788451418/production/69c579abb700542380959599/kdjsempl05mttyajcwdz.jpg",
-     "caption": "Shared Hot Tub, Private to the complex"
+     "caption": "Shared hot tub, private to the complex"
     },
     {
      "_id": "6a0cad6a26159eb6779dbd6b",
@@ -18141,7 +18141,7 @@
     {
      "_id": "6a0cace726159eb6779db786",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edfb7a29690013d5cee8/ad27c805-ac57-4e-0vbdb",
-     "caption": "Master bedroom with a king bed, smart tv and ensuite bathroom"
+     "caption": "Master bedroom with a king bed, Smart TV and ensuite bathroom"
     },
     {
      "_id": "6a0cace726159eb6779db78f",
@@ -18176,7 +18176,7 @@
     {
      "_id": "6a0cace726159eb6779db78b",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edfb7a29690013d5cee8/18f453b5-66de-40-9VCyg",
-     "caption": "Master bedroom with a tv"
+     "caption": "Master bedroom with a TV"
     },
     {
      "_id": "6a0cace726159eb6779db77d",
@@ -18191,7 +18191,7 @@
     {
      "_id": "6a0cace726159eb6779db789",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edfb7a29690013d5cee8/c410ca3c-6a3d-4f-bbmi8",
-     "caption": "Bedroom 2 with a tv"
+     "caption": "Bedroom 2 with a TV"
     },
     {
      "_id": "6a0cace726159eb6779db773",
@@ -18201,7 +18201,7 @@
     {
      "_id": "6a0cace726159eb6779db771",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edfb7a29690013d5cee8/62656207-9605-4d-r709y",
-     "caption": "Open plan living room with fire place"
+     "caption": "Open plan living room with fireplace"
     },
     {
      "_id": "6a0cace726159eb6779db796",
@@ -18231,7 +18231,7 @@
     {
      "_id": "6a0cace926159eb6779db7ad",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edfb7a29690013d5cee8/5beb360f-c189-47-YiGka",
-     "caption": "Bathroom 2 with large walk in shower used by bedroom 2."
+     "caption": "Bathroom 2 with large walk-in shower, used by Bedroom 2"
     },
     {
      "_id": "6a0cace926159eb6779db7a8",
@@ -18246,7 +18246,7 @@
     {
      "_id": "6a0cace926159eb6779db7a6",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edfb7a29690013d5cee8/08a84785-8112-41-dhf7D",
-     "caption": "Bedroom two with two twin beds"
+     "caption": "Bedroom 2 with two twin beds"
     },
     {
      "_id": "6abd9040e5faee000ff64180",
@@ -18670,7 +18670,7 @@
     {
      "_id": "6abc57ab9e94c600511ac2ac",
      "original": "https://assets.guesty.com/image/upload/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg",
-     "caption": "Drone Cover Photo"
+     "caption": "Exterior of the home at dusk with hot tub and barrel sauna"
     },
     {
      "_id": "6acfca29df8b7d003047bc1f",
@@ -18690,7 +18690,7 @@
     {
      "_id": "6a0cad7726159eb6779dbe13",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee68085e450014cad5f8/ce92a22e-beb2-47-EGd9B",
-     "caption": "Exterior Drone Shot"
+     "caption": "Exterior of the home at dusk surrounded by snowy trees"
     },
     {
      "_id": "6acfca29df8b7d003047bc14",
@@ -18995,7 +18995,7 @@
     {
      "_id": "6a0cad7d26159eb6779dbe8b",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee68085e450014cad5f8/2b32084b-e7ff-41-q4u3Z",
-     "caption": "Master Bedroom 1 Closet Room"
+     "caption": "Walk-in closet in Master Bedroom 1"
     },
     {
      "_id": "6a0cad7d26159eb6779dbe7b",
@@ -19040,7 +19040,7 @@
     {
      "_id": "6a0cad7d26159eb6779dbe9e",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee68085e450014cad5f8/eacbc615-2651-42-g3mj_",
-     "caption": "Exterior Drone Shot"
+     "caption": "Exterior of the home in winter with barrel sauna"
     },
     {
      "_id": "6a0cad7926159eb6779dbe3d",
@@ -19050,17 +19050,17 @@
     {
      "_id": "6a0cad7f26159eb6779dbea8",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee68085e450014cad5f8/f36d6f7a-7ade-4f-kNCWw",
-     "caption": "Exterior Drone Shot"
+     "caption": "Exterior of the home at dusk in winter"
     },
     {
      "_id": "6a0cad7f26159eb6779dbea4",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee68085e450014cad5f8/cea1c48f-3fb2-4d-PJ_UL",
-     "caption": "Exterior Drone Shot Daytime"
+     "caption": "Exterior of the home in daylight with barrel sauna and patio"
     },
     {
      "_id": "6acc588e0f00e400125361a6",
      "original": "https://assets.guesty.com/image/upload/v1791776907/production/69c579abb700542380959599/e7yldm3eo88k3epozgor.jpg",
-     "caption": "Kadenwood Private Gondola"
+     "caption": "Private Kadenwood gondola"
     },
     {
      "_id": "6b176bc84f2bda00950a2490",
@@ -21229,7 +21229,7 @@
     {
      "_id": "6a0cad9039a3acae77711ffd",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6a0c9c2b1650c200147d137b/44bced67-3550-4d-TpOK3",
-     "caption": "Shared bathroom with steam shower on bottom floor connecting to games & tv room."
+     "caption": "Shared bathroom with steam shower on bottom floor connecting to games & TV room."
     },
     {
      "_id": "6a0cad9139a3acae77712029",
@@ -21244,12 +21244,12 @@
     {
      "_id": "6a0cad9139a3acae77712015",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6a0c9c2b1650c200147d137b/1123bba7-3726-48-vNLva",
-     "caption": "Shared bathroom with steam shower on bottom floor connecting to games & tv room."
+     "caption": "Shared bathroom with steam shower on bottom floor connecting to games & TV room."
     },
     {
      "_id": "6a0cad9139a3acae77712011",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/6a0c9c2b1650c200147d137b/3b32b6d1-0327-48-L8AlP",
-     "caption": "Shared bathroom with steam shower on bottom floor connecting to games & tv room."
+     "caption": "Shared bathroom with steam shower on bottom floor connecting to games & TV room."
     },
     {
      "_id": "6a0cad9139a3acae7771200b",
@@ -21274,7 +21274,7 @@
     {
      "_id": "6adecd703083810013516d7b",
      "original": "https://assets.guesty.com/image/upload/v1792986453/production/69c579abb700542380959599/aasyls4a9vwroltqaveb.jpg",
-     "caption": "Garage, ski rack, boot dryer"
+     "caption": "Garage with ski rack and boot dryer"
     },
     {
      "_id": "6a326946582f7000168384cc",
@@ -22204,7 +22204,7 @@
     {
      "_id": "6a0cac9f26159eb6779db418",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/566dc7a5-5f14-4f-DraMB",
-     "caption": "Main kitchen, and dining area"
+     "caption": "Main kitchen and dining area"
     },
     {
      "_id": "6adbe5d280dc62002c4cca11",
@@ -22219,7 +22219,7 @@
     {
      "_id": "6a0caca026159eb6779db422",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/a18a9df1-725d-43-abcTK",
-     "caption": "Master bedroom with a king bed. Enjoy the convenience of remote controlled blinds, lounge seating, gas fireplace, and Smart TV."
+     "caption": "Master bedroom with a king bed. Enjoy the convenience of remote-controlled blinds, lounge seating, gas fireplace, and Smart TV."
     },
     {
      "_id": "6adbe5d280dc62002c4cca13",
@@ -22234,7 +22234,7 @@
     {
      "_id": "6a0cac9f26159eb6779db40a",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/c797253a-cf41-45--GdRn",
-     "caption": "Living room, and dinning room area. Wood burning fireplace."
+     "caption": "Living room and dining area with wood-burning fireplace"
     },
     {
      "_id": "6a0caca526159eb6779db47b",
@@ -22284,7 +22284,7 @@
     {
      "_id": "6a0cac9f26159eb6779db400",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/21a25ea5-5048-4f-3lZWr",
-     "caption": "Kitchen, west facing views."
+     "caption": "Kitchen with west-facing views"
     },
     {
      "_id": "6a0cac9f26159eb6779db3fe",
@@ -22314,17 +22314,17 @@
     {
      "_id": "6a0cac9f26159eb6779db404",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/15b1d64a-8ab2-48-sYGxS",
-     "caption": "Master bedroom 1- has a plush king bed, located at the end of the top floor corridor for ultimate privacy. With an en-suite shower and bathtub and walk in wardrobe."
+     "caption": "Master Bedroom 1 has a plush king bed, located at the end of the top floor corridor for ultimate privacy. With an en-suite shower and bathtub and walk in wardrobe."
     },
     {
      "_id": "6a0cac9f26159eb6779db406",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/6d06a218-0e68-4e-V7gIn",
-     "caption": "Bedroom 2-is located on the main floor at the end of the corridor, far away from the kitchen and living room. It's the room on the left, with a king bed with an en-suite bathroom and a bathtub."
+     "caption": "Bedroom 2 is located on the main floor at the end of the corridor, far away from the kitchen and living room. It's the room on the left, with a king bed with an en-suite bathroom and a bathtub."
     },
     {
      "_id": "6a0cac9e26159eb6779db3f3",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/158ce0ce-8073-42-HWRaF",
-     "caption": "Bedroom 7- With a king bed, this room is located at the other end of the corridor to the Master bedroom on the top floor. Ensuite bathroom with a shower and bath. Very near to bedroom 6."
+     "caption": "Bedroom 7 - With a king bed, this room is located at the other end of the corridor to the Master bedroom on the top floor. Ensuite bathroom with a shower and bath. Very near to bedroom 6."
     },
     {
      "_id": "6adbe5d280dc62002c4cca12",
@@ -22344,12 +22344,12 @@
     {
      "_id": "6a0caca126159eb6779db42a",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/07061f65-e970-43-TvYQg",
-     "caption": "Bedroom 5- is on the basement level that opens into bedroom 4 through a sliding door partition. 1 x double bed and 1 x twin bunk bed. With an en-suite shower with a bath."
+     "caption": "Bedroom 5 is on the basement level that opens into bedroom 4 through a sliding door partition. 1 x double bed and 1 x twin bunk bed. With an en-suite shower with a bath."
     },
     {
      "_id": "6a0caca126159eb6779db43c",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/91505d4f-70f5-42-RN_Tc",
-     "caption": "Bedroom 6- has a queen bed, room is located on the top floor at the other end of the corridor to the master bedroom and next to bedroom 7."
+     "caption": "Bedroom 6 has a queen bed, room is located on the top floor at the other end of the corridor to the master bedroom and next to bedroom 7."
     },
     {
      "_id": "6a0caca126159eb6779db432",
@@ -22359,7 +22359,7 @@
     {
      "_id": "6a0caca126159eb6779db44b",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/65197ed7-05ed-49-JTs-K",
-     "caption": "Bedroom 3- is on the main floor at the end of the corridor, opposite bedroom 2. With a queen bed, Smart TV. En-suite bathroom that has a walk-in shower."
+     "caption": "Bedroom 3 is on the main floor at the end of the corridor, opposite bedroom 2. With a queen bed, Smart TV. En-suite bathroom that has a walk-in shower."
     },
     {
      "_id": "6a0caca226159eb6779db453",
@@ -22369,12 +22369,12 @@
     {
      "_id": "6a0caca126159eb6779db43a",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/a69fcf52-7b8e-4d-grU1_",
-     "caption": "Bedroom 4- includes 2 x double beds, 2 x twin beds above. Located on the basement level at the opposite end of the corridor to the media room. It has an en-suite"
+     "caption": "Bedroom 4 includes 2 x double beds with 2 x twin beds above. Located on the basement level at the opposite end of the corridor to the media room. It has an ensuite bathroom with a shower."
     },
     {
      "_id": "6a0caca326159eb6779db45a",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/bda66523-7e51-4a-2SZIH",
-     "caption": "Bedroom 2-is located on the main floor at the end of the corridor, far away from the kitchen and living room. It's the room on the left, with a king bed with an en-suite bathroom and a bathtub."
+     "caption": "Bedroom 2 is located on the main floor at the end of the corridor, far away from the kitchen and living room. It's the room on the left, with a king bed with an en-suite bathroom and a bathtub."
     },
     {
      "_id": "6a0caca126159eb6779db442",
@@ -22439,7 +22439,7 @@
     {
      "_id": "6a0caca126159eb6779db438",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/5a8cd06d-91b3-4f-1a38B",
-     "caption": "Bedroom 2 ensuite bathroom with a bath tub, gas fireplace, and double vanity."
+     "caption": "Bedroom 2 ensuite bathroom with a bathtub, gas fireplace, and double vanity."
     },
     {
      "_id": "6a0caca126159eb6779db444",
@@ -22484,7 +22484,7 @@
     {
      "_id": "6a0caca526159eb6779db481",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/bccd3f41-ece1-40-1KNd1",
-     "caption": "Chefs kitchen"
+     "caption": "Chef's kitchen"
     },
     {
      "_id": "6a0caca426159eb6779db46b",
@@ -22519,17 +22519,17 @@
     {
      "_id": "6a0caca726159eb6779db4a2",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/4535f742-b204-45-3jZzo",
-     "caption": "Floor 3 Floor Plans"
+     "caption": "Floor 3 floor plan"
     },
     {
      "_id": "6a0caca726159eb6779db4a0",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/d0157b85-89bb-47-XOqCq",
-     "caption": "Floor 2 Floor Plans"
+     "caption": "Floor 2 floor plan"
     },
     {
      "_id": "6a0caca726159eb6779db49d",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/9fbc403b-01d2-46-xynQb",
-     "caption": "Floor 1 Floor Plans"
+     "caption": "Floor 1 floor plan"
     },
     {
      "_id": "6acc58b6bcd0f70011dc1259",
@@ -23347,7 +23347,7 @@
     {
      "_id": "6a0cac8c39a3acae77711a16",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/78fc05cb-271d-48-hSVri",
-     "caption": "The living room features a gas fireplace, split system AC unit, a sofa bed and access to the dining area and kitchen. Views of the olympic plaza can be seen from the living room"
+     "caption": "The living room features a gas fireplace, split system AC unit, a sofa bed and access to the dining area and kitchen. Views of the Olympic Plaza can be seen from the living room"
     },
     {
      "_id": "6a5c358128ecba00142a4c48",
@@ -23362,7 +23362,7 @@
     {
      "_id": "6b03307d281b220014a80c26",
      "original": "https://assets.guesty.com/f/A1SU01M827ASTDXA9XNCZ5JJKG5DW9/v1",
-     "caption": "Bunk Bed Queen + Single"
+     "caption": "Bedroom 2 bunk bed with Queen and Single beds"
     },
     {
      "_id": "6a0cac8c39a3acae77711a18",
@@ -23417,17 +23417,17 @@
     {
      "_id": "6a0cac8c39a3acae77711a24",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/f29cd948-d678-48-Kx8Af",
-     "caption": "Views from the balcony of the village stroll"
+     "caption": "Views from the balcony of the Village Stroll"
     },
     {
      "_id": "6a0cac8c39a3acae77711a14",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/0f59d812-78aa-49-gs-5p",
-     "caption": "Balcony light up in the evening"
+     "caption": "Balcony lit up in the evening"
     },
     {
      "_id": "6a0cac8c39a3acae77711a31",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/94a32278-2480-48-Jn9T_",
-     "caption": "Views from the balcony of the ice skating rink during Winter."
+     "caption": "Views from the balcony of the ice skating rink during winter."
     },
     {
      "_id": "6a0cac8c39a3acae77711a1c",
@@ -23447,7 +23447,7 @@
     {
      "_id": "6a0cac8e39a3acae77711a3c",
      "original": "https://assets.guesty.com/image/upload/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edc6b6251600131cbaa6/3029bc28-12b3-40--Z5hT",
-     "caption": "The living room features a gas fireplace, split system AC unit, a sofa bed and access to the dining area and kitchen. Views of the olympic plaza can be seen from the living room"
+     "caption": "Living room with grey sofas, gas fireplace and A/C"
     },
     {
      "_id": "6a0cac8e39a3acae77711a40",
@@ -24621,7 +24621,7 @@
     {
      "_id": "6a67f43b9a9ebc0014c45fcd",
      "original": "https://assets.guesty.com/image/upload/v1785197546/production/69c579abb700542380959599/v3ufp2yenac0hlxbxgoi.jpg",
-     "caption": "Photo of Designated parking spot. Please note, it is a normal sized spot, but we want to be clear and make guests aware that with another larger vehicle parked on the left (depending on their guests), it can feel like a smaller spot."
+     "caption": "Designated parking spot. It is a standard size, but it can feel smaller when a large vehicle is parked on the left."
     },
     {
      "_id": "6a0cad7126159eb6779dbdc3",
@@ -25650,17 +25650,17 @@
     {
      "_id": "6b1884e9895ada22df9d9089",
      "original": "https://assets.guesty.com/f/A1SU01M9BWEBVQ50CZGVTM1YTPWJFV/v1",
-     "caption": "Ensuite Master Bathroom"
+     "caption": "Master ensuite bathroom"
     },
     {
      "_id": "6b1884e9895ada22df9d9087",
      "original": "https://assets.guesty.com/f/A1SU01M9BWEBSV39HYBM2SJ2WSQDWK/v1",
-     "caption": "Second bathroom w/ washer & dryer"
+     "caption": "Second bathroom with washer and dryer"
     },
     {
      "_id": "6b1884ea895ada22df9d9094",
      "original": "https://assets.guesty.com/f/A1SU01M9BWECXW6YZC9TJGCP6K1WNG/v1",
-     "caption": "Second bathroom w/ washer & dryer"
+     "caption": "Second bathroom with washer and dryer"
     },
     {
      "_id": "6b1884e9895ada22df9d9090",
