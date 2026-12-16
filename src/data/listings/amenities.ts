@@ -142,7 +142,7 @@ export const listingAmenities: Record<string, string[]> = {
     "Short drive to village & lifts",
   ],
   "heron-views-whistler-village": [
-    "7,800 sq ft log chalet",
+    "3,500 sq ft log chalet",
     "Golf course & mountain views",
     "Air conditioning (summer)",
     "5 bedrooms · 6 beds · 5.5 baths",

@@ -15,7 +15,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     name: "Marquise Penthouse | Ski-In Ski-Out | Views",
     priceRange: "$650-$1,280+ per night (seasonal)",
     stats:
-      "1,100 sq ft | Sleeps 6 | 2 Bedrooms | 3 Beds | 2 Bathrooms | Ski-In/Ski-Out | Glass-Domed Hot Tub & Pool | Fairmont Views",
+      "1,600 sq ft | Sleeps 6 | 2 Bedrooms | 3 Beds | 2 Bathrooms | Ski-In/Ski-Out | Glass-Domed Hot Tub & Pool | Fairmont Views",
     paragraphs: [
       "Welcome to Marquise 507, a spacious 2-bedroom, 3-bed penthouse-style retreat on Blackcomb Mountain with ski-in/ski-out access just across the street. Step outside, reach the ski trail within moments, and ski down to the Blackcomb Gondola in minutes.",
       "After skiing, enjoy mountain views, a fireplace, full kitchen, A/C, free underground parking, plus access to the heated outdoor pool, glass-domed hot tub, sauna and gym.",

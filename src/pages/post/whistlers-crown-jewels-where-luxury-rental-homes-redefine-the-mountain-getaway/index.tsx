@@ -490,7 +490,7 @@ export default function BlogPost() {
                 />
               </div>
               <p>
-                This spacious hideaway in the prestigious Blueberry Hill neighborhood is warm, inviting, and beautifully designed with elegant wood and stone finishes. Spanning 7,800 sq ft, this traditional log chalet offers breathtaking views of the Whistler Golf Course, Blackcomb, and Whistler Mountain. With 5 large bedrooms, 5.5 baths, and space for 11 guests, it's just a 3-4 minute drive to the village and slopes, or a 15-minute walk through trails. Ideal for families who want space, style, and serenity - all just minutes from the village.
+                This spacious hideaway in the prestigious Blueberry Hill neighborhood is warm, inviting, and beautifully designed with elegant wood and stone finishes. Spanning 3,500 sq ft, this traditional log chalet offers breathtaking views of the Whistler Golf Course, Blackcomb, and Whistler Mountain. With 5 large bedrooms, 5.5 baths, and space for 11 guests, it's just a 3-4 minute drive to the village and slopes, or a 15-minute walk through trails. Ideal for families who want space, style, and serenity - all just minutes from the village.
               </p>
               <div className="mt-6 mb-8">
                 <Link

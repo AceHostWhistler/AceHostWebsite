@@ -559,7 +559,7 @@ export default function BlogPost() {
                 6. Heron Views | Blueberry Hill
               </h3>
               <p className="text-gray-700 font-medium not-prose text-base mb-4">
-                11 guests | 5 bedrooms | 5.5 bathrooms | Approximately 7,800 sq ft
+                11 guests | 5 bedrooms | 5.5 bathrooms | Approximately 3,500 sq ft
               </p>
               <PropertyImages images={ALTERNATIVE_PROPERTIES[0].images} columns={1} />
               <p>

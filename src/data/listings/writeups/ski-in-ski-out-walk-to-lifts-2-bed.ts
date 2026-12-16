@@ -31,7 +31,7 @@ const leChamoisWriteup: ListingWriteupContent = {
       alt: "Le Chamois interior",
     },
     paragraphs: [
-      "Welcome to your Blackcomb mountain base at Le Chamois. Set directly in Upper Village at the foot of Blackcomb Mountain, this contemporary 638 sq. ft. retreat is designed for guests who want skiing, restaurants and resort amenities right outside the door.",
+      "Welcome to your Blackcomb mountain base at Le Chamois. Set directly in Upper Village at the foot of Blackcomb Mountain, this contemporary 650 sq. ft. retreat is designed for guests who want skiing, restaurants and resort amenities right outside the door.",
       "The living area offers a comfortable place to relax after skiing, with the flexible second Murphy bedroom folding away when not in use to create additional daytime living space.",
       "The kitchen includes a stovetop, refrigerator, air fryer and combination microwave/convection oven with roasting and baking functions, providing everything needed for breakfast, après-ski snacks or meals at home.",
     ],

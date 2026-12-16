@@ -16,7 +16,7 @@ const marquisePenthouseWriteup: ListingWriteupContent = {
       "Ski trail just across the street",
       "1 to 2-minute walk to ski access",
       "Fairmont and mountain views",
-      "1,100 sq. ft. layout",
+      "1,600 sq. ft. layout",
       "Glass-domed hot tub, pool, sauna and gym",
       "Free underground parking",
       "2 bedrooms, 3 beds, sleeps 6",
@@ -30,7 +30,7 @@ const marquisePenthouseWriteup: ListingWriteupContent = {
       alt: "Marquise Penthouse interior",
     },
     paragraphs: [
-      "Welcome to Marquise 507, a spacious 1,100 sq. ft. penthouse-style retreat in one of Blackcomb's most convenient ski locations. The home combines beautiful mountain views, resort-style amenities and excellent ski access with considerably more space than a typical Whistler condo.",
+      "Welcome to Marquise 507, a spacious 1,600 sq. ft. penthouse-style retreat in one of Blackcomb's most convenient ski locations. The home combines beautiful mountain views, resort-style amenities and excellent ski access with considerably more space than a typical Whistler condo.",
       "The main living area features a gas fireplace, comfortable seating and beautiful views toward the Fairmont Chateau Whistler and surrounding mountains. A Queen sleeper sofa provides additional accommodation for up to two guests. Cable TV, Netflix and fast Wi-Fi make the space equally comfortable for relaxed evenings at home.",
       "The fully equipped kitchen includes a stove, oven, microwave, refrigerator, coffee maker and cooking essentials. The dining area provides plenty of room for meals after a day on the mountain.",
       "A newer air-conditioning unit is located in the main living area and provides cooling throughout the condo during warmer summer days. A/C is available in the summer months, May 1 to November 1.",

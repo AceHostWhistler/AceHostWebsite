@@ -135,7 +135,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
     area: "Blueberry Hill",
     bedrooms: 5,
     guests: 11,
-    standout: "7,800 sq ft log chalet, 14-person hot tub, theatre and golf-course views",
+    standout: "3,500 sq ft log chalet, 14-person hot tub, theatre and golf-course views",
     images: [
       {
         src: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790556274/production/69c579abb700542380959599/m1bziawjt1pow4dpvnjw.jpg",

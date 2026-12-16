@@ -268,7 +268,7 @@ export const townhomeProperties: Whistler28Property[] = [
     number: 25,
     name: "Marquise Penthouse | Ski-In Ski-Out | Views",
     description:
-      "Marquise 507 is a 1,100 sq. ft. penthouse on Blackcomb with ski-in/ski-out access just across the street, Fairmont views, free underground parking, a glass-domed hot tub, pool, sauna and gym.",
+      "Marquise 507 is a 1,600 sq. ft. penthouse on Blackcomb with ski-in/ski-out access just across the street, Fairmont views, free underground parking, a glass-domed hot tub, pool, sauna and gym.",
     image: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792106168/production/69c579abb700542380959599/yeg8qzdhz0g3wgtjbi17.jpg",
     listingHref: "/listings/luxury-3-bed-stunning-views",
     bookUrl:

@@ -436,7 +436,7 @@ export default function BlogPost() {
                 Welcome to Heron Views, a beautiful traditional log chalet in
                 the prestigious Blueberry neighborhood. This spectacular
                 property offers breathtaking views of the Whistler Golf Course,
-                Blackcomb, and Whistler Mountain. Spanning 7800 sq ft, this
+                Blackcomb, and Whistler Mountain. Spanning 3,500 sq ft, this
                 spacious retreat is known for its location and proximity to
                 Whistler Village.
               </p>

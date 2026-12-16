@@ -10,11 +10,11 @@ import {
 const heronViewsWriteup: ListingWriteupContent = {
   intro: {
     paragraphs: [
-      "Welcome to Heron Views, a 7,800 sq. ft. traditional log chalet in prestigious Blueberry Hill, with sweeping views across Whistler Golf Course toward Whistler and Blackcomb mountains. Just a 3-4 minute drive from the Village and ski lifts, or a scenic walk along the Valley Trail, the home combines privacy with convenience.",
+      "Welcome to Heron Views, a 3,500 sq. ft. traditional log chalet in prestigious Blueberry Hill, with sweeping views across Whistler Golf Course toward Whistler and Blackcomb mountains. Just a 3-4 minute drive from the Village and ski lifts, or a scenic walk along the Valley Trail, the home combines privacy with convenience.",
       "Enjoy two expansive decks, summer air conditioning, a 14-person hot tub, fire pit, theatre room, wet bar and generous living spaces for families and groups.",
     ],
     highlights: [
-      "7,800 sq. ft. log chalet",
+      "3,500 sq. ft. log chalet",
       "Blueberry Hill golf course views",
       "14-person hot tub",
       "Theatre room and wet bar",
