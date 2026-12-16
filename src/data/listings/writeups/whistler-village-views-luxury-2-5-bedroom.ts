@@ -10,7 +10,7 @@ import {
 const tyndallStoneWriteup: ListingWriteupContent = {
   intro: {
     paragraphs: [
-      "Welcome to this freshly renovated 2.5-bedroom retreat in the heart of Whistler Village, overlooking Olympic Plaza and the surrounding mountains. Sleeping up to 6 guests, the home features two bathrooms, A/C, a full kitchen, in-suite laundry and a cozy living area.",
+      "Welcome to this freshly renovated 2.5-bedroom retreat in the heart of Whistler Village, overlooking Olympic Plaza and the surrounding mountains. Sleeping up to 7 guests, the home features two bathrooms, A/C, a full kitchen, in-suite laundry and a cozy living area.",
       "Step outside to restaurants, cafés, shops and après-ski, with Fresh St. Market nearby and the gondolas an easy walk or free shuttle away. Guests also enjoy a shared pool and hot tub, plus one guaranteed underground parking space.",
     ],
     highlights: [
@@ -57,7 +57,7 @@ const tyndallStoneWriteup: ListingWriteupContent = {
   },
   bedrooms: {
     title: "Bedroom Layout",
-    summary: "Comfortably accommodates up to 6 guests across 4 beds, with two full bathrooms.",
+    summary: "Comfortably accommodates up to 7 guests across 4 beds, with two full bathrooms.",
     floors: [
       {
         label: "Condo",

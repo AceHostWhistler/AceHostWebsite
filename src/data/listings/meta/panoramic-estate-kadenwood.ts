@@ -10,7 +10,7 @@ const listing: ListingData = {
   },
   header:   {
       "title": "Panoramic Estate | Kadenwood | Ski In Ski Out",
-      "guests": 17,
+      "guests": 18,
       "bedrooms": 8,
       "bathrooms": 7,
       "beds": 11,

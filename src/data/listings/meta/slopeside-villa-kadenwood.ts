@@ -10,7 +10,7 @@ const listing: ListingData = {
   },
   header:   {
       "title": "Slope Side Chalet | Ski-In/Out | Hot Tub | Views",
-      "guests": 16,
+      "guests": 18,
       "bedrooms": 7,
       "bathrooms": 7.5,
       "priceRange": "$2,600-$6,000 per night",

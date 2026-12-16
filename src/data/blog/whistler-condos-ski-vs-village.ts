@@ -87,7 +87,7 @@ export const FEATURED_PROPERTIES = [
     summary:
       "A Village stay for guests who want restaurants, cafes and shops outside the door. It is listed as 2.5 bedrooms: two enclosed bedrooms (king in the master, queen bottom bunk and single top bunk in bedroom 2) plus a queen pullout in the living room, not three enclosed bedrooms. Gondolas are an easy walk or a free shuttle ride.",
     features: [
-      "Sleeps 6, with a king bed, in-suite laundry and A/C",
+      "Sleeps 7, with a king bed, in-suite laundry and A/C",
       "Shared outdoor pool and hot tub",
       "One guaranteed underground parking space",
     ],

@@ -14,7 +14,7 @@ const listing: ListingData = {
     guests: 8,
     bedrooms: 3,
     beds: 5,
-    bathrooms: 3,
+    bathrooms: 2.5,
     priceRange: "$500-$2,000 per night",
     winterPrice: "$650-$1,700 Nightly | Winter",
     holidayPrice: "$2,000-$3,000 Nightly | Christmas & NY",

@@ -10,7 +10,7 @@ const listing: ListingData = {
   },
   header:   {
       "title": "Chalet La Forja - Ski in Ski out Kadenwood Estate",
-      "guests": 16,
+      "guests": 17,
       "bedrooms": 9,
       "bathrooms": 8,
       "priceRange": "$7,000-11,000+",

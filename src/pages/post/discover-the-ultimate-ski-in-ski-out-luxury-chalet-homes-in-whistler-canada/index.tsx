@@ -356,7 +356,7 @@ export default function BlogPost() {
               </h3>
               <p>
                 This stunning mountain estate in Kadenwood offers unparalleled luxury with over
-                6,500 sq. ft. of living space. Accommodating up to 17 guests across 8 bedrooms,
+                6,500 sq. ft. of living space. Accommodating up to 18 guests across 8 bedrooms,
                 this architectural masterpiece features breathtaking panoramic views, high-end finishes,
                 ski-in/ski-out access via the private Kadenwood gondola, a home theater, multiple
                 fireplaces, and a spacious outdoor hot tub perfect for après-ski relaxation.

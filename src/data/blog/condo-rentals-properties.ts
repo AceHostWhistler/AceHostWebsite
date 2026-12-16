@@ -31,11 +31,11 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     name: "Tyndall - Luxury 2 bedroom, Main Whistler Village",
     priceRange: "$400-$1,150+ per night (seasonal)",
     stats:
-      "Sleeps 6 | 2.5 Bedrooms | 4 Beds | 2 Bathrooms | Olympic Plaza Views | A/C | In-Suite Laundry",
+      "Sleeps 7 | 2.5 Bedrooms | 4 Beds | 2 Bathrooms | Olympic Plaza Views | A/C | In-Suite Laundry",
     paragraphs: [
-      "Welcome to this freshly renovated 2.5-bedroom retreat in the heart of Whistler Village, overlooking Olympic Plaza and the surrounding mountains. Sleeping up to 6 guests, the home features two bathrooms, A/C, a full kitchen, in-suite laundry and a cozy living area.",
+      "Welcome to this freshly renovated 2.5-bedroom retreat in the heart of Whistler Village, overlooking Olympic Plaza and the surrounding mountains. Sleeping up to 7 guests, the home features two bathrooms, A/C, a full kitchen, in-suite laundry and a cozy living area.",
       "Step outside to restaurants, cafés, shops and après-ski, with Fresh St. Market nearby and the gondolas an easy walk or free shuttle away. Guests also enjoy a shared pool and hot tub, plus one guaranteed underground parking space.",
-      "The master bedroom offers a king bed with Olympic Plaza views, bedroom 2 has a bunk with a queen on the bottom and a single on top, and a queen pullout sofa in the living room provides additional sleeping space for up to 6 guests.",
+      "The master bedroom offers a king bed with Olympic Plaza views, bedroom 2 has a bunk with a queen on the bottom and a single on top, and a queen pullout sofa in the living room provides additional sleeping space for up to 7 guests.",
     ],
     airbnbHref:
       "https://www.airbnb.ca/rooms/50025973?guests=1&adults=1&s=67&unique_share_id=04ceb090-1b8e-4e32-972f-d616b380a0a8",
@@ -194,9 +194,9 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
     name: "Whistler Village - Private Hot Tub - Walk to Hill",
     priceRange: "$500-$2,000 per night (seasonal)",
     stats:
-      "Sleeps 8 | 3 Bedrooms | 5 Beds | 3 Bathrooms | Private Hot Tub | Walk to Gondola | Village Location",
+      "Sleeps 8 | 3 Bedrooms | 5 Beds | 2.5 Bathrooms | Private Hot Tub | Walk to Gondola | Village Location",
     paragraphs: [
-      "Valhalla Peaks is a spacious 3-bedroom Whistler Village townhome in Village North, directly across from Marketplace and Fresh St. Market, Whistler's largest full-service grocery store. A private balcony hot tub, gas fireplace, and three full bathrooms give groups the space and privacy of a home with everything just outside the door.",
+      "Valhalla Peaks is a spacious 3-bedroom Whistler Village townhome in Village North, directly across from Marketplace and Fresh St. Market, Whistler's largest full-service grocery store. A private balcony hot tub, gas fireplace, and 2.5 bathrooms give groups the space and privacy of a home with everything just outside the door.",
       "The Village Stroll begins steps away, with restaurants, shops, après-ski, and the Whistler Village Gondola approximately a 12-minute walk. After skiing, soak in your private hot tub with peak views, then walk to dinner without touching your car.",
       "With underground parking, ski and bike storage, portable A/C in summer, Valley Trail access, and AceHost support throughout your stay, Valhalla Peaks is ideal for families or friends who want village convenience, hot tub time, and a quieter residential feel.",
     ],

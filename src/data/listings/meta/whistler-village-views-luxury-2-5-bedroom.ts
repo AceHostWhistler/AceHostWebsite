@@ -10,7 +10,7 @@ const listing: ListingData = {
   },
   header:   {
       "title": "Tyndall - Luxury 2 bedroom, Main Whistler Village",
-      "guests": 6,
+      "guests": 7,
       "bedrooms": 2.5,
       "bathrooms": 2,
       "beds": 4,

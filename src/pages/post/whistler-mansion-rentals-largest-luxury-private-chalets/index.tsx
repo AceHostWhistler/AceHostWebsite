@@ -401,7 +401,7 @@ export default function BlogPost() {
                 2. Chalet La Forja | Kadenwood | Private Butler
               </h3>
               <p className="text-gray-700 font-medium not-prose text-base mb-4">
-                16 guests | 9 bedrooms | 16 beds | 8 bathrooms | More than 10,000
+                17 guests | 9 bedrooms | 16 beds | 8 bathrooms | More than 10,000
                 sq ft
               </p>
               <PropertyImages images={HEADLINE_PROPERTIES[1].images} />
@@ -473,7 +473,7 @@ export default function BlogPost() {
                 4. Panoramic Estate | Kadenwood | Ski In Ski Out
               </h3>
               <p className="text-gray-700 font-medium not-prose text-base mb-4">
-                17 guests | 8 bedrooms | 11 beds | 7 bathrooms
+                18 guests | 8 bedrooms | 11 beds | 7 bathrooms
               </p>
               <PropertyImages images={HEADLINE_PROPERTIES[3].images} />
               <p>

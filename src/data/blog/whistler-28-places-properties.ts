@@ -258,7 +258,7 @@ export const townhomeProperties: Whistler28Property[] = [
     number: 24,
     name: "Whistler Village - Private Hot Tub - Walk to Hill",
     description:
-      "A spacious three-bedroom Valhalla townhome in Village North with a private balcony hot tub, three bathrooms, underground parking, and a walk to the Village Stroll and lifts.",
+      "A spacious three-bedroom Valhalla townhome in Village North with a private balcony hot tub, 2.5 bathrooms, underground parking, and a walk to the Village Stroll and lifts.",
     image: "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791777993/production/69c579abb700542380959599/p6vpsnsrvy6adnhh3olz.jpg",
     listingHref: "/listings/valhalla-unit-33-village",
     bookUrl:

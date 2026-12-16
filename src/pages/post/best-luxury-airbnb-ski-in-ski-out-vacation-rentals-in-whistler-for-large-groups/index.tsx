@@ -267,7 +267,7 @@ export default function BlogPost() {
                 </div>
               </div>
               <p>
-                Chalet La Forja is for families who want to go big. It sleeps 16+ guests, with
+                Chalet La Forja is for families who want to go big. It sleeps 17 guests, with
                 9 bedrooms, 16 beds, and 8 bathrooms, which makes it a great fit for larger family
                 groups with lots of kids, cousins, or multiple couples.
               </p>
@@ -441,7 +441,7 @@ export default function BlogPost() {
               </div>
               <p>
                 Panoramic Estate is a fantastic option for families who want a large Whistler
-                Airbnb with lots of flexibility. It sleeps up to 17 guests with 8 bedrooms, 11 beds,
+                Airbnb with lots of flexibility. It sleeps up to 18 guests with 8 bedrooms, 11 beds,
                 and 7 bathrooms.
               </p>
               <p>
@@ -498,7 +498,7 @@ export default function BlogPost() {
               </div>
               <p>
                 Slope Side Chalet is a really fun family option, especially for ski trips. It sleeps
-                up to 16 guests with 7 bedrooms, 12 beds, and 7.5 bathrooms.
+                up to 18 guests with 7 bedrooms, 12 beds, and 7.5 bathrooms.
               </p>
               <p>
                 It is ski in ski out, pet-friendly, and has the kind of setup that works well for

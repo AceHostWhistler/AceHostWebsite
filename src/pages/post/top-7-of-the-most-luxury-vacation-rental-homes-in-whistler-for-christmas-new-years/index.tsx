@@ -112,7 +112,7 @@ const LuxuryChristmasRentals = () => {
                     <p className="font-medium text-gray-900">Property Details</p>
                     <ul className="mt-2 space-y-1 text-gray-700">
                       <li><strong>Ski-in/Ski-out access</strong></li>
-                      <li><strong>Sleeps 17</strong></li>
+                      <li><strong>Sleeps 18</strong></li>
                       <li><strong>8 Bedrooms</strong></li>
                       <li><strong>11 Beds</strong></li>
                       <li><strong>7 Baths</strong></li>
@@ -148,7 +148,7 @@ const LuxuryChristmasRentals = () => {
                     living spaces, high ceilings, and floor-to-ceiling windows that
                     frame the surrounding landscape. Welcome to this ski in ski out
                     architectural delight! With 8 bedrooms, 11 beds, and 7 baths,
-                    accommodating up to 17 guests, it offers panoramic mountain
+                    accommodating up to 18 guests, it offers panoramic mountain
                     views, an open-plan kitchen, multiple indoor fireplaces, a ping
                     pong table, a sleek hot tub, an indoor sauna, basement media
                     room, and built-in sound system.
@@ -368,7 +368,7 @@ const LuxuryChristmasRentals = () => {
                     <ul className="mt-2 space-y-1 text-gray-700">
                       <li><strong>10,000+ SQ FT</strong></li>
                       <li><strong>Ski-in/Ski-out access</strong></li>
-                      <li><strong>Sleeps 16</strong></li>
+                      <li><strong>Sleeps 17</strong></li>
                       <li><strong>9 Bedrooms</strong></li>
                       <li><strong>16 Beds</strong></li>
                       <li><strong>8 Bathrooms</strong></li>
@@ -443,7 +443,7 @@ const LuxuryChristmasRentals = () => {
                       <li><strong>Minimum Stay:</strong> 7 nights</li>
                       <li><strong>5025+ SQ FT</strong></li>
                       <li><strong>Ski-in/Ski-out access</strong></li>
-                      <li><strong>Sleeps 16</strong></li>
+                      <li><strong>Sleeps 18</strong></li>
                       <li><strong>7 Bedrooms</strong></li>
                       <li><strong>12 Beds</strong></li>
                       <li><strong>7.5 Baths</strong></li>

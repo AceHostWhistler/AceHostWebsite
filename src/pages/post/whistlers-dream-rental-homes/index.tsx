@@ -84,7 +84,7 @@ export default function BlogPost() {
                   Price per night: $2,000-$5,500. Christmas & New Years $8,500+
                 </p>
                 <p className="mt-4">
-                  5025+ SQ FT | Ski-in/Ski-out access | Sleeps 16 | 7 Bedrooms |
+                  5025+ SQ FT | Ski-in/Ski-out access | Sleeps 18 | 7 Bedrooms |
                   12 Beds | 7.5 Baths | Hot Tub | Gym | Steam Shower
                 </p>
               </div>
@@ -94,7 +94,7 @@ export default function BlogPost() {
                 top property featuring luxurious amenities and a convenient
                 ski-in/ski-out access. This cozy home boasts a generous 5025+ sq
                 ft space with 7 bedrooms, 12 beds, and 7.5 baths, perfect for
-                accommodating groups of up to 16 people. Relax in the hot tub,
+                accommodating groups of up to 18 people. Relax in the hot tub,
                 enjoy the gym facilities, or indulge in a steam shower after a
                 long day on the slopes.
               </p>
@@ -240,7 +240,7 @@ export default function BlogPost() {
                   $22,000+
                 </p>
                 <p className="mt-4">
-                  10,000+ SQ FT | Ski-in/Ski-out access | Sleeps 16 | 9
+                  10,000+ SQ FT | Ski-in/Ski-out access | Sleeps 17 | 9
                   Bedrooms | 16 Beds | 8 Bathrooms | Hot Tub | Pool | Gym |
                   Daily winter butler + housekeeping every other day
                 </p>
@@ -548,7 +548,7 @@ export default function BlogPost() {
                   $16,000+
                 </p>
                 <p className="mt-4">
-                  Ski-in/Ski-out access | Sleeps 17 | 8 Bedrooms | 11 Beds |
+                  Ski-in/Ski-out access | Sleeps 18 | 8 Bedrooms | 11 Beds |
                   7 Baths | Hot Tub | Sauna | Media Room | Elevator
                 </p>
               </div>
@@ -562,7 +562,7 @@ export default function BlogPost() {
               </p>
 
               <p className="mt-4">
-                With 8 bedrooms and space for up to 17 guests, it is ideal for
+                With 8 bedrooms and space for up to 18 guests, it is ideal for
                 large families, multi-generational trips, or groups who want
                 everyone to have their own room. Expansive decks, multiple gathering
                 spaces, and ski-in/ski-out access make it one of Whistler&apos;s

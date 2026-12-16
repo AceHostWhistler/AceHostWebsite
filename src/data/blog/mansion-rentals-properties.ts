@@ -54,7 +54,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
     airbnbHref: listingAirbnb("chalet-la-forja-kadenwood"),
     area: "Kadenwood",
     bedrooms: 9,
-    guests: 16,
+    guests: 17,
     standout: "10,000+ sq ft, heated pool, hot tub, gym, daily winter butler and housekeeping every other day",
     headline: true,
     images: [
@@ -94,7 +94,7 @@ export const MANSION_RENTAL_PROPERTIES: MansionRentalProperty[] = [
     airbnbHref: listingAirbnb("panoramic-estate-kadenwood"),
     area: "Kadenwood",
     bedrooms: 8,
-    guests: 17,
+    guests: 18,
     standout: "Elevator, hot tub, indoor sauna, media room and mountain views",
     headline: true,
     images: [

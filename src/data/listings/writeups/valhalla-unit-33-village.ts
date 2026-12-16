@@ -15,7 +15,7 @@ const valhallaWriteup: ListingWriteupContent = {
     highlights: [
       "Private balcony hot tub",
       "Village North, walk to the slopes",
-      "3 bedrooms, 3 bathrooms, sleeps 8",
+      "3 bedrooms, 2.5 bathrooms, sleeps 8",
       "Gas fireplace",
       "Free underground parking",
       "Keyless self check-in",
@@ -73,12 +73,12 @@ const valhallaWriteup: ListingWriteupContent = {
           {
             name: "Bedroom 2",
             details:
-              "Queen bed, a full bathroom nearby and seasonal portable A/C.",
+              "Queen bed, a bathroom nearby and seasonal portable A/C.",
           },
           {
             name: "Bedroom 3",
             details:
-              "Twin-over-twin bunk bed plus an additional single bed, with another full bathroom nearby. A practical setup for children, teens or friends travelling together.",
+              "Twin-over-twin bunk bed plus an additional single bed, with another bathroom nearby. A practical setup for children, teens or friends travelling together.",
           },
           {
             name: "Living room",
