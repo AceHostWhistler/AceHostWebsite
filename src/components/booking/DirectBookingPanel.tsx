@@ -3,7 +3,7 @@ import { useRouter } from "next/router";
 import { CheckCircle2, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { addDaysISO, formatDate, formatMoney, nights, todayISO, toISO } from "./dates";
 import { currencyLabel, CurrencyPicker, useDisplayCurrency } from "./currency";
-import { BookDirectReasons, DatesConfirmedNote, GoogleReviewsCard, LiveSyncNote } from "./BookingTrust";
+import { BookDirectReasons, DatesConfirmedNote, GoogleReviewsCard, LiveSyncNote, NonRefundableNote } from "./BookingTrust";
 import { listingIncludesVipConcierge } from "@/data/listings/vipConcierge";
 import { airbnbStayUrl } from "@/lib/airbnbStay";
 
@@ -561,7 +561,7 @@ export default function DirectBookingPanel({
                         <input type="radio" name="payPlan" className="mt-1" checked={payPlan === "full"} onChange={() => setPayPlan("full")} />
                         <span>
                           <span className="block font-medium text-stone-900">Pay in full</span>
-                          <span className="block text-xs text-stone-600">{cadExact(quote.payment.totalWithCard)} today</span>
+                          <span className="block text-xs text-stone-600">{cadExact(quote.payment.totalWithCard)} today. Non-refundable.</span>
                         </span>
                       </label>
                       <label className={`flex cursor-pointer gap-3 rounded-lg bg-white p-3 ring-1 ${payPlan === "deposit" ? "ring-stone-900" : "ring-stone-200"}`}>
@@ -571,7 +571,7 @@ export default function DirectBookingPanel({
                             Pay {cadExact(quote.payment.depositNow)} today, then {cadExact(quote.payment.balance)} on {quote.payment.balanceDueDate ? formatDate(quote.payment.balanceDueDate, { month: "short", day: "numeric", year: "numeric" }) : "the scheduled date"}
                           </span>
                           <span className="block text-xs text-stone-600">
-                            49% now. The remaining 51% is charged automatically 30 days before arrival, using the card you save at checkout.
+                            49% now. The remaining 51% is charged automatically 30 days before arrival, using the card you save at checkout. Both payments are non-refundable.
                           </span>
                         </span>
                       </label>
@@ -607,6 +607,7 @@ export default function DirectBookingPanel({
                   )}
 
                   <DatesConfirmedNote />
+                  <NonRefundableNote />
                   {step === "dates" ? (
                     <button
                       type="button"
@@ -684,6 +685,9 @@ export default function DirectBookingPanel({
                             : "Continue to secure payment"
                           : "Hold dates & pay by wire"}
                       </button>
+                      <p className="text-xs font-medium text-stone-700">
+                        By continuing, you agree that all payments are non-refundable.
+                      </p>
                       <p className="text-xs text-stone-500">
                         {method === "card"
                           ? "Dates stay open until payment is approved. If they get booked in the meantime, you won't be charged."

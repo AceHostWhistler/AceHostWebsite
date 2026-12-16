@@ -84,7 +84,9 @@ export async function chargeDueBalances(): Promise<{ charged: number; failed: nu
         continue;
       }
       try {
-        await stripe.invoices.finalizeInvoice(inv.id);
+        // Drafts are created with auto_advance off so they wait for the due date.
+        // It must be turned on here or Stripe opens the invoice without charging the card.
+        await stripe.invoices.finalizeInvoice(inv.id, { auto_advance: true });
         charged += 1;
       } catch (err) {
         failed += 1;

@@ -117,8 +117,8 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
       : `${nickname}: ${nights} nights`;
   const lineDesc =
     plan === "deposit"
-      ? `${body.checkIn} to ${body.checkOut}, ${body.guests} guests. Includes cleaning and taxes. Remaining ${money(parts.later, quote.currency)} is charged automatically ${BALANCE_DAYS_BEFORE} days before arrival (${due}).`
-      : `${body.checkIn} to ${body.checkOut}, ${body.guests} guests. Includes cleaning and taxes.`;
+      ? `${body.checkIn} to ${body.checkOut}, ${body.guests} guests. Includes cleaning and taxes. Remaining ${money(parts.later, quote.currency)} is charged automatically ${BALANCE_DAYS_BEFORE} days before arrival (${due}). All payments are non-refundable.`
+      : `${body.checkIn} to ${body.checkOut}, ${body.guests} guests. Includes cleaning and taxes. All payments are non-refundable.`;
 
   const session = await getStripe().checkout.sessions.create({
     mode: "payment",
@@ -153,15 +153,14 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
       description: `AceHost ${displayName} ${body.checkIn} to ${body.checkOut}`,
       ...(plan === "deposit" ? { setup_future_usage: "off_session" as const } : {}),
     },
-    ...(plan === "deposit"
-      ? {
-          custom_text: {
-            submit: {
-              message: `By paying you authorize AceHost to securely save your card and charge the remaining ${money(parts.later, quote.currency)} on ${due} (${BALANCE_DAYS_BEFORE} days before arrival).`,
-            },
-          },
-        }
-      : {}),
+    custom_text: {
+      submit: {
+        message:
+          plan === "deposit"
+            ? `All payments are non-refundable, including today's deposit and the remaining balance. By paying you agree to this and authorize AceHost to securely save your card and charge the remaining ${money(parts.later, quote.currency)} on ${due} (${BALANCE_DAYS_BEFORE} days before arrival).`
+            : "All payments are non-refundable. By paying you agree to this.",
+      },
+    },
     success_url: `${origin}${body.path}?booking=paid&session_id={CHECKOUT_SESSION_ID}#book`,
     cancel_url: `${origin}${body.path}?booking=cancelled#book`,
   });

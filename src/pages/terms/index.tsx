@@ -114,15 +114,16 @@ const TermsOfService = () => {
                   otherwise communicated to you.
                 </p>
                 <p>
-                  A deposit is required to confirm your booking, with the
-                  balance due before the rental date as specified in your rental
-                  agreement. Payment terms will be detailed in your booking
-                  confirmation.
+                  When you book on our website, you can pay in full or pay a 49%
+                  deposit. With the deposit option, the remaining 51% is charged
+                  automatically to your saved card 30 days before arrival. Stays
+                  starting within 30 days must be paid in full at booking.
                 </p>
                 <p>
-                  Cancellation policies vary depending on the property and
-                  rental period. Specific cancellation terms will be provided in
-                  your rental agreement.
+                  <strong>All payments are non-refundable.</strong> This applies
+                  to payments in full, deposits and balance payments made on our
+                  website. We recommend travel insurance in case your plans
+                  change.
                 </p>
               </section>
 

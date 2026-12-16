@@ -29,7 +29,7 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
   {
     question: "What's the cancellation policy?",
     answer:
-      "It depends on the home and season. As a starting point, cancellations more than 60 days before arrival are often 50% refundable, and bookings inside 60 days are usually non-refundable. The exact terms are in your rental agreement.",
+      "All payments made on our website are non-refundable. You can pay in full when you book, or pay 49% at booking and the remaining 51% 30 days before arrival. Stays starting within 30 days are paid in full. We recommend travel insurance in case your plans change.",
   },
 ];
 
