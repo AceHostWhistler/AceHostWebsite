@@ -227,7 +227,7 @@ export const listingAmenities: Record<string, string[]> = {
   ],
   "panoramic-estate-kadenwood": [
     "Ski-in / ski-out · Kadenwood",
-    "8 bedrooms · 11 beds · up to 17 guests",
+    "8 bedrooms · 11 beds · up to 18 guests",
     "Private driveway parking for 6 to 10 vehicles",
     "Hot tub & indoor sauna",
     "Elevator & private gym",
@@ -368,7 +368,7 @@ export const listingAmenities: Record<string, string[]> = {
     "Keyless self check-in",
     "Gas fireplace",
     "Fully equipped kitchen",
-    "3 bed · 3 bath · parking",
+    "3 bed · 2.5 bath · parking",
   ],
   "woodrun-2-bed": [
     "Ski-in / ski-out on Blackcomb",
