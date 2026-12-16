@@ -115,7 +115,7 @@ export const CONDO_RENTAL_PROPERTIES: CondoRentalProperty[] = [
       "Sleeps 8 | 3 Bedrooms | 5 Beds | 2 Baths | Ski-in/ski-out | Both gondolas under 5 minutes | The Gables",
     paragraphs: [
       "Stay in one of Whistler's rarest locations at Gables 11, perfectly positioned between Whistler Village and the Upper Village. Ski-in/ski-out access is about 150 to 200 metres from the complex, and both gondolas are less than a 5-minute walk away.",
-      "This 3-bedroom, 2-bath chalet-style retreat has vaulted ceilings, a wood-burning fireplace, 2 King bedrooms, a bunk room, a dining table for 10, and secure underground parking. Sleeps 8 with a living-room sofa bed.",
+      "This 3-bedroom, 2-bath chalet-style retreat has vaulted ceilings, a wood-burning fireplace, a King bedroom, a Queen bedroom, a bunk room, a dining table for 10, and secure underground parking. Sleeps 8 with a living-room sofa bed.",
       "Walk to the Upper Village, Fairmont, Four Seasons, and the main Village Stroll without needing a car. The Valley Trail runs beside the complex for summer biking, Lost Lake, and Village patios.",
     ],
     airbnbHref:

@@ -11,14 +11,14 @@ const alpineEscapeWriteup: ListingWriteupContent = {
   intro: {
     paragraphs: [
       "Stay in one of Whistler's rarest locations, perfectly positioned between Whistler Village and the Upper Village, with ski-in/ski-out access and both gondolas less than a 5-minute walk away.",
-      "This charming 3-bedroom, 2-bath chalet-style retreat features vaulted ceilings, a wood-burning fireplace, 2 King bedrooms, a bunk room, a spacious dining area and secure underground parking. Ski, dine, shop and enjoy après without needing your car.",
+      "This charming 3-bedroom, 2-bath chalet-style retreat features vaulted ceilings, a wood-burning fireplace, a King bedroom, a Queen bedroom, a bunk room, a spacious dining area and secure underground parking. Ski, dine, shop and enjoy après without needing your car.",
     ],
     highlights: [
       "Ski-in/ski-out, 150 to 200 metres",
       "Both gondolas under 5 minutes",
       "Between Village and Upper Village",
       "3 bedrooms, 2 baths, sleeps 8",
-      "2 King bedrooms and a bunk room",
+      "King bedroom, Queen bedroom and bunk room",
       "Dining table seats 10",
       "Wood-burning fireplace",
       "Secure underground parking",

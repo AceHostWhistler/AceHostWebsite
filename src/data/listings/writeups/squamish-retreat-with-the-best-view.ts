@@ -10,65 +10,68 @@ import {
 const squamishRetreatWriteup: ListingWriteupContent = {
   intro: {
     paragraphs: [
-      "Stylish Squamish house with breathtaking views. Your house is a 3000 sqft 3BR/3BA located in the heart of Squamish, BC. Squamish is home to legendary hikes, mountain biking, and skiing with Whistler only a quick 45-min drive away.",
-      "New-ish house with a ski/mountain bike mud room, sauna, games room, free parking, dedicated workspace and multiple patios looking towards the mountains make the house unique and perfect for a work trip or vacation with family or friends.",
+      "Wake up to the Stawamus Chief from this 3,000 sq. ft. Squamish home, sleeping 8 across 3 bedrooms. Relax in the sauna, play foosball in the games room, or gather around the fire table on the covered patio.",
+      "Includes a chef-ready kitchen, gas BBQ, workspace, fast Wi-Fi, mud room for skis and bikes, and free parking. Downtown Squamish is about 5 minutes away by car, and Whistler about 45.",
     ],
     highlights: [
-      "3000 sq. ft., 3 bed / 3 bath",
-      "Sauna and games room",
-      "Two patios (500-1000 sq. ft.)",
-      "300 Mbps fibre Wi-Fi",
-      "Dedicated remote workspace",
-      "45-min drive to Whistler",
-      "Ski and bike mud room storage",
+      "Views of the Stawamus Chief",
+      "3,000 sq. ft., 3 bedrooms, 3 bathrooms",
+      "Private infrared sauna",
+      "Games room with foosball",
+      "Two large patios, gas BBQ and fire table",
+      "Dedicated workspace, 300 Mbps Wi-Fi",
+      "Mud room for skis and bikes",
+      "Free parking",
+      "45-minute drive to Whistler",
     ],
   },
   residence: {
     title: "The Residence",
     imageSide: "left",
     image: {
-      photoIndex: 0,
-      alt: "Squamish retreat interior",
+      photoIndex: 2,
+      alt: "Living room with tall windows and mountain views at the Squamish retreat",
     },
     paragraphs: [
-      "Located in Squamish with breathtaking mountain views, a safe and secure neighborhood, free parking, and amazing amenities including sauna, games room, and ski/mountain bike storage. Two patios (500-1000 sq. ft.) offer room to relax, soak up the sun, tan, read a book, or enjoy a sunset meal.",
-      "Kitchen: newly finished with stainless steel appliances and modern counters, including gas stove, oven, microwave, dishwasher, and all the cookware needed to make a gourmet meal. Entertainment: ultra high speed fibre optic WiFi (300mbps), Smart TV in the games room, master bedroom, second bedroom, and third bedroom. Remote workspace: ergonomic chair and monitor for connecting to a laptop, the perfect set-up for a remote worker.",
-      "Complimentary coffee, tea, salt, pepper, olive oil, soap, shampoo, conditioner, and body wash is provided. Laundry: washer and dryer with detergent and fabric softener.",
+      "Set on a forested hillside above Squamish, this modern 3-bedroom, 3-bathroom home looks straight out at the Stawamus Chief and the surrounding mountains. High ceilings and tall windows fill the main living area with light. Settle in by the fireplace, pick a book from the shelves, or use the telescope for a closer look at the Chief.",
+      "The dining area opens wide onto a covered deck, so meals can easily move outside. The kitchen has a gas range, stainless steel appliances, dishwasher, microwave, wine fridge and a large island with seating, along with the cookware and dishes you need for a proper group dinner.",
+      "Warm up in the private infrared sauna after a day on the trails or the mountain. The games room has foosball, board games, a large sectional and a Smart TV, giving kids and friends their own place to hang out.",
+      "Outside, enjoy two large patios with mountain views, outdoor dining, a gas BBQ and a fire table with seating.",
+      "A dedicated office area has a desk, ergonomic chair and monitor for your laptop, with 300 Mbps fibre Wi-Fi throughout the home. A washer and dryer, high chair and Pack 'n Play are also included.",
     ],
   },
   location: {
     title: "Location",
     imageSide: "right",
     image: {
-      photoIndex: 8,
-      alt: "Squamish mountain view from the retreat",
+      photoIndex: 0,
+      alt: "Covered deck with mountain views at the Squamish retreat",
     },
     paragraphs: [
-      "Squamish is home to legendary hikes, mountain biking, and access to coastal mountain adventure, with Whistler only a quick 45-minute drive away. The house is located in the heart of Squamish, BC, about a 5 minute drive to downtown Squamish amenities.",
+      "The home sits in a quiet hillside neighbourhood surrounded by forest, about a 5-minute drive from downtown Squamish's restaurants, cafés and shops.",
+      "Squamish is one of BC's best outdoor bases, known for rock climbing, mountain biking and hiking. Popular spots such as the Stawamus Chief, Shannon Falls, Alice Lake and the Sea to Sky Gondola are all a short drive away. Whistler is about 45 minutes north, which makes it an easy day trip for skiing or biking.",
     ],
   },
   bedrooms: {
     title: "Bedroom Layout",
-    summary: "Three bedrooms, each with its own bathroom.",
+    summary: "Three bedrooms and three full bathrooms. Sleeps up to 8 guests.",
     floors: [
       {
         label: "Bedrooms",
         hideLabel: true,
         bedrooms: [
           {
-            name: "Master Bedroom",
+            name: "Primary Bedroom",
             details:
-              "King size, high-end mattress with new linens. Master bathroom with newly finished bath tub and shower.",
+              "King bed, Smart TV, ceiling fan and mountain views. The primary bathroom has a large tub, separate glass shower and double sinks.",
           },
           {
-            name: "Second Bedroom",
-            details:
-              "Queen size, high-end mattress with new linens. Large closet. Second bathroom with newly finished walk-in shower.",
+            name: "Bedroom 2",
+            details: "Queen bed, Smart TV, large closet and mountain views.",
           },
           {
-            name: "Third Bedroom",
-            details:
-              "Queen size, high-end mattress with new linens. Large closet. Third bathroom, newly finished.",
+            name: "Bedroom 3",
+            details: "Queen bed, Smart TV, large closet and mountain views.",
           },
           {
             name: "Living room",
@@ -85,12 +88,15 @@ const squamishRetreatWriteup: ListingWriteupContent = {
   other: {
     title: "Other details",
     guestAccess: [
-      "Remote access through your phone. After check-in we will ask for your phone number to provide your unique check-in code. Your phone will unlock the key box. Use the keys for your stay and enjoy.",
+      "You'll have the entire home to yourselves, including the sauna, games room, patios and laundry.",
+      "Check-in is contactless. Before arrival, we'll confirm your phone number and send everything you need to open the key box. Use the keys inside for the rest of your stay.",
     ],
     notes: [
       ACEHOST_VIP_CONCIERGE_NOTE,
-      "Please ensure that you carefully read and understand the House Rules. Smoking and drugs in the unit or in the common areas of the building are NOT allowed. Pets are NOT allowed. All-out parties and binge-drinking types of events are NOT allowed. We live in a nice building with quiet neighbors and would like to keep it that way.",
-      "NOTE: This is a LEGAL Airbnb with a LEGAL license. There is NO concern with you booking here as per the provincial changes. Thank you :)",
+      "No smoking or drugs anywhere on the property. No pets. No parties or events. This is a quiet residential neighbourhood, so please be considerate of the neighbours.",
+      "The home has interior stairs between levels.",
+      "Bears live in the area. Please keep garbage bins locked and never leave food outside.",
+      "We recommend having a car. Winter tires or chains are required on the highway between Vancouver and Whistler from October 1 to March 31.",
       ACEHOST_REACH_OUT_NOTE,
     ],
     registration: [

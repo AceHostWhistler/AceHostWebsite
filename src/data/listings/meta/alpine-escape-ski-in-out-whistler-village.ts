@@ -12,7 +12,7 @@ const listing: ListingData = {
   seo: {
     title: "Alpine Escape | Ski-In/Out | Whistler Village | AceHost",
     description:
-      "Stay in one of Whistler's rarest locations, perfectly positioned between Whistler Village and the Upper Village, with ski-in/ski-out access and both gondolas less than a 5-minute walk away. This charming 3-bedroom, 2-bath chalet-style retreat features vaulted ceilings, a wood-burning fireplace, 2 King bedrooms, a bunk room, a spacious dining area and secure underground parking.",
+      "Stay in one of Whistler's rarest locations, perfectly positioned between Whistler Village and the Upper Village, with ski-in/ski-out access and both gondolas less than a 5-minute walk away. This charming 3-bedroom, 2-bath chalet-style retreat features vaulted ceilings, a wood-burning fireplace, a King bedroom, a Queen bedroom, a bunk room, a spacious dining area and secure underground parking.",
   },
   header: {
     title: "Alpine Escape | Ski-In/Out | Whistler Village",

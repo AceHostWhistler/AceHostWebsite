@@ -6,7 +6,7 @@ const listing: ListingData = {
   photos: ["https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ece2693df70013935013/b0b165dd-1d87-4d-KI1Uk"],
   seo: {
     title: "Squamish Retreat With The Best View! - AceHost",
-    description: "Stylish Squamish house with breathtaking views! 3000 sqft 3BR/3BA located in the heart of Squamish, BC. Features sauna, games room, ski/mountain bike mud room, and multiple patios with mountain views.",
+    description: "3,000 sq. ft. Squamish home with Stawamus Chief views, sauna, games room and two patios. Sleeps 8 in 3 bedrooms, 45 minutes from Whistler.",
   },
   header:   {
       "title": "Squamish Retreat With The Best View!",

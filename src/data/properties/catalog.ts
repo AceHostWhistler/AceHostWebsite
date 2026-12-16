@@ -738,7 +738,7 @@ export const propertyCategories: PropertyCategory[] = [
             beds: 5,
             location: "The Gables, Whistler Village",
             description:
-              "Stay in one of Whistler's rarest locations, perfectly positioned between Whistler Village and the Upper Village, with ski-in/ski-out access and both gondolas less than a 5-minute walk away. This charming 3-bedroom, 2-bath chalet-style retreat features vaulted ceilings, a wood-burning fireplace, 2 King bedrooms, a bunk room, a spacious dining area and secure underground parking. Ski, dine, shop and enjoy après without needing your car.",
+              "Stay in one of Whistler's rarest locations, perfectly positioned between Whistler Village and the Upper Village, with ski-in/ski-out access and both gondolas less than a 5-minute walk away. This charming 3-bedroom, 2-bath chalet-style retreat features vaulted ceilings, a wood-burning fireplace, a King bedroom, a Queen bedroom, a bunk room, a spacious dining area and secure underground parking. Ski, dine, shop and enjoy après without needing your car.",
             features: [
               "Ski-in/Ski-out, 150 to 200 metres",
               "Both Gondolas Under 5 Minutes",
@@ -1586,9 +1586,9 @@ export const propertyCategories: PropertyCategory[] = [
             bathrooms: 3,
             location: "Squamish, BC",
             description:
-              "Stylish Squamish house with breathtaking views! Your house is a 3000 sqft 3BR/3BA located in the heart of Squamish, BC. Squamish is home to legendary hikes, mountain biking, and skiing with Whistler only a quick 45-min drive away. New-ish house with a ski/mountain bike mud room, sauna, games room, free parking, dedicated workspace and multiple patios looking towards the mountains make the house unique and perfect for a work trip or vacation with family or friends.",
+              "Wake up to the Stawamus Chief from this 3,000 sq. ft. Squamish home, sleeping 8 across 3 bedrooms. Relax in the sauna, play foosball in the games room, or gather around the fire table on the covered patio. Includes a chef-ready kitchen, gas BBQ, workspace, fast Wi-Fi, mud room for skis and bikes, and free parking. Downtown Squamish is about 5 minutes away by car, and Whistler about 45.",
             features: [
-              "3000 sqft Living Space",
+              "3,000 sq. ft. Living Space",
               "Sauna",
               "Games Room",
               "Mountain Views",
@@ -1601,7 +1601,7 @@ export const propertyCategories: PropertyCategory[] = [
               "Breathtaking Mountain Views",
               "Newly Finished Kitchen",
               "High-End Mattresses",
-              "Ultra High Speed Fibre Optic WIFI (300mbps)"
+              "300 Mbps Fibre Wi-Fi"
             ],
             priceRange: "$500-1500 per night Summer",
             winterPrice: "$500-1500 Nightly | Winter",
