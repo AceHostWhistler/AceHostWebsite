@@ -15,6 +15,7 @@ import {
   applyWebsiteBookingWindow,
   stayFitsWebsiteWindow,
 } from "@/data/listings/websiteBookingWindows";
+import { guestyHomeCardFeePercent } from "@/data/listings/websiteCardFees";
 import { withWebsiteCardFee } from "@/lib/payments";
 
 /** Source label every website booking carries in Guesty. */
@@ -243,7 +244,7 @@ function toCalendarDays(guestyId: string, days: RawDay[], markup: number): Calen
       // Calendar returns base prices. Quotes add Guesty's "Direct reservations"
       // markup, then the website folds card processing into accommodation, so
       // nightly prices include both (Airbnb / other channels stay cheaper).
-      price: withWebsiteCardFee(applyMarkup(d.price, markup)),
+      price: withWebsiteCardFee(applyMarkup(d.price, markup), guestyHomeCardFeePercent(guestyId)),
       currency: d.currency,
       minNights: d.minNights ?? 1,
       cta: !!d.cta,
@@ -397,10 +398,12 @@ function guestFacingLines(
   items: { title: string; amount: number; isTax?: boolean; type?: string }[],
   days: { date: string; price: number }[],
   promotions: { name?: string; type?: string; rule?: { minStayDays?: number } }[],
-  nights: number
+  nights: number,
+  markup: number
 ): QuoteLine[] {
   const promoByName = new Map(promotions.map((p) => [(p.name ?? "").trim(), p]));
-  const nightlySum = round2(days.reduce((s, d) => s + (d.price || 0), 0));
+  // Day prices come before the Direct markup; the fare includes it.
+  const nightlySum = round2(days.reduce((s, d) => s + applyMarkup(d.price || 0, markup), 0));
   const out: QuoteLine[] = [];
   let stayDiscount = 0;
   const other = new Map<string, number>();
@@ -539,7 +542,13 @@ export async function createQuote(
   if (!plan || !items?.length) {
     throw new GuestyError(DATES_UNAVAILABLE_MESSAGE, 400);
   }
-  const lines = guestFacingLines(items, plan.days ?? [], [q.promotions ?? []].flat(), nightsBetween(checkIn, checkOut));
+  const lines = guestFacingLines(
+    items,
+    plan.days ?? [],
+    [q.promotions ?? []].flat(),
+    nightsBetween(checkIn, checkOut),
+    markupPercent(plan.money?.money?.settingsSnapshot?.markup)
+  );
   return {
     quoteId: q._id,
     listingId: guestyId,

@@ -3,6 +3,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
 import { createQuote, nightsBetween, WEBSITE_SOURCE } from "@/lib/guesty/booking";
 import { guestyListingForPath } from "@/data/guestyListingMap";
+import { guestyHomeCardFeePercent } from "@/data/listings/websiteCardFees";
 import { BookBody, clientIp, sendError, throttled } from "@/lib/guesty/api";
 import { createWebsiteDirectQuote, websiteDirectForPath } from "@/lib/websiteDirect/booking";
 import {
@@ -68,8 +69,9 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
     : await createQuote(listing!.guestyId, body.checkIn, body.checkOut, body.guests);
   // Guesty / website-direct stay total is what we record on the reservation.
   // The same card-processing amount as before is folded into accommodation and charged on Stripe.
-  const fee = cardFee(rawQuote.total);
-  const quote = foldCardFeeIntoQuote(rawQuote);
+  const feePercent = direct ? cardFeePercent() : guestyHomeCardFeePercent(listing!.guestyId);
+  const fee = cardFee(rawQuote.total, feePercent);
+  const quote = foldCardFeeIntoQuote(rawQuote, feePercent);
   const grand = quote.total;
   const plan = body.paymentPlan === "deposit" && canOfferSplit(body.checkIn) ? "deposit" : "full";
   const parts = splitMoney(grand);
@@ -98,7 +100,7 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
     stayNow: stayNow.toFixed(2),
     stayBalance: plan === "deposit" ? stayParts.later.toFixed(2) : "0",
     cardFee: fee.toFixed(2),
-    cardFeePercent: String(cardFeePercent()),
+    cardFeePercent: String(feePercent),
     paymentPlan: plan,
     depositPercent: plan === "deposit" ? String(DEPOSIT_PERCENT) : "100",
     remaining: plan === "deposit" ? toMinor(parts.later).toString() : "0",

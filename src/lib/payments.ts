@@ -4,7 +4,9 @@
  * Env:
  *   STRIPE_SECRET_KEY      sk_test_… / sk_live_…  (card payments are off without it)
  *   STRIPE_WEBHOOK_SECRET  whsec_… for /api/stripe/webhook
- *   CARD_FEE_PERCENT       folded into website accommodation (default 3); never shown as its own line
+ *   CARD_FEE_PERCENT       folded into website accommodation (default 3); never shown as its own line.
+ *                          Only for fixed-rate homes (The Nest, Hygge Chalet). Homes priced by
+ *                          Guesty use src/data/listings/websiteCardFees.ts.
  */
 import Stripe from "stripe";
 import nodemailer from "nodemailer";
@@ -36,8 +38,8 @@ export function cardFeePercent(): number {
   return Number.isFinite(n) && n >= 0 && n <= 10 ? n : 3;
 }
 
-export function cardFee(total: number): number {
-  return Math.round(total * cardFeePercent()) / 100;
+export function cardFee(total: number, pct = cardFeePercent()): number {
+  return Math.round(total * pct) / 100;
 }
 
 function roundMoney(n: number): number {
@@ -45,8 +47,7 @@ function roundMoney(n: number): number {
 }
 
 /** Nightly rate shown on the website calendar (same % as the folded accommodation amount). */
-export function withWebsiteCardFee(price: number): number {
-  const pct = cardFeePercent();
+export function withWebsiteCardFee(price: number, pct = cardFeePercent()): number {
   return pct ? roundMoney(price * (1 + pct / 100)) : price;
 }
 
@@ -59,8 +60,8 @@ type QuoteLike = {
  * Keep collecting the card-processing amount, but show it as accommodation.
  * Guesty / Airbnb rates are untouched; this only changes the website quote.
  */
-export function foldCardFeeIntoQuote<T extends QuoteLike>(quote: T): T {
-  const fee = cardFee(quote.total);
+export function foldCardFeeIntoQuote<T extends QuoteLike>(quote: T, pct = cardFeePercent()): T {
+  const fee = cardFee(quote.total, pct);
   if (!fee) return quote;
   let folded = false;
   const lines = quote.lines.map((line) => {

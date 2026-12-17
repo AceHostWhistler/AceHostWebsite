@@ -2,6 +2,7 @@ import { sweepExpiredHolds } from "@/lib/guesty/holds";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { createQuote } from "@/lib/guesty/booking";
 import { guestyListingForPath } from "@/data/guestyListingMap";
+import { guestyHomeCardFeePercent } from "@/data/listings/websiteCardFees";
 import { sendError, StayBody } from "@/lib/guesty/api";
 import { cardQuote, foldCardFeeIntoQuote } from "@/lib/payments";
 import { createWebsiteDirectQuote, websiteDirectForPath } from "@/lib/websiteDirect/booking";
@@ -19,7 +20,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const quote = foldCardFeeIntoQuote(
       direct
         ? await createWebsiteDirectQuote(direct, checkIn, checkOut, guests)
-        : await createQuote(listing!.guestyId, checkIn, checkOut, guests)
+        : await createQuote(listing!.guestyId, checkIn, checkOut, guests),
+      direct ? undefined : guestyHomeCardFeePercent(listing!.guestyId)
     );
     // quoteId/ratePlanId stay server-side; booking re-quotes to get a fresh price.
     return res.status(200).json({
