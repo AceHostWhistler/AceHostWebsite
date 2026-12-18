@@ -1,11 +1,11 @@
 import React from "react";
-import type { GetServerSideProps } from "next";
+import type { GetStaticPaths, GetStaticProps } from "next";
 import PropertyListingLayout from "@/components/PropertyListingLayout";
 import { GuestyMediaProvider } from "@/components/listingWriteup";
 import { getListing } from "@/data/listings";
 import type { ListingData } from "@/data/listings/types";
 import type { GuestyListingMedia } from "@/lib/guesty/media";
-import { secretOfferByToken, type SecretOffer } from "@/data/listings/secretOffers";
+import { secretOfferByToken, secretOfferTokens, type SecretOffer } from "@/data/listings/secretOffers";
 import { getStaticProps as getListingProps } from "@/pages/listings/[slug]";
 
 /**
@@ -35,7 +35,14 @@ export default function OfferPage({ slug, listingData, guesty, offer }: OfferPag
   );
 }
 
-export const getServerSideProps: GetServerSideProps<OfferPageProps> = async (context) => {
+// Pre-rendered like the listing pages (next-i18next can't load its locale
+// files from an on-demand server render on Vercel). Unknown tokens 404.
+export const getStaticPaths: GetStaticPaths = async () => ({
+  paths: secretOfferTokens.map((token) => ({ params: { token } })),
+  fallback: "blocking",
+});
+
+export const getStaticProps: GetStaticProps<OfferPageProps> = async (context) => {
   const offer = secretOfferByToken(String(context.params?.token ?? ""));
   if (!offer) return { notFound: true };
   const slug = offer.path.replace(/^\/listings\//, "");
@@ -46,8 +53,9 @@ export const getServerSideProps: GetServerSideProps<OfferPageProps> = async (con
     defaultLocale: context.defaultLocale,
   });
   if (!("props" in listing)) return { notFound: true };
-  context.res.setHeader("X-Robots-Tag", "noindex, nofollow");
-  context.res.setHeader("Cache-Control", "private, no-store");
   const props = await listing.props;
-  return { props: { ...props, offer } };
+  return {
+    props: { ...props, offer },
+    revalidate: "revalidate" in listing ? listing.revalidate : undefined,
+  };
 };

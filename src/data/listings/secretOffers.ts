@@ -42,6 +42,8 @@ const OFFERS: SecretOffer[] = [
   },
 ];
 
+export const secretOfferTokens = OFFERS.map((o) => o.token);
+
 export function secretOfferByToken(token: string | undefined | null): SecretOffer | undefined {
   if (!token) return undefined;
   return OFFERS.find((o) => o.token === token);
