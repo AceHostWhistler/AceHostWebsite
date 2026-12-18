@@ -11,6 +11,7 @@ import {
   BlogMobileStickyBookBar,
 } from "@/components/blog/BlogBookNowCta";
 import { AreaGuideSectionImage } from "@/components/blog/AreaGuide";
+import ShoppingDiscountCard from "@/components/blog/ShoppingDiscountCard";
 import { allArticles } from "@/utils/blogArticles";
 import type { FaqItem } from "@/lib/seo/schema";
 
@@ -50,7 +51,7 @@ const FAQ: FaqItem[] = [
   {
     question: "Where can I get discounts on shopping in Whistler?",
     answer:
-      "AceHost guests get 10% off at the Whistler Blackcomb Store, Can-Ski, Salomon, The North Face, Oakley and Showcase by showing their AceHost card at checkout. Select brands and sale items are excluded.",
+      "Anyone can get 10% off at the Whistler Blackcomb Store, Can-Ski, Salomon, The North Face, Oakley and Showcase. You don't need to be an AceHost guest: show the shopping card from this page on your phone at checkout. Select brands and sale items are excluded.",
   },
   {
     question: "Can AceHost help book ski lessons?",
@@ -138,7 +139,7 @@ export default function WhistlerDiscountsPost() {
               <div className="not-prose grid gap-4 sm:grid-cols-3 mb-8">
                 {[
                   ["Up to 20%", "off ski and board rentals", "#ski-rentals"],
-                  ["10%", "off at partner shops", "#shopping"],
+                  ["10%", "off shopping, anyone can use", "#shopping"],
                   ["Free", "lift pass delivery", "#lift-tickets"],
                 ].map(([big, label, href]) => (
                   <a
@@ -216,10 +217,12 @@ export default function WhistlerDiscountsPost() {
 
               <H2 id="shopping">10% off shopping in Whistler</H2>
               <p>
-                AceHost guests get 10% off at these shops in town. Show your
-                AceHost card at checkout and feel free to share it with your
-                group. Select brands and sale items are excluded.
+                Get 10% off at these shops in town. Not an AceHost guest? No
+                problem. Save this card to your phone and show it at checkout.
+                Feel free to share it with your group. Select brands and sale
+                items are excluded.
               </p>
+              <ShoppingDiscountCard placement="discounts-post" />
               <div className="not-prose grid gap-4 sm:grid-cols-2 my-6">
                 {RETAIL_PARTNERS.map((shop) => (
                   <div key={shop.name} className="rounded-xl border border-gray-200 p-5">

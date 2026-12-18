@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import ConciergeReel from "@/components/ConciergeReel";
 import PageCoverBackground from "@/components/PageCoverBackground";
 import Link from "next/link";
+import ShoppingDiscountCard from "@/components/blog/ShoppingDiscountCard";
 import { IoIosArrowBack, IoIosArrowForward, IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
 import {
   FaSkiing,
@@ -357,10 +358,12 @@ const ConciergeService = () => {
                   <p className="text-3xl font-semibold text-red-700">10% off</p>
                   <h3 className="mt-1 font-semibold text-stone-900">Shopping in town</h3>
                   <p className="mt-2 text-sm text-stone-700 leading-relaxed">
-                    Show your AceHost card at checkout at the Whistler Blackcomb
-                    Store, Can-Ski, Salomon, The North Face, Oakley and Showcase.
-                    Share it with your group. Select brands and sale items excluded.
+                    At the Whistler Blackcomb Store, Can-Ski, Salomon, The North
+                    Face, Oakley and Showcase. Not an AceHost guest? No problem:
+                    show this card on your phone at checkout. Select brands and
+                    sale items excluded.
                   </p>
+                  <ShoppingDiscountCard placement="concierge" />
                 </div>
                 <div className="rounded-xl border border-stone-200 p-5">
                   <p className="text-3xl font-semibold text-red-700">Up to 20% off</p>
