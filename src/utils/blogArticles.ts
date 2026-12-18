@@ -24,6 +24,70 @@ export interface Article {
 // All blog articles data with proper image paths
 export const allArticles: Article[] = [
   {
+    title: "Kadenwood Whistler: Luxury Ski-In Ski-Out Chalets | AceHost",
+    category: "Luxury Properties, Kadenwood",
+    description:
+      "Rent a private ski-in ski-out chalet in Kadenwood, Whistler. Six luxury homes sleeping 16 to 18, with private gondola access to Creekside. Book direct with AceHost.",
+    excerpt:
+      "What makes Kadenwood special, how the private gondola works, and AceHost's six ski-in/ski-out estates for 16 to 18 guests.",
+    readTime: "6 min read",
+    link: "/post/kadenwood-whistler-luxury-chalet-rentals",
+    coverImage:
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg",
+    imageAlt: "The Mountaintop in Kadenwood at dusk with its hot tub and barrel sauna",
+    publishedAt: "2026-12-18T10:00:00-08:00",
+    headline: "Kadenwood, Whistler: Luxury Ski-In Ski-Out Chalet Rentals",
+    keywords: [
+      "Kadenwood Whistler",
+      "Kadenwood chalet rental",
+      "Kadenwood ski-in ski-out",
+      "Whistler luxury chalet rental",
+      "Kadenwood gondola",
+    ],
+  },
+  {
+    title: "Ski-In Ski-Out Condos in Whistler | AceHost",
+    category: "Luxury Properties, Whistler Condos",
+    description:
+      "Every AceHost ski-in ski-out condo in Whistler, from Woodrun Lodge and The Aspens on Blackcomb to The Bluffs above Creekside, with exactly how you reach the slopes.",
+    excerpt:
+      "Woodrun, The Aspens, The Marquise, The Bluffs and more: AceHost's slopeside condos and how each one connects to the mountain.",
+    readTime: "7 min read",
+    link: "/post/ski-in-ski-out-condos-whistler",
+    coverImage:
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1791925752/production/69c579abb700542380959599/s3ofmmwodtb6oyilhlx5.jpg",
+    imageAlt: "Aerial winter view of The Aspens beside a Blackcomb ski run",
+    publishedAt: "2026-12-18T10:00:00-08:00",
+    headline: "Ski-In Ski-Out Condos in Whistler",
+    keywords: [
+      "ski-in ski-out condos Whistler",
+      "Whistler ski-in ski-out condo rental",
+      "Blackcomb ski-in ski-out condo",
+      "Woodrun Lodge Whistler",
+    ],
+  },
+  {
+    title: "Whistler Village Condo Rentals: Walk to Everything | AceHost",
+    category: "Luxury Properties, Whistler Condos",
+    description:
+      "AceHost condos and townhomes in Whistler Village and Village North, including Granite Court, Tyndall Lodge and Hearthstone. Walk to the lifts, dining and après.",
+    excerpt:
+      "Granite Court, Tyndall Lodge, Hearthstone and more: AceHost's Village condos where you park once and walk everywhere.",
+    readTime: "6 min read",
+    link: "/post/whistler-village-condo-rentals",
+    coverImage:
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee615213a20013c3f31d/14f643e5-1680-4d-OtSfG",
+    imageAlt: "Tyndall Lodge exterior in Whistler Village on a winter evening",
+    publishedAt: "2026-12-18T10:00:00-08:00",
+    headline: "Whistler Village Condo Rentals: Walk to Everything",
+    keywords: [
+      "Whistler Village condo rental",
+      "Whistler Village accommodation",
+      "Granite Court Whistler",
+      "walk to lifts Whistler",
+    ],
+  },
+  {
     title: "Whistler Condos: Ski-In Ski-Out vs Village | AceHost",
     category: "Luxury Properties, Whistler Condos",
     description:
