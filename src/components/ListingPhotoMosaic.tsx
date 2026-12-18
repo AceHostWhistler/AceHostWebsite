@@ -16,6 +16,9 @@ interface ListingPhotoMosaicProps {
   alts?: string[];
   onPhotoClick: (index: number) => void;
   onViewAll: () => void;
+  /** "View all N photos" / "+N more" in another language. */
+  viewAllLabel?: (count: number) => string;
+  moreLabel?: (count: number) => string;
 }
 
 export default function ListingPhotoMosaic({
@@ -24,6 +27,8 @@ export default function ListingPhotoMosaic({
   alts,
   onPhotoClick,
   onViewAll,
+  viewAllLabel = (n) => `View all ${n} photos`,
+  moreLabel = (n) => `+${n} more`,
 }: ListingPhotoMosaicProps) {
   const preview = photos.slice(0, MOSAIC_PREVIEW_COUNT);
   const extraCount = Math.max(photos.length - MOSAIC_PREVIEW_COUNT, 0);
@@ -50,7 +55,7 @@ export default function ListingPhotoMosaic({
                 }`}
                 aria-label={
                   isOverflowTile
-                    ? `View all ${photos.length} photos`
+                    ? viewAllLabel(photos.length)
                     : `${altPrefix} photo ${index + 1}`
                 }
               >
@@ -67,7 +72,7 @@ export default function ListingPhotoMosaic({
                 />
                 {isOverflowTile ? (
                   <span className="absolute inset-0 flex items-center justify-center bg-stone-950/45 text-[12px] font-semibold tracking-tight text-white sm:text-[13px]">
-                    +{extraCount} more
+                    {moreLabel(extraCount)}
                   </span>
                 ) : null}
               </button>
@@ -81,7 +86,7 @@ export default function ListingPhotoMosaic({
           className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-2 border border-black bg-white px-3 py-1.5 text-[11px] font-semibold tracking-tight text-stone-950 shadow-sm transition-colors hover:bg-stone-50 sm:bottom-4 sm:right-4 sm:px-3.5 sm:py-2 sm:text-[12px]"
         >
           <Grid3x3 className="h-3.5 w-3.5" aria-hidden="true" />
-          View all {photos.length} photos
+          {viewAllLabel(photos.length)}
         </button>
       </div>
     </div>

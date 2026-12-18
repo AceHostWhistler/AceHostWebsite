@@ -43,6 +43,8 @@ import {
   pinCoverPhoto,
 } from "@/lib/seo/propertyCardCovers";
 import { toAbsoluteImageUrl } from "@/lib/seo/socialShare";
+import { ownTranslation, useSiteLanguage } from "@/lib/siteLanguage";
+import { bookingT, photoLabels } from "@/components/booking/bookingText";
 import { getGalleryPhotoOrder } from "@/lib/galleryPhotoOrder";
 import {
   guestyHeaderCounts,
@@ -68,6 +70,16 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
   offer,
   children,
 }) => {
+  // Private offer pages switch to the visitor's language (?lang= or browser);
+  // ordinary listing pages keep English headers.
+  const siteLang = useSiteLanguage();
+  const offerLang = offer ? siteLang : "en";
+  const offerT = bookingT(offerLang);
+  const headerT = (en: string) => {
+    const key = `header:${en}`;
+    const out = offerT(key);
+    return out === key ? offerT(en) : out;
+  };
   const {
     photos,
     seo,
@@ -261,24 +273,10 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
         <Navigation transparent={false} />
 
         <main className={editorialMainClass}>
-          {offer && (
-            <div className="mx-auto mb-8 max-w-6xl px-4 sm:px-6">
-              <div className="rounded-lg border border-stone-300 bg-stone-50 px-5 py-4">
-                <p className="text-xs font-medium uppercase tracking-wider text-stone-500">
-                  Private link
-                </p>
-                <h2 className="mt-1 text-lg font-medium text-stone-900 sm:text-xl">{offer.headline}</h2>
-                <p className="mt-1 text-sm text-stone-600">{offer.blurb}</p>
-                <a
-                  href="#book"
-                  className="mt-3 inline-block rounded-lg bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700"
-                >
-                  Check dates and book
-                </a>
-              </div>
-            </div>
-          )}
+          {offer && <OfferBanner offer={offer} />}
+          <div {...ownTranslation(offerLang)}>
           <PropertyHeaderEditorial
+            t={headerT}
             title={header.title}
             guests={header.guests}
             bedrooms={header.bedrooms}
@@ -297,6 +295,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
             schemaImages={coverImage ? [coverImage] : undefined}
             shareImageUrl={guesty ? coverShareUrl : undefined}
           />
+          </div>
 
           {vimeoVideoId && (
             <div className="mx-auto mb-10 max-w-6xl px-4 sm:mb-14 sm:px-6">
@@ -319,6 +318,8 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
             alts={galleryPhotos.map((_, index) => photoAlt(index))}
             onPhotoClick={handlePhotoClick}
             onViewAll={openGallery}
+            viewAllLabel={(n) => photoLabels.viewAll(offerLang, n)}
+            moreLabel={(n) => photoLabels.more(offerLang, n)}
           />
 
           {videoUrl && !vimeoVideoId && (
@@ -459,5 +460,29 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
     </>
   );
 };
+
+/** Private offer banner, in the visitor's language (we translate it ourselves). */
+function OfferBanner({ offer }: { offer: SecretOffer }) {
+  const lang = useSiteLanguage();
+  const t = bookingT(lang);
+  return (
+    <div
+      translate={lang === "en" ? undefined : "no"}
+      className={`mx-auto mb-8 max-w-6xl px-4 sm:px-6 ${lang === "en" ? "" : "notranslate"}`}
+    >
+      <div className="rounded-lg border border-stone-300 bg-stone-50 px-5 py-4">
+        <p className="text-xs font-medium uppercase tracking-wider text-stone-500">{t("Private link")}</p>
+        <h2 className="mt-1 text-lg font-medium text-stone-900 sm:text-xl">{t(offer.headline)}</h2>
+        <p className="mt-1 text-sm text-stone-600">{t(offer.blurb)}</p>
+        <a
+          href="#book"
+          className="mt-3 inline-block rounded-lg bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700"
+        >
+          {t("Check dates and book")}
+        </a>
+      </div>
+    </div>
+  );
+}
 
 export default PropertyListingLayout;

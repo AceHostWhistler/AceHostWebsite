@@ -47,7 +47,11 @@ interface PropertyHeaderEditorialProps {
   keepFullTitleInH1?: boolean;
   /** Tighter vertical padding, same type size and width. */
   compact?: boolean;
+  /** Translates visible labels (private offer pages in other languages). */
+  t?: (en: string) => string;
 }
+
+const sameText = (en: string) => en;
 
 function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -98,12 +102,13 @@ function stripLabelFromNote(note: string | undefined, labels: string[]): string 
 
 interface PriceRowProps {
   season: string;
+  t?: (en: string) => string;
   value: string;
   highlight?: boolean;
   compact?: boolean;
 }
 
-function PriceRow({ season, value, highlight, compact }: PriceRowProps) {
+function PriceRow({ season, value, highlight, compact, t = sameText }: PriceRowProps) {
   const { amount, note } = parsePriceAmount(formatDisplayedPrice(value));
   const detail = stripLabelFromNote(note, [
     season,
@@ -127,7 +132,7 @@ function PriceRow({ season, value, highlight, compact }: PriceRowProps) {
       }`}
     >
       <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-500">
-        {season}
+        {t(season)}
       </span>
       <div className="text-left sm:text-right">
         <span className="text-base tracking-tight text-stone-900 sm:text-lg">
@@ -167,6 +172,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
   shareImageUrl: shareImageOverride,
   keepFullTitleInH1 = false,
   compact = true,
+  t = sameText,
 }) => {
   const router = useRouter();
   const [cleanPath] = (router.asPath || "/").split(/[?#]/);
@@ -300,7 +306,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
           }`}
         >
           <h1 className="text-[1.5rem] font-medium leading-[1.1] tracking-tight sm:text-[2.05rem] md:text-[2.45rem]">
-            {h1Text}
+            {t(h1Text)}
           </h1>
           {subtitle && (
             <p
@@ -308,7 +314,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
                 compact ? "mt-1" : "mt-1.5"
               }`}
             >
-              {subtitle}
+              {t(subtitle)}
             </p>
           )}
         </div>
@@ -327,7 +333,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
                   {spec.value}
                 </span>
                 <span className="mt-1 text-[8px] font-semibold uppercase tracking-[0.22em] text-stone-600">
-                  {spec.label}
+                  {t(spec.label)}
                 </span>
               </div>
             ))}
@@ -343,7 +349,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
               }`}
             >
               <h2 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-stone-500">
-                Amenities
+                {t("Amenities")}
               </h2>
               <ul
                 className={`grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3 ${
@@ -359,7 +365,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
                       className="mt-[0.4rem] h-1.5 w-1.5 shrink-0 bg-black"
                       aria-hidden
                     />
-                    {item}
+                    {t(item)}
                   </li>
                 ))}
               </ul>
@@ -380,19 +386,21 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
           >
             <div>
               <h2 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-stone-500">
-                Rates
+                {t("Rates")}
               </h2>
               <div className={compact ? "mt-0.5" : "mt-1"}>
                 <PriceRow
                   season={getPrimaryPricePeriodLabel(priceRange)}
                   value={priceRange}
                   compact={compact}
+                  t={t}
                 />
                 {winterPrice && (
                   <PriceRow
                     season="Winter"
                     value={winterPrice}
                     compact={compact}
+                    t={t}
                   />
                 )}
                 {holidayPrice && (
@@ -401,6 +409,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
                     value={holidayPrice}
                     highlight={holidayHasBooked}
                     compact={compact}
+                    t={t}
                   />
                 )}
               </div>
@@ -412,7 +421,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
                   href={directBookingHref}
                   className="group flex w-full items-center justify-between rounded-full bg-[#1c1917] px-5 py-2.5 text-[12px] font-semibold tracking-wide text-stone-100 shadow-sm transition-colors hover:bg-stone-800"
                 >
-                  Book direct and save
+                  {t("Book direct and save")}
                   <ArrowDown className="h-4 w-4 opacity-70 transition-transform group-hover:translate-y-0.5" />
                 </a>
               )}
@@ -424,7 +433,7 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
                   referrerPolicy="no-referrer-when-downgrade"
                   className={airbnbButtonPill}
                 >
-                  Book on Airbnb
+                  {t("Book on Airbnb")}
                   <ArrowUpRight className="h-4 w-4 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               ) : contactLink ? (
@@ -459,14 +468,14 @@ const PropertyHeaderEditorial: React.FC<PropertyHeaderEditorialProps> = ({
                   }
                   className="text-left text-xs font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 transition-colors hover:text-stone-600 hover:decoration-stone-600"
                 >
-                  View all photos
+                  {t("View all photos")}
                 </button>
                 <button
                   type="button"
                   onClick={() => scrollToId("details")}
                   className="text-left text-xs font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 transition-colors hover:text-stone-600 hover:decoration-stone-600"
                 >
-                  Property details
+                  {t("Property details")}
                 </button>
               </div>
             </div>

@@ -17,9 +17,13 @@ export function nights(checkIn: string, checkOut: string): number {
   return Math.round((b - a) / 86400000);
 }
 
-export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = { month: "short", day: "numeric" }) {
+export function formatDate(
+  iso: string,
+  opts: Intl.DateTimeFormatOptions = { month: "short", day: "numeric" },
+  locale = "en-CA",
+) {
   const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-CA", opts);
+  return new Date(y, m - 1, d).toLocaleDateString(locale, opts);
 }
 
 export const formatMoney = (amount: number, currency = "CAD", decimals = 0) =>

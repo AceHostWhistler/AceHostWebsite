@@ -7,6 +7,9 @@ import type { ListingData } from "@/data/listings/types";
 import type { GuestyListingMedia } from "@/lib/guesty/media";
 import { secretOfferByToken, secretOfferTokens, type SecretOffer } from "@/data/listings/secretOffers";
 import { getStaticProps as getListingProps } from "@/pages/listings/[slug]";
+import TranslatedListingDetails from "@/components/listingWriteup/TranslatedListingDetails";
+import { useSiteLanguage } from "@/lib/siteLanguage";
+import { listingTranslation } from "@/data/listings/translations";
 
 /**
  * Private offer page: the listing page for one home, with a banner and its
@@ -21,15 +24,17 @@ interface OfferPageProps {
 }
 
 export default function OfferPage({ slug, listingData, guesty, offer }: OfferPageProps) {
+  const lang = useSiteLanguage();
   const entry = getListing(slug);
   if (!entry) return null;
+  const translated = listingTranslation(slug, lang);
   const { Details } = entry;
   const photos = guesty ? guesty.photos.map((photo) => photo.url) : listingData.photos;
 
   return (
     <GuestyMediaProvider value={guesty}>
       <PropertyListingLayout listing={listingData} guesty={guesty} offer={offer}>
-        <Details photos={photos} />
+        {translated ? <TranslatedListingDetails content={translated} /> : <Details photos={photos} />}
       </PropertyListingLayout>
     </GuestyMediaProvider>
   );

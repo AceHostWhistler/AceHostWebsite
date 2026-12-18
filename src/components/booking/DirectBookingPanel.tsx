@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
 import { CheckCircle2, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
-import { addDaysISO, formatDate, formatMoney, nights, todayISO, toISO } from "./dates";
+import { addDaysISO, formatDate as fmtDate, formatMoney, nights, todayISO, toISO } from "./dates";
 import { currencyLabel, CurrencyPicker, useDisplayCurrency } from "./currency";
 import { BookDirectReasons, DatesConfirmedNote, GoogleReviewsCard, LiveSyncNote, NonRefundableNote } from "./BookingTrust";
 import { listingIncludesVipConcierge } from "@/data/listings/vipConcierge";
 import { airbnbStayUrl } from "@/lib/airbnbStay";
+import { useSiteLanguage } from "@/lib/siteLanguage";
+import { bookingF, bookingT, dateLocale, lineTitle, WEEKDAYS_BY_LANG, type BookingLang } from "./bookingText";
 
 type Day = {
   date: string;
@@ -49,9 +51,10 @@ type Props = {
   airbnbLink?: string;
   /** Private offer token (/offers/<token>): prices and books with its coupon. */
   offer?: string;
+  /** Panel language; English unless a private offer page asks otherwise. */
+  lang?: BookingLang;
 };
 
-const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const input =
   "w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 focus:border-stone-900 focus:outline-none focus:ring-1 focus:ring-stone-900";
 
@@ -74,8 +77,16 @@ export default function DirectBookingPanel({
   includeVipConcierge,
   airbnbLink,
   offer,
+  lang: langProp,
 }: Props) {
+  // Visitor's language (?lang= or browser) unless a page fixes it. We translate
+  // the panel ourselves, so browser translation is told to skip it.
+  const siteLang = useSiteLanguage();
+  const lang: BookingLang = langProp ?? siteLang;
   const router = useRouter();
+  const t = bookingT(lang);
+  const WEEKDAYS = WEEKDAYS_BY_LANG[lang];
+  const formatDate = (iso: string, opts?: Intl.DateTimeFormatOptions) => fmtDate(iso, opts, dateLocale(lang));
   const today = todayISO();
 
   const [days, setDays] = useState<Map<string, Day> | null>(null);
@@ -132,7 +143,7 @@ export default function DirectBookingPanel({
     fetch(`/api/guesty/calendar?${new URLSearchParams({ path, from: today, to })}`, { signal: ctrl.signal })
       .then(async (r) => {
         const j = await r.json();
-        if (!r.ok) throw new Error(j.error || "Calendar unavailable");
+        if (!r.ok) throw new Error(t(j.error || "Calendar unavailable"));
         setDays(new Map((j.days as Day[]).map((d) => [d.date, d])));
       })
       .catch((e) => e.name !== "AbortError" && setCalError(e.message));
@@ -169,8 +180,8 @@ export default function DirectBookingPanel({
           if (j.checkOut) setCheckOut(j.checkOut);
           if (j.guests) setGuests(j.guests);
           if (j.datesUnavailable) {
-            setNotice("Sorry, your dates are no longer available.");
-            setBookError("Sorry, your dates are no longer available.");
+            setNotice(t("Sorry, your dates are no longer available."));
+            setBookError(t("Sorry, your dates are no longer available."));
             setStep("dates");
             sessionStorage.removeItem(SESSION_KEY);
             return;
@@ -190,12 +201,12 @@ export default function DirectBookingPanel({
           await new Promise((resolve) => setTimeout(resolve, 1000));
         }
         if (!stopped) {
-          setNotice("We're still confirming your dates and payment. Please wait a moment, or email us if you don't receive a confirmation.");
+          setNotice(t("We're still confirming your dates and payment. Please wait a moment, or email us if you don't receive a confirmation."));
           setStep("dates");
         }
       };
       apply().catch(() => {
-        if (!stopped) setNotice("We couldn't check your payment. Please email us if you don't receive a confirmation.");
+        if (!stopped) setNotice(t("We couldn't check your payment. Please email us if you don't receive a confirmation."));
       });
       return () => {
         stopped = true;
@@ -203,7 +214,7 @@ export default function DirectBookingPanel({
     } else if (booking === "cancelled") {
       const sessionId = sessionStorage.getItem(SESSION_KEY);
       sessionStorage.removeItem(SESSION_KEY);
-      setNotice("Payment wasn't completed. You can try again whenever you're ready.");
+      setNotice(t("Payment wasn't completed. You can try again whenever you're ready."));
       if (sessionId) {
         fetch("/api/guesty/checkout?cancel=1", {
           method: "POST",
@@ -218,11 +229,11 @@ export default function DirectBookingPanel({
 
   /** Can the guest check out on `end` having checked in on `start`? */
   const validCheckout = (start: string, end: string): string | null => {
-    if (end <= start) return "Check-out must be after check-in.";
-    for (let d = start; d < end; d = addDaysISO(d, 1)) if (!isFree(d)) return "Some of those nights are already booked.";
-    if (days?.get(end)?.ctd) return "Check-out isn't possible on that day.";
+    if (end <= start) return t("Check-out must be after check-in.");
+    for (let d = start; d < end; d = addDaysISO(d, 1)) if (!isFree(d)) return t("Some of those nights are already booked.");
+    if (days?.get(end)?.ctd) return t("Check-out isn't possible on that day.");
     const min = days?.get(start)?.minNights ?? 1;
-    if (nights(start, end) < min) return `Minimum stay from ${formatDate(start)} is ${min} nights.`;
+    if (nights(start, end) < min) return bookingF.minStay(lang, formatDate(start), min);
     return null;
   };
 
@@ -231,11 +242,11 @@ export default function DirectBookingPanel({
     setStep("dates");
     if (!checkIn || checkOut || iso <= checkIn) {
       if (!isFree(iso)) return;
-      if (days?.get(iso)?.cta) return setHint("Arrival isn't possible on that day.");
+      if (days?.get(iso)?.cta) return setHint(t("Arrival isn't possible on that day."));
       setCheckIn(iso);
       setCheckOut(null);
       const min = days?.get(iso)?.minNights ?? 1;
-      if (min > 1) setHint(`Minimum stay from ${formatDate(iso)} is ${min} nights.`);
+      if (min > 1) setHint(bookingF.minStay(lang, formatDate(iso), min));
       return;
     }
     const problem = validCheckout(checkIn, iso);
@@ -260,7 +271,7 @@ export default function DirectBookingPanel({
     })
       .then(async (r) => {
         const j = await r.json();
-        if (!r.ok) throw new Error(j.error || "Could not price these dates");
+        if (!r.ok) throw new Error(t(j.error || "Could not price these dates"));
         setQuote(j);
       })
       .catch((e) => e.name !== "AbortError" && setQuoteError(e.message))
@@ -284,7 +295,7 @@ export default function DirectBookingPanel({
         body: JSON.stringify({ path, checkIn, checkOut, guests, offer, paymentPlan: payPlan, ...form }),
       });
       const j = await r.json();
-      if (!r.ok) throw new Error(j.error || "Booking failed");
+      if (!r.ok) throw new Error(t(j.error || "Booking failed"));
       if (method === "card" && j.url) {
         sessionStorage.setItem(SESSION_KEY, j.sessionId);
         window.location.assign(j.url);
@@ -320,10 +331,10 @@ export default function DirectBookingPanel({
       ? `Hi,\n\nI would like to book ${propertyName} for ${stayBit}.\n\nThank you.`
       : `Hi,\n\nI would like to book ${propertyName}.\n\nThank you.`;
     return (
-      <section id="book" className="mx-auto mb-16 max-w-6xl scroll-mt-28 px-4 sm:px-6" aria-labelledby="book-heading">
+      <section id="book" translate={lang === "en" ? undefined : "no"} className={`mx-auto mb-16 max-w-6xl scroll-mt-28 px-4 sm:px-6 ${lang === "en" ? "" : "notranslate"}`} aria-labelledby="book-heading">
         <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:p-8">
           <h2 id="book-heading" className="text-2xl font-semibold tracking-tight text-stone-900">
-            Availability &amp; direct booking
+            {t("Availability & direct booking")}
           </h2>
           <p className="mt-2 text-sm text-stone-600">
             {`The live calendar for ${propertyName} couldn't load just now. Email us these dates and we'll confirm availability and the direct rate.`}
@@ -335,7 +346,7 @@ export default function DirectBookingPanel({
               onClick={() => setCalAttempt((n) => n + 1)}
               className="rounded-full bg-stone-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-stone-700"
             >
-              Try again
+              {t("Try again")}
             </button>
             <a
               href={`mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`}
@@ -350,7 +361,7 @@ export default function DirectBookingPanel({
                 rel="noopener noreferrer"
                 className="rounded-full px-5 py-2.5 text-sm font-medium text-stone-900 ring-1 ring-stone-300 hover:bg-stone-100"
               >
-                Check on Airbnb
+                {t("Check on Airbnb")}
               </a>
             ) : null}
           </div>
@@ -360,18 +371,18 @@ export default function DirectBookingPanel({
   }
 
   return (
-    <section id="book" className="mx-auto mb-16 max-w-6xl scroll-mt-28 px-4 sm:px-6" aria-labelledby="book-heading">
+    <section id="book" translate={lang === "en" ? undefined : "no"} className={`mx-auto mb-16 max-w-6xl scroll-mt-28 px-4 sm:px-6 ${lang === "en" ? "" : "notranslate"}`} aria-labelledby="book-heading">
       <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:p-8">
         <div className="flex items-start justify-between gap-3">
           <h2 id="book-heading" className="text-2xl font-semibold tracking-tight text-stone-900">
-            Availability &amp; direct booking
+            {t("Availability & direct booking")}
           </h2>
           <CurrencyPicker className="mt-1" />
         </div>
         <p className="mt-1 text-sm text-stone-600">
-          Live calendar for {propertyName}. Select your check-in, then check-out.
+          {bookingF.intro(lang, propertyName)}
         </p>
-        {step !== "done" && step !== "confirming" && <LiveSyncNote className="mt-3" />}
+        {step !== "done" && step !== "confirming" && <LiveSyncNote className="mt-3" t={t} />}
         {notice && step !== "done" && step !== "confirming" && (
           <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200" role="status">
             {notice}
@@ -381,35 +392,35 @@ export default function DirectBookingPanel({
         {step === "confirming" ? (
           <p className="mt-6 flex items-center gap-2 text-stone-700">
             <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-            Confirming your dates are still available, then completing payment…
+            {t("Confirming your dates are still available, then completing payment…")}
           </p>
         ) : step === "done" && result ? (
           <div className="mt-6 rounded-xl bg-emerald-50 p-6 ring-1 ring-emerald-200">
             <p className="flex items-center gap-2 text-lg font-semibold text-emerald-900">
               <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
-              {result.status === "confirmed" ? "Your booking is confirmed" : "Your dates are held"}
+              {t(result.status === "confirmed" ? "Your booking is confirmed" : "Your dates are held")}
             </p>
             <p className="mt-2 text-emerald-900">
-              {propertyName} · {checkIn && formatDate(checkIn)} – {checkOut && formatDate(checkOut, { month: "short", day: "numeric", year: "numeric" })} · {guests} guests
+              {propertyName} · {checkIn && formatDate(checkIn)} – {checkOut && formatDate(checkOut, { month: "short", day: "numeric", year: "numeric" })} · {bookingF.guests(lang, guests)}
             </p>
             {result.confirmationCode && (
               <p className="mt-1 text-emerald-900">
-                Confirmation code: <strong>{result.confirmationCode}</strong>
+                {t("Confirmation code:")} <strong>{result.confirmationCode}</strong>
               </p>
             )}
             <p className="mt-3 text-sm text-emerald-800">
               {result.paidByCard
                 ? result.status === "confirmed"
                   ? result.paymentPlan === "deposit" && result.balanceDueDate
-                    ? `Thank you, your deposit was received. The remaining 51% will be charged automatically on ${formatDate(result.balanceDueDate, { month: "short", day: "numeric", year: "numeric" })}. A confirmation will be sent to your email shortly.`
-                    : "Thank you, your card payment was received. A confirmation will be sent to your email shortly."
-                  : "Your payment is processing. We'll email you as soon as it's confirmed."
+                    ? bookingF.depositThanks(lang, formatDate(result.balanceDueDate, { month: "short", day: "numeric", year: "numeric" }))
+                    : t("Thank you, your card payment was received. A confirmation will be sent to your email shortly.")
+                  : t("Your payment is processing. We'll email you as soon as it's confirmed.")
                 : result.status === "confirmed"
-                  ? "A confirmation will be sent to your email shortly."
+                  ? t("A confirmation will be sent to your email shortly.")
                   : null}
             </p>
             <p className="mt-3 text-sm text-emerald-800">
-              Your dates are now blocked on every booking channel. Our Whistler team will be in touch to help plan your stay.
+              {t("Your dates are now blocked on every booking channel. Our Whistler team will be in touch to help plan your stay.")}
             </p>
             {!result.paidByCard && result.status !== "confirmed" && (
               <p className="mt-3 text-emerald-900">
@@ -435,7 +446,7 @@ export default function DirectBookingPanel({
                   onClick={() => setMonthOffset((m) => Math.max(0, m - 1))}
                   disabled={monthOffset === 0}
                   className="rounded-full p-2 text-stone-700 hover:bg-stone-100 disabled:opacity-30"
-                  aria-label="Previous month"
+                  aria-label={t("Previous month")}
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -444,21 +455,21 @@ export default function DirectBookingPanel({
                   onClick={() => setMonthOffset((m) => Math.min(11, m + 1))}
                   disabled={monthOffset >= 11}
                   className="rounded-full p-2 text-stone-700 hover:bg-stone-100 disabled:opacity-30"
-                  aria-label="Next month"
+                  aria-label={t("Next month")}
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
               </div>
               {!days ? (
                 <p className="flex items-center gap-2 py-16 text-stone-600">
-                  <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> Loading live availability…
+                  <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> {t("Loading live availability…")}
                 </p>
               ) : (
                 <div className="grid gap-8 sm:grid-cols-2">
                   {months.map(({ year, month, cells }, mi) => (
                     <div key={`${year}-${month}`} className={mi === 1 ? "hidden sm:block" : ""}>
                       <p className="mb-2 text-center font-medium text-stone-900">
-                        {new Date(year, month, 1).toLocaleDateString("en-CA", { month: "long", year: "numeric" })}
+                        {new Date(year, month, 1).toLocaleDateString(dateLocale(lang), { month: "long", year: "numeric" })}
                       </p>
                       <div className="grid grid-cols-7 text-center text-xs text-stone-500">
                         {WEEKDAYS.map((w) => <div key={w} className="py-1">{w}</div>)}
@@ -482,7 +493,7 @@ export default function DirectBookingPanel({
                               disabled={!clickable}
                               onClick={() => onDayClick(iso)}
                               aria-pressed={isStart || isEnd}
-                              aria-label={`${formatDate(iso, { weekday: "long", month: "long", day: "numeric" })}${free ? "" : ", unavailable"}`}
+                              aria-label={`${formatDate(iso, { weekday: "long", month: "long", day: "numeric" })}${free ? "" : t(", unavailable")}`}
                               className={[
                                 "flex h-12 flex-col items-center justify-center text-sm transition",
                                 isStart || isEnd
@@ -517,64 +528,64 @@ export default function DirectBookingPanel({
             <div className="rounded-xl bg-stone-50 p-5 ring-1 ring-stone-200">
               <div className="grid grid-cols-2 gap-2 text-sm">
                 <div className="rounded-lg bg-white p-3 ring-1 ring-stone-200">
-                  <p className="text-xs uppercase tracking-wide text-stone-500">Check-in</p>
-                  <p className="font-medium text-stone-900">{checkIn ? formatDate(checkIn, { weekday: "short", month: "short", day: "numeric" }) : "Select"}</p>
+                  <p className="text-xs uppercase tracking-wide text-stone-500">{t("Check-in")}</p>
+                  <p className="font-medium text-stone-900">{checkIn ? formatDate(checkIn, { weekday: "short", month: "short", day: "numeric" }) : t("Select")}</p>
                 </div>
                 <div className="rounded-lg bg-white p-3 ring-1 ring-stone-200">
-                  <p className="text-xs uppercase tracking-wide text-stone-500">Check-out</p>
-                  <p className="font-medium text-stone-900">{checkOut ? formatDate(checkOut, { weekday: "short", month: "short", day: "numeric" }) : "Select"}</p>
+                  <p className="text-xs uppercase tracking-wide text-stone-500">{t("Check-out")}</p>
+                  <p className="font-medium text-stone-900">{checkOut ? formatDate(checkOut, { weekday: "short", month: "short", day: "numeric" }) : t("Select")}</p>
                 </div>
               </div>
-              <label htmlFor="book-guests" className="mt-3 block text-xs uppercase tracking-wide text-stone-500">Guests</label>
+              <label htmlFor="book-guests" className="mt-3 block text-xs uppercase tracking-wide text-stone-500">{t("Guests")}</label>
               <select id="book-guests" className={`${input} mt-1`} value={guests} onChange={(e) => setGuests(Number(e.target.value))}>
                 {Array.from({ length: maxGuests }, (_, i) => i + 1).map((n) => (
-                  <option key={n} value={n}>{n} {n === 1 ? "guest" : "guests"}</option>
+                  <option key={n} value={n}>{bookingF.guests(lang, n)}</option>
                 ))}
               </select>
 
               {quoting && (
                 <p className="mt-4 flex items-center gap-2 text-sm text-stone-600">
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Getting your price…
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> {t("Getting your price…")}
                 </p>
               )}
-              {quoteError && <p className="mt-4 text-sm text-red-700" role="alert">{quoteError}</p>}
+              {quoteError && <p className="mt-4 text-sm text-red-700" role="alert">{t(quoteError)}</p>}
 
               {quote && checkIn && checkOut && (
                 <div className="mt-4 border-t border-stone-200 pt-4 text-sm">
                   {quote.lines.filter((l) => !l.isTax).map((l, i) => (
                     <div key={i} className="flex justify-between py-0.5 text-stone-700">
-                      <span>{l.title === "Accommodation fare" ? `${nights(checkIn, checkOut)} nights` : l.title}</span>
+                      <span>{l.title === "Accommodation fare" ? bookingF.nights(lang, nights(checkIn, checkOut)) : lineTitle(lang, l.title)}</span>
                       <span>{money(l.amount)}</span>
                     </div>
                   ))}
                   {quote.lines.some((l) => l.isTax) && (
                     <div className="flex justify-between py-0.5 text-stone-700">
-                      <span>Taxes</span>
+                      <span>{t("Taxes")}</span>
                       <span>{money(quote.lines.filter((l) => l.isTax).reduce((s, l) => s + l.amount, 0))}</span>
                     </div>
                   )}
                   <div className="mt-2 flex justify-between border-t border-stone-200 pt-2 text-base font-semibold text-stone-900">
-                    <span>Total</span>
+                    <span>{t("Total")}</span>
                     <span>{money(grandTotal)}</span>
                   </div>
                   {method === "card" && quote.payment?.canSplit && (
                     <fieldset className="mt-3 space-y-2">
-                      <legend className="mb-1 text-xs uppercase tracking-wide text-stone-500">How you pay</legend>
+                      <legend className="mb-1 text-xs uppercase tracking-wide text-stone-500">{t("How you pay")}</legend>
                       <label className={`flex cursor-pointer gap-3 rounded-lg bg-white p-3 ring-1 ${payPlan === "full" ? "ring-stone-900" : "ring-stone-200"}`}>
                         <input type="radio" name="payPlan" className="mt-1" checked={payPlan === "full"} onChange={() => setPayPlan("full")} />
                         <span>
-                          <span className="block font-medium text-stone-900">Pay in full</span>
-                          <span className="block text-xs text-stone-600">{cadExact(quote.payment.totalWithCard)} today. Non-refundable.</span>
+                          <span className="block font-medium text-stone-900">{t("Pay in full")}</span>
+                          <span className="block text-xs text-stone-600">{bookingF.fullToday(lang, cadExact(quote.payment.totalWithCard))}</span>
                         </span>
                       </label>
                       <label className={`flex cursor-pointer gap-3 rounded-lg bg-white p-3 ring-1 ${payPlan === "deposit" ? "ring-stone-900" : "ring-stone-200"}`}>
                         <input type="radio" name="payPlan" className="mt-1" checked={payPlan === "deposit"} onChange={() => setPayPlan("deposit")} />
                         <span>
                           <span className="block font-medium text-stone-900">
-                            Pay {cadExact(quote.payment.depositNow)} today, then {cadExact(quote.payment.balance)} on {quote.payment.balanceDueDate ? formatDate(quote.payment.balanceDueDate, { month: "short", day: "numeric", year: "numeric" }) : "the scheduled date"}
+                            {bookingF.depositTitle(lang, cadExact(quote.payment.depositNow), cadExact(quote.payment.balance), quote.payment.balanceDueDate ? formatDate(quote.payment.balanceDueDate, { month: "short", day: "numeric", year: "numeric" }) : "the scheduled date")}
                           </span>
                           <span className="block text-xs text-stone-600">
-                            49% now. The remaining 51% is charged automatically 30 days before arrival, using the card you save at checkout. Both payments are non-refundable.
+                            {bookingF.depositNote(lang)}
                           </span>
                         </span>
                       </label>
@@ -582,65 +593,65 @@ export default function DirectBookingPanel({
                   )}
                   {method === "card" && quote.payment && !quote.payment.canSplit && (
                     <p className="mt-2 text-xs text-stone-500">
-                      Stays starting within 30 days are paid in full.
+                      {t("Stays starting within 30 days are paid in full.")}
                     </p>
                   )}
                   {payPlan === "deposit" && quote.payment?.canSplit && (
                     <div className="mt-2 flex justify-between border-t border-stone-200 pt-2 text-sm font-semibold text-stone-900">
-                      <span>Due today</span>
+                      <span>{t("Due today")}</span>
                       <span>{money(quote.payment.depositNow)}</span>
                     </div>
                   )}
                   {converted && !atPayment ? (
                     <p className="mt-1 text-right text-[11px] leading-snug text-stone-500">
-                      {`This total is in ${currencyLabel(currency)}, as an approximate conversion. Reservations will be charged in CAD. Exact amount${payPlan === "deposit" && quote.payment?.canSplit ? " due today" : ""}: `}
+                      {bookingF.converted(lang, currencyLabel(currency), currency, payPlan === "deposit" && !!quote.payment?.canSplit)}
                       <strong className="font-semibold text-stone-700">{cadExact(dueToday)}</strong>.
                     </p>
                   ) : (
                     <p className="mt-0.5 text-right text-[11px] leading-snug text-stone-500">
-                      This total is in Canadian dollars.
+                      {t("This total is in Canadian dollars.")}
                       {atPayment ? (
                         <>
                           {" "}
-                          Reservations will be charged in CAD. Exact amount:{" "}
+                          {bookingF.chargedCad(lang)}
                           <strong className="font-semibold text-stone-700">{cadExact(dueToday)}</strong>.
                         </>
                       ) : null}
                     </p>
                   )}
 
-                  <DatesConfirmedNote />
-                  <NonRefundableNote />
+                  <DatesConfirmedNote t={t} />
+                  <NonRefundableNote t={t} />
                   {step === "dates" ? (
                     <button
                       type="button"
                       onClick={() => setStep("details")}
                       className="mt-4 w-full rounded-lg bg-stone-900 px-6 py-3 font-medium text-white hover:bg-stone-800"
                     >
-                      Book these dates
+                      {t("Book these dates")}
                     </button>
                   ) : (
                     <form onSubmit={submit} className="mt-4 space-y-2">
                       <div className="grid grid-cols-2 gap-2">
-                        <input className={input} placeholder="First name" autoComplete="given-name" required value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />
-                        <input className={input} placeholder="Last name" autoComplete="family-name" required value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
+                        <input className={input} placeholder={t("First name")} autoComplete="given-name" required value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />
+                        <input className={input} placeholder={t("Last name")} autoComplete="family-name" required value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
                       </div>
-                      <input className={input} type="email" placeholder="Email" autoComplete="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-                      <input className={input} type="tel" placeholder="Phone" autoComplete="tel" required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-                      <textarea className={input} rows={2} placeholder="Anything we should know? (optional)" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+                      <input className={input} type="email" placeholder={t("Email")} autoComplete="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                      <input className={input} type="tel" placeholder={t("Phone")} autoComplete="tel" required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                      <textarea className={input} rows={2} placeholder={t("Anything we should know? (optional)")} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
                       {/* honeypot */}
                       <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} />
                       <fieldset className="space-y-2 pt-2">
-                        <legend className="mb-1 text-xs uppercase tracking-wide text-stone-500">Payment</legend>
+                        <legend className="mb-1 text-xs uppercase tracking-wide text-stone-500">{t("Payment")}</legend>
                         {cardAvailable && !WIRE_ENABLED && (
                           <div className="rounded-lg bg-white p-3 ring-1 ring-stone-900">
                             <span className="block font-medium text-stone-900">
                               {payPlan === "deposit" && quote.payment?.canSplit
-                                ? `Pay ${cadExact(quote.payment.depositNow)} today by card`
-                                : `Pay ${cadExact(grandTotal)} today by card`}
+                                ? bookingF.payToday(lang, cadExact(quote.payment.depositNow))
+                                : bookingF.payToday(lang, cadExact(grandTotal))}
                             </span>
                             <span className="block text-xs text-stone-600">
-                              Secure checkout with Stripe. We check the dates again right before taking payment.
+                              {t("Secure checkout with Stripe. We check the dates again right before taking payment.")}
                             </span>
                           </div>
                         )}
@@ -675,7 +686,7 @@ export default function DirectBookingPanel({
                         </label>
                         )}
                       </fieldset>
-                      {bookError && <p className="text-sm text-red-700" role="alert">{bookError}</p>}
+                      {bookError && <p className="text-sm text-red-700" role="alert">{t(bookError)}</p>}
                       <button
                         type="submit"
                         disabled={submitting || (!cardAvailable && !WIRE_ENABLED)}
@@ -684,16 +695,16 @@ export default function DirectBookingPanel({
                         {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                         {method === "card"
                           ? payPlan === "deposit" && quote.payment?.canSplit
-                            ? `Continue to pay ${cadExact(quote.payment.depositNow)}`
-                            : "Continue to secure payment"
+                            ? bookingF.continuePay(lang, cadExact(quote.payment.depositNow))
+                            : t("Continue to secure payment")
                           : "Hold dates & pay by wire"}
                       </button>
                       <p className="text-xs font-medium text-stone-700">
-                        By continuing, you agree that all payments are non-refundable.
+                        {t("By continuing, you agree that all payments are non-refundable.")}
                       </p>
                       <p className="text-xs text-stone-500">
                         {method === "card"
-                          ? "Dates stay open until payment is approved. If they get booked in the meantime, you won't be charged."
+                          ? t("Dates stay open until payment is approved. If they get booked in the meantime, you won't be charged.")
                           : "Your dates are held as soon as you submit. Our team confirms once your wire arrives."}
                       </p>
                     </form>
@@ -701,6 +712,7 @@ export default function DirectBookingPanel({
                 </div>
               )}
               <BookDirectReasons
+                t={t}
                 includeVipConcierge={
                   includeVipConcierge ??
                   listingIncludesVipConcierge(
@@ -709,7 +721,7 @@ export default function DirectBookingPanel({
                 }
               />
             </div>
-            <GoogleReviewsCard />
+            <GoogleReviewsCard t={t} />
             </div>
           </div>
         )}
