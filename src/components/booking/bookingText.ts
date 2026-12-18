@@ -40,9 +40,9 @@ const ZH: Record<string, string> = {
   "Outdoor dining & ping pong": "户外用餐区和乒乓球",
   "Private link": "专属链接",
   "Check dates and book": "查看日期并预订",
-  "Private offer: TimberVue at 7.5% less than Airbnb": "专属优惠：TimberVue 比 Airbnb 便宜 7.5%",
-  "You've been sent a private link. Book TimberVue directly with AceHost here and pay about 7.5% less than the same stay on Airbnb. The discount is already in the price below.":
-    "您收到的是一个专属链接。在此直接向 AceHost 预订 TimberVue，比在 Airbnb 上预订同样的行程便宜约 7.5%。下方价格已包含折扣。",
+  "Private offer: TimberVue at 5% less than Airbnb": "专属优惠：TimberVue 比 Airbnb 便宜 5%",
+  "You've been sent a private link. Book TimberVue directly with AceHost here and pay about 5% less than the same stay on Airbnb. The discount is already in the price below.":
+    "您收到的是一个专属链接。在此直接向 AceHost 预订 TimberVue，比在 Airbnb 上预订同样的行程便宜约 5%。下方价格已包含折扣。",
   "Availability & direct booking": "房态与直接预订",
   "Try again": "重试",
   "Check on Airbnb": "在 Airbnb 上查看",
@@ -147,9 +147,9 @@ const ES: Record<string, string> = {
   "Outdoor dining & ping pong": "Comedor exterior y ping pong",
   "Private link": "Enlace privado",
   "Check dates and book": "Ver fechas y reservar",
-  "Private offer: TimberVue at 7.5% less than Airbnb": "Oferta privada: TimberVue 7.5% más barato que en Airbnb",
-  "You've been sent a private link. Book TimberVue directly with AceHost here and pay about 7.5% less than the same stay on Airbnb. The discount is already in the price below.":
-    "Recibiste un enlace privado. Reserva TimberVue directamente con AceHost aquí y paga alrededor de 7.5% menos que la misma estancia en Airbnb. El descuento ya está incluido en el precio de abajo.",
+  "Private offer: TimberVue at 5% less than Airbnb": "Oferta privada: TimberVue 5% más barato que en Airbnb",
+  "You've been sent a private link. Book TimberVue directly with AceHost here and pay about 5% less than the same stay on Airbnb. The discount is already in the price below.":
+    "Recibiste un enlace privado. Reserva TimberVue directamente con AceHost aquí y paga alrededor de 5% menos que la misma estancia en Airbnb. El descuento ya está incluido en el precio de abajo.",
   "Availability & direct booking": "Disponibilidad y reserva directa",
   "Try again": "Intentar de nuevo",
   "Check on Airbnb": "Ver en Airbnb",

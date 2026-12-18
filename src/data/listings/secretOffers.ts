@@ -8,8 +8,8 @@
  * Guesty records the discounted price and Stripe charges the same total.
  *
  * TimberVue: the website is about 3% under Airbnb already (Guesty's "Book
- * direct discount" promotion, see websiteCardFees.ts). WILL5 (a Guesty coupon
- * for TimberVue only) takes 5% more off the fare, which lands about 7.5% under
+ * direct discount" promotion, see websiteCardFees.ts). WILL5 (a Guesty coupon, set to 2%
+ * for TimberVue only) takes about 2% more off the fare, which lands about 5% under
  * the same stay on Airbnb.
  */
 export type SecretOffer = {
@@ -35,9 +35,9 @@ const OFFERS: SecretOffer[] = [
     path: "/listings/timbervue-luxury-ski-in-ski-out-kadenwood",
     couponCode: "WILL5",
     name: "TimberVue private link",
-    headline: "Private offer: TimberVue at 7.5% less than Airbnb",
+    headline: "Private offer: TimberVue at 5% less than Airbnb",
     blurb:
-      "You've been sent a private link. Book TimberVue directly with AceHost here and pay about 7.5% less than the same stay on Airbnb. The discount is already in the price below.",
+      "You've been sent a private link. Book TimberVue directly with AceHost here and pay about 5% less than the same stay on Airbnb. The discount is already in the price below.",
     discountLabel: "Private offer discount",
   },
 ];
