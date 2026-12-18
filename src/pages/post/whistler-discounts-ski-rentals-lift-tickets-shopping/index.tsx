@@ -166,7 +166,8 @@ export default function WhistlerDiscountsPost() {
                 Renting in Whistler used to mean an hour in a crowded shop on
                 your first morning. With My Epic Gear, skis, boards and boots are
                 delivered and fitted at your home, or picked up at locations
-                around Whistler.
+                around Whistler. Need a different setup mid-trip? You can swap
+                your skis out on the mountain while you're skiing.
               </p>
               <ul>
                 <li>

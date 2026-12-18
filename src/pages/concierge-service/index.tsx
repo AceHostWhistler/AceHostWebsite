@@ -336,6 +336,68 @@ const ConciergeService = () => {
             </div>
           </section>
 
+          {/* Guest discounts */}
+          <section id="guest-discounts" className="bg-white border-b border-stone-200 py-8 sm:py-10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h2 className="text-xl md:text-2xl font-medium tracking-tight text-stone-900 mb-2">
+                Guest Discounts in Whistler
+              </h2>
+              <p className="text-sm sm:text-[15px] text-stone-600 mb-5 max-w-3xl">
+                Perks for every AceHost guest. See the full{" "}
+                <Link
+                  href="/post/whistler-discounts-ski-rentals-lift-tickets-shopping"
+                  className="underline underline-offset-2 hover:text-stone-900"
+                >
+                  Whistler discounts guide
+                </Link>
+                .
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="rounded-xl border border-stone-200 p-5">
+                  <p className="text-3xl font-semibold text-red-700">10% off</p>
+                  <h3 className="mt-1 font-semibold text-stone-900">Shopping in town</h3>
+                  <p className="mt-2 text-sm text-stone-700 leading-relaxed">
+                    Show your AceHost card at checkout at the Whistler Blackcomb
+                    Store, Can-Ski, Salomon, The North Face, Oakley and Showcase.
+                    Share it with your group. Select brands and sale items excluded.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-stone-200 p-5">
+                  <p className="text-3xl font-semibold text-red-700">Up to 20% off</p>
+                  <h3 className="mt-1 font-semibold text-stone-900">Ski &amp; snowboard rentals</h3>
+                  <p className="mt-2 text-sm text-stone-700 leading-relaxed">
+                    My Epic Gear, delivered and fitted at your home, with ski swaps
+                    on the mountain. Extra 20% off with an Epic Pass. Mention
+                    AceHost and book 48 hours ahead.
+                  </p>
+                  <a
+                    href="https://www.myepicgear.com/partner/acehost"
+                    target="_blank"
+                    rel="sponsored noopener"
+                    className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-stone-900 px-4 text-sm font-semibold text-white hover:bg-stone-800"
+                  >
+                    Book rentals with our discount
+                  </a>
+                </div>
+                <div className="rounded-xl border border-stone-200 p-5">
+                  <p className="text-3xl font-semibold text-red-700">Free delivery</p>
+                  <h3 className="mt-1 font-semibold text-stone-900">Lift tickets &amp; lessons</h3>
+                  <p className="mt-2 text-sm text-stone-700 leading-relaxed">
+                    As a Vail partner we book lift tickets and lessons at the best
+                    prices and deliver passes to your door when everything is
+                    booked at least a week ahead.
+                  </p>
+                  <Link
+                    href="/contact"
+                    className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-stone-300 px-4 text-sm font-semibold text-stone-900 hover:bg-stone-50"
+                  >
+                    Ask us to book
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section className="bg-[#f6f3ed] border-b border-stone-300/50 py-8 sm:py-9">
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
               <h2 className="text-xl md:text-2xl font-medium tracking-tight text-stone-900 mb-4">
@@ -421,11 +483,11 @@ const ConciergeService = () => {
                   index={5}
                   icon={<FaSnowflake className="text-sm" />}
                   title="In-home Ski/Snowboard Delivery"
-                  description="AceHost has partnered with Black Tie to deliver equipment directly to your home between 7:30am-10pm with a selection boots, skis, snowboards, and poles. Black Tie rentals can also bring a selection of socks, gloves and ski goggles, available. The best part is the delivery fee is included!"
+                  description="AceHost has partnered with My Epic Gear, Vail Resorts' rental service. Skis, boards and boots are delivered and fitted at your home or picked up in town, and you can swap your skis out on the mountain while you're skiing. Get up to 20% off through our link, plus an extra 20% off with an Epic Pass. Mention AceHost and book at least 48 hours ahead (walk-ins only get 10% off)."
                   imageSrc="/photos/homepage/concierge-service/SkiRentals.png"
                   imageAlt="In-home Ski/Snowboard Delivery"
                   link={{
-                    url: "https://www.blacktieskis.com/portal/?portal_name=acehost",
+                    url: "https://www.myepicgear.com/partner/acehost",
                     text: "Discounted Link to Book Rentals"
                   }}
                 />

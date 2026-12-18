@@ -344,14 +344,22 @@ export default function BlogPost() {
               </h3>
 
               <p>
-                For those hitting the slopes, our partnership with Black Tie
+                For those hitting the slopes, our partnership with My Epic Gear
                 allows you to have boots, skis, snowboards, and more delivered
-                directly to your door. Additionally, you can book private ski
-                lessons or join our AceHost team on the slopes for an authentic
-                Whistler-Blackcomb experience. With our VIP Concierge Service,
-                you can enjoy the convenience and expertise that only AceHost
-                can provide. Use this link to book & to see the latest
-                discounts.
+                and fitted at your door, and you can swap your skis out on the
+                mountain while you&apos;re skiing. Book through{" "}
+                <a
+                  href="https://www.myepicgear.com/partner/acehost"
+                  target="_blank"
+                  rel="sponsored noopener"
+                >
+                  our partner link
+                </a>{" "}
+                for up to 20% off, plus an extra 20% off with an Epic Pass.
+                Additionally, you can book private ski lessons or join our
+                AceHost team on the slopes for an authentic Whistler-Blackcomb
+                experience. With our VIP Concierge Service, you can enjoy the
+                convenience and expertise that only AceHost can provide.
               </p>
 
               <h3 className="text-2xl font-semibold text-gray-900 mt-8 mb-4">
@@ -369,7 +377,7 @@ export default function BlogPost() {
               <div className="relative aspect-[16/9] my-10 rounded-lg overflow-hidden">
                 <Image
                   src="/photos/post/acehost-whistler-vip-concierge-services/6.jpg"
-                  alt="Black Tie Rentals | Front Door Delivery"
+                  alt="Housekeeper preparing the bed in a luxury Whistler home"
                   fill
                   className="object-cover"
                 />
