@@ -121,6 +121,21 @@ export const KADENWOOD_FAQ = [
       "Kadenwood has its own private gondola for residents and their guests. It connects the neighbourhood with Creekside Village in approximately five minutes, so you can reach Creekside restaurants and shops without driving.",
   },
   {
+    question: "What are the Kadenwood gondola hours?",
+    answer:
+      "For winter 2026–27 the private Kadenwood gondola runs daily from 8:30 AM to 5:00 PM from November 25 to December 24, 8:30 AM to 8:00 PM from December 25 to February 12, and 8:00 AM to 8:00 PM from February 13 to April 18. Groups show one pass per group.",
+  },
+  {
+    question: "What if the snow is poor at the base of Whistler Mountain?",
+    answer:
+      "Kadenwood sits well above the Creekside base, so you can ski the better snow higher up, ski home, and ride the private gondola down to Creekside instead of skiing the thin lower runs.",
+  },
+  {
+    question: "Is Kadenwood the most exclusive area in Whistler?",
+    answer:
+      "Kadenwood is widely considered Whistler's most prestigious neighbourhood: a small enclave of custom estates on a private road, with ski-in/ski-out access, its own private gondola and wide valley views.",
+  },
+  {
     question: "Do I need a car in Kadenwood?",
     answer:
       "Not to ski, since the homes are on the mountain. To reach the main Whistler Village, guests use a car, private driver, taxi or ride app. AceHost's concierge can arrange transfers and drivers for your stay.",
