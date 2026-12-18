@@ -10,6 +10,7 @@ import {
   abandonUnpaidReservation,
 } from "@/lib/guesty/booking";
 import { BALANCE_DAYS_BEFORE, emailTeam, esc, fromMinor, getStripe, money } from "@/lib/payments";
+import { secretOfferByToken, secretOfferCoupon } from "@/data/listings/secretOffers";
 import {
   BALANCE_META_PLAN,
   recordBalancePayment,
@@ -293,6 +294,7 @@ async function finalizeAuthorizedStay(
   const stripe = getStripe();
   if (m.bookingState === "confirmed" && m.guestyReservationId) {
     await recordStayPayment(session, pi, m);
+    await emailOfferUsed(session, pi, m);
     return;
   }
 
@@ -330,7 +332,8 @@ async function finalizeAuthorizedStay(
           lastName: m.lastName,
           email,
           phone: m.phone || "n/a",
-        }
+        },
+        offerCouponFromMetadata(m)
       );
       reservationId = booking.reservationId;
       confirmationCode = booking.confirmationCode ?? "";
@@ -399,6 +402,37 @@ async function finalizeAuthorizedStay(
     guestyReservationId: reservationId,
     guestyConfirmationCode: confirmationCode,
   });
+  await emailOfferUsed(session, pi, { ...m, guestyConfirmationCode: confirmationCode });
+}
+
+/** The coupon a private offer checkout was priced with, so Guesty books the same price. */
+function offerCouponFromMetadata(m: Stripe.Metadata) {
+  if (!m.couponCode) return undefined;
+  const offer = secretOfferByToken(m.offerToken);
+  return offer && offer.couponCode === m.couponCode
+    ? secretOfferCoupon(offer)
+    : { code: m.couponCode, label: "Private offer discount" };
+}
+
+/** One email per paid booking made through a private offer link. */
+async function emailOfferUsed(session: Stripe.Checkout.Session, pi: Stripe.PaymentIntent, m: Stripe.Metadata) {
+  if (!m.offerToken || pi.metadata?.offerEmailed) return;
+  const currency = (session.currency ?? "cad").toUpperCase();
+  const paid = (session.amount_total ?? pi.amount_received ?? 0) / 100;
+  const stayTotal = Number(m.stayTotal) || paid;
+  await emailTeam(
+    `Private offer link used: ${m.offerName || m.property} - ${m.checkIn} to ${m.checkOut}`,
+    `<h2>Someone booked through a private offer link</h2>
+     <p><strong>Offer:</strong> ${esc(m.offerName ?? "")} (Guesty coupon ${esc(m.couponCode ?? "")})<br/>
+     <strong>Property:</strong> ${esc(m.property ?? "")}<br/>
+     <strong>Dates:</strong> ${esc(m.checkIn ?? "")} to ${esc(m.checkOut ?? "")}, ${esc(m.guests ?? "")} guests<br/>
+     <strong>Stay total:</strong> ${money(stayTotal, currency)}<br/>
+     <strong>Paid today:</strong> ${money(paid, currency)}${m.paymentPlan === "deposit" ? ` (49% deposit, balance due ${esc(m.balanceDueDate || "later")})` : ""}<br/>
+     <strong>Guesty confirmation:</strong> ${esc(m.guestyConfirmationCode ?? "")}<br/>
+     <strong>Guest:</strong> ${esc(session.customer_details?.name ?? `${m.firstName ?? ""} ${m.lastName ?? ""}`)} ${esc(m.guestEmail ?? session.customer_details?.email ?? "")}</p>`,
+    m.guestEmail || session.customer_details?.email || undefined
+  );
+  await getStripe().paymentIntents.update(pi.id, { metadata: { offerEmailed: "1" } });
 }
 
 async function voidOrRefund(pi: Stripe.PaymentIntent) {

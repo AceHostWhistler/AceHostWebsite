@@ -20,6 +20,7 @@ import {
 import { guestyListingForPath } from "@/data/guestyListingMap";
 import { websiteDirectForPath } from "@/data/listings/websiteDirectBookings";
 import type { ListingData } from "@/data/listings/types";
+import type { SecretOffer } from "@/data/listings/secretOffers";
 import {
   editorialGalleryGridClass,
   editorialGalleryImageSizes,
@@ -56,12 +57,15 @@ interface PropertyListingLayoutProps {
   listing: ListingData;
   /** Guesty photos (in Guesty order, first = cover) and counts, when mapped. */
   guesty?: GuestyListingMedia | null;
+  /** Private offer page (/offers/<token>): banner, noindex, coupon pricing. */
+  offer?: SecretOffer;
   children: React.ReactNode;
 }
 
 const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
   listing,
   guesty,
+  offer,
   children,
 }) => {
   const {
@@ -205,7 +209,9 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
       <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        {seo.noindex ? (
+        {offer ? (
+          <meta key="robots" name="robots" content="noindex, nofollow" />
+        ) : seo.noindex ? (
           <meta key="robots" name="robots" content="noindex, follow" />
         ) : null}
         {seo.keywords && <meta name="keywords" content={seo.keywords} />}
@@ -229,7 +235,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
         {coverShareUrl ? (
           <link key="image_src" rel="image_src" href={coverShareUrl} />
         ) : null}
-        {structuredData && (
+        {structuredData && !offer && (
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
@@ -241,7 +247,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
             }}
           />
         )}
-        {fallbackVacationRentalSchema && (
+        {fallbackVacationRentalSchema && !offer && (
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
@@ -255,6 +261,23 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
         <Navigation transparent={false} />
 
         <main className={editorialMainClass}>
+          {offer && (
+            <div className="mx-auto mb-8 max-w-6xl px-4 sm:px-6">
+              <div className="rounded-lg border border-stone-300 bg-stone-50 px-5 py-4">
+                <p className="text-xs font-medium uppercase tracking-wider text-stone-500">
+                  Private link
+                </p>
+                <h2 className="mt-1 text-lg font-medium text-stone-900 sm:text-xl">{offer.headline}</h2>
+                <p className="mt-1 text-sm text-stone-600">{offer.blurb}</p>
+                <a
+                  href="#book"
+                  className="mt-3 inline-block rounded-lg bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700"
+                >
+                  Check dates and book
+                </a>
+              </div>
+            </div>
+          )}
           <PropertyHeaderEditorial
             title={header.title}
             guests={header.guests}
@@ -318,6 +341,7 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
               maxGuests={maxGuests}
               includeVipConcierge={guestyListsVipConcierge(guesty)}
               airbnbLink={header.airbnbLink}
+              offer={offer?.token}
             />
           )}
 

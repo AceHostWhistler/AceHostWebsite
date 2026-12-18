@@ -399,7 +399,8 @@ function guestFacingLines(
   days: { date: string; price: number }[],
   promotions: { name?: string; type?: string; rule?: { minStayDays?: number } }[],
   nights: number,
-  markup: number
+  markup: number,
+  couponLabel?: string
 ): QuoteLine[] {
   const promoByName = new Map(promotions.map((p) => [(p.name ?? "").trim(), p]));
   // Day prices come before the Direct markup; the fare includes it.
@@ -419,6 +420,9 @@ function guestFacingLines(
       } else {
         out.push({ title: "Accommodation fare", amount, isTax: false });
       }
+    } else if (couponLabel && i.type === "DISCOUNT") {
+      // A coupon from a private offer link: its own line, never merged.
+      other.set(couponLabel, round2((other.get(couponLabel) ?? 0) + amount));
     } else if (isPromo) {
       const p = promoByName.get(i.title.trim());
       const label = discountLabel(p?.type ?? "", p?.rule?.minStayDays ?? 0, nights);
@@ -474,6 +478,7 @@ type RawQuote = {
     }[];
   };
   promotions?: RawPromotion | RawPromotion[];
+  coupons?: { couponCode?: string; isValid?: boolean }[];
 };
 
 export const DATES_UNAVAILABLE_MESSAGE = "Sorry, your dates are no longer available.";
@@ -493,11 +498,15 @@ function isAccessError(err: GuestyError): boolean {
   return [401, 403, 408, 429].includes(err.status);
 }
 
+/** A Guesty coupon applied to a website quote (private offer links). */
+export type QuoteCoupon = { code: string; label: string };
+
 export async function createQuote(
   guestyId: string,
   checkIn: string,
   checkOut: string,
-  guests: number
+  guests: number,
+  coupon?: QuoteCoupon
 ): Promise<Quote> {
   validateStay(checkIn, checkOut);
   if (!stayFitsWebsiteWindow(guestyId, checkIn, checkOut)) {
@@ -526,6 +535,7 @@ export async function createQuote(
         ignoreCalendar: false,
         ignoreTerms: false,
         ignoreBlocks: false,
+        ...(coupon ? { couponCode: coupon.code } : {}),
       },
     });
   } catch (err) {
@@ -536,6 +546,10 @@ export async function createQuote(
     throw err;
   }
 
+  if (coupon && !q.coupons?.some((c) => c.couponCode === coupon.code && c.isValid !== false)) {
+    console.error("[guesty] private offer coupon not applied", guestyId, coupon.code, q.coupons);
+    throw new GuestyError("This private offer isn't available right now. Please contact us to book.", 400);
+  }
   const plan = q.rates?.ratePlans?.find((p) => !p.notApplicable);
   if (plan) rememberMarkup(guestyId, plan.money?.money?.settingsSnapshot?.markup);
   const items = plan?.money?.money?.invoiceItems;
@@ -547,7 +561,8 @@ export async function createQuote(
     plan.days ?? [],
     [q.promotions ?? []].flat(),
     nightsBetween(checkIn, checkOut),
-    markupPercent(plan.money?.money?.settingsSnapshot?.markup)
+    markupPercent(plan.money?.money?.settingsSnapshot?.markup),
+    coupon?.label
   );
   return {
     quoteId: q._id,
@@ -596,9 +611,10 @@ export async function bookConfirmedIfAvailable(
   checkIn: string,
   checkOut: string,
   guests: number,
-  guest: GuestDetails
+  guest: GuestDetails,
+  coupon?: QuoteCoupon
 ): Promise<{ quote: Quote; booking: BookingResult }> {
-  const quote = await createQuote(listingId, checkIn, checkOut, guests);
+  const quote = await createQuote(listingId, checkIn, checkOut, guests, coupon);
   const booking = await createReservationFromQuote(quote, guest, "confirmed");
   return { quote, booking };
 }

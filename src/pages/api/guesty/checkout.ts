@@ -2,6 +2,11 @@ import { sweepExpiredHolds } from "@/lib/guesty/holds";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
 import { createQuote, nightsBetween, WEBSITE_SOURCE } from "@/lib/guesty/booking";
+import {
+  secretOfferCoupon,
+  secretOfferForPath,
+  secretOfferPagePath,
+} from "@/data/listings/secretOffers";
 import { guestyListingForPath } from "@/data/guestyListingMap";
 import { guestyHomeCardFeePercent } from "@/data/listings/websiteCardFees";
 import { BookBody, clientIp, sendError, throttled } from "@/lib/guesty/api";
@@ -67,10 +72,11 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
   const direct = websiteDirectForPath(body.path);
   const listing = guestyListingForPath(body.path);
   if (!direct && !listing) return res.status(404).json({ error: "This property can't be booked online" });
+  const offer = listing ? secretOfferForPath(body.offer, body.path) : undefined;
 
   const rawQuote = direct
     ? await createWebsiteDirectQuote(direct, body.checkIn, body.checkOut, body.guests)
-    : await createQuote(listing!.guestyId, body.checkIn, body.checkOut, body.guests);
+    : await createQuote(listing!.guestyId, body.checkIn, body.checkOut, body.guests, secretOfferCoupon(offer));
   // Guesty / website-direct stay total is what we record on the reservation.
   // The same card-processing amount as before is folded into accommodation and charged on Stripe.
   const feePercent = direct ? websiteDirectCardFeePercent(direct) : guestyHomeCardFeePercent(listing!.guestyId);
@@ -113,8 +119,11 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
     ...(direct
       ? { websiteDirect: "1", websiteDirectSlug: direct.slug }
       : { guestyListingId: listing!.guestyId }),
+    ...(offer ? { offerToken: offer.token, offerName: offer.name, couponCode: offer.couponCode } : {}),
   };
 
+  // Guests on a private offer page go back to it, not the public listing.
+  const returnPath = offer ? secretOfferPagePath(offer) : body.path;
   const nickname = displayName.replace(/^[A-Z]+ - /, "");
   const due = plan === "deposit" ? balanceDueDate(body.checkIn) : "";
   const lineName =
@@ -167,8 +176,8 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
             : "All payments are non-refundable. By paying you agree to this.",
       },
     },
-    success_url: `${origin}${body.path}?booking=paid&session_id={CHECKOUT_SESSION_ID}#book`,
-    cancel_url: `${origin}${body.path}?booking=cancelled#book`,
+    success_url: `${origin}${returnPath}?booking=paid&session_id={CHECKOUT_SESSION_ID}#book`,
+    cancel_url: `${origin}${returnPath}?booking=cancelled#book`,
   });
 
   return res.status(200).json({ url: session.url, sessionId: session.id });

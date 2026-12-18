@@ -5,6 +5,7 @@ import { guestyListingForPath } from "@/data/guestyListingMap";
 import { guestyHomeCardFeePercent } from "@/data/listings/websiteCardFees";
 import { sendError, StayBody } from "@/lib/guesty/api";
 import { cardQuote, foldCardFeeIntoQuote } from "@/lib/payments";
+import { secretOfferCoupon, secretOfferForPath } from "@/data/listings/secretOffers";
 import {
   createWebsiteDirectQuote,
   websiteDirectCardFeePercent,
@@ -17,14 +18,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   await sweepExpiredHolds();
   if (req.method !== "POST") return res.status(405).end();
   try {
-    const { path, checkIn, checkOut, guests } = StayBody.parse(req.body);
+    const { path, checkIn, checkOut, guests, offer: offerToken } = StayBody.parse(req.body);
+    const offer = secretOfferForPath(offerToken, path);
     const direct = websiteDirectForPath(path);
     const listing = guestyListingForPath(path);
     if (!direct && !listing) return res.status(404).json({ error: "This property can't be booked online" });
     const quote = foldCardFeeIntoQuote(
       direct
         ? await createWebsiteDirectQuote(direct, checkIn, checkOut, guests)
-        : await createQuote(listing!.guestyId, checkIn, checkOut, guests),
+        : await createQuote(listing!.guestyId, checkIn, checkOut, guests, secretOfferCoupon(offer)),
       direct ? websiteDirectCardFeePercent(direct) : guestyHomeCardFeePercent(listing!.guestyId)
     );
     // quoteId/ratePlanId stay server-side; booking re-quotes to get a fresh price.

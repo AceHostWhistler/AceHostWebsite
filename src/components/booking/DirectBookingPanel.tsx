@@ -47,6 +47,8 @@ type Props = {
   maxGuests?: number;
   includeVipConcierge?: boolean;
   airbnbLink?: string;
+  /** Private offer token (/offers/<token>): prices and books with its coupon. */
+  offer?: string;
 };
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
@@ -71,6 +73,7 @@ export default function DirectBookingPanel({
   maxGuests = 20,
   includeVipConcierge,
   airbnbLink,
+  offer,
 }: Props) {
   const router = useRouter();
   const today = todayISO();
@@ -252,7 +255,7 @@ export default function DirectBookingPanel({
     fetch("/api/guesty/quote", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ path, checkIn, checkOut, guests }),
+      body: JSON.stringify({ path, checkIn, checkOut, guests, offer }),
       signal: ctrl.signal,
     })
       .then(async (r) => {
@@ -264,7 +267,7 @@ export default function DirectBookingPanel({
       .finally(() => setQuoting(false));
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [checkIn, checkOut, guests, days, path]);
+  }, [checkIn, checkOut, guests, days, path, offer]);
 
   useEffect(() => {
     if (quote?.payment && !quote.payment.canSplit) setPayPlan("full");
@@ -278,7 +281,7 @@ export default function DirectBookingPanel({
       const r = await fetch(method === "card" ? "/api/guesty/checkout" : "/api/guesty/book", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ path, checkIn, checkOut, guests, paymentPlan: payPlan, ...form }),
+        body: JSON.stringify({ path, checkIn, checkOut, guests, offer, paymentPlan: payPlan, ...form }),
       });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Booking failed");

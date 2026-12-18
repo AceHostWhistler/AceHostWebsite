@@ -10,6 +10,7 @@ import { guestyListingForPath } from "@/data/guestyListingMap";
 import { websiteDirectForPath } from "@/data/listings/websiteDirectBookings";
 import { BookBody, clientIp, sendError, throttled } from "@/lib/guesty/api";
 import { BOOKINGS_EMAIL } from "@/lib/payments";
+import { secretOfferCoupon, secretOfferForPath } from "@/data/listings/secretOffers";
 
 const money = (n: number, c: string) =>
   new Intl.NumberFormat("en-CA", { style: "currency", currency: c }).format(n);
@@ -40,7 +41,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (!listing) return res.status(404).json({ error: "This property can't be booked online" });
 
     // Fresh quote right before booking so price and availability are current.
-    const quote = await createQuote(listing.guestyId, body.checkIn, body.checkOut, body.guests);
+    const offer = secretOfferForPath(body.offer, body.path);
+    const quote = await createQuote(
+      listing.guestyId,
+      body.checkIn,
+      body.checkOut,
+      body.guests,
+      secretOfferCoupon(offer)
+    );
     const booking = await createReservationFromQuote(quote, {
       firstName: body.firstName,
       lastName: body.lastName,
@@ -50,7 +58,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     // Team alert. Awaited (serverless may freeze after responding) but a
     // failure never fails the booking — it is already in Guesty.
-    await notifyTeam({ ...body, listingName: listing.nickname, quote, booking }).catch((err) =>
+    await notifyTeam({
+      ...body,
+      listingName: offer ? `${listing.nickname} (${offer.name}, coupon ${offer.couponCode})` : listing.nickname,
+      quote,
+      booking,
+    }).catch((err) =>
       console.error("[guesty book] team email failed", err)
     );
 

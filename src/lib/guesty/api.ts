@@ -27,6 +27,8 @@ export const StayBody = z.object({
   checkIn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a check-in date"),
   checkOut: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a check-out date"),
   guests: z.coerce.number().int().min(1).max(30),
+  /** Private offer token (/offers/<token>); ignored unless it matches the home. */
+  offer: z.string().trim().max(64).optional(),
 });
 
 /** Guest details for a booking (wire or card). */
