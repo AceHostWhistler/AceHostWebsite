@@ -24,6 +24,49 @@ export interface Article {
 // All blog articles data with proper image paths
 export const allArticles: Article[] = [
   {
+    title: "Whistler Discounts 2026-27: Ski Rentals, Lift Tickets & Shopping | AceHost",
+    category: "Whistler Guides, Deals",
+    description:
+      "Save on a Whistler ski trip: up to 20% off ski rental delivery, 10% off at Whistler shops, lift tickets at the best prices and free pass delivery to your door.",
+    excerpt:
+      "Up to 20% off ski rentals, 10% off at partner shops, cheaper lift tickets and passes delivered to your door.",
+    readTime: "6 min read",
+    link: "/post/whistler-discounts-ski-rentals-lift-tickets-shopping",
+    coverImage: "/photos/homepage/concierge-service/SkiRentals.png",
+    imageAlt: "Skis and boots delivered to a Whistler rental home",
+    publishedAt: "2026-12-18T12:00:00-08:00",
+    headline: "Whistler Discounts 2026-27: Ski Rentals, Lift Tickets and Shopping",
+    keywords: [
+      "Whistler discounts",
+      "Whistler ski rental discount",
+      "Whistler lift ticket deals",
+      "Whistler shopping discount",
+      "My Epic Gear discount",
+    ],
+  },
+  {
+    title: "Best Restaurants in Whistler 2026-27: New Openings | AceHost",
+    category: "Dining, Whistler Guides",
+    description:
+      "The best restaurants in Whistler, including new openings Run Rabbit, Lorette and Raven Room, the Bearfoot Bistro Ice Room, Wild Blue, private dining, takeout and coffee.",
+    excerpt:
+      "Run Rabbit, Lorette and Raven Room, plus Wild Blue, the −32°C Ice Room, private dining rooms, takeout and the best coffee.",
+    readTime: "9 min read",
+    link: "/post/best-restaurants-whistler-new-openings-2026",
+    coverImage:
+      "/photos/post/the-best-restaurants-in-whistler-canada-food-coffee-cocktails-more/hero.jpeg",
+    imageAlt: "Fine dining table in Whistler",
+    publishedAt: "2026-12-18T12:00:00-08:00",
+    headline: "Best Restaurants in Whistler 2026-27: New Openings and Local Favourites",
+    keywords: [
+      "best restaurants Whistler",
+      "new restaurants Whistler",
+      "Bearfoot Bistro Ice Room",
+      "private dining Whistler",
+      "Whistler takeout",
+    ],
+  },
+  {
     title: "Kadenwood Whistler: Luxury Ski-In Ski-Out Chalets | AceHost",
     category: "Luxury Properties, Kadenwood",
     description:
