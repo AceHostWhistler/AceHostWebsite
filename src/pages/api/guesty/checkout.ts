@@ -5,7 +5,11 @@ import { createQuote, nightsBetween, WEBSITE_SOURCE } from "@/lib/guesty/booking
 import { guestyListingForPath } from "@/data/guestyListingMap";
 import { guestyHomeCardFeePercent } from "@/data/listings/websiteCardFees";
 import { BookBody, clientIp, sendError, throttled } from "@/lib/guesty/api";
-import { createWebsiteDirectQuote, websiteDirectForPath } from "@/lib/websiteDirect/booking";
+import {
+  createWebsiteDirectQuote,
+  websiteDirectCardFeePercent,
+  websiteDirectForPath,
+} from "@/lib/websiteDirect/booking";
 import {
   BALANCE_DAYS_BEFORE,
   balanceDueDate,
@@ -69,7 +73,7 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
     : await createQuote(listing!.guestyId, body.checkIn, body.checkOut, body.guests);
   // Guesty / website-direct stay total is what we record on the reservation.
   // The same card-processing amount as before is folded into accommodation and charged on Stripe.
-  const feePercent = direct ? cardFeePercent() : guestyHomeCardFeePercent(listing!.guestyId);
+  const feePercent = direct ? websiteDirectCardFeePercent(direct) : guestyHomeCardFeePercent(listing!.guestyId);
   const fee = cardFee(rawQuote.total, feePercent);
   const quote = foldCardFeeIntoQuote(rawQuote, feePercent);
   const grand = quote.total;

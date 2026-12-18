@@ -39,6 +39,8 @@ export type WebsiteDirectListing = {
   cleaningFee: number;
   /** 1 = no weekly rate. 0.88 = 12% off stays of 7+ nights. */
   weeklyPriceFactor: number;
+  /** Card fee % added to website prices. Omit for CARD_FEE_PERCENT (3). 0 = guests see the band rate. */
+  cardFeePercent?: number;
 };
 
 export const WEBSITE_DIRECT_LISTINGS: WebsiteDirectListing[] = [
@@ -56,6 +58,7 @@ export const WEBSITE_DIRECT_LISTINGS: WebsiteDirectListing[] = [
     bands: [{ firstNight: "2026-12-28", lastNight: "2027-01-01", nightly: 5000 }],
     cleaningFee: 980,
     weeklyPriceFactor: 0.88,
+    cardFeePercent: 0,
   },
   {
     slug: "hygge-chalet",

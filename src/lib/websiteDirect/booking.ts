@@ -11,7 +11,7 @@ import {
   type WebsiteDirectListing,
 } from "@/data/listings/websiteDirectBookings";
 import { GuestyError, redisCommand, redisTryLock, redisUnlock } from "@/lib/guesty/client";
-import { cardPaymentsEnabled, withWebsiteCardFee } from "@/lib/payments";
+import { cardFeePercent, cardPaymentsEnabled, withWebsiteCardFee } from "@/lib/payments";
 import { claimStay, forgetPaidStays, listStripeStays, type StripeStay } from "./paidStays";
 
 export { websiteDirectBySlug, websiteDirectForPath };
@@ -102,6 +102,11 @@ function validateStay(checkIn: string, checkOut: string) {
     throw new GuestyError("We take bookings up to two years ahead: please contact us", 400);
   }
   return nights;
+}
+
+/** Card fee % folded into this home's website prices. */
+export function websiteDirectCardFeePercent(listing: WebsiteDirectListing): number {
+  return listing.cardFeePercent ?? cardFeePercent();
 }
 
 function stayIsBookable(
@@ -258,7 +263,7 @@ export async function getWebsiteDirectCalendar(
       date,
       available:
         inWindow && nightlyRate(listing, date) > 0 && !nightIsTaken(stays, date, excludeSessionId),
-      price: withWebsiteCardFee(nightlyRate(listing, date)),
+      price: withWebsiteCardFee(nightlyRate(listing, date), websiteDirectCardFeePercent(listing)),
       currency: listing.currency,
       minNights,
       cta: !inWindow || remaining < minNights,
@@ -345,7 +350,8 @@ export async function searchWebsiteDirect(
     try {
       const quote = await createWebsiteDirectQuote(listing, checkIn, checkOut, guests);
       const accommodation = withWebsiteCardFee(
-        quote.lines.find((l) => l.title === "Accommodation fare")?.amount ?? 0
+        quote.lines.find((l) => l.title === "Accommodation fare")?.amount ?? 0,
+        websiteDirectCardFeePercent(listing)
       );
       out.push({
         path: listing.path,

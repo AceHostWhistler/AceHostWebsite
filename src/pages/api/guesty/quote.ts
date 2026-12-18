@@ -5,7 +5,11 @@ import { guestyListingForPath } from "@/data/guestyListingMap";
 import { guestyHomeCardFeePercent } from "@/data/listings/websiteCardFees";
 import { sendError, StayBody } from "@/lib/guesty/api";
 import { cardQuote, foldCardFeeIntoQuote } from "@/lib/payments";
-import { createWebsiteDirectQuote, websiteDirectForPath } from "@/lib/websiteDirect/booking";
+import {
+  createWebsiteDirectQuote,
+  websiteDirectCardFeePercent,
+  websiteDirectForPath,
+} from "@/lib/websiteDirect/booking";
 
 
 /** POST /api/guesty/quote { path, checkIn, checkOut, guests } -> price breakdown */
@@ -21,7 +25,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       direct
         ? await createWebsiteDirectQuote(direct, checkIn, checkOut, guests)
         : await createQuote(listing!.guestyId, checkIn, checkOut, guests),
-      direct ? undefined : guestyHomeCardFeePercent(listing!.guestyId)
+      direct ? websiteDirectCardFeePercent(direct) : guestyHomeCardFeePercent(listing!.guestyId)
     );
     // quoteId/ratePlanId stay server-side; booking re-quotes to get a fresh price.
     return res.status(200).json({

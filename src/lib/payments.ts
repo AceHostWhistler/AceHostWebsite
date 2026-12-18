@@ -5,7 +5,7 @@
  *   STRIPE_SECRET_KEY      sk_test_… / sk_live_…  (card payments are off without it)
  *   STRIPE_WEBHOOK_SECRET  whsec_… for /api/stripe/webhook
  *   CARD_FEE_PERCENT       folded into website accommodation (default 3); never shown as its own line.
- *                          Only for fixed-rate homes (The Nest, Hygge Chalet). Homes priced by
+ *                          Only for fixed-rate homes (Hygge Chalet; The Nest is set to 0). Homes priced by
  *                          Guesty use src/data/listings/websiteCardFees.ts.
  */
 import Stripe from "stripe";
