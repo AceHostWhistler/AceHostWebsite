@@ -48,14 +48,14 @@ export const allArticles: Article[] = [
     title: "Best Restaurants in Whistler 2026-27: New Openings | AceHost",
     category: "Dining, Whistler Guides",
     description:
-      "The best restaurants in Whistler, including new openings Run Rabbit, Lorette and Raven Room, the Bearfoot Bistro Ice Room, Wild Blue, private dining, takeout and coffee.",
+      "The best restaurants in Whistler, including new opening Run Rabbit, Bar Oso, the Bearfoot Bistro Ice Room, Wild Blue, private dining, takeout and coffee.",
     excerpt:
-      "Run Rabbit, Lorette and Raven Room, plus Wild Blue, the −32°C Ice Room, private dining rooms, takeout and the best coffee.",
+      "Run Rabbit, Bar Oso, Wild Blue, the Bearfoot Ice Room, private dining rooms, takeout and the best coffee.",
     readTime: "9 min read",
     link: "/post/best-restaurants-whistler-new-openings-2026",
     coverImage:
       "/photos/post/the-best-restaurants-in-whistler-canada-food-coffee-cocktails-more/hero.jpeg",
-    imageAlt: "Fine dining table in Whistler",
+    imageAlt: "Lunch with mountain views at Christine's on Blackcomb",
     publishedAt: "2026-12-18T12:00:00-08:00",
     headline: "Best Restaurants in Whistler 2026-27: New Openings and Local Favourites",
     keywords: [

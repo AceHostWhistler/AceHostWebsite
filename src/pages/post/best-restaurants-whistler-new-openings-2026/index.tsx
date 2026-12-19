@@ -31,18 +31,13 @@ type Spot = { name: string; type: string; text: string };
 const NEW_SPOTS: Spot[] = [
   {
     name: "Run Rabbit",
-    type: "New opening",
-    text: "Taking over the home of a much-loved Whistler institution was a big ask, and Run Rabbit has pulled it off. A stylish, confident room and a menu that's genuinely very good. You'll leave already planning the next visit.",
+    type: "Opened November 2026 · Pan Pacific Village Centre",
+    text: "Run Rabbit opened where Raven Room used to be. Raven Room was a locals' favourite for cocktails until it closed in May 2026, and Run Rabbit keeps that spirit going: amazing cocktails and great bartenders, with more of a restaurant scene than before, but still a really nice bar to settle into. The food is Pacific Northwest with Vietnamese influences, from a team that includes Rimrock Café alumni.",
   },
   {
-    name: "Lorette",
-    type: "Brand new",
-    text: "The newest restaurant in town and already one to watch. Elegant and intimate, made for a long, unhurried dinner. Book early while the buzz is building.",
-  },
-  {
-    name: "Raven Room",
-    type: "New favourite",
-    text: "Dark, moody and cocktail-forward, with plates made for sharing. Ideal for a pre-dinner drink that turns into the whole evening.",
+    name: "Lorette Brasserie",
+    type: "Opened 2025 · Summit Lodge, Village North",
+    text: "A French and Québécois brasserie that opened in spring 2025 and has quickly become one to watch. Elegant and intimate, made for a long, unhurried dinner.",
   },
 ];
 
@@ -98,17 +93,17 @@ const PRIVATE_ROOMS: Spot[] = [
   {
     name: "Araxi",
     type: "Private rooms",
-    text: "Rooms for intimate dinners and larger celebrations, with menus built on Araxi's farm-to-table sourcing and wine list.",
+    text: "The Cellar by Araxi seats up to 40 for a private dinner, and a semi-private room suits around 20. Menus draw on Araxi's farm-to-table sourcing and wine list.",
   },
   {
     name: "Bearfoot Bistro",
-    type: "Wine cellar and private rooms",
-    text: "Dine among thousands of bottles in the cellar, add a group Ice Room tasting, and sabre champagne to open the night.",
+    type: "Cellar, Champagne Lounge and Chef's Table",
+    text: "Choose the wine cellar, the Champagne Lounge or the 16-seat Chef's Table, add a group Ice Room tasting, and sabre champagne to open the night.",
   },
   {
     name: "Wild Blue",
     type: "Private dining",
-    text: "The raw bar and seafood menu without the noise of the main room. Ideal for milestone dinners.",
+    text: "Private dining rooms that bring the raw bar and seafood menu to your group, away from the main room. Ideal for milestone dinners.",
   },
   {
     name: "Il Caminetto",
@@ -118,12 +113,12 @@ const PRIVATE_ROOMS: Spot[] = [
   {
     name: "Rimrock Café",
     type: "Buyouts",
-    text: "A cosy fireside room that works beautifully as a full buyout for small weddings and company dinners.",
+    text: "A cosy fireside restaurant that can be bought out for up to about 90 guests, ideal for small weddings and company dinners.",
   },
   {
     name: "Sidecut",
     type: "Private dining",
-    text: "Private rooms inside the Four Seasons, a natural fit for corporate groups.",
+    text: "A dedicated private dining room inside the Four Seasons, a natural fit for corporate groups.",
   },
 ];
 
@@ -132,8 +127,7 @@ const CASUAL: Spot[] = [
   { name: "Earls", type: "Casual, polished", text: "A reliable, crowd-pleasing menu and a lively room. Easy for families and groups." },
   { name: "Caramba!", type: "Mediterranean", text: "A bright, relaxed room with wood-oven pizzas and rustic Mediterranean plates. Great value." },
   { name: "Sushi Village", type: "Japanese", text: "A Whistler rite of passage: loud, fun, sake margaritas and sushi to share. Book ahead for groups." },
-  { name: "Mekong", type: "Southeast Asian", text: "Fresh, flavourful and great value. A local favourite when you want something light." },
-  { name: "Bar Oso", type: "Spanish tapas", text: "Small plates, great cocktails and a buzzing bar. Fun for a date night or a pre-dinner bite." },
+  { name: "Mekong", type: "Thai · Creekside", text: "Upscale Thai in Creekside, open since 2023. Fresh, bright and full of flavour, and a great reason to head south of the Village." },
   { name: "21 Steps", type: "Comfort food", text: "An upstairs Village spot with hearty plates and a cosy kitchen-and-bar feel." },
   { name: "Hunter Gather", type: "Smokehouse", text: "Smoked meats, craft beer and a laid-back room. Great with a crew after a big ski day." },
   { name: "The Mallard Lounge", type: "Après lounge", text: "The Fairmont's fireside lounge and slope-side terrace. Classic après." },
@@ -143,12 +137,12 @@ const CASUAL: Spot[] = [
 const TAKEOUT: Spot[] = [
   { name: "Pasta Lupino", type: "Pasta", text: "Amazing fresh pasta and sauces, eaten in or taken home. Grab a few containers for the chalet." },
   { name: "Nagomi", type: "Sushi", text: "Great takeout sushi: fresh, generous and beautifully packed. The perfect arrival-night dinner." },
-  { name: "Bar Nork", type: "Thai", text: "If you like Thai, this is the one. Bold, fragrant curries and noodles that travel well." },
+  { name: "Barn Nork", type: "Thai street food", text: "If you like Thai, this is the one. Bold, fragrant Thai street food, mostly takeout, from a small spot at the Riverside campground." },
   { name: "Peaked Pies", type: "Savoury pies", text: "Hot, flaky pies with mash and peas. Ideal fuel for a family on the go." },
 ];
 
 const COFFEE: Spot[] = [
-  { name: "Rocket Coffee", type: "Must-try", text: "Our pick for the best cup in town. Excellent espresso and the right energy before first chair." },
+  { name: "Rockit Coffee", type: "Must-try · Creekside", text: "Our pick for the best cup in town. Excellent espresso and the right energy before first chair, right in Creekside." },
   { name: "Provisions", type: "Must-try", text: "Coffee, fresh baking and grab-and-go food for the day. Stock up for the mountain or the cabin." },
   { name: "Purebread", type: "Bakery", text: "A bakery case that stops people in their tracks. Go early for the best choice." },
   { name: "Mount Currie Coffee Co.", type: "Café", text: "Locally loved coffee and breakfast with a cosy, unhurried feel." },
@@ -158,12 +152,12 @@ const FAQ: FaqItem[] = [
   {
     question: "What are the best new restaurants in Whistler?",
     answer:
-      "Run Rabbit, Lorette and Raven Room are the openings everyone is talking about this season. Run Rabbit took over the space of a long-loved Whistler restaurant, and Lorette is the newest room in town.",
+      "Run Rabbit is the opening everyone is talking about this season. It opened in November 2026 at the Pan Pacific Village Centre, where Raven Room, a locals' favourite for cocktails, used to be. Lorette Brasserie, a French and Québécois brasserie in Village North, opened in 2025.",
   },
   {
     question: "What is the Ice Room at Bearfoot Bistro?",
     answer:
-      "A vodka tasting room carved from ice and kept at around −32°C. You borrow a heavy parka and taste vodkas from around the world, poured from a bar made of ice. Plan on 15 to 20 minutes and book ahead.",
+      "A vodka tasting room at Bearfoot Bistro lined with ice and kept well below freezing. You borrow a heavy parka and taste vodkas from around the world, poured from a bar made of ice. It runs from 3:30 PM until late; book ahead.",
   },
   {
     question: "Which Whistler restaurants have private dining rooms?",
@@ -171,9 +165,14 @@ const FAQ: FaqItem[] = [
       "Araxi, Bearfoot Bistro, Wild Blue, Il Caminetto, Rimrock Café and Sidecut all host private dinners. AceHost guests can ask our team to match their group to the right room.",
   },
   {
+    question: "Do you need a reservation at Bar Oso in Whistler?",
+    answer:
+      "Bar Oso is mostly walk-in, first come, first served, and opens daily from 3 PM. Reservations are limited, so book an early table well ahead or arrive early.",
+  },
+  {
     question: "Where can I get good takeout in Whistler?",
     answer:
-      "Pasta Lupino for fresh pasta, Nagomi for sushi, Bar Nork for Thai and Peaked Pies for savoury pies.",
+      "Pasta Lupino for fresh pasta, Nagomi for sushi, Barn Nork for Thai and Peaked Pies for savoury pies.",
   },
   {
     question: "Can AceHost book restaurant reservations?",
@@ -210,7 +209,7 @@ export default function BestRestaurantsWhistlerNewOpeningsPost() {
   return (
     <>
       <BlogSeoHead
-        keywords="best restaurants Whistler, new restaurants Whistler, Run Rabbit Whistler, Lorette Whistler, Raven Room Whistler, Bearfoot Bistro Ice Room, Wild Blue Whistler, private dining Whistler, Whistler takeout, Whistler coffee"
+        keywords="best restaurants Whistler, new restaurants Whistler, Run Rabbit Whistler, Lorette Whistler, best cocktail bar Whistler, Bearfoot Bistro Ice Room, Wild Blue Whistler, Bar Oso Whistler, Spanish tapas Whistler, private dining Whistler, Whistler takeout, Whistler coffee"
         faqItems={FAQ}
       />
 
@@ -232,7 +231,7 @@ export default function BestRestaurantsWhistlerNewOpeningsPost() {
                 <span>{READ_TIME}</span>
               </div>
               <p className="text-lg sm:text-xl text-gray-800 leading-relaxed mb-5">
-                From a −32°C vodka tasting room to the best takeout sushi in the
+                From a sub-zero vodka tasting room to the best takeout sushi in the
                 valley: the restaurants we send our own guests to, plus the new
                 openings everyone is talking about.
               </p>
@@ -245,26 +244,27 @@ export default function BestRestaurantsWhistlerNewOpeningsPost() {
               />
               <AreaGuideSectionImage
                 src={`${IMG}/hero.jpeg`}
-                alt="Fine dining table in Whistler"
-                caption="Whistler's dining scene punches far above the size of the town."
+                alt="Lunch with mountain views at Christine's on Blackcomb"
+                caption="Lunch with a view at Christine's on Blackcomb."
                 priority
               />
             </div>
 
             <article className="prose prose-lg max-w-none">
               <H2 id="new">New in town</H2>
-              <p>Three openings worth building a night around this season.</p>
+              <p>The newest rooms worth building a night around.</p>
               <SpotList spots={NEW_SPOTS} />
 
               <H2 id="wild-blue">Wild Blue: the table everyone wants</H2>
               <AreaGuideSectionImage
-                src={`${IMG}/2.png`}
-                alt="Wild Blue restaurant in Whistler"
-                caption="Wild Blue, one of the hardest reservations in Whistler."
+                src="/photos/post/best-restaurants-whistler-new-openings-2026/wild-blue-dining-room.jpg"
+                alt="Wild Blue's bar and dining room in Whistler"
+                caption="Wild Blue's bar and dining room. Photo: Wild Blue / Russell Dalby."
               />
               <p>
-                Wild Blue is West Coast cooking at its most polished, with the
-                ocean at the centre of the menu. Expect a serious raw bar,
+                Wild Blue, from chef Alex Chen and partners on Whistler Way, is
+                West Coast cooking at its most polished, with the ocean at the
+                centre of the menu. Expect a serious raw bar,
                 beautifully handled local fish and shellfish, and a wine list
                 built to match. The room is warm and lively rather than stiff,
                 so it works as well for a big birthday as a quiet dinner for two.
@@ -284,33 +284,80 @@ export default function BestRestaurantsWhistlerNewOpeningsPost() {
                 </li>
               </ul>
 
-              <H2 id="ice-room">Bearfoot Bistro and the −32°C Ice Room</H2>
+              <H2 id="ice-room">Bearfoot Bistro and the Ice Room</H2>
               <AreaGuideSectionImage
-                src={`${IMG}/3.jpg`}
-                alt="Bearfoot Bistro champagne sabering and Ice Room"
-                caption="Bearfoot Bistro: sabre champagne in the cellar, then taste vodka at −32°C."
+                src={`${IMG}/2.png`}
+                alt="Sabering a bottle of champagne in the Bearfoot Bistro wine cellar"
+                caption="Sabering champagne in the Bearfoot Bistro wine cellar."
+              />
+              <AreaGuideSectionImage
+                src={`${IMG}/6.jpg`}
+                alt="The Bearfoot Bistro Ice Room, with vodka bottles set into walls of ice"
+                caption="The Ice Room: vodka bottles set into walls of ice behind the Bearfoot Bistro ice bar."
               />
               <p>
                 Bearfoot Bistro pairs inventive tasting menus with one of the
-                great wine cellars in the country, but most people come for the
-                Ice Room. You borrow a heavy parka, step into a room carved from
-                ice and held at around −32°C, and work through a guided tasting
-                of vodkas from around the world, poured from a bar of solid ice.
+                great wine cellars in the country, but many people come for the
+                Ice Room. You borrow a heavy parka, step into a room lined with
+                ice and kept well below freezing, and work through a guided
+                tasting of vodkas from around the world, poured from a bar of
+                solid ice. Then head into the cellar, where Bearfoot is famous
+                for sabering bottles of champagne.
               </p>
               <ul>
                 <li>
-                  <strong>How long:</strong> plan on 15 to 20 minutes. It is cold
-                  enough that most people want no more.
+                  <strong>When:</strong> the Ice Room runs from 3:30 PM until
+                  late. A session is short: it is cold enough that most people
+                  want no more.
                 </li>
                 <li>
                   <strong>Pair it:</strong> book the tasting right before dinner,
                   and ask about sabering a bottle of champagne in the cellar.
                 </li>
                 <li>
-                  <strong>Book ahead:</strong> sessions are small and fill fast on
-                  weekends and holidays. Our concierge team can lock a time in.
+                  <strong>Book ahead:</strong> tastings are booked online and fill
+                  fast on weekends and holidays. Our concierge team can lock a
+                  time in.
                 </li>
               </ul>
+
+              <H2 id="bar-oso">Bar Oso: our favourite night out</H2>
+              <p>
+                If we could only pick one place for a fun night in Whistler, it
+                would be Bar Oso. This Spanish tapas bar on Village Square pours
+                some of the best cocktails in town, if not the best, and the
+                room has a lively, buzzing vibe from the moment it opens. The
+                food is just as good: proper Spanish tapas made for sharing,
+                with plenty of sherry, vermouth and Spanish wine to go with it.
+              </p>
+              <ul>
+                <li>
+                  <strong>What to order:</strong> jamón ibérico de bellota,
+                  gambas al ajillo, patatas bravas, mushroom croquetas, tortilla de
+                  patatas and the rolled pork belly, then Basque cheesecake or
+                  churros to finish.
+                </li>
+                <li>
+                  <strong>What to drink:</strong> the cocktail list is the star,
+                  with house creations built on sherry and vermouth, alongside
+                  gin and tonics and sangria. Bar Oso's Spanish wine list won
+                  Best Spain at the 2026 Vancouver International Wine Festival
+                  Wine Program Excellence Awards.
+                </li>
+                <li>
+                  <strong>How to get in:</strong> it is mostly walk-in, first come,
+                  first served. Reservations are limited, so book an early table
+                  well ahead or plan to arrive early and put your name down. Bar
+                  Oso opens daily from 3 PM.
+                </li>
+              </ul>
+              <p className="text-sm text-gray-500">
+                Bar Oso, 150 – 4222 Village Square. Details from{" "}
+                <a href="https://www.baroso.ca/" target="_blank" rel="noopener">
+                  baroso.ca
+                </a>
+                .
+              </p>
 
               <H2 id="fine-dining">The fine-dining greats</H2>
               <p>Special-occasion rooms that have earned their reputations.</p>
@@ -351,17 +398,17 @@ export default function BestRestaurantsWhistlerNewOpeningsPost() {
 
               <H2 id="takeout">Best takeout in Whistler</H2>
               <AreaGuideSectionImage
-                src="/photos/homepage/concierge-service/OmakasiSushi.jpeg"
-                alt="Sushi platter in Whistler"
-                caption="For the nights you'd rather stay by the fire."
+                src="/photos/post/best-restaurants-whistler-new-openings-2026/nagomi-sushi-boat.jpg"
+                alt="Nagomi Sushi party boat of rolls, nigiri and sashimi with sake"
+                caption="A Nagomi Sushi party boat, perfect for a night in. Photo: Nagomi Sushi."
               />
               <SpotList spots={TAKEOUT} />
 
               <H2 id="coffee">Coffee and morning stops</H2>
               <AreaGuideSectionImage
-                src={`${IMG}/6.jpg`}
-                alt="Provisions coffee in Whistler"
-                caption="Provisions: coffee, baking and supplies for the day ahead."
+                src="/photos/post/best-restaurants-whistler-new-openings-2026/provisions-cafe.jpg"
+                alt="The counter at Provisions café in Whistler, with fresh baking"
+                caption="Provisions: coffee, fresh baking and grab-and-go food. Photo: Provisions."
               />
               <SpotList spots={COFFEE} />
 
