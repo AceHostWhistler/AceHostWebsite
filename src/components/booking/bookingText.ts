@@ -1,16 +1,17 @@
 /**
  * Booking panel text in English (the default, unchanged wording), Simplified
- * Chinese and Spanish. Only the private offer pages (/offers/<token>) pass a
+ * Chinese, Traditional Chinese and Spanish. Only the private offer pages (/offers/<token>) pass a
  * language other than English.
  */
-export type BookingLang = "en" | "zh" | "es";
+export type BookingLang = "en" | "zh" | "zht" | "es";
 
-const DATE_LOCALE: Record<BookingLang, string> = { en: "en-CA", zh: "zh-CN", es: "es-MX" };
+const DATE_LOCALE: Record<BookingLang, string> = { en: "en-CA", zh: "zh-CN", zht: "zh-TW", es: "es-MX" };
 export const dateLocale = (lang: BookingLang) => DATE_LOCALE[lang];
 
 export const WEEKDAYS_BY_LANG: Record<BookingLang, string[]> = {
   en: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
   zh: ["日", "一", "二", "三", "四", "五", "六"],
+  zht: ["日", "一", "二", "三", "四", "五", "六"],
   es: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"],
 };
 
@@ -120,6 +121,114 @@ const ZH: Record<string, string> = {
   "Book directly with AceHost, the local team that manages this home": "直接向管理此房源的本地团队 AceHost 预订",
   "Secure payment by Stripe. Your card details never touch our site": "由 Stripe 安全处理付款，您的银行卡信息不会经过我们的网站",
   "Whistler-based team and VIP concierge on call for your whole stay": "惠斯勒本地团队与 VIP 礼宾服务全程为您待命",
+};
+
+/** Traditional Chinese (Taiwan / Hong Kong readers), converted from ZH with OpenCC (s2twp) and reviewed. */
+const ZHT: Record<string, string> = {
+  "header:Guests": "位客人",
+  "header:Bedrooms": "間臥室",
+  "header:Beds": "張床",
+  "header:Baths": "間衛浴",
+  "Kadenwood Ski-In/Out, Views & Hot Tub": "Kadenwood 滑雪進出 · 山景 · 熱水浴池",
+  Amenities: "設施",
+  Rates: "價格",
+  Nightly: "每晚",
+  Winter: "冬季",
+  Holidays: "節慶假期",
+  "Book direct and save": "直接預訂更優惠",
+  "Book on Airbnb": "在 Airbnb 預訂",
+  "View all photos": "檢視全部照片",
+  "Property details": "房源詳情",
+  "Ski-in / ski-out · Kadenwood": "直接滑雪進出 · Kadenwood",
+  "Private Kadenwood gondola": "Kadenwood 私人纜車",
+  "Hot tub & sauna": "熱水浴池和三溫暖",
+  "Central air conditioning": "中央空調",
+  "8 bedrooms · 11 beds": "8 間臥室 · 11 張床",
+  "Dining table seats 14": "餐桌可坐 14 人",
+  "Gas fireplace": "燃氣壁爐",
+  "Outdoor dining & ping pong": "戶外用餐區和乒乓球",
+  "Private link": "專屬連結",
+  "Check dates and book": "檢視日期並預訂",
+  "Private offer: TimberVue at 5% less than Airbnb": "專屬優惠：TimberVue 比 Airbnb 便宜 5%",
+  "You've been sent a private link. Book TimberVue directly with AceHost here and pay about 5% less than the same stay on Airbnb. The discount is already in the price below.":
+    "您收到的是一個專屬連結。在此直接向 AceHost 預訂 TimberVue，比在 Airbnb 上預訂同樣的行程便宜約 5%。下方價格已包含折扣。",
+  "Availability & direct booking": "空房查詢與直接預訂",
+  "Try again": "重試",
+  "Check on Airbnb": "在 Airbnb 上檢視",
+  "Confirming your dates are still available, then completing payment…": "正在確認您的日期仍可預訂，並完成付款…",
+  "Your booking is confirmed": "您的預訂已確認",
+  "Your dates are held": "已為您保留日期",
+  "Confirmation code:": "確認碼：",
+  "Thank you, your card payment was received. A confirmation will be sent to your email shortly.":
+    "謝謝，我們已收到您的信用卡付款。確認函將很快寄送到您的電子信箱。",
+  "Your payment is processing. We'll email you as soon as it's confirmed.": "您的付款正在處理中，確認後我們會立即以電子郵件通知您。",
+  "A confirmation will be sent to your email shortly.": "確認函將很快寄送到您的電子信箱。",
+  "Your dates are now blocked on every booking channel. Our Whistler team will be in touch to help plan your stay.":
+    "您的日期已在所有訂房平台鎖定。我們的惠斯勒團隊會與您聯絡，協助安排您的行程。",
+  "Previous month": "上個月",
+  "Next month": "下個月",
+  "Loading live availability…": "正在載入即時空房狀態…",
+  ", unavailable": "，不可預訂",
+  "Check-in": "入住",
+  "Check-out": "退房",
+  Select: "請選擇",
+  Guests: "人數",
+  "Getting your price…": "正在計算價格…",
+  Taxes: "稅費",
+  Total: "總價",
+  "How you pay": "付款方式",
+  "Pay in full": "全額付款",
+  "Stays starting within 30 days are paid in full.": "30 天內入住的預訂需全額付款。",
+  "Due today": "今日應付",
+  "This total is in Canadian dollars.": "此總價以加元計。",
+  "Book these dates": "預訂這些日期",
+  "First name": "名",
+  "Last name": "姓",
+  Email: "電子郵件",
+  Phone: "電話",
+  "Anything we should know? (optional)": "有什麼需要我們瞭解的嗎？（選填）",
+  Payment: "付款",
+  "Secure checkout with Stripe. We check the dates again right before taking payment.":
+    "通過 Stripe 安全付款。扣款前我們會再次確認日期。",
+  "Continue to secure payment": "繼續安全付款",
+  "By continuing, you agree that all payments are non-refundable.": "繼續即表示您同意所有款項概不退還。",
+  "Dates stay open until payment is approved. If they get booked in the meantime, you won't be charged.":
+    "付款核准前日期保持開放。如在此期間被他人預訂，您不會被扣款。",
+  "Check-out must be after check-in.": "退房日期必須晚於入住日期。",
+  "Some of those nights are already booked.": "所選日期中有部分晚上已被預訂。",
+  "Check-out isn't possible on that day.": "該日期不可退房。",
+  "Arrival isn't possible on that day.": "該日期不可入住。",
+  "Sorry, your dates are no longer available.": "抱歉，您選擇的日期已不可預訂。",
+  "We're still confirming your dates and payment. Please wait a moment, or email us if you don't receive a confirmation.":
+    "我們仍在確認您的日期和付款，請稍候。如未收到確認，請寄電子郵件聯絡我們。",
+  "We couldn't check your payment. Please email us if you don't receive a confirmation.":
+    "我們暫時無法核實您的付款。如未收到確認，請寄電子郵件聯絡我們。",
+  "Payment wasn't completed. You can try again whenever you're ready.": "付款未完成，您可以隨時重試。",
+  "Could not price these dates": "無法計算這些日期的價格",
+  "Booking failed": "預訂失敗",
+  "Private offer discount": "專屬優惠折扣",
+  "Google reviews": "條 Google 評價",
+  "Read reviews": "檢視評價",
+  "Google review": "Google 評價",
+  "Calendar unavailable": "日曆暫不可用",
+  "Cleaning fee": "清潔費",
+  "Book direct discount": "直接預訂折扣",
+  "Weekly stay discount": "週住折扣",
+  "Monthly stay discount": "月住折扣",
+  "Early bird discount": "早鳥折扣",
+  "Last-minute discount": "最後一刻折扣",
+  "These dates don't meet the minimum stay for this property. Try a longer stay.": "這些日期未達到最短入住要求，請延長入住時間。",
+  "This private offer isn't available right now. Please contact us to book.": "此專屬優惠暫不可用，請聯絡我們預訂。",
+  "Live availability.": "即時空房狀態。",
+  "This calendar is synced directly with our reservation system and every booking channel, and our team monitors it every day. If a date shows as open, it's open.":
+    "此日曆與我們的預訂系統及所有訂房平台直接同步，團隊每天監控。日期顯示可訂即可預訂。",
+  "Your dates are available.": "您的日期可以預訂。",
+  "We just checked them live, and they're checked again the moment you book.": "我們剛剛即時確認過，預訂時還會再次確認。",
+  "All payments are non-refundable.": "所有款項概不退還。",
+  "Please check your dates and guest count before you book.": "預訂前請核對日期和入住人數。",
+  "Book directly with AceHost, the local team that manages this home": "直接向管理此房源的本地團隊 AceHost 預訂",
+  "Secure payment by Stripe. Your card details never touch our site": "由 Stripe 安全處理付款，您的信用卡資料不會經過我們的網站",
+  "Whistler-based team and VIP concierge on call for your whole stay": "惠斯勒本地團隊與 VIP 禮賓服務全程為您待命",
 };
 
 const ES: Record<string, string> = {
@@ -239,7 +348,7 @@ const ES: Record<string, string> = {
     "Equipo en Whistler y concierge VIP disponibles durante toda tu estancia",
 };
 
-const DICT: Record<BookingLang, Record<string, string> | null> = { en: null, zh: ZH, es: ES };
+const DICT: Record<BookingLang, Record<string, string> | null> = { en: null, zh: ZH, zht: ZHT, es: ES };
 
 /** Translate a fixed English string; English (and anything missing) is returned as is. */
 export function bookingT(lang: BookingLang) {
@@ -251,61 +360,73 @@ export function bookingT(lang: BookingLang) {
 /** Photo grid labels. */
 export const photoLabels = {
   viewAll: (lang: BookingLang, n: number) =>
-    lang === "zh" ? `查看全部 ${n} 张照片` : lang === "es" ? `Ver las ${n} fotos` : `View all ${n} photos`,
-  more: (lang: BookingLang, n: number) => (lang === "zh" ? `还有 ${n} 张` : lang === "es" ? `+${n} más` : `+${n} more`),
+    lang === "zht" ? `檢視全部 ${n} 張照片` : lang === "zh" ? `查看全部 ${n} 张照片` : lang === "es" ? `Ver las ${n} fotos` : `View all ${n} photos`,
+  more: (lang: BookingLang, n: number) => (lang === "zht" ? `還有 ${n} 張` : lang === "zh" ? `还有 ${n} 张` : lang === "es" ? `+${n} más` : `+${n} more`),
 };
 
 export const bookingF = {
   minStay: (lang: BookingLang, date: string, min: number) =>
-    lang === "zh"
+    lang === "zht"
+      ? `${date}起最少入住${min}晚。`
+      : lang === "zh"
       ? `${date}起最少入住${min}晚。`
       : lang === "es"
         ? `La estancia mínima desde el ${date} es de ${min} noches.`
         : `Minimum stay from ${date} is ${min} nights.`,
   nights: (lang: BookingLang, n: number) =>
-    lang === "zh" ? `${n}晚` : lang === "es" ? `${n} ${n === 1 ? "noche" : "noches"}` : `${n} nights`,
+    lang === "zht" ? `${n}晚` : lang === "zh" ? `${n}晚` : lang === "es" ? `${n} ${n === 1 ? "noche" : "noches"}` : `${n} nights`,
   guests: (lang: BookingLang, n: number) =>
-    lang === "zh" ? `${n}位客人` : lang === "es" ? `${n} ${n === 1 ? "huésped" : "huéspedes"}` : `${n} ${n === 1 ? "guest" : "guests"}`,
+    lang === "zht" ? `${n}位客人` : lang === "zh" ? `${n}位客人` : lang === "es" ? `${n} ${n === 1 ? "huésped" : "huéspedes"}` : `${n} ${n === 1 ? "guest" : "guests"}`,
   stayDiscount: (lang: BookingLang, n: number) =>
-    lang === "zh" ? `${n}晚住宿折扣` : lang === "es" ? `Descuento por ${n} noches` : `${n}-night stay discount`,
+    lang === "zht" ? `${n}晚住宿折扣` : lang === "zh" ? `${n}晚住宿折扣` : lang === "es" ? `Descuento por ${n} noches` : `${n}-night stay discount`,
   intro: (lang: BookingLang, name: string) =>
-    lang === "zh"
+    lang === "zht"
+      ? `${name} 即時日曆。請先選擇入住日期，再選擇退房日期。`
+      : lang === "zh"
       ? `${name} 实时日历。请先选择入住日期，再选择退房日期。`
       : lang === "es"
         ? `Calendario en tiempo real de ${name}. Elige tu llegada y después tu salida.`
         : `Live calendar for ${name}. Select your check-in, then check-out.`,
   payToday: (lang: BookingLang, amount: string) =>
-    lang === "zh" ? `今日刷卡支付 ${amount}` : lang === "es" ? `Pagar ${amount} hoy con tarjeta` : `Pay ${amount} today by card`,
+    lang === "zht" ? `今日刷卡支付 ${amount}` : lang === "zh" ? `今日刷卡支付 ${amount}` : lang === "es" ? `Pagar ${amount} hoy con tarjeta` : `Pay ${amount} today by card`,
   continuePay: (lang: BookingLang, amount: string) =>
-    lang === "zh" ? `继续支付 ${amount}` : lang === "es" ? `Continuar para pagar ${amount}` : `Continue to pay ${amount}`,
+    lang === "zht" ? `繼續支付 ${amount}` : lang === "zh" ? `继续支付 ${amount}` : lang === "es" ? `Continuar para pagar ${amount}` : `Continue to pay ${amount}`,
   fullToday: (lang: BookingLang, amount: string) =>
-    lang === "zh" ? `今日支付 ${amount}，概不退还。` : lang === "es" ? `${amount} hoy. No reembolsable.` : `${amount} today. Non-refundable.`,
+    lang === "zht" ? `今日支付 ${amount}，概不退還。` : lang === "zh" ? `今日支付 ${amount}，概不退还。` : lang === "es" ? `${amount} hoy. No reembolsable.` : `${amount} today. Non-refundable.`,
   depositTitle: (lang: BookingLang, now: string, later: string, date: string) =>
-    lang === "zh"
+    lang === "zht"
+      ? `今日支付 ${now}，${date} 支付 ${later}`
+      : lang === "zh"
       ? `今日支付 ${now}，${date} 支付 ${later}`
       : lang === "es"
         ? `Paga ${now} hoy y ${later} el ${date}`
         : `Pay ${now} today, then ${later} on ${date}`,
   depositNote: (lang: BookingLang) =>
-    lang === "zh"
+    lang === "zht"
+      ? "現在支付 49%，其餘 51% 將在入住前 30 天用您結帳時儲存的信用卡自動扣款。兩筆款項均不退還。"
+      : lang === "zh"
       ? "现在支付 49%，其余 51% 将在入住前 30 天用您结账时保存的银行卡自动扣款。两笔款项均不退还。"
       : lang === "es"
         ? "49% ahora. El 51% restante se cobra automáticamente 30 días antes de la llegada con la tarjeta que guardes al pagar. Ningún pago es reembolsable."
         : "49% now. The remaining 51% is charged automatically 30 days before arrival, using the card you save at checkout. Both payments are non-refundable.",
   depositThanks: (lang: BookingLang, date: string) =>
-    lang === "zh"
+    lang === "zht"
+      ? `謝謝，我們已收到您的訂金。其餘 51% 將於 ${date} 自動扣款。確認函將很快寄送到您的電子信箱。`
+      : lang === "zh"
       ? `谢谢，我们已收到您的定金。其余 51% 将于 ${date} 自动扣款。确认函将很快发送到您的邮箱。`
       : lang === "es"
         ? `Gracias, recibimos tu depósito. El 51% restante se cobrará automáticamente el ${date}. En breve te enviaremos una confirmación por correo.`
         : `Thank you, your deposit was received. The remaining 51% will be charged automatically on ${date}. A confirmation will be sent to your email shortly.`,
   converted: (lang: BookingLang, currencyName: string, code: string, dueToday: boolean) =>
-    lang === "zh"
+    lang === "zht"
+      ? `此總價為按 ${code} 的近似換算，實際以加元收費。${dueToday ? "今日應付" : ""}準確金額：`
+      : lang === "zh"
       ? `此总价为按 ${code} 的近似换算，实际以加元收费。${dueToday ? "今日应付" : ""}准确金额：`
       : lang === "es"
         ? `Este total es una conversión aproximada a ${code}. Las reservas se cobran en CAD. Monto exacto${dueToday ? " a pagar hoy" : ""}: `
         : `This total is in ${currencyName}, as an approximate conversion. Reservations will be charged in CAD. Exact amount${dueToday ? " due today" : ""}: `,
   chargedCad: (lang: BookingLang) =>
-    lang === "zh" ? "实际以加元收费。准确金额：" : lang === "es" ? "Las reservas se cobran en CAD. Monto exacto: " : "Reservations will be charged in CAD. Exact amount: ",
+    lang === "zht" ? "實際以加元收費。準確金額：" : lang === "zh" ? "实际以加元收费。准确金额：" : lang === "es" ? "Las reservas se cobran en CAD. Monto exacto: " : "Reservations will be charged in CAD. Exact amount: ",
 };
 
 /** Translate a quote line title sent by the server. */

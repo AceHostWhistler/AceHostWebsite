@@ -3,15 +3,20 @@ import type { BookingLang } from "@/components/booking/bookingText";
 
 /**
  * Visitor language for the parts we translate ourselves (booking panel and
- * private-offer banner): ?lang=zh|es|en wins, else the browser's language.
+ * private-offer banner): ?lang=zh|zh-tw|es|en wins, else the browser's language.
  * The rest of the site is English; Chrome, Safari and Edge offer to translate
  * it. Parts we translate are marked translate="no" (+ "notranslate") so the
  * browser leaves them alone.
  */
-const SUPPORTED: BookingLang[] = ["en", "zh", "es"];
+const SUPPORTED: BookingLang[] = ["en", "zh", "zht", "es"];
+
+/** Chinese written in Traditional characters: Taiwan, Hong Kong, Macau, or an explicit Hant script. */
+const TRADITIONAL_ZH = /^zh-(tw|hk|mo|hant)\b/;
 
 function fromCode(code: string | null | undefined): BookingLang | null {
-  const base = (code ?? "").toLowerCase().split("-")[0];
+  const lower = (code ?? "").toLowerCase();
+  if (lower === "zht" || TRADITIONAL_ZH.test(lower)) return "zht";
+  const base = lower.split("-")[0];
   return (SUPPORTED as string[]).includes(base) ? (base as BookingLang) : null;
 }
 
