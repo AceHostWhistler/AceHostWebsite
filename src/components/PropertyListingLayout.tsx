@@ -43,7 +43,7 @@ import {
   pinCoverPhoto,
 } from "@/lib/seo/propertyCardCovers";
 import { toAbsoluteImageUrl } from "@/lib/seo/socialShare";
-import { ownTranslation, useSiteLanguage } from "@/lib/siteLanguage";
+import { LANGUAGE_OPTIONS, ownTranslation, setSiteLanguage, useSiteLanguage } from "@/lib/siteLanguage";
 import { bookingT, photoLabels } from "@/components/booking/bookingText";
 import { getGalleryPhotoOrder } from "@/lib/galleryPhotoOrder";
 import {
@@ -471,7 +471,10 @@ function OfferBanner({ offer }: { offer: SecretOffer }) {
       className={`mx-auto mb-8 max-w-6xl px-4 sm:px-6 ${lang === "en" ? "" : "notranslate"}`}
     >
       <div className="rounded-lg border border-stone-300 bg-stone-50 px-5 py-4">
-        <p className="text-xs font-medium uppercase tracking-wider text-stone-500">{t("Private link")}</p>
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <p className="text-xs font-medium uppercase tracking-wider text-stone-500">{t("Private link")}</p>
+          <LanguageSwitcher current={lang} />
+        </div>
         <h2 className="mt-1 text-lg font-medium text-stone-900 sm:text-xl">{t(offer.headline)}</h2>
         <p className="mt-1 text-sm text-stone-600">{t(offer.blurb)}</p>
         <a
@@ -480,6 +483,41 @@ function OfferBanner({ offer }: { offer: SecretOffer }) {
         >
           {t("Check dates and book")}
         </a>
+      </div>
+    </div>
+  );
+}
+
+/** Language picker for private offer pages: every option is written in its own language. */
+function LanguageSwitcher({ current }: { current: ReturnType<typeof useSiteLanguage> }) {
+  return (
+    <div
+      role="group"
+      aria-label="Language / 语言 / 語言 / Idioma"
+      translate="no"
+      className="notranslate self-end rounded-lg border-2 border-stone-900 bg-white p-1 shadow-sm sm:self-auto"
+    >
+      <p className="px-2 pb-1 pt-0.5 text-[11px] font-medium uppercase tracking-wider text-stone-500">
+        🌐 Language · 语言 · 語言 · Idioma
+      </p>
+      <div className="flex flex-wrap gap-1">
+        {LANGUAGE_OPTIONS.map((o) => {
+          const active = o.lang === current;
+          return (
+            <button
+              key={o.lang}
+              type="button"
+              lang={o.param}
+              aria-pressed={active}
+              onClick={() => setSiteLanguage(o.lang)}
+              className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                active ? "bg-stone-900 text-white" : "text-stone-800 hover:bg-stone-100"
+              }`}
+            >
+              {o.label}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
