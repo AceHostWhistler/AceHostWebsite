@@ -7,6 +7,13 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react', 'react-icons'],
   },
+  // serverSideTranslations reads next-i18next.config.js and the locale files
+  // from disk at request time. File tracing can't see those reads, so without
+  // this, on-demand renders and ISR revalidations on Vercel fail with
+  // "next-i18next was unable to find a user config" and pages never refresh.
+  outputFileTracingIncludes: {
+    '/**': ['./next-i18next.config.js', './public/locales/**/*'],
+  },
   // swcMinify is no longer needed in Next.js 15
   i18n: {
     ...i18n,
