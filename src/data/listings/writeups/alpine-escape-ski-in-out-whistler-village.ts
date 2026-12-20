@@ -24,6 +24,10 @@ const alpineEscapeWriteup: ListingWriteupContent = {
       "Secure underground parking",
     ],
   },
+  walkthrough: {
+    reelId: "DhGGLe6zj96",
+    title: "Alpine Escape at The Gables walkthrough",
+  },
   residence: {
     title: "The Residence",
     imageSide: "right",
