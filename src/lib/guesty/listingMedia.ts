@@ -5,16 +5,20 @@
  * whole site costs one call per cache period, well inside Guesty's limits.
  *
  * Freshness:
- *   - shared cache (Upstash) for CACHE_TTL_SEC, plus a short in-memory cache
+ *   - shared cache for CACHE_TTL_SEC, plus a short in-memory cache. The cache
+ *     is sharedStore(): Upstash when it is set up, otherwise Vercel's built-in
+ *     Runtime Cache, so live photos never depend on Upstash
  *   - pages use ISR (GUESTY_MEDIA_REVALIDATE_SEC)
  *   - the Guesty webhook (/api/guesty/webhook) clears the cache and
  *     revalidates the changed page at once
- * Fallbacks when Guesty is unreachable: last good copy in Upstash, then the
- * committed snapshot (src/data/guesty/mediaSnapshot.json).
+ * Fallbacks when Guesty is unreachable: last good copy in the shared cache,
+ * then the committed snapshot (src/data/guesty/mediaSnapshot.json). The
+ * snapshot is also used when no shared cache exists at all (e.g. at build).
  */
 import { GUESTY_LISTINGS, guestyListingForPath } from "@/data/guestyListingMap";
 import blueberry306Meta from "@/data/listings/meta/luxury-6-bedroom-whistler-village-blueberry";
-import { guestyFetch, redisCommand, redisConfig } from "./client";
+import { guestyFetch } from "./client";
+import { sharedStore } from "./sharedStore";
 import type { GuestyCardInfo, GuestyCardMap } from "./cards";
 import {
   buildLayoutSpaces,
@@ -34,6 +38,51 @@ const CACHE_KEY = "guesty:media:v3";
 const LAST_GOOD_KEY = "guesty:media:v3:last-good";
 const CACHE_TTL_SEC = 300;
 const MEMORY_TTL_MS = 60 * 1000;
+/** How long a last good copy is kept as the fallback for a Guesty outage. */
+const LAST_GOOD_TTL_SEC = 30 * 24 * 60 * 60;
+
+/**
+ * Read a cached copy. With maxAgeSec, an older copy counts as missing: the
+ * local file store (next dev) ignores TTLs, so the age is checked here too.
+ */
+async function cacheGet<T extends { fetchedAt?: number }>(
+  key: string,
+  label: string,
+  maxAgeSec?: number
+): Promise<T | null> {
+  const store = sharedStore();
+  if (!store) return null;
+  try {
+    const value = await store.get<T>(key);
+    if (value && maxAgeSec !== undefined) {
+      const age = Date.now() - (value.fetchedAt ?? 0);
+      if (age > maxAgeSec * 1000) return null;
+    }
+    return value;
+  } catch (err) {
+    console.error(`[guesty ${label}] cache read failed`, err);
+    return null;
+  }
+}
+
+/** Save a fresh copy for ttlSec and as the long-lived last good copy. */
+async function cacheSave(
+  key: string,
+  lastGoodKey: string,
+  value: unknown,
+  ttlSec: number,
+  label: string
+): Promise<void> {
+  const store = sharedStore();
+  if (!store) return;
+  await Promise.all([
+    store.set(key, value, ttlSec),
+    store.set(lastGoodKey, value, LAST_GOOD_TTL_SEC),
+  ]).catch((err) => console.error(`[guesty ${label}] cache write failed`, err));
+}
+
+/** No cache shared by all instances (on Vercel): Guesty tokens can't be shared. */
+const offlineOnVercel = () => Boolean(process.env.VERCEL) && !sharedStore();
 
 type MediaById = Record<string, GuestyListingMedia>;
 type CachedMedia = { fetchedAt: number; byId: MediaById };
@@ -52,26 +101,6 @@ async function fetchFromGuesty(): Promise<MediaById> {
   }
   if (!Object.keys(byId).length) throw new Error("Guesty returned no listings");
   return byId;
-}
-
-async function readRedis(key: string): Promise<CachedMedia | null> {
-  if (!redisConfig()) return null;
-  try {
-    const raw = await redisCommand(["GET", key]);
-    return typeof raw === "string" ? (JSON.parse(raw) as CachedMedia) : null;
-  } catch (err) {
-    console.error("[guesty media] cache read failed", err);
-    return null;
-  }
-}
-
-async function writeRedis(value: CachedMedia): Promise<void> {
-  if (!redisConfig()) return;
-  const json = JSON.stringify(value);
-  await Promise.all([
-    redisCommand(["SET", CACHE_KEY, json, "EX", CACHE_TTL_SEC]),
-    redisCommand(["SET", LAST_GOOD_KEY, json]),
-  ]).catch((err) => console.error("[guesty media] cache write failed", err));
 }
 
 type Snapshot = {
@@ -93,25 +122,25 @@ async function readSnapshot(): Promise<MediaById> {
 }
 
 async function loadAll(): Promise<MediaById> {
-  if (process.env.VERCEL && !redisConfig()) {
-    // Without a shared token cache every build worker and serverless instance
-    // would request its own Guesty token (limit: 5 per day). Stay offline.
-    console.warn("[guesty media] KV_REST_API_URL/TOKEN not set: using the committed snapshot");
+  if (offlineOnVercel()) {
+    // Neither Upstash nor the Runtime Cache (e.g. during a build): the Guesty
+    // token can't be shared, so don't call Guesty. ISR reads it live later.
+    console.warn("[guesty media] no shared cache here: using the committed snapshot");
     return readSnapshot();
   }
-  const cached = await readRedis(CACHE_KEY);
-  if (cached) {
+  const cached = await cacheGet<CachedMedia>(CACHE_KEY, "media", CACHE_TTL_SEC);
+  if (cached?.byId) {
     memory = cached;
     return cached.byId;
   }
   try {
     const byId = await fetchFromGuesty();
     memory = { fetchedAt: Date.now(), byId };
-    await writeRedis(memory);
+    await cacheSave(CACHE_KEY, LAST_GOOD_KEY, memory, CACHE_TTL_SEC, "media");
     return byId;
   } catch (err) {
     console.error("[guesty media] Guesty unreachable, using fallback", err);
-    const lastGood = await readRedis(LAST_GOOD_KEY);
+    const lastGood = await cacheGet<CachedMedia>(LAST_GOOD_KEY, "media");
     const byId = lastGood?.byId ?? (await readSnapshot());
     // Retry Guesty after the short memory window rather than on every render.
     memory = { fetchedAt: Date.now(), byId };
@@ -190,17 +219,9 @@ async function fetchSpaces(guestyId: string): Promise<GuestyRooms> {
   return { spaces, roomPhotos };
 }
 
-async function readRedisSpaces(key: string): Promise<GuestyRooms | null> {
-  if (!redisConfig()) return null;
-  try {
-    const raw = await redisCommand(["GET", key]);
-    if (typeof raw !== "string") return null;
-    const cached = JSON.parse(raw) as CachedSpaces;
-    return { spaces: cached.spaces ?? [], roomPhotos: cached.roomPhotos ?? [] };
-  } catch (err) {
-    console.error("[guesty spaces] cache read failed", err);
-    return null;
-  }
+async function readCachedSpaces(key: string, maxAgeSec?: number): Promise<GuestyRooms | null> {
+  const cached = await cacheGet<CachedSpaces>(key, "spaces", maxAgeSec);
+  return cached ? { spaces: cached.spaces ?? [], roomPhotos: cached.roomPhotos ?? [] } : null;
 }
 
 async function snapshotSpaces(guestyId: string): Promise<GuestyRooms | null> {
@@ -211,29 +232,29 @@ async function snapshotSpaces(guestyId: string): Promise<GuestyRooms | null> {
 }
 
 async function loadSpaces(guestyId: string): Promise<GuestyRooms | null> {
-  const cached = await readRedisSpaces(SPACES_KEY(guestyId));
+  const cached = await readCachedSpaces(SPACES_KEY(guestyId), SPACES_TTL_SEC);
   if (cached) return cached;
   const offline =
-    (process.env.VERCEL && !redisConfig()) ||
+    offlineOnVercel() ||
     // A build renders every page at once: use the last good copy, and let ISR
     // fetch Guesty afterwards one page at a time.
     process.env.NEXT_PHASE === "phase-production-build";
   if (!offline) {
     try {
       const rooms = await fetchSpaces(guestyId);
-      if (redisConfig()) {
-        const json = JSON.stringify({ fetchedAt: Date.now(), ...rooms });
-        await Promise.all([
-          redisCommand(["SET", SPACES_KEY(guestyId), json, "EX", SPACES_TTL_SEC]),
-          redisCommand(["SET", SPACES_LAST_GOOD_KEY(guestyId), json]),
-        ]).catch((err) => console.error("[guesty spaces] cache write failed", err));
-      }
+      await cacheSave(
+        SPACES_KEY(guestyId),
+        SPACES_LAST_GOOD_KEY(guestyId),
+        { fetchedAt: Date.now(), ...rooms },
+        SPACES_TTL_SEC,
+        "spaces"
+      );
       return rooms;
     } catch (err) {
       console.error("[guesty spaces] Guesty unreachable, using fallback", guestyId, err);
     }
   }
-  return (await readRedisSpaces(SPACES_LAST_GOOD_KEY(guestyId))) ?? snapshotSpaces(guestyId);
+  return (await readCachedSpaces(SPACES_LAST_GOOD_KEY(guestyId))) ?? snapshotSpaces(guestyId);
 }
 
 /** Guesty rooms of one listing (null if unknown: the page falls back to listingRooms). */
@@ -330,9 +351,10 @@ export async function invalidateGuestyMedia(guestyIds?: string[]): Promise<void>
   memory = null;
   const ids = guestyIds ?? GUESTY_LISTINGS.map((l) => l.guestyId);
   ids.forEach((id) => spacesMemory.delete(id));
-  if (redisConfig()) {
-    await redisCommand(["DEL", CACHE_KEY, ...ids.map(SPACES_KEY)]).catch((err) =>
-      console.error("[guesty media] cache clear failed", err)
+  const store = sharedStore();
+  if (store) {
+    await Promise.all([CACHE_KEY, ...ids.map(SPACES_KEY)].map((key) => store.del(key))).catch(
+      (err) => console.error("[guesty media] cache clear failed", err)
     );
   }
 }
