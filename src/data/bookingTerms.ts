@@ -94,8 +94,8 @@ export function bookingTerms(home?: TermsHome): TermsSection[] {
   {
     title: "4. Damage",
     paragraphs: [
-      "There is no security deposit. You are responsible for any damage to the home or its contents, missing items, extra cleaning beyond normal use, and fines (for example from the strata, building or municipality) that arise during your stay.",
-      "These costs, plus a 3% service fee, may be charged to the card you booked with or invoiced to you. We'll share photos or receipts with any charge.",
+      "There is no security deposit. You are responsible for damage that you, your party or your visitors cause during your stay. Normal wear and tear is not included.",
+      "Any damage that AceHost reasonably finds to be the guest's fault may be charged to the card you booked with. We'll send you an invoice with photos and receipts for any charge.",
     ],
   },
   {
