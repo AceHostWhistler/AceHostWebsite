@@ -2,7 +2,8 @@ import Head from "next/head";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { BOOKING_TERMS, BOOKING_TERMS_INTRO, BOOKING_TERMS_VERSION } from "@/data/bookingTerms";
+import { BOOKING_TERMS_VERSION } from "@/data/bookingTerms";
+import BookingTermsBody from "@/components/booking/BookingTermsBody";
 
 const updated = new Date(`${BOOKING_TERMS_VERSION}T12:00:00Z`).toLocaleDateString("en-US", {
   month: "long",
@@ -32,22 +33,11 @@ export default function BookingTerms() {
             </h1>
             <p className="mb-10 font-light text-gray-600">Last updated: {updated}</p>
 
-            <div className="space-y-4 text-gray-700">
-              {BOOKING_TERMS_INTRO.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-
-            {BOOKING_TERMS.map((s) => (
-              <section key={s.title} className="mt-10">
-                <h2 className="mb-3 text-xl font-medium text-gray-900">{s.title}</h2>
-                <div className="space-y-3 text-gray-700">
-                  {s.paragraphs.map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
-                </div>
-              </section>
-            ))}
+            <p className="mb-8 text-sm text-gray-600">
+              When you book, these terms are filled in with your home, dates, guests and price, and you can read
+              them in full before you agree.
+            </p>
+            <BookingTermsBody />
 
             <p className="mt-12 border-t border-gray-200 pt-6 text-sm text-gray-600">
               Questions about these terms? Email{" "}

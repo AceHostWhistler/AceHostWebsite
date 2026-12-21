@@ -94,6 +94,28 @@ async function listingCapacity(guestyId: string): Promise<number | null> {
   });
 }
 
+/** Home details printed in the guest's rental terms (cached 1h). */
+export type HomeTermsDetails = { location: string; checkInTime: string; checkOutTime: string; maxGuests: number | null };
+export async function listingTermsDetails(guestyId: string): Promise<HomeTermsDetails> {
+  return cached(`terms:${guestyId}`, 60 * 60_000, async () => {
+    const l = await guestyFetch<{
+      defaultCheckInTime?: string;
+      defaultCheckOutTime?: string;
+      accommodates?: number;
+      address?: { city?: string; state?: string; country?: string };
+    }>(`/listings/${guestyId}`, {
+      query: { fields: "defaultCheckInTime defaultCheckOutTime accommodates address.city address.state address.country" },
+    });
+    const a = l.address ?? {};
+    return {
+      location: [a.city, a.country === "Canada" ? "BC, Canada" : a.country].filter(Boolean).join(", "),
+      checkInTime: l.defaultCheckInTime || "16:00",
+      checkOutTime: l.defaultCheckOutTime || "10:00",
+      maxGuests: typeof l.accommodates === "number" && l.accommodates > 0 ? l.accommodates : null,
+    };
+  });
+}
+
 function addDays(date: string, days: number): string {
   const d = new Date(`${date}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);

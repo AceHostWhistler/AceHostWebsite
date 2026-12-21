@@ -16,19 +16,68 @@ export const BOOKING_TERMS_INTRO = [
   "\"You\" or the \"Guest\" means the person who makes the booking. You accept these terms on behalf of everyone in your party and anyone you invite to the home, and you are responsible for their actions. You confirm you are at least 18 years old.",
 ];
 
-export const BOOKING_TERMS: TermsSection[] = [
+export type TermsHome = {
+  name: string;
+  location?: string;
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  guests: number;
+  maxGuests?: number | null;
+  checkInTime: string;
+  checkOutTime: string;
+  currency: string;
+  total: number;
+  taxes: { title: string; amount: number }[];
+  dueNow: number;
+  balance?: number;
+  balanceDueDate?: string | null;
+  guestName?: string;
+};
+
+function clock(hhmm: string) {
+  const [h, m] = hhmm.split(":").map(Number);
+  if (Number.isNaN(h)) return hhmm;
+  return `${((h + 11) % 12) + 1}:${String(m || 0).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+}
+
+export function longDate(iso: string) {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
+    weekday: "short", month: "long", day: "numeric", year: "numeric", timeZone: "UTC",
+  });
+}
+
+export function money(n: number, currency: string) {
+  return new Intl.NumberFormat("en-CA", { style: "currency", currency, currencyDisplay: "code" }).format(n);
+}
+
+export { clock as termsClock };
+
+export function bookingTerms(home?: TermsHome): TermsSection[] {
+  const times = home ? `Check-in is from ${clock(home.checkInTime)} and check-out is by ${clock(home.checkOutTime)}` : "Check-in is usually from 4:00 pm and check-out by 10:00 am";
+  const uk = home?.currency === "GBP" || /United Kingdom/.test(home?.location ?? "");
+  return [
   {
     title: "1. Your stay",
     paragraphs: [
-      "Your dates, home and number of guests are those shown in your booking confirmation.",
-      "Check-in and check-out times are shown on the listing and in your confirmation (usually check-in from 4:00 pm and check-out by 10:00 am, local time). If you'd like to arrive early or leave late, just ask. We'll do our best to fit it around the home's cleaning schedule.",
+      home
+        ? `You are renting ${home.name}${home.location ? ` in ${home.location}` : ""} from ${longDate(home.checkIn)} to ${longDate(home.checkOut)} (${home.nights} ${home.nights === 1 ? "night" : "nights"}) for ${home.guests} ${home.guests === 1 ? "guest" : "guests"}, as set out in the rental details above.`
+        : "Your dates, home and number of guests are those shown in your booking confirmation.",
+      `${times}, local time. If you'd like to arrive early or leave late, just ask. We'll do our best to fit it around the home's cleaning schedule.`,
     ],
   },
   {
     title: "2. Price and payment",
     paragraphs: [
-      "The total price shown when you book includes the accommodation, the departure clean and applicable taxes (in British Columbia: 5% GST, 8% PST and 3% MRDT). Prices are in Canadian dollars unless shown otherwise. Card payments include a card processing fee, already built into the price you see.",
-      "You can pay in full when you book, or pay a 49% deposit when you book and the remaining 51% 30 days before arrival. With the deposit option, you authorize AceHost to save your card securely and charge the balance automatically on that date. Stays starting within 30 days are paid in full when you book.",
+      home
+        ? `The total price of ${money(home.total, home.currency)} includes the accommodation, the departure clean and taxes (${home.taxes.length ? home.taxes.map((t) => `${t.title} ${money(t.amount, home.currency)}`).join(", ") : uk ? "20% VAT" : "5% GST, 8% PST and 3% MRDT"}). Card payments include a card processing fee, already built into this price.`
+        : "The total price shown when you book includes the accommodation, the departure clean and applicable taxes (for homes in British Columbia: 5% GST, 8% PST and 3% MRDT; for homes in the United Kingdom: 20% VAT). Prices are in Canadian dollars unless shown otherwise. Card payments include a card processing fee, already built into the price you see.",
+      home?.balance && home.balanceDueDate
+        ? `You pay ${money(home.dueNow, home.currency)} (49%) today and the remaining ${money(home.balance, home.currency)} (51%) on ${longDate(home.balanceDueDate)}, 30 days before arrival. You authorize AceHost to charge that balance automatically to the card you save at checkout.`
+        : home
+          ? `You pay the full ${money(home.dueNow, home.currency)} today.`
+          : "You can pay in full when you book, or pay a 49% deposit when you book and the remaining 51% 30 days before arrival, charged automatically to the card you save at checkout. Stays starting within 30 days are paid in full when you book.",
+      "Your card is saved securely with our payment provider, Stripe, when you book. You authorize AceHost to charge it for any balance due and for any charges under section 4.",
       "If a balance payment fails, we'll contact you to arrange payment. If it is still unpaid after that, we may cancel the booking.",
       "Extras you ask for during your stay (for example extra cleaning, concierge services or items we buy for you) are charged in addition to the booking price. Anything we pay for on your behalf must be repaid before you leave.",
       "If you pay by wire transfer, you cover any bank, transfer or currency conversion fees, so that we receive the full amount.",
@@ -43,17 +92,16 @@ export const BOOKING_TERMS: TermsSection[] = [
     ],
   },
   {
-    title: "4. Security deposit and damage",
+    title: "4. Damage",
     paragraphs: [
-      "Some homes require a refundable security deposit or a card hold, shown on the listing or in your confirmation. It is due before or on arrival.",
-      "You are responsible for any damage to the home or its contents, missing items, extra cleaning beyond normal use, and fines (for example from the strata, building or municipality) that arise during your stay. These costs, plus a 3% service fee, may be deducted from the security deposit, charged to the card you booked with, or invoiced to you. We'll share photos or receipts with any charge.",
-      "Whatever is not used is returned after your departure.",
+      "There is no security deposit. You are responsible for any damage to the home or its contents, missing items, extra cleaning beyond normal use, and fines (for example from the strata, building or municipality) that arise during your stay.",
+      "These costs, plus a 3% service fee, may be charged to the card you booked with or invoiced to you. We'll share photos or receipts with any charge.",
     ],
   },
   {
     title: "5. Guests, visitors and events",
     paragraphs: [
-      "The number of people staying overnight may not be more than the maximum shown on the listing, and all of them must be people you know personally.",
+      `The number of people staying overnight may not be more than ${home?.maxGuests ? `${home.maxGuests}` : "the maximum shown on the listing"}, and all of them must be people you know personally.`,
       "Visitors who are not staying overnight are welcome in small numbers. Parties, events and large gatherings are not allowed unless AceHost has approved them in writing.",
       "Please respect the neighbours and follow all notices, house rules, strata or building rules and instructions in and about the home.",
     ],
@@ -109,3 +157,4 @@ export const BOOKING_TERMS: TermsSection[] = [
     ],
   },
 ];
+}

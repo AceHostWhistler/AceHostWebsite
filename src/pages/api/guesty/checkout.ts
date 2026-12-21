@@ -144,7 +144,8 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
       : {}),
     excluded_payment_method_types: ["klarna", "affirm", "afterpay_clearpay"],
     customer_email: body.email,
-    ...(plan === "deposit" ? { customer_creation: "always" as const } : {}),
+    // Card saved on every booking (balance and any damage charges).
+    customer_creation: "always" as const,
     client_reference_id: metaValue(
       `${direct ? direct.slug : listing!.guestyId}:${body.checkIn}:${body.checkOut}`,
       200
@@ -168,14 +169,14 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
       capture_method: "manual",
       metadata,
       description: `AceHost ${displayName} ${body.checkIn} to ${body.checkOut}`,
-      ...(plan === "deposit" ? { setup_future_usage: "off_session" as const } : {}),
+      setup_future_usage: "off_session" as const,
     },
     custom_text: {
       submit: {
         message:
           plan === "deposit"
-            ? `By paying you agree to the [AceHost Booking Terms and Conditions](${origin}${BOOKING_TERMS_PATH}) and authorize AceHost to securely save your card and charge the remaining ${money(parts.later, quote.currency)} on ${due} (${BALANCE_DAYS_BEFORE} days before arrival).`
-            : `By paying you agree to the [AceHost Booking Terms and Conditions](${origin}${BOOKING_TERMS_PATH}).`,
+            ? `By paying you agree to the [AceHost Booking Terms and Conditions](${origin}${BOOKING_TERMS_PATH}) and authorize AceHost to securely save your card and charge the remaining ${money(parts.later, quote.currency)} on ${due} (${BALANCE_DAYS_BEFORE} days before arrival), and any charges under the terms.`
+            : `By paying you agree to the [AceHost Booking Terms and Conditions](${origin}${BOOKING_TERMS_PATH}) and authorize AceHost to securely save your card for any charges under the terms.`,
       },
     },
     success_url: `${origin}${returnPath}?booking=paid&session_id={CHECKOUT_SESSION_ID}#book`,

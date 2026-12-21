@@ -4,7 +4,8 @@ import { CheckCircle2, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { addDaysISO, formatDate as fmtDate, formatMoney, nights, todayISO, toISO } from "./dates";
 import { currencyLabel, CurrencyPicker, useDisplayCurrency } from "./currency";
 import { BookDirectReasons, DatesConfirmedNote, GoogleReviewsCard, LiveSyncNote } from "./BookingTrust";
-import { BOOKING_TERMS_PATH, BOOKING_TERMS_VERSION } from "@/data/bookingTerms";
+import { BOOKING_TERMS_PATH, BOOKING_TERMS_VERSION, type TermsHome } from "@/data/bookingTerms";
+import BookingTermsBody from "./BookingTermsBody";
 import { listingIncludesVipConcierge } from "@/data/listings/vipConcierge";
 import { airbnbStayUrl } from "@/lib/airbnbStay";
 import { useSiteLanguage } from "@/lib/siteLanguage";
@@ -35,6 +36,8 @@ type Quote = {
     canSplit: boolean;
     wireEmail: string;
   };
+  /** Home details for the guest's Booking Terms. */
+  home?: { location: string; checkInTime: string; checkOutTime: string; maxGuests: number | null } | null;
 };
 type PayPlan = "full" | "deposit";
 type PayMethod = "card" | "wire";
@@ -134,6 +137,28 @@ export default function DirectBookingPanel({
       ? quote.payment.depositNow
       : grandTotal;
   const cadTotal = dueToday;
+  const [showTerms, setShowTerms] = useState(false);
+  const termsHome: TermsHome | undefined =
+    quote && checkIn && checkOut
+      ? {
+          name: propertyName,
+          location: quote.home?.location,
+          checkIn,
+          checkOut,
+          nights: nights(checkIn, checkOut),
+          guests,
+          maxGuests: quote.home?.maxGuests ?? maxGuests,
+          checkInTime: quote.home?.checkInTime ?? "16:00",
+          checkOutTime: quote.home?.checkOutTime ?? "10:00",
+          currency: quote.currency,
+          total: grandTotal,
+          taxes: quote.lines.filter((l) => l.isTax).map((l) => ({ title: l.title, amount: l.amount })),
+          dueNow: dueToday,
+          balance: dueToday < grandTotal ? quote.payment?.balance : undefined,
+          balanceDueDate: dueToday < grandTotal ? quote.payment?.balanceDueDate : undefined,
+          guestName: `${form.firstName} ${form.lastName}`.trim() || undefined,
+        }
+      : undefined;
 
   const [calAttempt, setCalAttempt] = useState(0);
 
@@ -704,6 +729,11 @@ export default function DirectBookingPanel({
                             href={BOOKING_TERMS_PATH}
                             target="_blank"
                             rel="noopener"
+                            onClick={(e) => {
+                              if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+                              e.preventDefault();
+                              setShowTerms(true);
+                            }}
                             className="font-medium text-stone-900 underline underline-offset-2"
                           >
                             {t("Booking Terms and Conditions")}
@@ -747,6 +777,42 @@ export default function DirectBookingPanel({
           </div>
         )}
       </div>
+      {showTerms && termsHome && (
+        <div
+          className="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 sm:items-center sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Booking Terms and Conditions"
+          onClick={() => setShowTerms(false)}
+        >
+          <div
+            className="flex max-h-[92vh] w-full max-w-2xl flex-col rounded-t-2xl bg-white shadow-xl sm:rounded-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-stone-200 px-5 py-3">
+              <h2 className="text-lg font-medium text-stone-900">Booking Terms and Conditions</h2>
+              <button type="button" onClick={() => setShowTerms(false)} className="rounded px-2 py-1 text-sm text-stone-600 hover:bg-stone-100">
+                Close
+              </button>
+            </div>
+            <div className="overflow-y-auto px-5 py-4 text-sm">
+              <BookingTermsBody home={termsHome} />
+            </div>
+            <div className="border-t border-stone-200 px-5 py-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setAgreedToTerms(true);
+                  setShowTerms(false);
+                }}
+                className="w-full rounded-lg bg-stone-900 px-6 py-3 font-medium text-white hover:bg-stone-800"
+              >
+                {t("I agree to the")} {t("Booking Terms and Conditions")}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
