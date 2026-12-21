@@ -92,6 +92,21 @@ body, html {
   animation: kenburns 20s ease-out forwards;
 }
 
+/* Homepage hero text: a short rise that moves only (never hidden), so the
+   headline paints with the HTML instead of waiting for JavaScript. */
+@keyframes hero-rise {
+  from {
+    transform: translateY(20px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .film-grain {
   pointer-events: none;
   opacity: 0.07;
@@ -108,7 +123,8 @@ body, html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-kenburns {
+  .animate-kenburns,
+  .hero-rise {
     animation: none;
   }
 

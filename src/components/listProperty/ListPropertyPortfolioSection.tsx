@@ -28,10 +28,8 @@ function tabButtonClass(active: boolean): string {
 
 function PropertyShowcaseCard({
   property,
-  imagePriority = false,
 }: {
   property: PropertyFeature;
-  imagePriority?: boolean;
 }) {
   const href = getPropertyListingPath(property);
   const useContact = shouldUseContactForBooking(
@@ -47,7 +45,6 @@ function PropertyShowcaseCard({
           <PropertyCoverImage
             src={property.images[0]}
             alt={`${property.name}, Whistler property managed by AceHost`}
-            priority={imagePriority}
             className="object-cover"
           />
         </Link>
@@ -152,11 +149,10 @@ export default function ListPropertyPortfolioSection({
           key={tab}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {activeList.map((property, index) => (
+          {activeList.map((property) => (
             <PropertyShowcaseCard
               key={property.id}
               property={property}
-              imagePriority={index < 3}
             />
           ))}
         </div>

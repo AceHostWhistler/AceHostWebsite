@@ -168,7 +168,7 @@ const Navigation = ({
                   fill
                   sizes="160px"
                   className={`object-contain ${overlay ? "brightness-0 invert" : ""}`}
-                  priority
+                  loading="eager"
                 />
               </div>
             </Link>

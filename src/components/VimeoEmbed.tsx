@@ -25,6 +25,8 @@ export interface VimeoEmbedProps {
   playLabel?: string;
   /** Hosted MP4. Used when Vimeo's player cannot play in-page. */
   hostedSrc?: string;
+  /** Rendered width of the cover image (next/image `sizes`). */
+  posterSizes?: string;
 }
 
 const ASPECT_CLASS: Record<AspectRatioPreset, string> = {
@@ -48,6 +50,7 @@ const VimeoEmbed: React.FC<VimeoEmbedProps> = ({
   posterSrc,
   playLabel = "Play walkthrough",
   hostedSrc,
+  posterSizes,
 }) => {
   const [clicked, setClicked] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -100,6 +103,8 @@ const VimeoEmbed: React.FC<VimeoEmbedProps> = ({
           posterSrc={coverSrc}
           playLabel={playLabel}
           onPlay={() => setClicked(true)}
+          priority={priority}
+          sizes={posterSizes}
         />
       ) : hostedSrc ? (
         <video

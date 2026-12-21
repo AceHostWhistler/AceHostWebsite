@@ -2,7 +2,6 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
 
 export type HomepageServiceCardProps = {
   title: string;
@@ -10,37 +9,27 @@ export type HomepageServiceCardProps = {
   image: string;
   href: string;
   linkText: string;
-  index?: number;
-  reduceMotion?: boolean | null;
 };
 
+/**
+ * Visible from the first paint (no scroll-reveal): on a slow phone a card
+ * that waits for JavaScript to fade in shows as a blank gap.
+ */
 export default function HomepageServiceCard({
   title,
   description,
   image,
   href,
   linkText,
-  index = 0,
-  reduceMotion = false,
 }: HomepageServiceCardProps) {
   return (
-    <motion.article
-      className="group flex h-full flex-col"
-      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{
-        duration: 0.7,
-        delay: reduceMotion ? 0 : index * 0.08,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-    >
-      <div className="relative flex min-h-[20rem] flex-1 flex-col justify-end overflow-hidden rounded-2xl sm:min-h-[21rem]">
+    <article className="group flex h-full flex-col">
+      <div className="relative flex min-h-[20rem] flex-1 flex-col justify-end overflow-hidden rounded-2xl bg-stone-800 sm:min-h-[21rem]">
         <Image
           src={image}
           alt=""
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 440px"
+          sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1440px) 32vw, 460px"
           className="object-cover image-zoom brightness-[0.78]"
           quality={80}
         />
@@ -67,6 +56,6 @@ export default function HomepageServiceCard({
           </Link>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

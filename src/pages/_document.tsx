@@ -10,9 +10,6 @@ export default function Document() {
   return (
     <Html lang="en" className={instrumentSans.variable}>
       <Head>
-        {/* Preload critical assets */}
-        <link rel="preload" href="/logo.png" as="image" />
-
         {/* Favicon: 48px PNG first so Google can crop a clean circular icon */}
         <link rel="icon" type="image/png" sizes="48x48" href="/favicons/acehost-48.png?v=4" />
         <link rel="icon" type="image/png" sizes="192x192" href="/favicons/acehost-192.png?v=4" />
@@ -46,12 +43,11 @@ export default function Document() {
         {/* Twitter Card is set per page in _app so logo shares stay a single compact image */}
         <meta name="twitter:site" content="@acehost_whistler" />
 
-        {/* Enable DNS prefetching */}
+        {/* DNS lookups only: embeds load on click, so a full preconnect on
+            every page would spend a slow phone's first round trips on them. */}
         <meta httpEquiv="x-dns-prefetch-control" content="on" />
         <link rel="dns-prefetch" href="https://www.youtube.com" />
-        <link rel="preconnect" href="https://www.youtube.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.instagram.com" />
-        <link rel="preconnect" href="https://www.instagram.com" crossOrigin="anonymous" />
         <link rel="author" href="https://acehost.ca/our-story" />
         
         {/* Google Sitelinks Search Box */}

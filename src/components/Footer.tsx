@@ -20,7 +20,6 @@ const Footer = () => {
                   fill
                   sizes="192px"
                   className="object-contain object-left"
-                  priority
                 />
               </div>
             </Link>

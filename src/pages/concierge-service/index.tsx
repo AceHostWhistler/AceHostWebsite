@@ -220,7 +220,6 @@ const ConciergeService = () => {
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
             className={imageClassName}
-            priority={index < 6} // Prioritize loading first 6 images
           />
         </div>
         <div className="p-5">

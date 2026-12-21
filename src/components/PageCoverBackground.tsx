@@ -1,21 +1,28 @@
-import Head from "next/head";
+import Image from "next/image";
 
 interface PageCoverBackgroundProps {
   src: string;
 }
 
+/**
+ * Full-bleed hero photo behind a page title. It is the page's largest paint,
+ * so it goes through the image optimizer (AVIF/WebP sized to the screen
+ * instead of the full-resolution JPEG) and is preloaded at high priority.
+ */
 export default function PageCoverBackground({ src }: PageCoverBackgroundProps) {
   return (
     <>
-      <Head>
-        <link rel="preload" as="image" href={src} />
-      </Head>
-      <img
+      {/* Dark base so the white title reads before the photo arrives */}
+      <div className="absolute inset-0 bg-stone-950" aria-hidden="true" />
+      <Image
         src={src}
         alt=""
+        fill
+        sizes="100vw"
+        quality={75}
+        preload
         fetchPriority="high"
-        decoding="async"
-        className="absolute inset-0 h-full w-full object-cover object-center brightness-[0.55] animate-kenburns motion-reduce:animate-none"
+        className="object-cover object-center brightness-[0.55] animate-kenburns motion-reduce:animate-none"
         aria-hidden="true"
       />
       <div

@@ -81,6 +81,7 @@ const LazyInstagramEmbed: React.FC<LazyInstagramEmbedProps> = ({
             title={title}
             posterSrc={posterSrc}
             onPlay={() => setClicked(true)}
+            sizes="288px"
           />
         ) : hostedSrc ? (
           <video

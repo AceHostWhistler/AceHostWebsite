@@ -11,7 +11,13 @@ export const PROPERTY_CARD_FRAME_CLASS =
 type PropertyCoverImageProps = {
   src: string;
   alt: string;
+  /** The page's largest image: preload it at high priority. */
   priority?: boolean;
+  /**
+   * In the first screen but not the largest image: load right away, without
+   * a preload that would compete with the hero on a slow connection.
+   */
+  eager?: boolean;
   variant?: "card" | "hero";
   className?: string;
   onError?: () => void;
@@ -21,6 +27,7 @@ export default function PropertyCoverImage({
   src,
   alt,
   priority = false,
+  eager = false,
   variant = "card",
   className = "object-cover",
   onError,
@@ -32,8 +39,9 @@ export default function PropertyCoverImage({
       fill
       sizes={variant === "hero" ? HERO_SIZES : CARD_SIZES}
       quality={CARD_QUALITY}
-      priority={priority}
-      loading={priority ? undefined : "lazy"}
+      preload={priority}
+      fetchPriority={priority ? "high" : undefined}
+      loading={priority || eager ? "eager" : "lazy"}
       className={className}
       onError={
         onError

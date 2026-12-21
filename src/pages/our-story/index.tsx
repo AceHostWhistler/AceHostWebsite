@@ -142,8 +142,9 @@ const OurStory = () => {
                   src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee0ae517f80014e3b54b/64905a45-2942-4a-Lxli1"
                   alt="Whistler mountain view, AceHost luxury vacation rentals"
                   fill
+                  sizes="(min-width: 1024px) 40vw, (min-width: 640px) 512px, 448px"
                   className="object-cover object-[center_72%] brightness-[0.92]"
-                  priority
+                  loading="eager"
                 />
               </div>
             </div>

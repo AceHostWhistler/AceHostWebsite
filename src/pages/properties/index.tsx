@@ -218,10 +218,8 @@ export default function Properties({
   // Property card with optimized cover images
   const PropertyCard = ({
     property,
-    imagePriority = false,
   }: {
     property: PropertyFeature;
-    imagePriority?: boolean;
   }) => {
     const propertyUrl = getPropertyListingPath(property);
     const useContact = shouldUseContactForBooking(
@@ -243,7 +241,6 @@ export default function Properties({
           <PropertyCoverImage
             src={property.images[0]}
             alt={`${property.name} - Luxury ${property.location === "whistler" ? "Whistler" : property.location === "vancouver" ? "Vancouver" : "Worldwide"} vacation rental with ${property.bedrooms} bedrooms, accommodating up to ${property.guests} guests`}
-            priority={imagePriority}
             className="object-cover"
           />
 
@@ -396,7 +393,7 @@ export default function Properties({
                       <PropertyCoverImage
                         src="https://assets.guesty.com/image/upload/w_1600,q_auto/v1794973249/production/69c579abb700542380959599/vm0jmnf0lmtr6fmokg2t.jpg"
                         alt="Falcon luxury chalet living room in Whistler"
-                        priority
+                        eager
                         variant="hero"
                       />
                     </div>
@@ -404,7 +401,7 @@ export default function Properties({
                       <PropertyCoverImage
                         src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7ee02b6251600131cc3cc/746b3563-35b5-48-cLVp2"
                         alt="Luxury Whistler chalet at Panoramic Estate"
-                        priority
+                        eager
                         variant="hero"
                       />
                     </div>
@@ -412,7 +409,7 @@ export default function Properties({
                       <PropertyCoverImage
                         src="https://assets.guesty.com/image/upload/w_1600,q_auto/listing_images_s3/production/property-photos/37fadf85563081c39a4172dd09e336866ad099d55892d1cd/69d7edd3cfcd4e00149588df/566dc7a5-5f14-4f-DraMB"
                         alt="Two Cedars luxury chalet in Whistler"
-                        priority
+                        eager
                         variant="hero"
                       />
                     </div>
@@ -506,8 +503,6 @@ export default function Properties({
             {/* Property Listings */}
             <div className="w-full">
               {(() => {
-                let propertyCoverIndex = 0;
-
                 return displayProperties.map((category) => {
                   const showWorldwideBreak =
                     category.id === "worldwide" &&
@@ -539,14 +534,12 @@ export default function Properties({
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                         {category.properties.map((property) => {
-                          const imagePriority = propertyCoverIndex < 9;
-                          propertyCoverIndex += 1;
-
+                          // Cards sit below the cover: lazy, so the cover and
+                          // hero photos get the bandwidth first.
                           return (
                             <PropertyCard
                               key={property.id}
                               property={property}
-                              imagePriority={imagePriority}
                             />
                           );
                         })}

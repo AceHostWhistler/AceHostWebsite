@@ -3,7 +3,6 @@ import dynamic from "next/dynamic";
 import { ArrowRight } from "lucide-react";
 import Head from "next/head";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import GuestySearchWidget from "@/components/GuestySearchWidget";
@@ -43,14 +42,6 @@ const Testimonials = dynamic(() => import("@/components/Testimonials"), {
 
 const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
   const [activeFilter, setActiveFilter] = useState("whistler"); // Set Whistler as default
-  const reduceMotion = useReducedMotion();
-  const riseIn = reduceMotion
-    ? undefined
-    : {
-        initial: { opacity: 0, y: 28 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] as const },
-      };
 
   // Structured data for rich snippets - Enhanced for better SEO
   const structuredData = buildOrganizationSchema();
@@ -99,7 +90,6 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
           <PropertyCoverImage
             src={coverSrc}
             alt={coverAlt}
-            priority={index < 2}
             className="object-cover"
           />
           <div className="pointer-events-auto absolute bottom-4 right-4 z-20">
@@ -328,7 +318,8 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Text first in DOM for SEO; stacks above video on mobile */}
-              <motion.div className="lg:col-span-5 xl:col-span-5" {...riseIn}>
+              {/* CSS rise (transform only): the headline paints with the HTML, not after hydration */}
+              <div className="hero-rise lg:col-span-5 xl:col-span-5">
                 <h1 className="mb-3 text-4xl font-semibold tracking-tight leading-[1.12] text-white sm:text-5xl">
                   Luxury Vacation Rental Properties in Whistler, Canada
                 </h1>
@@ -358,7 +349,7 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
                     List Your Property
                   </Link>
                 </div>
-              </motion.div>
+              </div>
 
               <div className="lg:col-span-7 xl:col-span-7">
                 <div className="relative w-full">
@@ -375,6 +366,7 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
                       clickToPlay
                       playLabel="Play video"
                       posterSrc="/videos/acehost-experience-poster.jpg"
+                      posterSizes="(min-width: 1280px) 714px, (min-width: 1024px) 56vw, calc(100vw - 32px)"
                       hostedSrc="/videos/acehost-experience.mp4"
                       className="w-full"
                     />
@@ -388,7 +380,7 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
         {/* Services Section */}
         <section className="bg-white pt-20 pb-10">
           <div className="max-w-[1440px] mx-auto grid grid-cols-1 items-stretch gap-5 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
-            {sections.map((section, index) => (
+            {sections.map((section) => (
               <HomepageServiceCard
                 key={section.title}
                 title={section.title}
@@ -396,8 +388,6 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
                 image={section.image}
                 href={section.href}
                 linkText={section.linkText}
-                index={index}
-                reduceMotion={reduceMotion}
               />
             ))}
           </div>

@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import AutoplayMutedVideo from "@/components/AutoplayMutedVideo";
 
 export default function ConciergeReel() {
@@ -15,15 +16,22 @@ export default function ConciergeReel() {
           </span>
         </div>
         <div className="relative aspect-[9/16] bg-black">
-          <img
+          <Image
             src="/videos/concierge-reel-poster.jpg"
             alt=""
-            className="absolute inset-0 h-full w-full object-contain"
+            fill
+            sizes="(min-width: 640px) 330px, 308px"
+            quality={75}
+            // The reel sits in the concierge hero and is the largest paint on
+            // phones. Fetched early, but not preloaded in <head>, so it does
+            // not hold up the stylesheet and font.
+            loading="eager"
+            fetchPriority="high"
+            className="object-contain"
             aria-hidden="true"
           />
           <AutoplayMutedVideo
             src="/videos/concierge-reel.mp4"
-            poster="/videos/concierge-reel-poster.jpg"
             className="absolute inset-0 h-full w-full object-contain"
             preload="metadata"
           />

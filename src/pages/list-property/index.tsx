@@ -214,8 +214,10 @@ const ListProperty = () => {
                       src="/photos/homepage/WhistlerVacationRental.jpg"
                       alt="Luxury Whistler vacation rental managed by AceHost"
                       fill
+                      sizes="(min-width: 1280px) 714px, (min-width: 1024px) 56vw, calc(100vw - 32px)"
                       className="object-cover"
-                      priority
+                      preload
+                      fetchPriority="high"
                     />
                   </div>
                 </div>
