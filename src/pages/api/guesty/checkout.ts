@@ -10,6 +10,7 @@ import {
 import { guestyListingForPath } from "@/data/guestyListingMap";
 import { guestyHomeCardFeePercent } from "@/data/listings/websiteCardFees";
 import { BookBody, clientIp, sendError, throttled } from "@/lib/guesty/api";
+import { BOOKING_TERMS_PATH, BOOKING_TERMS_VERSION } from "@/data/bookingTerms";
 import {
   createWebsiteDirectQuote,
   websiteDirectCardFeePercent,
@@ -106,6 +107,7 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
     lastName: metaValue(body.lastName, 80),
     phone: metaValue(body.phone, 30),
     guestEmail: metaValue(body.email, 120),
+    acceptedTerms: `yes, version ${metaValue(body.termsVersion || BOOKING_TERMS_VERSION, 40)}`,
     stayTotal: rawQuote.total.toFixed(2),
     stayNow: stayNow.toFixed(2),
     stayBalance: plan === "deposit" ? stayParts.later.toFixed(2) : "0",
@@ -132,8 +134,8 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
       : `${nickname}: ${nights} nights`;
   const lineDesc =
     plan === "deposit"
-      ? `${body.checkIn} to ${body.checkOut}, ${body.guests} guests. Includes cleaning and taxes. Remaining ${money(parts.later, quote.currency)} is charged automatically ${BALANCE_DAYS_BEFORE} days before arrival (${due}). All payments are non-refundable.`
-      : `${body.checkIn} to ${body.checkOut}, ${body.guests} guests. Includes cleaning and taxes. All payments are non-refundable.`;
+      ? `${body.checkIn} to ${body.checkOut}, ${body.guests} guests. Includes cleaning and taxes. Remaining ${money(parts.later, quote.currency)} is charged automatically ${BALANCE_DAYS_BEFORE} days before arrival (${due}).`
+      : `${body.checkIn} to ${body.checkOut}, ${body.guests} guests. Includes cleaning and taxes.`;
 
   const session = await getStripe().checkout.sessions.create({
     mode: "payment",
@@ -172,8 +174,8 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
       submit: {
         message:
           plan === "deposit"
-            ? `All payments are non-refundable, including today's deposit and the remaining balance. By paying you agree to this and authorize AceHost to securely save your card and charge the remaining ${money(parts.later, quote.currency)} on ${due} (${BALANCE_DAYS_BEFORE} days before arrival).`
-            : "All payments are non-refundable. By paying you agree to this.",
+            ? `By paying you agree to the [AceHost Booking Terms and Conditions](${origin}${BOOKING_TERMS_PATH}) and authorize AceHost to securely save your card and charge the remaining ${money(parts.later, quote.currency)} on ${due} (${BALANCE_DAYS_BEFORE} days before arrival).`
+            : `By paying you agree to the [AceHost Booking Terms and Conditions](${origin}${BOOKING_TERMS_PATH}).`,
       },
     },
     success_url: `${origin}${returnPath}?booking=paid&session_id={CHECKOUT_SESSION_ID}#book`,

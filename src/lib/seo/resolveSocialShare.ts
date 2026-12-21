@@ -86,6 +86,11 @@ const STATIC_PAGES: Record<string, StaticPageMeta> = {
     description: "AceHost Whistler terms of service.",
     image: ACEHOST_LOGO_IMAGE,
   },
+  "/booking-terms": {
+    title: "Booking Terms and Conditions | AceHost Whistler",
+    description: "The rental terms you agree to when you book an AceHost home.",
+    image: ACEHOST_LOGO_IMAGE,
+  },
 };
 
 const WORLDWIDE_LISTING_TITLES: Record<string, Pick<StaticPageMeta, "title" | "description">> = {

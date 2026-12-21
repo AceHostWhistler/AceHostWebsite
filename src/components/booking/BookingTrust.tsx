@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BadgeCheck, CalendarCheck, Info, Lock, MapPin, Star } from "lucide-react";
+import { BadgeCheck, CalendarCheck, Lock, MapPin, Star } from "lucide-react";
 import GoogleMark from "@/components/GoogleMark";
 import {
   GOOGLE_RATING,
@@ -35,19 +35,6 @@ export function DatesConfirmedNote({ t = same }: { t?: T } = {}) {
       <span>
         <strong className="mr-1">{t("Your dates are available.")}</strong>{" "}
         {t("We just checked them live, and they're checked again the moment you book.")}
-      </span>
-    </p>
-  );
-}
-
-/** Refund terms, shown with the price before the guest starts booking. */
-export function NonRefundableNote({ t = same }: { t?: T } = {}) {
-  return (
-    <p className="mt-3 flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">
-      <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-      <span>
-        <strong className="mr-1">{t("All payments are non-refundable.")}</strong>{" "}
-        {t("Please check your dates and guest count before you book.")}
       </span>
     </p>
   );

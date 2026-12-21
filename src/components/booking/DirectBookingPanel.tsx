@@ -3,7 +3,8 @@ import { useRouter } from "next/router";
 import { CheckCircle2, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { addDaysISO, formatDate as fmtDate, formatMoney, nights, todayISO, toISO } from "./dates";
 import { currencyLabel, CurrencyPicker, useDisplayCurrency } from "./currency";
-import { BookDirectReasons, DatesConfirmedNote, GoogleReviewsCard, LiveSyncNote, NonRefundableNote } from "./BookingTrust";
+import { BookDirectReasons, DatesConfirmedNote, GoogleReviewsCard, LiveSyncNote } from "./BookingTrust";
+import { BOOKING_TERMS_PATH, BOOKING_TERMS_VERSION } from "@/data/bookingTerms";
 import { listingIncludesVipConcierge } from "@/data/listings/vipConcierge";
 import { airbnbStayUrl } from "@/lib/airbnbStay";
 import { useSiteLanguage } from "@/lib/siteLanguage";
@@ -114,6 +115,7 @@ export default function DirectBookingPanel({
   } | null>(null);
   const [payMethod, setPayMethod] = useState<PayMethod>("card");
   const [payPlan, setPayPlan] = useState<PayPlan>("full");
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [notice, setNotice] = useState("");
   const wireEmail = quote?.payment?.wireEmail ?? FALLBACK_EMAIL;
   const cardAvailable = !!quote?.payment?.card;
@@ -292,7 +294,7 @@ export default function DirectBookingPanel({
       const r = await fetch(method === "card" ? "/api/guesty/checkout" : "/api/guesty/book", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ path, checkIn, checkOut, guests, offer, paymentPlan: payPlan, ...form }),
+        body: JSON.stringify({ path, checkIn, checkOut, guests, offer, paymentPlan: payPlan, ...form, acceptedTerms: agreedToTerms, termsVersion: BOOKING_TERMS_VERSION }),
       });
       const j = await r.json();
       if (!r.ok) throw new Error(t(j.error || "Booking failed"));
@@ -624,7 +626,6 @@ export default function DirectBookingPanel({
                   )}
 
                   <DatesConfirmedNote t={t} />
-                  <NonRefundableNote t={t} />
                   {step === "dates" ? (
                     <button
                       type="button"
@@ -689,10 +690,30 @@ export default function DirectBookingPanel({
                         </label>
                         )}
                       </fieldset>
+                      <label className="flex cursor-pointer items-start gap-2 pt-1 text-sm text-stone-700">
+                        <input
+                          type="checkbox"
+                          required
+                          className="mt-0.5 h-4 w-4 shrink-0 accent-stone-900"
+                          checked={agreedToTerms}
+                          onChange={(e) => setAgreedToTerms(e.target.checked)}
+                        />
+                        <span>
+                          {t("I agree to the")}{" "}
+                          <a
+                            href={BOOKING_TERMS_PATH}
+                            target="_blank"
+                            rel="noopener"
+                            className="font-medium text-stone-900 underline underline-offset-2"
+                          >
+                            {t("Booking Terms and Conditions")}
+                          </a>
+                        </span>
+                      </label>
                       {bookError && <p className="text-sm text-red-700" role="alert">{t(bookError)}</p>}
                       <button
                         type="submit"
-                        disabled={submitting || (!cardAvailable && !WIRE_ENABLED)}
+                        disabled={submitting || !agreedToTerms || (!cardAvailable && !WIRE_ENABLED)}
                         className="flex w-full items-center justify-center gap-2 rounded-lg bg-stone-900 px-6 py-3 font-medium text-white hover:bg-stone-800 disabled:opacity-60"
                       >
                         {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
@@ -702,9 +723,6 @@ export default function DirectBookingPanel({
                             : t("Continue to secure payment")
                           : "Hold dates & pay by wire"}
                       </button>
-                      <p className="text-xs font-medium text-stone-700">
-                        {t("By continuing, you agree that all payments are non-refundable.")}
-                      </p>
                       <p className="text-xs text-stone-500">
                         {method === "card"
                           ? t("Dates stay open until payment is approved. If they get booked in the meantime, you won't be charged.")

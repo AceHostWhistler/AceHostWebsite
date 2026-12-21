@@ -1,5 +1,6 @@
 import React from "react";
 import Head from "next/head";
+import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
@@ -120,10 +121,12 @@ const TermsOfService = () => {
                   starting within 30 days must be paid in full at booking.
                 </p>
                 <p>
-                  <strong>All payments are non-refundable.</strong> This applies
-                  to payments in full, deposits and balance payments made on our
-                  website. We recommend travel insurance in case your plans
-                  change.
+                  Every stay booked on our website is covered by our{" "}
+                  <Link href="/booking-terms" className="underline">
+                    Booking Terms and Conditions
+                  </Link>
+                  , which you agree to before you pay. They cover payments,
+                  cancellations, security deposits and house rules.
                 </p>
               </section>
 

@@ -42,6 +42,9 @@ export const BookBody = StayBody.extend({
   company: z.string().optional().default(""),
   /** Card checkout: pay everything now, or 49% now and 51% later. */
   paymentPlan: z.enum(["full", "deposit"]).optional().default("full"),
+  /** The guest ticked "I agree to the Booking Terms and Conditions". */
+  acceptedTerms: z.literal(true, { error: "Please agree to the Booking Terms and Conditions to book." }),
+  termsVersion: z.string().trim().max(40).optional().default(""),
 });
 
 export function clientIp(req: NextApiRequest): string {

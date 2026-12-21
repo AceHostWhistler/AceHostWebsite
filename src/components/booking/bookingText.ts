@@ -83,7 +83,8 @@ const ZH: Record<string, string> = {
   "Secure checkout with Stripe. We check the dates again right before taking payment.":
     "通过 Stripe 安全付款。扣款前我们会再次确认日期。",
   "Continue to secure payment": "继续安全付款",
-  "By continuing, you agree that all payments are non-refundable.": "继续即表示您同意所有款项概不退还。",
+  "I agree to the": "我已阅读并同意",
+  "Booking Terms and Conditions": "《预订条款与条件》",
   "Dates stay open until payment is approved. If they get booked in the meantime, you won't be charged.":
     "付款获批前日期保持开放。如在此期间被他人预订，您不会被扣款。",
   "Check-out must be after check-in.": "退房日期必须晚于入住日期。",
@@ -116,7 +117,6 @@ const ZH: Record<string, string> = {
     "此日历与我们的预订系统及所有预订渠道直接同步，团队每天监控。日期显示可订即可预订。",
   "Your dates are available.": "您的日期可以预订。",
   "We just checked them live, and they're checked again the moment you book.": "我们刚刚实时确认过，预订时还会再次确认。",
-  "All payments are non-refundable.": "所有款项概不退还。",
   "Please check your dates and guest count before you book.": "预订前请核对日期和入住人数。",
   "Book directly with AceHost, the local team that manages this home": "直接向管理此房源的本地团队 AceHost 预订",
   "Secure payment by Stripe. Your card details never touch our site": "由 Stripe 安全处理付款，您的银行卡信息不会经过我们的网站",
@@ -191,7 +191,8 @@ const ZHT: Record<string, string> = {
   "Secure checkout with Stripe. We check the dates again right before taking payment.":
     "通過 Stripe 安全付款。扣款前我們會再次確認日期。",
   "Continue to secure payment": "繼續安全付款",
-  "By continuing, you agree that all payments are non-refundable.": "繼續即表示您同意所有款項概不退還。",
+  "I agree to the": "我已閱讀並同意",
+  "Booking Terms and Conditions": "《預訂條款與條件》",
   "Dates stay open until payment is approved. If they get booked in the meantime, you won't be charged.":
     "付款核准前日期保持開放。如在此期間被他人預訂，您不會被扣款。",
   "Check-out must be after check-in.": "退房日期必須晚於入住日期。",
@@ -224,7 +225,6 @@ const ZHT: Record<string, string> = {
     "此日曆與我們的預訂系統及所有訂房平台直接同步，團隊每天監控。日期顯示可訂即可預訂。",
   "Your dates are available.": "您的日期可以預訂。",
   "We just checked them live, and they're checked again the moment you book.": "我們剛剛即時確認過，預訂時還會再次確認。",
-  "All payments are non-refundable.": "所有款項概不退還。",
   "Please check your dates and guest count before you book.": "預訂前請核對日期和入住人數。",
   "Book directly with AceHost, the local team that manages this home": "直接向管理此房源的本地團隊 AceHost 預訂",
   "Secure payment by Stripe. Your card details never touch our site": "由 Stripe 安全處理付款，您的信用卡資料不會經過我們的網站",
@@ -300,8 +300,8 @@ const ES: Record<string, string> = {
   "Secure checkout with Stripe. We check the dates again right before taking payment.":
     "Pago seguro con Stripe. Volvemos a revisar las fechas justo antes de cobrar.",
   "Continue to secure payment": "Continuar al pago seguro",
-  "By continuing, you agree that all payments are non-refundable.":
-    "Al continuar, aceptas que ningún pago es reembolsable.",
+  "I agree to the": "Acepto los",
+  "Booking Terms and Conditions": "Términos y condiciones de reserva",
   "Dates stay open until payment is approved. If they get booked in the meantime, you won't be charged.":
     "Las fechas siguen abiertas hasta que se apruebe el pago. Si alguien más las reserva mientras tanto, no se te cobrará.",
   "Check-out must be after check-in.": "La salida debe ser después de la llegada.",
@@ -338,7 +338,6 @@ const ES: Record<string, string> = {
   "Your dates are available.": "Tus fechas están disponibles.",
   "We just checked them live, and they're checked again the moment you book.":
     "Las acabamos de revisar en tiempo real y se vuelven a revisar al reservar.",
-  "All payments are non-refundable.": "Ningún pago es reembolsable.",
   "Please check your dates and guest count before you book.": "Revisa tus fechas y el número de huéspedes antes de reservar.",
   "Book directly with AceHost, the local team that manages this home":
     "Reserva directamente con AceHost, el equipo local que administra esta casa",
@@ -392,7 +391,7 @@ export const bookingF = {
   continuePay: (lang: BookingLang, amount: string) =>
     lang === "zht" ? `繼續支付 ${amount}` : lang === "zh" ? `继续支付 ${amount}` : lang === "es" ? `Continuar para pagar ${amount}` : `Continue to pay ${amount}`,
   fullToday: (lang: BookingLang, amount: string) =>
-    lang === "zht" ? `今日支付 ${amount}，概不退還。` : lang === "zh" ? `今日支付 ${amount}，概不退还。` : lang === "es" ? `${amount} hoy. No reembolsable.` : `${amount} today. Non-refundable.`,
+    lang === "zht" ? `今日支付 ${amount}。` : lang === "zh" ? `今日支付 ${amount}。` : lang === "es" ? `${amount} hoy.` : `${amount} today.`,
   depositTitle: (lang: BookingLang, now: string, later: string, date: string) =>
     lang === "zht"
       ? `今日支付 ${now}，${date} 支付 ${later}`
@@ -403,12 +402,12 @@ export const bookingF = {
         : `Pay ${now} today, then ${later} on ${date}`,
   depositNote: (lang: BookingLang) =>
     lang === "zht"
-      ? "現在支付 49%，其餘 51% 將在入住前 30 天用您結帳時儲存的信用卡自動扣款。兩筆款項均不退還。"
+      ? "現在支付 49%，其餘 51% 將在入住前 30 天用您結帳時儲存的信用卡自動扣款。"
       : lang === "zh"
-      ? "现在支付 49%，其余 51% 将在入住前 30 天用您结账时保存的银行卡自动扣款。两笔款项均不退还。"
+      ? "现在支付 49%，其余 51% 将在入住前 30 天用您结账时保存的银行卡自动扣款。"
       : lang === "es"
-        ? "49% ahora. El 51% restante se cobra automáticamente 30 días antes de la llegada con la tarjeta que guardes al pagar. Ningún pago es reembolsable."
-        : "49% now. The remaining 51% is charged automatically 30 days before arrival, using the card you save at checkout. Both payments are non-refundable.",
+        ? "49% ahora. El 51% restante se cobra automáticamente 30 días antes de la llegada con la tarjeta que guardes al pagar."
+        : "49% now. The remaining 51% is charged automatically 30 days before arrival, using the card you save at checkout.",
   depositThanks: (lang: BookingLang, date: string) =>
     lang === "zht"
       ? `謝謝，我們已收到您的訂金。其餘 51% 將於 ${date} 自動扣款。確認函將很快寄送到您的電子信箱。`
