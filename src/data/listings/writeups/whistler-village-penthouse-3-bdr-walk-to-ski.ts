@@ -34,7 +34,7 @@ const tyndallPenthouseWriteup: ListingWriteupContent = {
       alt: "Whistler Village Penthouse interior",
     },
     paragraphs: [
-      "Hosting up to 8 guests comfortably, the home features 4 sleeping areas, 5 beds (plus 1 futon sofa bed with extra linens/sheets), and 2 full bathrooms. One of the highlights is the unique loft bedroom with a bunk bed (double on the bottom, single on top), tall ceilings and a cozy chalet feel that kids and extra guests absolutely love. The main bedrooms are warm and inviting with plenty of natural light, making it the perfect place to unwind after a full day outdoors.",
+      "Hosting up to 8 guests comfortably, the home features 4 sleeping areas, 5 beds (plus 1 futon sofa bed with extra linens/sheets), and 2 full bathrooms. One of the highlights is the unique loft bedroom with a bunk bed (queen on the bottom, single on top), tall ceilings and a cozy chalet feel that kids and extra guests absolutely love. The main bedrooms are warm and inviting with plenty of natural light, making it the perfect place to unwind after a full day outdoors.",
       "Enjoy a fully equipped kitchen for home-cooked dinners, a spacious living room for evening hangouts and movie nights, and complimentary parking included with your stay. This is the ideal base for families, friends or small groups looking to enjoy Whistler with comfort, style and convenience.",
       "Ski in Ski out Access: No need to enter a vehicle to access the slopes, though the condo is about an 8-10 minute walk to and from the slopes.",
       "Air Coolant Units: Not Central AC, rather we have 1 coolant unit in the living room and Master. Keeping the house nice and cool on the hottest summer days. Fill units with water and ice like a humidifier, and refill every 24-48 hours. They work very well and brand new!",
@@ -67,7 +67,7 @@ const tyndallPenthouseWriteup: ListingWriteupContent = {
           {
             name: "Bedroom 2 (Loft)",
             details:
-              "Bunk bed with a double bed on the bottom and a single bed on top. The loft is reached by a staircase and overlooks the living room.",
+              "Bunk bed with a queen bed on the bottom and a single bed on top. The loft is reached by a staircase and overlooks the living room.",
           },
           {
             name: "Bedroom 3",
