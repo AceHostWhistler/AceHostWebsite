@@ -408,6 +408,14 @@ export const bookingF = {
       : lang === "es"
         ? "49% ahora. El 51% restante se cobra automáticamente 30 días antes de la llegada con la tarjeta que guardes al pagar."
         : "49% now. The remaining 51% is charged automatically 30 days before arrival, using the card you save at checkout.",
+  damageDeposit: (lang: BookingLang, amount: string) =>
+    lang === "zht"
+      ? `損壞押金：入住前 3 天在您的信用卡上預授權 ${amount}（不扣款），退房 5 天後釋放。`
+      : lang === "zh"
+      ? `损坏押金：入住前 3 天在您的银行卡上预授权 ${amount}（不扣款），退房 5 天后释放。`
+      : lang === "es"
+        ? `Depósito por daños: retención de ${amount} en tu tarjeta (no es un cargo) desde 3 días antes de la llegada, liberada 5 días después de la salida.`
+        : `Damage deposit: a ${amount} hold on your card (not a charge) from 3 days before arrival, released 5 days after departure.`,
   depositThanks: (lang: BookingLang, date: string) =>
     lang === "zht"
       ? `謝謝，我們已收到您的訂金。其餘 51% 將於 ${date} 自動扣款。確認函將很快寄送到您的電子信箱。`

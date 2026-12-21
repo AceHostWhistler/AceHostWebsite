@@ -11,6 +11,7 @@ import { guestyListingForPath } from "@/data/guestyListingMap";
 import { guestyHomeCardFeePercent } from "@/data/listings/websiteCardFees";
 import { BookBody, clientIp, sendError, throttled } from "@/lib/guesty/api";
 import { BOOKING_TERMS_PATH, BOOKING_TERMS_VERSION } from "@/data/bookingTerms";
+import { depositMetadata } from "@/lib/damageDeposit";
 import {
   createWebsiteDirectQuote,
   websiteDirectCardFeePercent,
@@ -108,6 +109,7 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
     phone: metaValue(body.phone, 30),
     guestEmail: metaValue(body.email, 120),
     acceptedTerms: `yes, version ${metaValue(body.termsVersion || BOOKING_TERMS_VERSION, 40)}`,
+    ...depositMetadata(body.path, body.checkIn, body.checkOut),
     stayTotal: rawQuote.total.toFixed(2),
     stayNow: stayNow.toFixed(2),
     stayBalance: plan === "deposit" ? stayParts.later.toFixed(2) : "0",
@@ -136,6 +138,11 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
     plan === "deposit"
       ? `${body.checkIn} to ${body.checkOut}, ${body.guests} guests. Includes cleaning and taxes. Remaining ${money(parts.later, quote.currency)} is charged automatically ${BALANCE_DAYS_BEFORE} days before arrival (${due}).`
       : `${body.checkIn} to ${body.checkOut}, ${body.guests} guests. Includes cleaning and taxes.`;
+
+  const depositAmount = Number(metadata.depositAmount) || 0;
+  const depositNote = depositAmount
+    ? ` (${money(depositAmount, quote.currency)}, held 3 days before arrival and released 5 days after departure)`
+    : "";
 
   const session = await getStripe().checkout.sessions.create({
     mode: "payment",
@@ -175,8 +182,8 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
       submit: {
         message:
           plan === "deposit"
-            ? `By paying you agree to the [AceHost Booking Terms and Conditions](${origin}${BOOKING_TERMS_PATH}) and authorize AceHost to securely save your card and charge the remaining ${money(parts.later, quote.currency)} on ${due} (${BALANCE_DAYS_BEFORE} days before arrival), and any charges under the terms.`
-            : `By paying you agree to the [AceHost Booking Terms and Conditions](${origin}${BOOKING_TERMS_PATH}) and authorize AceHost to securely save your card for any charges under the terms.`,
+            ? `By paying you agree to the [AceHost Booking Terms and Conditions](${origin}${BOOKING_TERMS_PATH}) and authorize AceHost to securely save your card, charge the remaining ${money(parts.later, quote.currency)} on ${due} (${BALANCE_DAYS_BEFORE} days before arrival), and place the damage deposit hold${depositNote}.`
+            : `By paying you agree to the [AceHost Booking Terms and Conditions](${origin}${BOOKING_TERMS_PATH}) and authorize AceHost to securely save your card and place the damage deposit hold${depositNote}.`,
       },
     },
     success_url: `${origin}${returnPath}?booking=paid&session_id={CHECKOUT_SESSION_ID}#book`,

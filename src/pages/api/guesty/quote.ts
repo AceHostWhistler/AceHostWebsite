@@ -2,6 +2,7 @@ import { sweepExpiredHolds } from "@/lib/guesty/holds";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { createQuote, listingTermsDetails } from "@/lib/guesty/booking";
 import { guestyListingForPath } from "@/data/guestyListingMap";
+import { damageDepositForPath } from "@/data/listings/damageDeposits";
 import { guestyHomeCardFeePercent } from "@/data/listings/websiteCardFees";
 import { sendError, StayBody } from "@/lib/guesty/api";
 import { cardQuote, foldCardFeeIntoQuote } from "@/lib/payments";
@@ -37,6 +38,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       cancellationPolicy: quote.cancellationPolicy,
       // Display only: /checkout recomputes the split from a fresh quote.
       payment: cardQuote(quote.total, checkIn),
+      damageDeposit: damageDepositForPath(path),
       // Filled into the guest's Booking Terms (rental details).
       home: direct
         ? { location: "Whistler, BC, Canada", checkInTime: "16:00", checkOutTime: "10:00", maxGuests: direct.guests }

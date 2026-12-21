@@ -36,6 +36,8 @@ type Quote = {
     canSplit: boolean;
     wireEmail: string;
   };
+  /** Damage deposit card hold, in the quote currency. */
+  damageDeposit?: number;
   /** Home details for the guest's Booking Terms. */
   home?: { location: string; checkInTime: string; checkOutTime: string; maxGuests: number | null } | null;
 };
@@ -157,6 +159,7 @@ export default function DirectBookingPanel({
           balance: dueToday < grandTotal ? quote.payment?.balance : undefined,
           balanceDueDate: dueToday < grandTotal ? quote.payment?.balanceDueDate : undefined,
           guestName: `${form.firstName} ${form.lastName}`.trim() || undefined,
+          damageDeposit: quote.damageDeposit || undefined,
         }
       : undefined;
 
@@ -598,6 +601,11 @@ export default function DirectBookingPanel({
                     <span>{t("Total")}</span>
                     <span>{money(grandTotal)}</span>
                   </div>
+                  {!!quote.damageDeposit && (
+                    <p className="mt-2 text-xs text-stone-600">
+                      {bookingF.damageDeposit(lang, cadExact(quote.damageDeposit))}
+                    </p>
+                  )}
                   {method === "card" && quote.payment?.canSplit && (
                     <fieldset className="mt-3 space-y-2">
                       <legend className="mb-1 text-xs uppercase tracking-wide text-stone-500">{t("How you pay")}</legend>

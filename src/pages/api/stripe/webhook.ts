@@ -1,3 +1,4 @@
+import { placeDepositIfDue } from "@/lib/damageDeposit";
 import type { NextApiRequest, NextApiResponse } from "next";
 import type Stripe from "stripe";
 import {
@@ -219,6 +220,7 @@ async function finalizeWebsiteDirectStay(
     ...m,
     websiteConfirmationCode: confirmationCode,
   });
+  await placeDepositIfDue(pi.id);
 }
 
 async function recordWebsiteDirectPayment(
@@ -403,6 +405,7 @@ async function finalizeAuthorizedStay(
     guestyConfirmationCode: confirmationCode,
   });
   await emailOfferUsed(session, pi, { ...m, guestyConfirmationCode: confirmationCode });
+  await placeDepositIfDue(pi.id);
 }
 
 /** The coupon a private offer checkout was priced with, so Guesty books the same price. */

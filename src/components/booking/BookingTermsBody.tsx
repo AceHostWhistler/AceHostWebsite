@@ -1,3 +1,4 @@
+import { depositHoldDate as depositFrom, depositReleaseDate as depositTo } from "@/data/listings/damageDeposits";
 import { BOOKING_TERMS_INTRO, bookingTerms, longDate, money, termsClock, type TermsHome } from "@/data/bookingTerms";
 
 /** The Booking Terms, filled in with the guest's home and stay when known. */
@@ -18,7 +19,9 @@ export default function BookingTermsBody({ home }: { home?: TermsHome }) {
             ? `${money(home.dueNow, home.currency)} today, ${money(home.balance, home.currency)} on ${longDate(home.balanceDueDate)}`
             : `${money(home.dueNow, home.currency)} today`,
         ],
-        ["Security deposit", "None"],
+        ...(home.damageDeposit
+          ? ([["Damage deposit", `${money(home.damageDeposit, home.currency)} card hold from ${longDate(depositFrom(home.checkIn))}, released ${longDate(depositTo(home.checkOut))}`]] as [string, string][])
+          : []),
       ]
     : [];
   return (

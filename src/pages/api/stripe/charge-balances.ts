@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { chargeDueBalances } from "@/lib/stripeBalance";
+import { runDamageDeposits } from "@/lib/damageDeposit";
 
 /**
  * Daily job: charge the remaining 51% on split website bookings whose
@@ -12,7 +13,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   try {
     const result = await chargeDueBalances();
-    return res.status(200).json({ ok: true, ...result });
+    // Same daily run: place, renew and release damage deposit holds.
+    const deposits = await runDamageDeposits().catch((err) => {
+      console.error("[stripe] damage deposits", err);
+      return { error: "deposit job failed" };
+    });
+    return res.status(200).json({ ok: true, ...result, deposits });
   } catch (err) {
     console.error("[stripe] charge-balances", err);
     return res.status(500).json({ error: "Charge job failed" });

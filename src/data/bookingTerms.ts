@@ -33,6 +33,8 @@ export type TermsHome = {
   balance?: number;
   balanceDueDate?: string | null;
   guestName?: string;
+  /** Damage deposit hold, in the booking currency. */
+  damageDeposit?: number;
 };
 
 function clock(hhmm: string) {
@@ -92,10 +94,15 @@ export function bookingTerms(home?: TermsHome): TermsSection[] {
     ],
   },
   {
-    title: "4. Damage",
+    title: "4. Damage deposit and damage",
     paragraphs: [
-      "There is no security deposit. You are responsible for damage that you, your party or your visitors cause during your stay. Normal wear and tear is not included.",
-      "Any damage that AceHost reasonably finds to be the guest's fault may be charged to the card you booked with. We'll send you an invoice with photos and receipts for any charge.",
+      home?.damageDeposit
+        ? `A damage deposit of ${money(home.damageDeposit, home.currency)} is held on the card you booked with, starting 3 days before arrival. This is a hold, not a charge: the money stays in your account.`
+        : "Each home has a damage deposit (from CAD 300), shown in your rental details when you book. It is held on the card you booked with, starting 3 days before arrival. This is a hold, not a charge: the money stays in your account.",
+      "Card holds only last about a week, so for longer stays we release the hold and place a new one before it expires. You may briefly see two holds on your statement while this happens.",
+      "The hold is released 5 days after departure. If there is a charge, we'll confirm it with you first and show you exactly what it's for.",
+      "You are responsible for damage that you, your party or your visitors cause during your stay. Normal wear and tear is not included. Any damage that AceHost reasonably finds to be the guest's fault may be charged from the hold or to the card you booked with. We'll send you an invoice with photos and receipts for any charge.",
+      "If the hold can't be placed on your card, we'll contact you to arrange another card or payment before arrival.",
     ],
   },
   {
