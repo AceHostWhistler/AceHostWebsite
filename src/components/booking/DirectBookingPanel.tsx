@@ -461,7 +461,9 @@ export default function DirectBookingPanel({
                 </button>
               </div>
               {!days ? (
-                <p className="flex items-center gap-2 py-16 text-stone-600">
+                // Same height as a loaded month (label + weekdays + 6 rows), so
+                // the page below does not jump when availability arrives.
+                <p className="flex min-h-[22.75rem] items-center justify-center gap-2 text-stone-600">
                   <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> {t("Loading live availability…")}
                 </p>
               ) : (
@@ -474,7 +476,8 @@ export default function DirectBookingPanel({
                       <div className="grid grid-cols-7 text-center text-xs text-stone-500">
                         {WEEKDAYS.map((w) => <div key={w} className="py-1">{w}</div>)}
                       </div>
-                      <div className="grid grid-cols-7 gap-y-1">
+                      {/* Room for 6 week rows in every month keeps the panel one height. */}
+                      <div className="grid min-h-[19.25rem] grid-cols-7 content-start gap-y-1">
                         {cells.map((iso, i) => {
                           if (!iso) return <div key={`e${i}`} />;
                           const d = days.get(iso);

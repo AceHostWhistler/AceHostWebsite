@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { toISO, todayISO } from "./dates";
 
@@ -13,9 +13,9 @@ type Props = {
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
-function monthStart(offset: number): Date {
-  const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth() + offset, 1);
+function monthStart(todayIso: string, offset: number): Date {
+  const [y, m] = todayIso.split("-").map(Number);
+  return new Date(y, m - 1 + offset, 1);
 }
 
 function monthOffsetOf(iso: string): number {
@@ -32,7 +32,12 @@ function monthOffsetOf(iso: string): number {
 export default function DateRangeCalendar({ checkIn, checkOut, onChange, maxMonthsAhead = 24 }: Props) {
   const [offset, setOffset] = useState(() => monthOffsetOf(checkIn));
   const [hover, setHover] = useState("");
-  const today = todayISO();
+  // The visitor's own date, known only in the browser. The page HTML is built
+  // on a server in UTC (and cached), so dates rendered there can be a day or
+  // a month off and would not match on hydration. Until mounted, render the
+  // empty frame at full height.
+  const [today, setToday] = useState("");
+  useEffect(() => setToday(todayISO()), []);
 
   const pick = (day: string) => {
     if (!checkIn || checkOut || day <= checkIn) {
@@ -68,17 +73,45 @@ export default function DateRangeCalendar({ checkIn, checkOut, onChange, maxMont
         </button>
         {[0, 1].map((i) => (
           <div key={i} className={i === 1 ? "hidden sm:block" : ""}>
-            <Month
-              start={monthStart(offset + i)}
-              today={today}
-              checkIn={checkIn}
-              rangeEnd={rangeEnd}
-              onPick={pick}
-              onHover={setHover}
-            />
+            {today ? (
+              <Month
+                start={monthStart(today, offset + i)}
+                today={today}
+                checkIn={checkIn}
+                rangeEnd={rangeEnd}
+                onPick={pick}
+                onHover={setHover}
+              />
+            ) : (
+              <MonthFrame />
+            )}
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** Six week rows: every month takes the same height, loaded or not. */
+const DAYS_GRID_CLASS = "grid min-h-[15rem] grid-cols-7 content-start";
+
+function WeekdayHeader() {
+  return (
+    <div className="grid grid-cols-7 text-center text-[11px] font-medium text-stone-500">
+      {WEEKDAYS.map((w) => (
+        <div key={w} className="pb-2">{w}</div>
+      ))}
+    </div>
+  );
+}
+
+/** Placeholder with a loaded month's exact layout, shown before hydration. */
+function MonthFrame() {
+  return (
+    <div aria-hidden="true">
+      <p className="mb-3 text-center text-sm font-semibold text-stone-900">{"\u00a0"}</p>
+      <WeekdayHeader />
+      <div className={DAYS_GRID_CLASS} />
     </div>
   );
 }
@@ -111,12 +144,8 @@ function Month({
       <p className="mb-3 text-center text-sm font-semibold text-stone-900">
         {start.toLocaleDateString("en-CA", { month: "long", year: "numeric" })}
       </p>
-      <div className="grid grid-cols-7 text-center text-[11px] font-medium text-stone-500">
-        {WEEKDAYS.map((w) => (
-          <div key={w} className="pb-2">{w}</div>
-        ))}
-      </div>
-      <div className="grid grid-cols-7" onMouseLeave={() => onHover("")}>
+      <WeekdayHeader />
+      <div className={DAYS_GRID_CLASS} onMouseLeave={() => onHover("")}>
         {cells.map((day, i) => {
           if (!day) return <div key={`e${i}`} />;
           const past = day < today;
