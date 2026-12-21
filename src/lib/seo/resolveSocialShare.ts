@@ -1,5 +1,5 @@
 import { allArticles } from "@/utils/blogArticles";
-import { getListing } from "@/data/listings";
+import type { ListingData } from "@/data/listings/types";
 import { businessInfo } from "@/data/seo/business";
 import { getPropertyCardCoverImage } from "@/lib/seo/propertyCardCovers";
 import {
@@ -148,15 +148,21 @@ const articleByLink = new Map(
   allArticles.map((article) => [article.link, article])
 );
 
+/** What the share tags need from a listing page's own props. */
+export type ListingShareSource = Pick<ListingData, "slug" | "seo" | "photos">;
+
 function resolveListingSocialShare(
   slug: string,
-  prefix: "listings" | "worldwide-listings" | "vancouver-listings"
+  prefix: "listings" | "worldwide-listings" | "vancouver-listings",
+  pageListing?: ListingShareSource | null
 ): SocialSharePayload | null {
   const listingPath = `/${prefix}/${slug}`;
   const cardCover = getPropertyCardCoverImage(listingPath);
 
   if (prefix === "listings") {
-    const listing = getListing(slug);
+    // The listing page passes its own listing in props, so the browser does
+    // not need every home's data to build these tags.
+    const listing = pageListing?.slug === slug ? pageListing : undefined;
     if (listing) {
       return {
         title: listing.seo.title,
@@ -193,7 +199,8 @@ function resolveListingSocialShare(
 
 export function resolveSocialShare(
   path: string,
-  locales: readonly string[] = ["en"]
+  locales: readonly string[] = ["en"],
+  pageListing?: ListingShareSource | null
 ): SocialSharePayload {
   const normalizedPath = normalizePath(path, locales);
 
@@ -242,7 +249,7 @@ export function resolveSocialShare(
   ] as const) {
     const match = normalizedPath.match(new RegExp(`^/${prefix}/([^/]+)$`));
     if (match) {
-      const resolved = resolveListingSocialShare(match[1], prefix);
+      const resolved = resolveListingSocialShare(match[1], prefix, pageListing);
       if (resolved) return resolved;
     }
   }

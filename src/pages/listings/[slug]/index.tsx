@@ -2,7 +2,11 @@ import React from "react";
 import { GetStaticPaths, GetStaticProps } from "next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import PropertyListingLayout from "@/components/PropertyListingLayout";
-import { GuestyMediaProvider } from "@/components/listingWriteup";
+import {
+  GuestyMediaProvider,
+  ListingWriteup,
+  type ListingWriteupContent,
+} from "@/components/listingWriteup";
 import { getListing, listingSlugs } from "@/data/listings";
 import { guestyListingForPath } from "@/data/guestyListingMap";
 import type { ListingData } from "@/data/listings/types";
@@ -13,19 +17,20 @@ interface ListingPageProps {
   listingData: ListingData;
   /** Photos and bed layout from Guesty; null for homes not in Guesty. */
   guesty: GuestyListingMedia | null;
+  /**
+   * This home's writeup (what its details/<slug>.tsx renders). Sent as props
+   * so the page's JavaScript holds one home's copy, not every listing's.
+   */
+  writeup: ListingWriteupContent;
 }
 
-export default function ListingPage({ slug, listingData, guesty }: ListingPageProps) {
-  const entry = getListing(slug);
-  if (!entry) return null;
-
-  const { Details } = entry;
+export default function ListingPage({ listingData, guesty, writeup }: ListingPageProps) {
   const photos = guesty ? guesty.photos.map((photo) => photo.url) : listingData.photos;
 
   return (
     <GuestyMediaProvider value={guesty}>
       <PropertyListingLayout listing={listingData} guesty={guesty}>
-        <Details photos={photos} />
+        <ListingWriteup photos={photos} content={writeup} />
       </PropertyListingLayout>
     </GuestyMediaProvider>
   );
@@ -51,6 +56,15 @@ export const getStaticProps: GetStaticProps<ListingPageProps> = async (
   }
 
   const { Details: _Details, ...listingData } = entry;
+  const { listingWriteups } = await import("@/data/listings/writeupIndex");
+  const { listingMetas } = await import("@/data/listings/listingMeta");
+  const writeup = listingWriteups[slug];
+  if (!writeup || !listingMetas[slug]) {
+    // Fail the build rather than ship a listing without its copy or share tags.
+    throw new Error(
+      `Listing "${slug}" is missing from src/data/listings/writeupIndex.ts or listingMeta.ts`
+    );
+  }
   const { getGuestyMediaForPath, GUESTY_MEDIA_REVALIDATE_SEC } = await import(
     "@/lib/guesty/listingMedia"
   );
@@ -77,6 +91,8 @@ export const getStaticProps: GetStaticProps<ListingPageProps> = async (
       slug,
       listingData,
       guesty,
+      // JSON round trip drops undefined fields, which props cannot carry.
+      writeup: JSON.parse(JSON.stringify(writeup)) as ListingWriteupContent,
       ...(await serverSideTranslations(context.locale || "en", ["common"])),
     },
     // Homes in Guesty refresh their photos and beds; others stay static.

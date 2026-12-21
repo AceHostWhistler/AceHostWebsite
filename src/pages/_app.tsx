@@ -12,7 +12,10 @@ import {
 } from "@/lib/seo/schema";
 import { businessInfo, SITE_URL } from "@/data/seo/business";
 import { instrumentSans } from "@/lib/fonts";
-import { resolveSocialShare } from "@/lib/seo/resolveSocialShare";
+import {
+  resolveSocialShare,
+  type ListingShareSource,
+} from "@/lib/seo/resolveSocialShare";
 import {
   isLogoShareImage,
   LOGO_SHARE_HEIGHT,
@@ -72,9 +75,10 @@ function App({ Component, pageProps }: AppProps) {
     };
   }, [canonicalPath]);
 
+  const pageListing = pageProps.listingData as ListingShareSource | undefined;
   const socialShare = useMemo(
-    () => resolveSocialShare(resolvedPath, locales),
-    [resolvedPath, locales]
+    () => resolveSocialShare(resolvedPath, locales, pageListing),
+    [resolvedPath, locales, pageListing]
   );
   const shareImageUrl = toAbsoluteImageUrl(socialShare.image);
   const ogTitle = socialShare.socialTitle ?? socialShare.title;

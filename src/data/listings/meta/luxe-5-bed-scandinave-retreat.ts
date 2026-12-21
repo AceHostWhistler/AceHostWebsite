@@ -1,6 +1,6 @@
 import type { ListingData } from "../types";
 import { SCANDINAVE_PHOTOS } from "@/data/scandinavePhotos";
-import { getPropertyAirbnbLink } from "@/data/propertyAirbnbLinks";
+import { EXTRA_PROPERTY_AIRBNB_LINKS } from "@/data/properties/extraAirbnbLinks";
 
 const listing: ListingData = {
   slug: "luxe-5-bed-scandinave-retreat",
@@ -19,7 +19,7 @@ const listing: ListingData = {
     priceRange: "$450-$1,200+ per night",
     winterPrice: "$750-$1,600+ Nightly | Winter",
     holidayPrice: "$2,300-$3,100+ Nightly | Christmas & NY",
-    airbnbLink: getPropertyAirbnbLink("luxe-5-bed-scandinave-retreat"),
+    airbnbLink: EXTRA_PROPERTY_AIRBNB_LINKS["luxe-5-bed-scandinave-retreat"],
   },
   galleryTitle: "Luxe 5-BED Scandinave Retreat",
   photoAltPrefix: "Luxe 5-BED Scandinave Retreat - Walk to Slopes",

@@ -1,4 +1,4 @@
-import { getListing } from "@/data/listings";
+import { getListingMeta } from "@/data/listings/listingMeta";
 import { isHiddenFromBlogs } from "@/data/blog/hiddenFromBlogs";
 
 export type WinterNeighbourhoodPropertyRef = {
@@ -28,7 +28,7 @@ export function resolveWinterProperty(
   }
 
   if (ref.slug) {
-    const listing = getListing(ref.slug);
+    const listing = getListingMeta(ref.slug);
     if (listing) {
       const resolved = {
         name: listing.header.title,

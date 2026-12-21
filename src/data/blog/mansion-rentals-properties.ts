@@ -1,4 +1,4 @@
-import { listings } from "@/data/listings";
+import { listingMetas as listings } from "@/data/listings/listingMeta";
 import { getPropertyAirbnbLink } from "@/data/propertyAirbnbLinks";
 
 export interface MansionRentalProperty {
