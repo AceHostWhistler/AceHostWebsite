@@ -62,16 +62,16 @@ const tyndallPenthouseWriteup: ListingWriteupContent = {
         bedrooms: [
           {
             name: "Bedroom 1",
-            details: "King bed.",
+            details: "King bed with a private ensuite bathroom.",
           },
           {
             name: "Bedroom 2 (Loft)",
             details:
-              "Bunk bed with a double bed on the bottom and a single bed on top. The loft overlooks the living room.",
+              "Bunk bed with a double bed on the bottom and a single bed on top. The loft is reached by a staircase and overlooks the living room.",
           },
           {
             name: "Bedroom 3",
-            details: "Queen bed.",
+            details: "Queen bed with a private ensuite bathroom.",
           },
           {
             name: "Living room",
