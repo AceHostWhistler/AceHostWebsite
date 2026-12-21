@@ -61,18 +61,21 @@ const tyndallPenthouseWriteup: ListingWriteupContent = {
         label: "Penthouse",
         bedrooms: [
           {
-            name: "Bedrooms",
-            details: "Two full bedrooms with warm, inviting layouts and plenty of natural light.",
+            name: "Bedroom 1",
+            details: "King bed.",
           },
           {
-            name: "Loft bedroom",
+            name: "Bedroom 2 (Loft)",
             details:
-              "Unique loft with a bunk bed (double on the bottom, single on top), tall ceilings and a cozy chalet feel that kids and extra guests love.",
+              "Bunk bed with a double bed on the bottom and a single bed on top. The loft overlooks the living room.",
+          },
+          {
+            name: "Bedroom 3",
+            details: "Queen bed.",
           },
           {
             name: "Living room",
-            details:
-              "Pullout futon sofa bed with extra linens and sheets for additional sleeping space.",
+            details: "Futon sofa bed, with extra linens available.",
           },
         ],
       },
