@@ -6,6 +6,7 @@ import { currencyLabel, CurrencyPicker, useDisplayCurrency } from "./currency";
 import { BookDirectReasons, DatesConfirmedNote, GoogleReviewsCard, LiveSyncNote } from "./BookingTrust";
 import { BOOKING_TERMS_PATH, BOOKING_TERMS_VERSION, type TermsHome } from "@/data/bookingTerms";
 import BookingTermsBody from "./BookingTermsBody";
+import ContactHostButton from "./ContactHostButton";
 import { listingIncludesVipConcierge } from "@/data/listings/vipConcierge";
 import { airbnbStayUrl } from "@/lib/airbnbStay";
 import { useSiteLanguage } from "@/lib/siteLanguage";
@@ -412,6 +413,17 @@ export default function DirectBookingPanel({
         <p className="mt-1 text-sm text-stone-600">
           {bookingF.intro(lang, propertyName)}
         </p>
+        <ContactHostButton
+          className="mt-2"
+          t={t}
+          propertyName={propertyName}
+          guests={guests}
+          dates={
+            checkIn && checkOut
+              ? `${formatDate(checkIn)} – ${formatDate(checkOut, { month: "short", day: "numeric", year: "numeric" })}`
+              : undefined
+          }
+        />
         {step !== "done" && step !== "confirming" && <LiveSyncNote className="mt-3" t={t} />}
         {notice && step !== "done" && step !== "confirming" && (
           <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200" role="status">

@@ -121,6 +121,15 @@ const ZH: Record<string, string> = {
   "Book directly with AceHost, the local team that manages this home": "直接向管理此房源的本地团队 AceHost 预订",
   "Secure payment by Stripe. Your card details never touch our site": "由 Stripe 安全处理付款，您的银行卡信息不会经过我们的网站",
   "Whistler-based team and VIP concierge on call for your whole stay": "惠斯勒本地团队与 VIP 礼宾服务全程为您待命",
+  "Contact host": "联系房东",
+  Close: "关闭",
+  "Send us a message and we'll reply by email.": "有疑问？给我们留言，我们会通过邮件回复。",
+  "Your name": "您的姓名",
+  "Your message": "您的留言",
+  "Send message": "发送留言",
+  "Message sent": "留言已发送",
+  "Thanks! We'll get back to you shortly.": "谢谢！我们会尽快回复您。",
+  "We couldn't send your message. Please email ben@acehost.ca.": "留言发送失败，请发邮件至 ben@acehost.ca。",
 };
 
 /** Traditional Chinese (Taiwan / Hong Kong readers), converted from ZH with OpenCC (s2twp) and reviewed. */
@@ -229,6 +238,15 @@ const ZHT: Record<string, string> = {
   "Book directly with AceHost, the local team that manages this home": "直接向管理此房源的本地團隊 AceHost 預訂",
   "Secure payment by Stripe. Your card details never touch our site": "由 Stripe 安全處理付款，您的信用卡資料不會經過我們的網站",
   "Whistler-based team and VIP concierge on call for your whole stay": "惠斯勒本地團隊與 VIP 禮賓服務全程為您待命",
+  "Contact host": "聯絡房東",
+  Close: "關閉",
+  "Send us a message and we'll reply by email.": "有疑問？給我們留言，我們會透過電子郵件回覆。",
+  "Your name": "您的姓名",
+  "Your message": "您的留言",
+  "Send message": "傳送留言",
+  "Message sent": "留言已傳送",
+  "Thanks! We'll get back to you shortly.": "謝謝！我們會盡快回覆您。",
+  "We couldn't send your message. Please email ben@acehost.ca.": "留言傳送失敗，請寄信至 ben@acehost.ca。",
 };
 
 const ES: Record<string, string> = {
@@ -345,6 +363,15 @@ const ES: Record<string, string> = {
     "Pago seguro con Stripe. Los datos de tu tarjeta nunca pasan por nuestro sitio",
   "Whistler-based team and VIP concierge on call for your whole stay":
     "Equipo en Whistler y concierge VIP disponibles durante toda tu estancia",
+  "Contact host": "Contactar al anfitrión",
+  Close: "Cerrar",
+  "Send us a message and we'll reply by email.": "Envíanos un mensaje y te responderemos por correo.",
+  "Your name": "Tu nombre",
+  "Your message": "Tu mensaje",
+  "Send message": "Enviar mensaje",
+  "Message sent": "Mensaje enviado",
+  "Thanks! We'll get back to you shortly.": "¡Gracias! Te responderemos pronto.",
+  "We couldn't send your message. Please email ben@acehost.ca.": "No pudimos enviar tu mensaje. Escríbenos a ben@acehost.ca.",
 };
 
 const DICT: Record<BookingLang, Record<string, string> | null> = { en: null, zh: ZH, zht: ZHT, es: ES };
