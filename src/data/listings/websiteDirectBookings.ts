@@ -56,6 +56,7 @@ export const WEBSITE_DIRECT_LISTINGS: WebsiteDirectListing[] = [
     lastNight: "2027-01-01",
     minNights: 5,
     bands: [{ firstNight: "2026-12-28", lastNight: "2027-01-01", nightly: 5000 }],
+    heldStays: [{ checkIn: "2026-12-28", checkOut: "2027-01-01" }],
     cleaningFee: 980,
     weeklyPriceFactor: 0.88,
     cardFeePercent: 0,
