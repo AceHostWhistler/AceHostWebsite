@@ -10,6 +10,7 @@ import { GUESTY_LISTINGS } from "@/data/guestyListingMap";
 import { CALENDAR_ONLY_SEARCH_CARDS } from "@/data/listings/calendarOnlySearch";
 import { WEBSITE_DIRECT_LISTINGS } from "@/data/listings/websiteDirectBookings";
 import { airbnbStayUrl } from "@/lib/airbnbStay";
+import ContactHostButton from "./ContactHostButton";
 
 export type Stay = { checkIn: string; checkOut: string; guests: number };
 
@@ -99,6 +100,10 @@ export default function StaySearchResults({
   }, [checkIn, checkOut, guests]);
 
   const stayQuery = `?checkIn=${checkIn}&checkOut=${checkOut}&guests=${guests}`;
+  const stayLabel =
+    checkIn && checkOut
+      ? `${formatDate(checkIn)} – ${formatDate(checkOut, { month: "short", day: "numeric", year: "numeric" })}`
+      : undefined;
 
   return (
     <section aria-live="polite">
@@ -178,7 +183,16 @@ export default function StaySearchResults({
                         )}
                       </div>
                     </Link>
-                    {!quoted ? (
+                    {quoted ? (
+                      <div className="px-4 pb-4">
+                        <ContactHostButton
+                          className="w-full"
+                          propertyName={card?.name ?? r.title}
+                          guests={guests}
+                          dates={stayLabel}
+                        />
+                      </div>
+                    ) : (
                       <div className="flex flex-wrap gap-2 p-4 pt-3">
                         {airbnb ? (
                           <a
@@ -196,8 +210,14 @@ export default function StaySearchResults({
                         >
                           Enquire
                         </Link>
+                        <ContactHostButton
+                          className="!px-4 !py-2"
+                          propertyName={card?.name ?? r.title}
+                          guests={guests}
+                          dates={stayLabel}
+                        />
                       </div>
-                    ) : null}
+                    )}
                   </div>
                 </li>
               );

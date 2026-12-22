@@ -9,15 +9,18 @@ type Props = {
   /** Dates the guest picked in the calendar, shown in the email if set. */
   dates?: string;
   guests?: number;
-  t: (en: string) => string;
+  /** Panel text; English when left out (search results). */
+  t?: (en: string) => string;
   className?: string;
 };
 
+const english = (en: string) => en;
+
 /**
- * Small "Contact host" link in the booking panel. Opens a short form that goes
+ * Black "Message host" button (booking panel and search results). Opens a short form that goes
  * to /api/contact, the same inbox as the site's contact page.
  */
-export default function ContactHostButton({ propertyName, dates, guests, t, className = "" }: Props) {
+export default function ContactHostButton({ propertyName, dates, guests, t = english, className = "" }: Props) {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [sending, setSending] = useState(false);
@@ -65,17 +68,17 @@ export default function ContactHostButton({ propertyName, dates, guests, t, clas
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`inline-flex items-center gap-1.5 text-sm font-medium text-stone-700 underline underline-offset-2 hover:text-stone-900 ${className}`}
+        className={`inline-flex items-center justify-center gap-2 rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-stone-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 focus-visible:ring-offset-2 ${className}`}
       >
         <MessageCircle className="h-4 w-4" aria-hidden="true" />
-        {t("Contact host")}
+        {t("Message host")}
       </button>
       {open && (
         <div
           className="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 sm:items-center sm:p-6"
           role="dialog"
           aria-modal="true"
-          aria-label={t("Contact host")}
+          aria-label={t("Message host")}
           onClick={close}
         >
           <div
@@ -83,7 +86,7 @@ export default function ContactHostButton({ propertyName, dates, guests, t, clas
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-stone-200 px-5 py-3">
-              <h2 className="text-lg font-medium text-stone-900">{t("Contact host")}</h2>
+              <h2 className="text-lg font-medium text-stone-900">{t("Message host")}</h2>
               <button type="button" onClick={close} className="rounded px-2 py-1 text-sm text-stone-600 hover:bg-stone-100">
                 {t("Close")}
               </button>
