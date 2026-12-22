@@ -71,7 +71,7 @@ const listing: ListingData = {
     bathrooms: 10,
     beds: 16,
     priceRange: "$3,800 per night",
-    winterPrice: "$4,500 per night | Feb 8 to 16, 5-night min",
+    winterPrice: "$4,500 per night | Feb 8 to 16 ($5,400 Feb 11 to 14), 5-night min",
     holidayPrice: "$2,800 per night | Apr 15 to Nov 15, 4-night min",
   },
   galleryTitle: "Hygge Chalet",
