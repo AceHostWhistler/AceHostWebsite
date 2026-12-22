@@ -5,7 +5,10 @@ const input =
   "w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-stone-900 focus:border-stone-900 focus:outline-none focus:ring-1 focus:ring-stone-900";
 
 type Props = {
-  propertyName: string;
+  /** Home the guest is asking about; left out for a general search question. */
+  propertyName?: string;
+  /** Button text; "Message host" by default. */
+  label?: string;
   /** Dates the guest picked in the calendar, shown in the email if set. */
   dates?: string;
   guests?: number;
@@ -17,10 +20,10 @@ type Props = {
 const english = (en: string) => en;
 
 /**
- * Black "Message host" button (booking panel and search results). Opens a short form that goes
+ * Low-key outlined "Message host" link (booking panel and search results). Opens a short form that goes
  * to /api/contact, the same inbox as the site's contact page.
  */
-export default function ContactHostButton({ propertyName, dates, guests, t = english, className = "" }: Props) {
+export default function ContactHostButton({ propertyName, label = "Message host", dates, guests, t = english, className = "" }: Props) {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [sending, setSending] = useState(false);
@@ -48,8 +51,8 @@ export default function ContactHostButton({ propertyName, dates, guests, t = eng
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
-          inquiryType: `Contact host – ${propertyName}`,
-          propertyInterest: propertyName,
+          inquiryType: propertyName ? `Contact host – ${propertyName}` : "Contact host – search",
+          ...(propertyName ? { propertyInterest: propertyName } : {}),
           ...(dates ? { dates } : {}),
           ...(dates && guests ? { guests: String(guests) } : {}),
         }),
@@ -68,10 +71,10 @@ export default function ContactHostButton({ propertyName, dates, guests, t = eng
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`inline-flex items-center justify-center gap-2 rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-stone-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 focus-visible:ring-offset-2 ${className}`}
+        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-stone-900 ring-1 ring-stone-300 hover:bg-stone-100 ${className}`}
       >
         <MessageCircle className="h-4 w-4" aria-hidden="true" />
-        {t("Message host")}
+        {t(label)}
       </button>
       {open && (
         <div
@@ -103,8 +106,7 @@ export default function ContactHostButton({ propertyName, dates, guests, t = eng
               <form onSubmit={submit} className="space-y-3 overflow-y-auto px-5 py-4">
                 <p className="text-sm text-stone-600">
                   <span className="block font-medium text-stone-900">
-                    {propertyName}
-                    {dates ? ` · ${dates}` : ""}
+                    {[propertyName, dates].filter(Boolean).join(" · ")}
                   </span>
                   {t("Send us a message and we'll reply by email.")}
                 </p>

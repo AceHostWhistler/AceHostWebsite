@@ -414,7 +414,7 @@ export default function DirectBookingPanel({
           {bookingF.intro(lang, propertyName)}
         </p>
         <ContactHostButton
-          className="mt-3"
+          className="mt-2"
           t={t}
           propertyName={propertyName}
           guests={guests}

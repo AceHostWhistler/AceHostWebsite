@@ -183,16 +183,7 @@ export default function StaySearchResults({
                         )}
                       </div>
                     </Link>
-                    {quoted ? (
-                      <div className="px-4 pb-4">
-                        <ContactHostButton
-                          className="w-full"
-                          propertyName={card?.name ?? r.title}
-                          guests={guests}
-                          dates={stayLabel}
-                        />
-                      </div>
-                    ) : (
+                    {!quoted ? (
                       <div className="flex flex-wrap gap-2 p-4 pt-3">
                         {airbnb ? (
                           <a
@@ -210,19 +201,16 @@ export default function StaySearchResults({
                         >
                           Enquire
                         </Link>
-                        <ContactHostButton
-                          className="!px-4 !py-2"
-                          propertyName={card?.name ?? r.title}
-                          guests={guests}
-                          dates={stayLabel}
-                        />
                       </div>
-                    )}
+                    ) : null}
                   </div>
                 </li>
               );
             })}
           </ul>
+          <div className="mt-8 flex justify-center">
+            <ContactHostButton label="Questions? Contact host" guests={guests} dates={stayLabel} />
+          </div>
         </>
       ) : null}
     </section>
