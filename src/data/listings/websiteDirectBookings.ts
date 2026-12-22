@@ -80,6 +80,7 @@ export const WEBSITE_DIRECT_LISTINGS: WebsiteDirectListing[] = [
     ],
     bands: [
       { firstNight: "2027-02-08", lastNight: "2027-02-16", nightly: 4500 },
+      { firstNight: "2027-03-17", lastNight: "2027-03-23", nightly: 5700 },
       { firstNight: "2027-04-15", lastNight: "2027-11-15", nightly: 2800 },
       { firstNight: "2026-12-15", lastNight: "2027-04-14", nightly: 3800 },
     ],
@@ -91,7 +92,7 @@ export const WEBSITE_DIRECT_LISTINGS: WebsiteDirectListing[] = [
       { checkIn: "2027-03-06", checkOut: "2027-03-13" },
     ],
     cleaningFee: 1500,
-    weeklyPriceFactor: 1,
+    weeklyPriceFactor: 0.9,
   },
 ];
 
