@@ -6,6 +6,8 @@ import {
   acehostStay,
 } from "./shared";
 
+const BEDROOM_PHOTOS = "/photos/properties/Hygge Chalet/bedrooms";
+
 const hyggeChaletWriteup: ListingWriteupContent = {
   intro: {
     paragraphs: [
@@ -51,75 +53,68 @@ const hyggeChaletWriteup: ListingWriteupContent = {
   bedrooms: {
     title: "Bedroom Layout",
     summary:
-      "Ten bedrooms plus a flex bedroom with a Murphy bed, across upper, main and lower levels.",
-    floors: [
+      "10 bedrooms plus a flex room across three levels · 10 bathrooms · 8 en suites.",
+    sleeping: [
       {
-        label: "Upper Level",
-        bedrooms: [
-          {
-            name: "Bedroom 1, Primary Suite",
-            details:
-              "Queen bed with a private steam room and ensuite, including a Japanese soaking tub.",
-          },
-          {
-            name: "Bedroom 2",
-            details: "King bed on the upper level.",
-          },
-          {
-            name: "Bedroom 3",
-            details: "Queen bed on the upper level.",
-          },
-        ],
+        name: "Bedroom 1 · Master",
+        details:
+          "Queen bed · Upper level · En suite with a Japanese soaking tub and private steam room",
+        photo: { url: `${BEDROOM_PHOTOS}/bedroom-01-master.jpg`, alt: "Hygge Chalet master bedroom with queen bed" },
       },
       {
-        label: "Main Level",
-        bedrooms: [
-          {
-            name: "Bedroom 4",
-            details: "King bed plus a single bed.",
-          },
-          {
-            name: "Bedroom 5",
-            details: "King bed on the main level.",
-          },
-        ],
+        name: "Bedroom 2 · Angry Pirate",
+        details: "King bed · Upper level · Shares the upper hall bathroom",
+        photo: { url: `${BEDROOM_PHOTOS}/bedroom-02-angry-pirate.jpg`, alt: "Hygge Chalet Bedroom 2 with king bed" },
       },
       {
-        label: "Lower Level",
-        bedrooms: [
-          {
-            name: "Bedroom 6",
-            details: "King bed.",
-          },
-          {
-            name: "Bedroom 7",
-            details: "Queen bed.",
-          },
-          {
-            name: "Bedroom 8",
-            details: "Queen bed.",
-          },
-          {
-            name: "Bedroom 9",
-            details: "Two single beds.",
-          },
-          {
-            name: "Bedroom 10",
-            details: "Two bunk beds.",
-          },
-        ],
+        name: "Bedroom 3 · Cranky Kyote",
+        details: "Queen bed · Upper level · Shares the upper hall bathroom",
+        photo: { url: `${BEDROOM_PHOTOS}/bedroom-03-cranky-kyote.jpg`, alt: "Hygge Chalet Bedroom 3 with queen bed" },
       },
       {
-        label: "Flex Room",
-        bedrooms: [
-          {
-            name: "Flex bedroom",
-            details:
-              "Murphy bed, plus a bike and weights setup so the room can work as extra sleeping space or a small gym.",
-          },
-        ],
+        name: "Bedroom 4 · Whisky Jack",
+        details: "King bed · Main level · En suite",
+        photo: { url: `${BEDROOM_PHOTOS}/bedroom-04-whisky-jack.jpg`, alt: "Hygge Chalet Bedroom 4 with king bed" },
+      },
+      {
+        name: "Bedroom 5 · Summit",
+        details: "King bed + single bed · Main level · En suite",
+        photo: { url: `${BEDROOM_PHOTOS}/bedroom-05-summit.jpg`, alt: "Hygge Chalet Bedroom 5 with king and single beds" },
+      },
+      {
+        name: "Flex Room · Cougar Ridge",
+        details: "Murphy bed · Main level · Hall bathroom next door · Bike and weights",
+        photo: { url: `${BEDROOM_PHOTOS}/flex-cougar-ridge.jpg`, alt: "Hygge Chalet flex room with Murphy bed and exercise bike" },
+      },
+      {
+        name: "Bedroom 6 · Bear Cub",
+        details: "Queen bed · Lower level · En suite",
+        photo: { url: `${BEDROOM_PHOTOS}/bedroom-06-bear-cub.jpg`, alt: "Hygge Chalet Bedroom 6 with queen bed" },
+      },
+      {
+        name: "Bedroom 7 · Big Timber",
+        details: "King bed · Lower level · En suite",
+        photo: { url: `${BEDROOM_PHOTOS}/bedroom-07-big-timber.jpg`, alt: "Hygge Chalet Bedroom 7 with king bed" },
+      },
+      {
+        name: "Bedroom 8 · Lost Lake",
+        details: "Queen bed · Lower level · En suite",
+        photo: { url: `${BEDROOM_PHOTOS}/bedroom-08-lost-lake.jpg`, alt: "Hygge Chalet Bedroom 8 with queen bed" },
+      },
+      {
+        name: "Bedroom 9 · Grumpy Grouse",
+        details: "2 bunk beds (sleeps 4) · Lower level · En suite",
+        photo: { url: `${BEDROOM_PHOTOS}/bedroom-09-grumpy-grouse.jpg`, alt: "Hygge Chalet Bedroom 9 with two bunk beds" },
+      },
+      {
+        name: "Bedroom 10 · Emerald Forest",
+        details: "King bed + single bed · Lower level · En suite",
+        photo: { url: `${BEDROOM_PHOTOS}/bedroom-10-emerald-forest.jpg`, alt: "Hygge Chalet Bedroom 10 with king and single beds" },
       },
     ],
+    floors: [],
+    footnote:
+      "Angry Pirate and Cranky Kyote share the upper hall bathroom; the flex room uses the main-floor hall bathroom. 16 individual beds, so a group of 16 can each have their own bed. King beds cannot be split into singles.",
   },
   stay: acehostStay({
     included: ACEHOST_INCLUDED_SKI.filter(
