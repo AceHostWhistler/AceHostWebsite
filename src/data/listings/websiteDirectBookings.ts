@@ -75,6 +75,7 @@ export const WEBSITE_DIRECT_LISTINGS: WebsiteDirectListing[] = [
     weekendArrivalMinNights: 4,
     minNightBands: [
       { firstNight: "2027-02-08", lastNight: "2027-02-16", minNights: 5 },
+      { firstNight: "2027-03-17", lastNight: "2027-03-23", minNights: 5 },
       { firstNight: "2027-04-15", lastNight: "2027-11-15", minNights: 4 },
     ],
     bands: [
