@@ -33,7 +33,7 @@ const whisperingPinesWriteup: ListingWriteupContent = {
     paragraphs: [
       "If skiing is the priority, The Aspens is difficult to beat. This ground-floor home sits directly on Blackcomb Mountain, with true ski-in/ski-out access just steps from the unit and some of the best on-hill convenience in Whistler.",
       "What makes this particular condo even more convenient is its position within the building. It is the closest unit in The Aspens to both the ski slope access and the pool and hot tub area, meaning less time walking through hallways in ski boots and more time enjoying the mountain.",
-      "The open living and dining area provides a comfortable place to relax after skiing, centred around a cozy indoor fireplace. The living room includes a pullout sofa bed that can accommodate 2 additional guests, bringing the home's maximum occupancy to 6. Step outside onto the patio for fresh mountain air or use the private BBQ for an easy meal at home. The kitchen is fully equipped and includes a Keurig coffee machine and SodaStream.",
+      "The open living and dining area provides a comfortable place to relax after skiing, centred around a cozy indoor fireplace. The living room includes a pullout sofa bed that can accommodate 2 additional guests, bringing the home's maximum occupancy to 6. Step outside onto the patio for fresh mountain air or use the private BBQ for an easy meal at home. The kitchen is fully equipped and includes a Nespresso coffee machine, a drip coffee maker, a French press and a SodaStream.",
     ],
   },
   location: {
