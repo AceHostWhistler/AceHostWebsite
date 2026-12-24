@@ -3,7 +3,7 @@ import type { ListingWriteupContent } from "@/components/listingWriteup";
 const bedoraPlaceWriteup: ListingWriteupContent = {
   intro: {
     paragraphs: [
-      "Enjoy summer from some of the best views in Vancouver. This spacious West Vancouver home has incredible ocean views, multiple living areas, a large kitchen and dining space, indoor and outdoor fireplaces, and a dedicated games room with a pool table, arcade, and table games. A steam shower, Nespresso machine, modern furnishings, ample parking, and a quiet upscale setting round out the stay.",
+      "Enjoy summer from some of the best views in Vancouver. This spacious West Vancouver home has incredible ocean views, multiple living areas, a large kitchen and dining space, indoor and outdoor fireplaces, and a dedicated games room with a pool table, arcade, and table games. A steam shower, Nespresso Vertuo machine, modern furnishings, ample parking, and a quiet upscale setting round out the stay.",
     ],
     highlights: [
       "Ocean views in West Vancouver",
@@ -11,7 +11,7 @@ const bedoraPlaceWriteup: ListingWriteupContent = {
       "Games room with pool table and arcade",
       "Indoor and outdoor fireplaces",
       "Steam shower",
-      "Nespresso machine",
+      "Nespresso Vertuo machine",
       "Garage parking plus extra parking",
     ],
   },
@@ -32,7 +32,7 @@ const bedoraPlaceWriteup: ListingWriteupContent = {
       },
     ],
     footnote:
-      "There are three full bathrooms and a half bath. One bathroom includes a steam shower. The kitchen is fully equipped, with a Nespresso machine, dishwasher, and a large dining area for group meals.",
+      "There are three full bathrooms and a half bath. One bathroom includes a steam shower. The kitchen is fully equipped, with a Nespresso Vertuo machine, dishwasher, and a large dining area for group meals.",
   },
   residence: {
     title: "Games Room & Outdoor Living",
@@ -53,6 +53,7 @@ const bedoraPlaceWriteup: ListingWriteupContent = {
     notes: [
       "Portable air-conditioning units are available in the primary bedroom, one additional upstairs bedroom, and the main living room. The two lower-level bedrooms stay cooler in warmer weather.",
       "A Pack 'n Play is available in the upstairs loft. Please bring your own Pack 'n Play sheets.",
+      "The kitchen has a Nespresso Vertuo machine. Please bring your own Vertuo pods.",
       "Check-in after 4:00 p.m. Checkout before 10:00 a.m. 10 guests maximum. No pets, no smoking, and no parties or events. Wifi, washer, dryer, TV, and a full kitchen.",
     ],
   },
