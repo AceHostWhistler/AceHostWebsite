@@ -78,7 +78,7 @@ const hearthstonePenthouseWriteup: ListingWriteupContent = {
       },
     ],
     footnote:
-      "Two full bathrooms are available, each with a shower, making the layout convenient for families and groups.",
+      "Two full bathrooms are available. The upstairs bathroom has a bathtub and a separate shower (it is not an ensuite), and the downstairs bathroom has a shower only.",
   },
   stay: acehostStay({ included: ACEHOST_INCLUDED_SKI }),
   other: {
