@@ -74,11 +74,22 @@ const chaletLaForjaWriteup: ListingWriteupContent = {
   ],
   bedrooms: {
     title: "Bedroom Layout",
-    summary: "Full 8+1 bedroom home, arranged across four levels.",
+    summary: "Full 8+1 bedroom home, arranged across four levels. The main floor is the top floor and the entry level, and every other level is below it.",
     floors: [
       {
-        label: "Upper Level",
-        note: "Level located below the main floor.",
+        label: "Main Floor / Upper Level",
+        note: "Top floor and entry level. Includes kitchen, living room, TV lounge and garage.",
+        bedrooms: [
+          {
+            name: "Bedroom 9",
+            details:
+              "Queen bed on the main floor. Adjacent bathroom and shower, shared with the kitchen and living level. Only five steps to enter the house, well suited for guests who prefer fewer stairs.",
+          },
+        ],
+      },
+      {
+        label: "Level 2",
+        note: "One floor below the main floor.",
         bedrooms: [
           {
             name: "Bedroom 1",
@@ -108,12 +119,13 @@ const chaletLaForjaWriteup: ListingWriteupContent = {
         ],
       },
       {
-        label: "Middle Level",
+        label: "Half Level",
+        note: "Between Level 2 and the lower level. The bunk room is the only room on this level.",
         bedrooms: [
           {
             name: "Bedroom 5",
             details:
-              "On its own level. Bunk room with 6 Queen beds and a spacious ensuite bathroom with shower and bath.",
+              "Bunk room with 6 Queen beds and a spacious ensuite bathroom with shower and bath.",
           },
         ],
       },
@@ -129,17 +141,6 @@ const chaletLaForjaWriteup: ListingWriteupContent = {
             name: "Bedroom 8",
             details:
               "King bed, connected through Bedroom 6 to the rec room. Shared bathroom, with the option to use the large steam shower in the rec room just off these bedrooms.",
-          },
-        ],
-      },
-      {
-        label: "Main Floor",
-        note: "Includes kitchen, living room, TV lounge and garage.",
-        bedrooms: [
-          {
-            name: "Bedroom 9",
-            details:
-              "Queen bed on the main floor. Adjacent bathroom and shower, shared with the kitchen and living level. Only five steps to enter the house, well suited for guests who prefer fewer stairs.",
           },
         ],
       },
