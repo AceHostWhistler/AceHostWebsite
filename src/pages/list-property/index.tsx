@@ -308,13 +308,15 @@ const ListProperty = () => {
                   rel="noopener noreferrer"
                   className="block group"
                 >
-                  <div className="relative rounded-2xl overflow-hidden shadow-lg ring-1 ring-stone-200 bg-stone-50">
+                  <div className="relative rounded-2xl overflow-hidden shadow-lg ring-1 ring-stone-200 bg-white">
                     <Image
                       src="/photos/homepage/list-property/airbnb-superhost-profile.png"
-                      alt="AceHost Whistler Superhost profile, 4.92 rating and 1,175+ reviews"
-                      width={668}
-                      height={463}
-                      className="w-full h-auto object-contain transition-opacity group-hover:opacity-95"
+                      alt="AceHost Whistler Superhost profile, 4.92 rating and 1,205+ reviews"
+                      width={1035}
+                      height={690}
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      quality={90}
+                      className="block w-full h-auto transition-opacity group-hover:opacity-95"
                     />
                   </div>
                 </a>
