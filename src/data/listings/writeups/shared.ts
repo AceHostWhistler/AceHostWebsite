@@ -7,7 +7,7 @@ export const ACEHOST_VIP_CONCIERGE_NOTE =
   "Complimentary AceHost VIP concierge planning is included with every stay. Our local Whistler team is available to help make your trip seamless, from restaurant reservations and local recommendations to coordinating private chefs, airport transfers, private drivers, grocery pre-stocking, ski and snowboard rentals, instructors, childcare, in-home massage, snowmobiling, helicopter experiences and more.";
 
 export const ACEHOST_SKI_PASS_NOTE =
-  "Ski lift pass booking and delivery: one of the perks of booking with AceHost is complimentary ski pass delivery directly to your door. We can arrange day passes, multi-day passes, season passes and more, helping you skip the ticket office, paperwork and extra stop upon arrival. Please reach out to us before purchasing your passes, as the booking will need to be made through our team in order for us to arrange delivery. We are happy to guide you through the process and make it as easy as possible.";
+  "Ski lift pass booking and delivery: one of the perks of booking with AceHost is complimentary ski pass delivery directly to your door. We can arrange day passes, multi-day passes, season passes and more, helping you skip the ticket office, paperwork and extra stop upon arrival. Please reach out to us before purchasing your passes, as the booking will need to be made through our team in order for us to arrange delivery. We are happy to guide you through the process and make it as easy as possible. Please note: passes are not included and are charged at cost. The delivery is what's complimentary.";
 
 export const ACEHOST_REACH_OUT_NOTE =
   "Please don't hesitate to reach out if you need anything.";
