@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-29T17:43:25.098Z",
+ "fetchedAt": "2026-12-29T17:53:07.863Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -26231,6 +26231,16 @@
      "_id": "6b330ea1b49202000fe59d08",
      "original": "https://assets.guesty.com/f/A1SU01MAZQ22K0NGTWKMJ1RBQ5EF4C/v1",
      "caption": "Living room window with mountain views"
+    },
+    {
+     "_id": "6b33f2f208935d00ff037996",
+     "original": "https://assets.guesty.com/f/A1SU01MB1ET0TYQECA23C5HYAWY427/v1",
+     "caption": "Shared indoor hot tub"
+    },
+    {
+     "_id": "6b33f2f208935d00ff037997",
+     "original": "https://assets.guesty.com/f/A1SU01MB1ET0S5ZA1ZMEA4CJBQERNV/v1",
+     "caption": "Shared gym with spin bikes, rowing machine and weight machine"
     }
    ],
    "listingRooms": [
@@ -26522,6 +26532,16 @@
      "spaceId": "6aac20916bee35a9c47fb5ff",
      "photoId": "6b33ecf3bb4e8600fc166cd1",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB1DB3DS7K4DPF158GSM3RD7/v1"
+    },
+    {
+     "spaceId": "6aac20916bee35a9c47fb601",
+     "photoId": "6b33f2f208935d00ff037996",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB1ET0TYQECA23C5HYAWY427/v1"
+    },
+    {
+     "spaceId": "6aac20916bee35a9c47fb603",
+     "photoId": "6b33f2f208935d00ff037997",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB1ET0S5ZA1ZMEA4CJBQERNV/v1"
     },
     {
      "spaceId": "6aac20916bee35a9c47fb605",
