@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-29T17:53:07.863Z",
+ "fetchedAt": "2026-12-29T17:59:24.152Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -26241,6 +26241,11 @@
      "_id": "6b33f2f208935d00ff037997",
      "original": "https://assets.guesty.com/f/A1SU01MB1ET0S5ZA1ZMEA4CJBQERNV/v1",
      "caption": "Shared gym with spin bikes, rowing machine and weight machine"
+    },
+    {
+     "_id": "6b33f49308d9f90015102eee",
+     "original": "https://assets.guesty.com/f/A1SU01MB1F6R3309PC9CFYSG982R1K/v1",
+     "caption": "Ski locker storage"
     }
    ],
    "listingRooms": [
