@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-29T17:29:57.052Z",
+ "fetchedAt": "2026-12-29T17:43:25.098Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -41,8 +41,8 @@
      "caption": "Fully equipped kitchen with full-size fridge, range, microwave and coffee maker"
     },
     {
-     "_id": "6b3290be2fb490001d847762",
-     "original": "https://assets.guesty.com/f/A1SU01MAYRASK3YRBFNSMJ58XQ0TYV/v1",
+     "_id": "6b33f0c3f2da8200fd7a0ec4",
+     "original": "https://assets.guesty.com/f/A1SU01MB1E8YQRAR9RR2J8C70F6N7Z/v1",
      "caption": "Master bedroom with Queen bed, reading chair and snowy forest views"
     },
     {
@@ -51,8 +51,8 @@
      "caption": "Full bathroom with vanity and glass walk-in shower"
     },
     {
-     "_id": "6b328d9ebc407d004cc5af13",
-     "original": "https://assets.guesty.com/f/A1SU01MAYQJAJ1AMZ2G9T7W8Y0Z899/v1",
+     "_id": "6b33f0c3f2da8200fd7a0ec5",
+     "original": "https://assets.guesty.com/f/A1SU01MB1E8YTZ7011EV70J7K3YVFC/v1",
      "caption": "Upper-level bedroom with King bed and interior window over the living room"
     },
     {
@@ -342,8 +342,8 @@
    "roomPhotos": [
     {
      "spaceId": "6aea4655a1f46a070bd568d8",
-     "photoId": "6b3290be2fb490001d847762",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYRASK3YRBFNSMJ58XQ0TYV/v1"
+     "photoId": "6b33f0c3f2da8200fd7a0ec4",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB1E8YQRAR9RR2J8C70F6N7Z/v1"
     },
     {
      "spaceId": "6aea4655a1f46a070bd568d9",
@@ -362,8 +362,8 @@
     },
     {
      "spaceId": "6aea4655a1f46a070bd568dc",
-     "photoId": "6b328d9ebc407d004cc5af13",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQJAJ1AMZ2G9T7W8Y0Z899/v1"
+     "photoId": "6b33f0c3f2da8200fd7a0ec5",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB1E8YTZ7011EV70J7K3YVFC/v1"
     },
     {
      "spaceId": "6aea4655a1f46a070bd568dd",
