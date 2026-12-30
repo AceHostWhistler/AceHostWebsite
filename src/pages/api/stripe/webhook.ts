@@ -81,6 +81,9 @@ function paymentIntent(obj: Stripe.PaymentIntent | string | null | undefined) {
 }
 
 async function onCheckoutCompleted(session: Stripe.Checkout.Session) {
+  // Payment links the team sends by email are not website bookings: never
+  // confirm or record anything in Guesty for them.
+  if (session.payment_link) return;
   const m = session.metadata ?? {};
   if (m.websiteDirect === "1") {
     const stripe = getStripe();

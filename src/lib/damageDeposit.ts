@@ -18,8 +18,14 @@
  *
  * State lives on the booking's PaymentIntent metadata:
  *   depositAmount, depositHoldDate, depositReleaseDate,
- *   depositState = scheduled | held | released | captured | failed | cancelled,
+ *   depositState = scheduled | link | held | released | captured | failed | cancelled,
  *   depositHoldId = the current hold PaymentIntent.
+ *
+ * Guests who paid by wire have no saved card. For them the team sends a
+ * deposit-only Stripe payment link about a week before arrival (manual
+ * capture, card saved, metadata depositState = "link"). Once the guest
+ * completes it, that authorization is the first hold and this job renews and
+ * releases it like any other.
  */
 import type Stripe from "stripe";
 import { guestyFetch } from "@/lib/guesty/client";
@@ -51,7 +57,7 @@ export async function runDamageDeposits(): Promise<Result> {
   let page: string | undefined;
   for (;;) {
     const res = await stripe.paymentIntents.search({
-      query: "metadata['depositState']:'scheduled' OR metadata['depositState']:'held'",
+      query: "metadata['depositState']:'scheduled' OR metadata['depositState']:'held' OR metadata['depositState']:'link'",
       limit: 100,
       ...(page ? { page } : {}),
     });
@@ -85,6 +91,16 @@ async function processBooking(pi: Stripe.PaymentIntent, r: Result) {
   const m = pi.metadata ?? {};
   const today = pacificToday();
   const releaseDate = m.depositReleaseDate ?? "";
+
+  // Deposit-only payment link (wire guests): the guest's own authorization is the first hold.
+  if (m.depositState === "link") {
+    if (pi.status === "canceled") return void (await setState(pi, { depositState: "cancelled" }), (r.skipped += 1));
+    if (pi.status === "succeeded") return void (await setState(pi, { depositState: "captured" }), (r.skipped += 1));
+    if (pi.status !== "requires_capture") return void (r.skipped += 1); // guest hasn't completed the link yet
+    await setState(pi, { depositState: "held", depositHoldId: pi.id });
+    r.placed += 1;
+    // fall through: release or renew it like any other hold
+  }
 
   if (m.depositState === "scheduled") {
     if (today < (m.depositHoldDate ?? "")) return void (r.skipped += 1);
