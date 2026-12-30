@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-30T17:30:17.169Z",
+ "fetchedAt": "2026-12-30T17:41:35.967Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -24901,8 +24901,8 @@
      "caption": "Shared outdoor pool with partly covered deck"
     },
     {
-     "_id": "6ae15991b7180a005b10fa89",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNRJ1JCE3XBG1YSZVX1CMJ/v1",
+     "_id": "6b35408e08935d00ff0ca2b9",
+     "original": "https://assets.guesty.com/f/A1SU01MB408AYCS4A04E4BKVH7ZXF8/v1",
      "caption": "Balcony with outdoor chair in winter"
     },
     {
@@ -24981,8 +24981,8 @@
      "caption": "Designated parking spot. It is a standard size, but it can feel smaller when a large vehicle is parked on the left."
     },
     {
-     "_id": "6a0cad7126159eb6779dbdc3",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNRJ8J23GETQHETJ0CZJ4Q/v1",
+     "_id": "6b35408e08935d00ff0ca2ba",
+     "original": "https://assets.guesty.com/f/A1SU01MB408AZ1YP65RAYZ25P08AXF/v1",
      "caption": "Winter view over Olympic Plaza from the balcony"
     }
    ],
@@ -25340,6 +25340,11 @@
     },
     {
      "spaceId": "69d7ee6195e1a7aec6273c1a",
+     "photoId": "6a0cad7126159eb6779dbdc3",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRJ8J23GETQHETJ0CZJ4Q/v1"
+    },
+    {
+     "spaceId": "69d7ee6195e1a7aec6273c1a",
      "photoId": "6a0cad7126159eb6779dbdb7",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRJ4QS6CS8R4C6DDRJRPV/v1"
     },
@@ -25350,8 +25355,8 @@
     },
     {
      "spaceId": "69d7ee6195e1a7aec6273c1a",
-     "photoId": "6a0cad7126159eb6779dbdc3",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRJ8J23GETQHETJ0CZJ4Q/v1"
+     "photoId": "6b35408e08935d00ff0ca2ba",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB408AZ1YP65RAYZ25P08AXF/v1"
     },
     {
      "spaceId": "69d7ee6195e1a7aec6273c1b",
@@ -25392,6 +25397,11 @@
      "spaceId": "6a2b12e52588ee9660359863",
      "photoId": "6ae15991b7180a005b10fa89",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRJ1JCE3XBG1YSZVX1CMJ/v1"
+    },
+    {
+     "spaceId": "6a2b12e52588ee9660359863",
+     "photoId": "6b35408e08935d00ff0ca2b9",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB408AYCS4A04E4BKVH7ZXF8/v1"
     }
    ]
   },
