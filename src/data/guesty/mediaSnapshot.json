@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-30T17:41:35.967Z",
+ "fetchedAt": "2026-12-30T18:44:55.819Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -10454,8 +10454,8 @@
      "caption": "Living room with fireplace and snowy mountain views"
     },
     {
-     "_id": "6b353c3d6d50da0014d96545",
-     "original": "https://assets.guesty.com/f/A1SU01MB3Z6JH8D9ECT7A5SRSN4AQ3/v1",
+     "_id": "6b3549fbe1700000f24b3056",
+     "original": "https://assets.guesty.com/f/A1SU01MB42HYZ0WM8XBMEE2CX5FCKJ/v1",
      "caption": "Primary bedroom with King bed, balcony access and dresser"
     },
     {
@@ -10489,18 +10489,18 @@
      "caption": "Covered balcony with seating and mountain views"
     },
     {
-     "_id": "6b353c3d6d50da0014d96547",
-     "original": "https://assets.guesty.com/f/A1SU01MB3Z6K4CAJZNEPJ4JZATJHAA/v1",
+     "_id": "6b3549fbe1700000f24b3057",
+     "original": "https://assets.guesty.com/f/A1SU01MB42HYZ7D1XQPTBFM3SE3YCZ/v1",
      "caption": "Primary bedroom with King bed and sliding door to the balcony"
     },
     {
-     "_id": "6b353c3d6d50da0014d96548",
-     "original": "https://assets.guesty.com/f/A1SU01MB3Z6K60XJ69P131XBEYBH1J/v1",
+     "_id": "6b3549fbe1700000f24b3058",
+     "original": "https://assets.guesty.com/f/A1SU01MB42HYYQFNPFT00YNNA0EFQW/v1",
      "caption": "Bedroom 2 with Queen bed, sunset artwork and white dresser"
     },
     {
-     "_id": "6b353c3d6d50da0014d96549",
-     "original": "https://assets.guesty.com/f/A1SU01MB3Z6K7VS509XYH0XN1RHCVJ/v1",
+     "_id": "6b3549fbe1700000f24b3059",
+     "original": "https://assets.guesty.com/f/A1SU01MB42HYZ5QPAST74VPM97Y2JH/v1",
      "caption": "Bedroom 2 with Queen bed and bedside lamps"
     },
     {
@@ -10524,8 +10524,8 @@
      "caption": "Live-edge dining table beside the kitchen and living room"
     },
     {
-     "_id": "6b353c3d6d50da0014d9654b",
-     "original": "https://assets.guesty.com/f/A1SU01MB3Z6KH6ZZXQHFBFF2B4GCCH/v1",
+     "_id": "6b3549fbe1700000f24b305a",
+     "original": "https://assets.guesty.com/f/A1SU01MB42HZAEJTVYFJMT0RPEZGKR/v1",
      "caption": "Bedroom 2 with Queen bed, mirrored closet and ensuite bathroom"
     },
     {
@@ -10559,8 +10559,8 @@
      "caption": "Bedroom 2 ensuite bathroom with vanity, bathtub and shower"
     },
     {
-     "_id": "6a0cad3439a3acae77711d5b",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNRD7Y3KB4DF3NVYA6D6RQ/v1",
+     "_id": "6b3549fbe1700000f24b305b",
+     "original": "https://assets.guesty.com/f/A1SU01MB42HZA5WXS4A3ZXB2B4RMT9/v1",
      "caption": "Primary bedroom with King bed, separate vanity area and tiger artwork"
     },
     {
@@ -10913,16 +10913,6 @@
    "roomPhotos": [
     {
      "spaceId": "69d7ee280059b1b6106da17f",
-     "photoId": "6a99a537930cdb0082da271b",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRD11D0JZHDKKACFRHF23/v1"
-    },
-    {
-     "spaceId": "69d7ee280059b1b6106da17f",
-     "photoId": "6a99a537930cdb0082da271a",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRD1MG4DB9T46BRGNHZFW/v1"
-    },
-    {
-     "spaceId": "69d7ee280059b1b6106da17f",
      "photoId": "6b353c3d6d50da0014d96545",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3Z6JH8D9ECT7A5SRSN4AQ3/v1"
     },
@@ -10938,23 +10928,23 @@
     },
     {
      "spaceId": "69d7ee280059b1b6106da17f",
+     "photoId": "6b3549fbe1700000f24b3056",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB42HYZ0WM8XBMEE2CX5FCKJ/v1"
+    },
+    {
+     "spaceId": "69d7ee280059b1b6106da17f",
+     "photoId": "6b3549fbe1700000f24b3057",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB42HYZ7D1XQPTBFM3SE3YCZ/v1"
+    },
+    {
+     "spaceId": "69d7ee280059b1b6106da17f",
+     "photoId": "6b3549fbe1700000f24b305b",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB42HZA5WXS4A3ZXB2B4RMT9/v1"
+    },
+    {
+     "spaceId": "69d7ee280059b1b6106da17f",
      "photoId": "6a0cad3439a3acae77711d65",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRD8ZYW4QWR9XHYR7MTVC/v1"
-    },
-    {
-     "spaceId": "69d7ee280059b1b6106da180",
-     "photoId": "6a99a537930cdb0082da2716",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRD105A563N7HY65ZZ2Z2/v1"
-    },
-    {
-     "spaceId": "69d7ee280059b1b6106da180",
-     "photoId": "6a99a537930cdb0082da2719",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRD0XHP31KTYS8MD77MGY/v1"
-    },
-    {
-     "spaceId": "69d7ee280059b1b6106da180",
-     "photoId": "6a0cad3139a3acae77711d23",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRD61E8DCQ1AAE5EEK5SE/v1"
     },
     {
      "spaceId": "69d7ee280059b1b6106da180",
@@ -10970,6 +10960,21 @@
      "spaceId": "69d7ee280059b1b6106da180",
      "photoId": "6b353c3d6d50da0014d9654b",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3Z6KH6ZZXQHFBFF2B4GCCH/v1"
+    },
+    {
+     "spaceId": "69d7ee280059b1b6106da180",
+     "photoId": "6b3549fbe1700000f24b3058",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB42HYYQFNPFT00YNNA0EFQW/v1"
+    },
+    {
+     "spaceId": "69d7ee280059b1b6106da180",
+     "photoId": "6b3549fbe1700000f24b3059",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB42HYZ5QPAST74VPM97Y2JH/v1"
+    },
+    {
+     "spaceId": "69d7ee280059b1b6106da180",
+     "photoId": "6b3549fbe1700000f24b305a",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB42HZAEJTVYFJMT0RPEZGKR/v1"
     },
     {
      "spaceId": "69d7ee280059b1b6106da181",
@@ -10995,31 +11000,6 @@
      "spaceId": "69d7ee280059b1b6106da182",
      "photoId": "6a0cad3239a3acae77711d43",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRD5MZH8SVBXYVR2ER3YE/v1"
-    },
-    {
-     "spaceId": "69d7ee280059b1b6106da183",
-     "photoId": "6ad15ec782dfc500124a7670",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRD15XFK27WGZZ4X27VDP/v1"
-    },
-    {
-     "spaceId": "69d7ee280059b1b6106da183",
-     "photoId": "6a99a537930cdb0082da2715",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRD2DRS7N0ACQQWBJYG8G/v1"
-    },
-    {
-     "spaceId": "69d7ee280059b1b6106da183",
-     "photoId": "6a99a537930cdb0082da2718",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRD09ATATVF31FQMWSWN4/v1"
-    },
-    {
-     "spaceId": "69d7ee280059b1b6106da183",
-     "photoId": "6adbabbfa36e370012d879af",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRD13BPXW5K7CX6KQ2FC4/v1"
-    },
-    {
-     "spaceId": "69d7ee280059b1b6106da183",
-     "photoId": "6adbabbfa36e370012d879b5",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRD4KTV3ZCJ8TGH52ZJT9/v1"
     },
     {
      "spaceId": "69d7ee280059b1b6106da183",
@@ -13715,8 +13695,8 @@
      "caption": "Pinnacle Ridge homes in winter with a gondola passing above"
     },
     {
-     "_id": "6b1735e262947700b48c9866",
-     "original": "https://assets.guesty.com/f/A1SU01M99AMYN845CKN7QV0W6C2HTY/v1",
+     "_id": "6b3548a46da5c100f14d6746",
+     "original": "https://assets.guesty.com/f/A1SU01MB427F7E1HPB2BV4GGWJGATF/v1",
      "caption": "Living room with leather sofas, open to the kitchen"
     },
     {
@@ -13730,8 +13710,8 @@
      "caption": "Private outdoor hot tub on the covered deck in winter"
     },
     {
-     "_id": "6b1735e262947700b48c9869",
-     "original": "https://assets.guesty.com/f/A1SU01M99AMYNDQN17YMN2SM65NE5Q/v1",
+     "_id": "6b3548a46da5c100f14d6747",
+     "original": "https://assets.guesty.com/f/A1SU01MB427F6R1BK6Q337ETX62T5Y/v1",
      "caption": "Open-plan living, dining and kitchen area with vaulted ceiling"
     },
     {
@@ -13740,28 +13720,28 @@
      "caption": "Deck with BBQ, lounge chairs and umbrella in winter"
     },
     {
-     "_id": "6b1735e262947700b48c986b",
-     "original": "https://assets.guesty.com/f/A1SU01M99AMYNPP47XQD0SGF4TP97G/v1",
+     "_id": "6b3548a46da5c100f14d6748",
+     "original": "https://assets.guesty.com/f/A1SU01MB427F70H09AWZWP9VK5XGBD/v1",
      "caption": "Living room with gas fireplace, TV and dining area beyond"
     },
     {
-     "_id": "6b1735e262947700b48c986c",
-     "original": "https://assets.guesty.com/f/A1SU01M99AMYN6AAG45T216NCWYR3H/v1",
+     "_id": "6b3548a46da5c100f14d6749",
+     "original": "https://assets.guesty.com/f/A1SU01MB427F7X9YAXSBAQ3XK9VRV5/v1",
      "caption": "Dining table with built-in bench, open to the living room"
     },
     {
-     "_id": "6ac51622eab51d1d72566dec",
-     "original": "https://assets.guesty.com/f/A1SU01MAG8QCWG29130ZB2H938B18V/v1",
+     "_id": "6b3548a46da5c100f14d674a",
+     "original": "https://assets.guesty.com/f/A1SU01MB427FFV8EFV0TV1AAJH3GM6/v1",
      "caption": "Kitchen island overlooking the dining and living areas"
     },
     {
-     "_id": "6b1735e262947700b48c986e",
-     "original": "https://assets.guesty.com/f/A1SU01M99AMZ3RQ1QCMGRBZE2KEHSM/v1",
+     "_id": "6b3548a46da5c100f14d674b",
+     "original": "https://assets.guesty.com/f/A1SU01MB427FMDY3D6240X7NRDKN0Q/v1",
      "caption": "Living room with leather sofas, TV and gas fireplace"
     },
     {
-     "_id": "6ac51be13b31cf0011edfd11",
-     "original": "https://assets.guesty.com/f/A1SU01MAG8QCRT13GW9HQZ193X2HH0/v1",
+     "_id": "6b3548a46da5c100f14d674c",
+     "original": "https://assets.guesty.com/f/A1SU01MB427FNKQBRMCF101KSEXZDJ/v1",
      "caption": "Primary bedroom with King bed, vaulted ceiling and forest artwork"
     },
     {
@@ -13770,18 +13750,18 @@
      "caption": "Bathroom with two sinks and stone-tiled walls"
     },
     {
-     "_id": "6ac51622eab51d1d72566dde",
-     "original": "https://assets.guesty.com/f/A1SU01MAG8QCTMXKGW7QS47PHSS3VQ/v1",
+     "_id": "6b3548a46da5c100f14d674d",
+     "original": "https://assets.guesty.com/f/A1SU01MB427FGF41ME4119PHN7CTM4/v1",
      "caption": "Dining table with built-in corner bench and chairs"
     },
     {
-     "_id": "6ac51622eab51d1d72566de8",
-     "original": "https://assets.guesty.com/f/A1SU01MAG8QCTZ1PYYG8ENMJ5J8YWH/v1",
+     "_id": "6b3548a46da5c100f14d674e",
+     "original": "https://assets.guesty.com/f/A1SU01MB427FSH1GYWXMCDRGJ281PP/v1",
      "caption": "Dining area with chandelier, bench seating and deck doors"
     },
     {
-     "_id": "6ac51623eab51d1d72566df5",
-     "original": "https://assets.guesty.com/f/A1SU01MAG8QCWPYKS85P5Z2V78QSV8/v1",
+     "_id": "6b3548a46da5c100f14d674f",
+     "original": "https://assets.guesty.com/f/A1SU01MB427FSDW7F2GQX66Z72EFA5/v1",
      "caption": "Kitchen with island seating and doors to the deck"
     },
     {
@@ -13795,8 +13775,8 @@
      "caption": "Bedroom 3 with two bunk beds and TV"
     },
     {
-     "_id": "6ac51623eab51d1d72566df7",
-     "original": "https://assets.guesty.com/f/A1SU01MAG8QCV250APP8VWEJC3WXZP/v1",
+     "_id": "6b3548a46da5c100f14d6750",
+     "original": "https://assets.guesty.com/f/A1SU01MB427FXW73HQKM448X82X0VX/v1",
      "caption": "Kitchen island with sink, looking towards the dining area"
     },
     {
@@ -13805,8 +13785,8 @@
      "caption": "Private hot tub with snowy forest views"
     },
     {
-     "_id": "6ac51be13b31cf0011edfd08",
-     "original": "https://assets.guesty.com/f/A1SU01MAG8QCWEQYKPAV82N8P8CNTN/v1",
+     "_id": "6b3548a46da5c100f14d6751",
+     "original": "https://assets.guesty.com/f/A1SU01MB427FZAQ9JHE8A3RY2KPTBF/v1",
      "caption": "Kitchen with island seating for six and two refrigerators"
     },
     {
@@ -13825,8 +13805,8 @@
      "caption": "Bedroom 4 with King bed, wall-mounted TV and closet"
     },
     {
-     "_id": "6ac51be13b31cf0011edfd1d",
-     "original": "https://assets.guesty.com/f/A1SU01MAG8QD246368VF8ZB2KZSWGT/v1",
+     "_id": "6b3548a46da5c100f14d6752",
+     "original": "https://assets.guesty.com/f/A1SU01MB427G6ECZYDYF8TQMDJDJJP/v1",
      "caption": "Bedroom 6 with King bed and sliding doors to a deck"
     },
     {
@@ -13835,8 +13815,8 @@
      "caption": "BBQ on the deck outside the dining area"
     },
     {
-     "_id": "6ac51be13b31cf0011edfd0c",
-     "original": "https://assets.guesty.com/f/A1SU01MAG8QD2CEVXQT8VGXZPEMZNV/v1",
+     "_id": "6b3548a46da5c100f14d6753",
+     "original": "https://assets.guesty.com/f/A1SU01MB427G6DM1XR4RQC2BSCK3E9/v1",
      "caption": "Kitchen counter with gas range, coffee maker and kettle"
     },
     {
@@ -13905,8 +13885,8 @@
      "caption": "Bedroom 4 with King bed and mountain artwork"
     },
     {
-     "_id": "6ac948d8e3103d0032bf7332",
-     "original": "https://assets.guesty.com/f/A1SU01MAG8QDE1ADMKK1QJSHK82H7A/v1",
+     "_id": "6b3548a46da5c100f14d6754",
+     "original": "https://assets.guesty.com/f/A1SU01MB427GE2T65VJ84D7D0AWB07/v1",
      "caption": "Bedroom 5 with two Twin beds and deck access"
     },
     {
@@ -13950,18 +13930,18 @@
      "caption": "Front of the home in summer with garden and driveway"
     },
     {
-     "_id": "6b1735e262947700b48c9896",
-     "original": "https://assets.guesty.com/f/A1SU01M99AMZ0SS4BX5ET375GTKADE/v1",
+     "_id": "6b3548a46da5c100f14d6755",
+     "original": "https://assets.guesty.com/f/A1SU01MB427GCKD1KGEVD90DB334CB/v1",
      "caption": "Kitchen with gas range, microwave and island sink"
     },
     {
-     "_id": "6b1735e262947700b48c9897",
-     "original": "https://assets.guesty.com/f/A1SU01M99AMZ6V4PHB5KEZAZNB2C6G/v1",
+     "_id": "6b3548a46da5c100f14d6756",
+     "original": "https://assets.guesty.com/f/A1SU01MB427GHDKSMKNMZ1986ME2YE/v1",
      "caption": "Kitchen with glass-door refrigerator and island seating"
     },
     {
-     "_id": "6b1735e262947700b48c9898",
-     "original": "https://assets.guesty.com/f/A1SU01M99AMZ7JHCFDPRAPS47G1AG6/v1",
+     "_id": "6b3548a46da5c100f14d6757",
+     "original": "https://assets.guesty.com/f/A1SU01MB427GJQ8ZJT9E5FS0BKJGE4/v1",
      "caption": "Kitchen island facing the living room fireplace and TV"
     }
    ],
@@ -14332,6 +14312,11 @@
     },
     {
      "spaceId": "6ac516206752f0f4fc9d92fb",
+     "photoId": "6b3548a46da5c100f14d674c",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427FNKQBRMCF101KSEXZDJ/v1"
+    },
+    {
+     "spaceId": "6ac516206752f0f4fc9d92fb",
      "photoId": "6ac51be13b31cf0011edfd13",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAG8QDBFQ196NF0ZQ20K0K9W/v1"
     },
@@ -14397,6 +14382,11 @@
     },
     {
      "spaceId": "6ac516206752f0f4fc9d9302",
+     "photoId": "6b3548a46da5c100f14d6754",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427GE2T65VJ84D7D0AWB07/v1"
+    },
+    {
+     "spaceId": "6ac516206752f0f4fc9d9302",
      "photoId": "6ac948d8e3103d0032bf7333",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAG8QDB4FYVJ7PRYZEK9JXF1/v1"
     },
@@ -14414,6 +14404,11 @@
      "spaceId": "6ac516206752f0f4fc9d9305",
      "photoId": "6ac51be13b31cf0011edfd1d",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAG8QD246368VF8ZB2KZSWGT/v1"
+    },
+    {
+     "spaceId": "6ac516206752f0f4fc9d9305",
+     "photoId": "6b3548a46da5c100f14d6752",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427G6ECZYDYF8TQMDJDJJP/v1"
     },
     {
      "spaceId": "6ac516206752f0f4fc9d9305",
@@ -14454,6 +14449,36 @@
      "spaceId": "6ac516206752f0f4fc9d9307",
      "photoId": "6ac51623eab51d1d72566df7",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAG8QCV250APP8VWEJC3WXZP/v1"
+    },
+    {
+     "spaceId": "6ac516206752f0f4fc9d9307",
+     "photoId": "6b3548a46da5c100f14d6746",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427F7E1HPB2BV4GGWJGATF/v1"
+    },
+    {
+     "spaceId": "6ac516206752f0f4fc9d9307",
+     "photoId": "6b3548a46da5c100f14d6747",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427F6R1BK6Q337ETX62T5Y/v1"
+    },
+    {
+     "spaceId": "6ac516206752f0f4fc9d9307",
+     "photoId": "6b3548a46da5c100f14d6748",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427F70H09AWZWP9VK5XGBD/v1"
+    },
+    {
+     "spaceId": "6ac516206752f0f4fc9d9307",
+     "photoId": "6b3548a46da5c100f14d674a",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427FFV8EFV0TV1AAJH3GM6/v1"
+    },
+    {
+     "spaceId": "6ac516206752f0f4fc9d9307",
+     "photoId": "6b3548a46da5c100f14d674b",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427FMDY3D6240X7NRDKN0Q/v1"
+    },
+    {
+     "spaceId": "6ac516206752f0f4fc9d9307",
+     "photoId": "6b3548a46da5c100f14d6750",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427FXW73HQKM448X82X0VX/v1"
     },
     {
      "spaceId": "6ac516206752f0f4fc9d9308",
@@ -14521,6 +14546,21 @@
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAG8QCTZ1PYYG8ENMJ5J8YWH/v1"
     },
     {
+     "spaceId": "6ac51e156752f0f4fc9e662e",
+     "photoId": "6b3548a46da5c100f14d6749",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427F7X9YAXSBAQ3XK9VRV5/v1"
+    },
+    {
+     "spaceId": "6ac51e156752f0f4fc9e662e",
+     "photoId": "6b3548a46da5c100f14d674d",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427FGF41ME4119PHN7CTM4/v1"
+    },
+    {
+     "spaceId": "6ac51e156752f0f4fc9e662e",
+     "photoId": "6b3548a46da5c100f14d674e",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427FSH1GYWXMCDRGJ281PP/v1"
+    },
+    {
      "spaceId": "6ac51e7b61c50e228b77af3b",
      "photoId": "6ac51623eab51d1d72566df5",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAG8QCWPYKS85P5Z2V78QSV8/v1"
@@ -14549,6 +14589,36 @@
      "spaceId": "6ac51e7b61c50e228b77af3b",
      "photoId": "6b1735e262947700b48c9898",
      "photoUrl": "https://assets.guesty.com/f/A1SU01M99AMZ7JHCFDPRAPS47G1AG6/v1"
+    },
+    {
+     "spaceId": "6ac51e7b61c50e228b77af3b",
+     "photoId": "6b3548a46da5c100f14d674f",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427FSDW7F2GQX66Z72EFA5/v1"
+    },
+    {
+     "spaceId": "6ac51e7b61c50e228b77af3b",
+     "photoId": "6b3548a46da5c100f14d6751",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427FZAQ9JHE8A3RY2KPTBF/v1"
+    },
+    {
+     "spaceId": "6ac51e7b61c50e228b77af3b",
+     "photoId": "6b3548a46da5c100f14d6753",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427G6DM1XR4RQC2BSCK3E9/v1"
+    },
+    {
+     "spaceId": "6ac51e7b61c50e228b77af3b",
+     "photoId": "6b3548a46da5c100f14d6755",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427GCKD1KGEVD90DB334CB/v1"
+    },
+    {
+     "spaceId": "6ac51e7b61c50e228b77af3b",
+     "photoId": "6b3548a46da5c100f14d6756",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427GHDKSMKNMZ1986ME2YE/v1"
+    },
+    {
+     "spaceId": "6ac51e7b61c50e228b77af3b",
+     "photoId": "6b3548a46da5c100f14d6757",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427GJQ8ZJT9E5FS0BKJGE4/v1"
     },
     {
      "spaceId": "6ac51f38baf0748374e47568",
@@ -16491,10 +16561,10 @@
    "publicDescription": {
     "summary": "Welcome to Slope Side Chalet in Kadenwood, a true Whistler luxury log chalet with exceptional ski-in/ski-out access directly beside the patio and ski room. Inside, soaring timber ceilings, warm wood finishes, heated stone floors, a grand fireplace and expansive windows create the classic alpine atmosphere. After a day on the mountain, unwind in the private outdoor hot tub, steam shower or home gym, with everything designed for an effortless and memorable Whistler stay with family and friends.",
     "space": "Boasting 7 bedrooms, 12 beds, and 7.5 bathrooms, this property offers an ideal accommodation option for groups and families seeking comfort and space. Indulge and relax in the large steam shower or soak in the outdoor hot tub, with direct views overlooking the scenic valley and lake. If you still have energy after skiing, keep up with your fitness routine in the home gym equipped with yoga mats, weights, and cardio machines. \n\nThis home is the perfect mountain retreat. The property is tucked away high up on the mountainside in the exclusive and private Kadenwood neighbourhood, providing access to the private Kadenwood gondola.\n\nFeatures*\nThe property features easy ski-in ski-out access, a hot tub, a home gym, a media room, a steam shower, built-in Sonos across the main living areas, and private access to the Kadenwood gondola.\n\nLocation:\nSlope Side is exceptionally well positioned within Kadenwood, with the ski trail running directly beside the home for convenient access to and from Whistler Mountain. The private Kadenwood Gondola also connects the neighbourhood with Creekside Village in approximately five minutes. Guests can enjoy the quiet and privacy of a mountainside chalet while keeping the lifts, restaurants, cafés and groceries of Creekside within easy reach.\n\n\nBEDROOM LAYOUT:\nUPPER LEVEL: \n• Master Bedroom 1- has a beautiful King bed with a walk-in closet, located at the end of the corridor for ultimate privacy. With a spacious ensuite walk-in shower and bathtub.\n\nMID LEVEL: \n• Bedroom 2- The room includes one Queen and one twin bed with an ensuite shower. This floor is located one level below the upper. This room is accessed through the den room and next to bedroom 3. \n\n• Bedroom 3- has a single bed and a bunk bed with a twin bed on top and a Queen below. Ensuite bathroom with a shower and bathtub.\n\n• (Half) Bedroom 8- Is a half bedroom with a cozy queen bed on the mezzanine loft above the den room.\n\nMAIN LEVEL:\n• Bedroom 4- Is located on the main floor beside the living room with a plush king bed. There is a powder bathroom on this floor and the ground floor bathroom with a walk in shower can be used. \n\nLOWER LEVEL:\n• Bedroom 5- is located on the ground floor, it has a bunk bed with a bottom Queen bed and a top twin bed with an ensuite bathroom with a shower. It is next to bedroom 6.\n\n• Bedroom 6-has a Queen bed with an ensuite bathroom with a shower. A spacious room with beautiful views from the patio doors with access to the backyard. \n\nBedroom 7- has a Queen bed with an ensuite bathroom and shower. Direct access to the\nhot tub.\n• There is an additional large bathroom on this floor that includes a large steam shower.\n\n\nLiving room TV: There is now a very large HD screen TV located in the living room (not shown in photos), with access to Netflix, Amazon Prime, and a TSN subscription for live sports.",
-    "access": "Guests have private access to the entire home, including the garage, driveway, private hot tub, ski room, gym and all advertised living spaces and amenities.",
+    "access": "Guests have private access to the entire home, including the garage, driveway, private hot tub, ski room, gym and all advertised living spaces and amenities.\n\nPARKING\nBetween the garage and the driveway, there's comfortable parking for 5 vehicles. If you're planning on bringing additional cars, street parking is also available for any extra vehicles.",
     "interactionWithGuests": "Our team is always available to answer any questions and offer assistance throughout your stay.",
     "neighborhood": "Sitting almost 1,000 feet above the valley floor, Kadenwood is one of Whistler’s most exclusive ski-in/ski-out neighbourhoods. Set high above Creekside on Whistler Mountain, it offers incredible privacy, old-growth forest, beautiful mountain views and access to the private Kadenwood Gondola for residents and guests.\n\nThe private gondola connects Kadenwood directly with Creekside Village in approximately five minutes. Creekside can also be reached by a short drive or, during ski season, directly from by down the mountain.\n\nFor skiers, Creekside is an excellent place to start the day. While many visitors naturally begin from the main Whistler Village base, Creekside provides direct access to Whistler Mountain without needing to travel into the Village each morning. The upgraded 10-person Creekside Gondola increased out-of-base capacity by approximately 35%, while the upgraded Big Red Express increased uphill capacity by approximately 30%, helping improve mountain access and wait times. One of if not the quickest ways to upload Whistler mountain is from the creekside gondola!\n\nCreekside Village has everything needed close to home and is located a 4 minute drive away from the home, including Creekside Market for groceries and some of Whistler’s favourite restaurants and cafés, including Red Door Bistro, Rimrock Café, Creekbread, Dusty’s, BReD and Rockit Coffee.\n\nWhistler Village is approximately a 10-minute drive away, giving guests easy access to the main Village while enjoying the privacy and peaceful mountain setting of Kadenwood. \n\nAir Conditioning (A/C): AC will be available year-round starting May 1, 2027. The home will feature a central split cooling system covering the living room, dining area, primary bedroom, and upper floor. While not every bedroom has a dedicated AC unit, the home’s thick wood construction naturally helps retain cooler temperatures throughout the summer. The bedrooms and lowest level also stay naturally cool year-round due to their limited direct sun exposure, allowing for comfortable sleeping even on the hottest summer days.",
-    "transit": "Located in the exclusive Kadenwood neighbourhood, high on the south side of Whistler Mountain. A 5-minute ride on the private Kadenwood Gondola, a 5-minute drive or a quick ski down will bring you to all the amenities in Creekside Village, including access to Whistler Mountain via the Creekside Gondola.",
+    "transit": "Located in the exclusive Kadenwood neighbourhood, high on the south side of Whistler Mountain. A 5-minute ride on the private Kadenwood Gondola, a 5-minute drive or a quick ski down will bring you to all the amenities in Creekside Village, including access to Whistler Mountain via the Creekside Gondola.\n\nPARKING\nBetween the garage and the driveway, there's comfortable parking for 5 vehicles. If you're planning on bringing additional cars, street parking is also available for any extra vehicles.",
     "notes": "Complimentary AceHost VIP concierge planning is included with every stay. Our local Whistler team is available to help make your trip seamless, from restaurant reservations and local recommendations to coordinating private chefs, airport transfers, private drivers, grocery pre-stocking, ski and snowboard rentals, instructors, childcare, in-home massage, snowmobiling, helicopter experiences and more.\n\nSki lift pass booking & delivery: One of the perks of booking with AceHost is complimentary ski pass delivery directly to your door. We can arrange day passes, multi-day passes, season passes and more, helping you skip the ticket office, paperwork and extra stop upon arrival. Please reach out to us before purchasing your passes, as the booking will need to be made through our team in order for us to arrange delivery. We’re happy to guide you through the process and make it as easy as possible. We can also help book ski lessons for kids and adults, including private instructors.\nPasses are booked through our team at Vail's standard most discounted rates, and delivery to your door is on us.\n\nOptional third-party services are charged separately unless specifically stated as included with your reservation.\n\nPlease don't hesitate to reach out if you need anything!",
     "houseRules": "No shoes on past the entrance\nNo bachelor/party groups\nNo pets unless requested and approved\n\nMaximum 18 guests. If plans change, must communicate this with your host"
    },
@@ -18970,8 +19040,8 @@
      "caption": "Stone fireplace with the living room and kitchen beyond"
     },
     {
-     "_id": "6b176bc84f2bda00950a2441",
-     "original": "https://assets.guesty.com/f/A1SU01M99QSYDQ466KWR5NM82CBSQ1/v1",
+     "_id": "6b355047c4f48600142f09b4",
+     "original": "https://assets.guesty.com/f/A1SU01MB4434Y7QNAJN5Y051XNZV9N/v1",
      "caption": "Primary bedroom with King bed, fireplace and balcony doors"
     },
     {
@@ -19010,23 +19080,23 @@
      "caption": "Living room with fireplace, sectional sofa and kitchen beyond"
     },
     {
-     "_id": "6b176bc84f2bda00950a2449",
-     "original": "https://assets.guesty.com/f/A1SU01M99QSYF38FX5JJ7R02N7172Q/v1",
+     "_id": "6b355047c4f48600142f09b5",
+     "original": "https://assets.guesty.com/f/A1SU01MB4434YVR3629P2SDCJBW3CM/v1",
      "caption": "Primary bedroom with King bed, fireplace and wood feature wall"
     },
     {
-     "_id": "6b176bc84f2bda00950a244a",
-     "original": "https://assets.guesty.com/f/A1SU01M99QSYBSZVKEDD11BA4JST8K/v1",
+     "_id": "6b355047c4f48600142f09b6",
+     "original": "https://assets.guesty.com/f/A1SU01MB4434W2E6B7BQGDCN7GR3R1/v1",
      "caption": "Primary bedroom suite with walk-in closet and fireplace"
     },
     {
-     "_id": "6b176bc84f2bda00950a244b",
-     "original": "https://assets.guesty.com/f/A1SU01M99QSYG2XFE86P35149EHN0Q/v1",
+     "_id": "6b355047c4f48600142f09b7",
+     "original": "https://assets.guesty.com/f/A1SU01MB4434ZM75N0KBW1YB2H9WP4/v1",
      "caption": "Primary bedroom with King bed and lounge chair"
     },
     {
-     "_id": "6b176bc84f2bda00950a244c",
-     "original": "https://assets.guesty.com/f/A1SU01M99QSYNCK9S4PMMS94H713FR/v1",
+     "_id": "6b355047c4f48600142f09b8",
+     "original": "https://assets.guesty.com/f/A1SU01MB44358T04NP5EJ084H5PW8V/v1",
      "caption": "Built-in cabinetry, chair and fireplace in the primary bedroom"
     },
     {
@@ -19621,10 +19691,10 @@
     "summary": "Set high above Creekside in exclusive Kadenwood, The Mountaintop is a 7,500 sq. ft. ski-in/ski-out estate designed for groups of 16 or more. The home offers panoramic mountain views, seven bedrooms, a chef’s kitchen and exceptional entertaining spaces. \n\nAfter skiing, relax in the private hot tub, extra-large outdoor sauna or steam room, then gather around the fire pits, wet bar, ping-pong table or two 90-inch TVs. Private Kadenwood Gondola access makes reaching Creekside effortless.",
     "space": "Designed for comfort, privacy and unforgettable mountain holidays, The Mountaintop offers approximately 7,500 sq. ft. of luxury living in Kadenwood, Whistler’s most prestigious ski-in/ski-out neighbourhood.\nThe home is thoughtfully arranged across multiple levels, making it ideal for families, groups of couples and multi-generational stays.\n\nTRUE KADENWOOD SKI-IN/SKI-OUT\nFor a Whistler ski trip, Kadenwood is difficult to beat.\nThe neighbourhood sits directly on Whistler Mountain, allowing guests to begin their ski day from Kadenwood rather than driving down to Creekside or Whistler Village.\nSpend the day skiing Whistler Blackcomb, then return home to Kadenwood and transition straight into après-ski. Put your equipment away in the ski and mudroom, use the large boot-drying system, then head outside to the private hot tub or extra-large barrel sauna.\nKadenwood also offers its own private residents-and-guests-only gondola connecting the neighbourhood directly with Creekside Village in approximately five minutes.\nThat means guests have two incredible mountain conveniences: ski-in/ski-out access for ski days and a private gondola for easy access to Creekside.\n\nLIVING & ENTERTAINING\nThe open-concept main living level is surrounded by expansive windows showcasing spectacular mountain and valley views.\nTwo 90-inch televisions, comfortable lounge areas and multiple entertaining spaces provide plenty of room for a large group.\nThe gourmet kitchen features Wolf, Sub-Zero and Miele appliances, quartz countertops, generous preparation areas and a separate prep kitchen.\nDining options include a main table for 12 or more, an additional bar-height table for approximately 8 guests and separate bar seating.\nAdditional indoor amenities include a wet bar, ping pong, fitness area, steam room, ski and mudroom and private laundry.\n\nOUTDOOR APRÈS-SKI\nAfter skiing home, step outside to the private hot tub or extra-large outdoor barrel sauna.\nOutdoor fire pits create an ideal setting for drinks and après-ski while enjoying Kadenwood’s peaceful alpine surroundings.\n\nBEDROOM AND BATHROOM LAYOUT:\nTOP LEVEL\n• Bedroom 7 / Office: Flexible office and sleeping space with a Queen Murphy bed. A powder room is located on this level.\n\nMAIN LEVEL\n• Bedroom 1, Primary Master Bedroom Suite: King bed, private ensuite bathroom with a bathtub, separate shower and double vanity. Gorgeous extra large walk in closet.\n\n• Bedroom 2: King bed with a dresser and an ensuite bathroom, which includes a shower and single vanity. \n\n• Bedroom 3: King bed with a private ensuite bathroom featuring a walk-in shower and double vanity.\n\n• Bedroom 4: King bed with a private ensuite bathroom featuring a walk-in shower and single vanity.\n\n• A washer and dryer are also located on this level.\n\nLOWER LEVEL\n• Bedroom 5: King bed with an ensuite bathroom, which includes a shower and double vanity and also opens into Bedroom 6.\n\n• Bedroom 6, Bunk Room: Queen-over-queen bunk bed, providing two queen beds. Direct access to the ensuite bathroom shared with Bedroom 5.\n\n• An additional full bathroom with a steam shower and double vanity is located on the lower level.\n\n\nLOCATION AND KADENWOOD ACCESS\nThe Mountaintop sits high above Creekside in Kadenwood, approximately 1,000 feet above the valley floor.\nKadenwood is one of Whistler’s most prestigious ski-in/ski-out communities and one of the resort’s best locations for guests who want both privacy and exceptional mountain access.\nGuests can ski from the neighbourhood onto Whistler Mountain and return home from the mountain after their final run.\n\nKadenwood’s private residents-and-guests-only gondola also connects the neighbourhood directly with Creekside Village in approximately five minutes.\nCreekside offers the Creekside Gondola, ski school, equipment rentals, restaurants, cafés, groceries and après-ski.\nWhistler Village is approximately a 10-minute drive away.\nThe result is an unusually private mountain setting where skiing is immediately accessible without sacrificing convenient access to the resort.\n\nAIR CONDITIONING\nThe home has a powerful air-conditioning system in the main living area. It provides a refreshing escape during the summer and helps maintain a comfortable temperature throughout the home, although individual bedrooms do not have separate air-conditioning units.",
     "houseRules": "No shoes on in house\n\nNo parties\n\nNo smoking inside the house\n\nNo moving big piece furniture around\n\nThe main booking guest must be 35 years old or older.\n\nMust declare the exact number of guests on the booking. If the group size changes, no problem, but please update the listing.",
-    "access": "Guests have exclusive access to the entire private estate and all its amenities throughout their stay. This includes all 7 bedrooms, spacious living and dining areas, gourmet kitchen, separate prep kitchen, wet bar, entertainment spaces and outdoor areas.\n\nGuests can enjoy the private hot tub, extra-large outdoor barrel sauna, steam room, fitness area, outdoor fire pits, ping-pong table and multiple lounge areas with spectacular mountain views.\n\nThe property also offers a private garage, driveway parking, laundry facilities and a dedicated ski and mudroom with a large boot-drying system, making it especially convenient for ski trips.\n\nThe entire home is yours to enjoy, offering complete privacy, exceptional amenities and plenty of space for families and groups to relax together.",
+    "access": "Guests have exclusive access to the entire private estate and all its amenities throughout their stay. This includes all 7 bedrooms, spacious living and dining areas, gourmet kitchen, separate prep kitchen, wet bar, entertainment spaces and outdoor areas.\n\nGuests can enjoy the private hot tub, extra-large outdoor barrel sauna, steam room, fitness area, outdoor fire pits, ping-pong table and multiple lounge areas with spectacular mountain views.\n\nThe property also offers a private garage (2 vehicles), driveway parking (2-3 vehicles) plus street parking, laundry facilities and a dedicated ski and mudroom with a large boot-drying system, making it especially convenient for ski trips.\n\nThe entire home is yours to enjoy, offering complete privacy, exceptional amenities and plenty of space for families and groups to relax together.",
     "neighborhood": "Sitting almost 1,000 feet above the valley floor, Kadenwood is one of Whistler’s most exclusive ski-in/ski-out neighbourhoods. Set high above Creekside on Whistler Mountain, it offers incredible privacy, old-growth forest, beautiful mountain views and access to the private Kadenwood Gondola for residents and guests.\n\nThe private gondola connects Kadenwood directly with Creekside Village in approximately five minutes. Creekside can also be reached by a short drive or, during ski season, directly from the mountain.\n\nFor skiers, Creekside is an excellent place to start the day. While many visitors naturally begin from the main Whistler Village base, Creekside provides direct access to Whistler Mountain without needing to travel into the Village each morning. The upgraded 10-person Creekside Gondola increased out-of-base capacity by approximately 35%, while the upgraded Big Red Express increased uphill capacity by approximately 30%, helping improve mountain access and wait times.\n\nCreekside Village has everything needed close to home, including Creekside Market for groceries and some of Whistler’s favourite restaurants and cafés, including Red Door Bistro, Rimrock Café, Creekbread, Dusty’s, BReD and Rockit Coffee.\n\nWhistler Village is approximately a 10-minute drive away, giving guests easy access to the main Village while enjoying the privacy and peaceful mountain setting of Kadenwood.",
     "interactionWithGuests": "Our local AceHost team will coordinate your arrival and provide all necessary check-in instructions before your stay.\n\nWe respect our guests' privacy and want you to feel completely at home throughout your visit. Our team is always available via Airbnb messaging, phone or text should you have any questions or need assistance.\n\nEvery stay includes access to our complimentary AceHost VIP concierge planning service. We're happy to assist with restaurant reservations, private chefs, grocery pre-stocking, airport transfers, private drivers, in-home massages, ski rentals, lift pass delivery and unique Whistler experiences.\n\nWhether you're looking to organize a special evening, plan activities for the family or simply need a local recommendation, we're here to help make your stay as seamless and enjoyable as possible.\n\nGuests can enjoy complete privacy throughout their stay, knowing our local team is just a message or phone call away whenever needed.",
-    "transit": "The Mountaintop is located in exclusive Kadenwood, one of Whistler's most prestigious ski-in/ski-out neighbourhoods, perched approximately 1,000 feet above Creekside Village.\n\nSKI-IN/SKI-OUT ACCESS\nDuring ski season, guests can access Whistler Mountain directly from Kadenwood and ski back to the neighbourhood at the end of the day, subject to snow conditions. There's no need to drive into Whistler Village to start your ski day.\n\nPRIVATE KADENWOOD GONDOLA\nOne of Kadenwood's most unique features is its private residents-and-guests-only gondola, connecting the neighbourhood to Creekside Village in approximately 5 minutes.\n\nCreekside offers the Creekside Gondola, ski school, equipment rentals, restaurants, cafés, grocery shopping and après-ski. The private gondola provides an excellent alternative to driving down the mountain.\n\nWHISTLER VILLAGE\nWhistler Village is approximately a 10-12 minute drive from the home, offering world-class restaurants, shopping, nightlife and additional access to Whistler Blackcomb.\n\nGuests can easily arrange taxis, private drivers or vehicle rentals. Our AceHost team is happy to assist with transportation arrangements, including airport transfers and private chauffeur services.\n\nPARKING & TRANSPORTATION\nThe property offers private garage and driveway parking. While a vehicle is not necessary for accessing the ski slopes, we recommend having one for the greatest flexibility when exploring Whistler, dining out and travelling between the different Village areas.\n\nWhether you're visiting for skiing, mountain biking, hiking or simply enjoying Whistler's restaurants and scenery, The Mountaintop offers an exceptional combination of privacy and convenient mountain access.",
+    "transit": "The Mountaintop is located in exclusive Kadenwood, one of Whistler's most prestigious ski-in/ski-out neighbourhoods, perched approximately 1,000 feet above Creekside Village.\n\nSKI-IN/SKI-OUT ACCESS\nDuring ski season, guests can access Whistler Mountain directly from Kadenwood and ski back to the neighbourhood at the end of the day, subject to snow conditions. There's no need to drive into Whistler Village to start your ski day.\n\nPRIVATE KADENWOOD GONDOLA\nOne of Kadenwood's most unique features is its private residents-and-guests-only gondola, connecting the neighbourhood to Creekside Village in approximately 5 minutes.\n\nCreekside offers the Creekside Gondola, ski school, equipment rentals, restaurants, cafés, grocery shopping and après-ski. The private gondola provides an excellent alternative to driving down the mountain.\n\nWHISTLER VILLAGE\nWhistler Village is approximately a 10-12 minute drive from the home, offering world-class restaurants, shopping, nightlife and additional access to Whistler Blackcomb.\n\nGuests can easily arrange taxis, private drivers or vehicle rentals. Our AceHost team is happy to assist with transportation arrangements, including airport transfers and private chauffeur services.\n\nPARKING & TRANSPORTATION\nThe property offers plenty of parking: the garage fits 2 vehicles, the driveway fits another 2-3 vehicles, and additional street parking is available for any extra vehicles. While a vehicle is not necessary for accessing the ski slopes, we recommend having one for the greatest flexibility when exploring Whistler, dining out and travelling between the different Village areas.\n\nWhether you're visiting for skiing, mountain biking, hiking or simply enjoying Whistler's restaurants and scenery, The Mountaintop offers an exceptional combination of privacy and convenient mountain access.",
     "notes": "Complimentary AceHost VIP concierge planning is included with every stay. Our local Whistler team can assist with restaurant reservations, private chefs, airport transfers, private drivers, grocery pre-stocking, ski and snowboard rentals, instructors, childcare, in-home massage, snowmobiling, helicopter experiences and personalized itinerary planning.\n\nOne of the benefits of booking your Whistler stay with AceHost is that we can help arrange Whistler Blackcomb lift tickets, Epic Passes and season passes directly through Vail Resorts. Provided everything is purchased and completed at least seven days before arrival, we can arrange for passes to be delivered directly to the home, so guests can avoid waiting in line to sign a form and pick up their passes, which is a perk only a handful of operators are able to do, and something Vail does not offer as a service. We can also help book ski lessons for kids and adults, including private instructors.\nPasses are booked through our team at Vail's standard most discounted rates, and delivery to your door is on us.\n\nOptional third-party services are charged separately unless specifically stated as included with your reservation. Please reach out before arrival so our team can help plan your stay."
    },
    "spaces": [
@@ -19839,6 +19909,31 @@
     },
     {
      "spaceId": "69d7ee686a66c9827e422d29",
+     "photoId": "6b355047c4f48600142f09b4",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4434Y7QNAJN5Y051XNZV9N/v1"
+    },
+    {
+     "spaceId": "69d7ee686a66c9827e422d29",
+     "photoId": "6b355047c4f48600142f09b5",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4434YVR3629P2SDCJBW3CM/v1"
+    },
+    {
+     "spaceId": "69d7ee686a66c9827e422d29",
+     "photoId": "6b355047c4f48600142f09b6",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4434W2E6B7BQGDCN7GR3R1/v1"
+    },
+    {
+     "spaceId": "69d7ee686a66c9827e422d29",
+     "photoId": "6b355047c4f48600142f09b7",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4434ZM75N0KBW1YB2H9WP4/v1"
+    },
+    {
+     "spaceId": "69d7ee686a66c9827e422d29",
+     "photoId": "6b355047c4f48600142f09b8",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB44358T04NP5EJ084H5PW8V/v1"
+    },
+    {
+     "spaceId": "69d7ee686a66c9827e422d29",
      "photoId": "6a0cad7d26159eb6779dbe9a",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRK77QTWC8N8NFVQY08N4/v1"
     },
@@ -19849,16 +19944,6 @@
     },
     {
      "spaceId": "69d7ee686a66c9827e422d2a",
-     "photoId": "6b176bc84f2bda00950a2498",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M99QT0QM30MW5696G2K36A4R/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d2a",
-     "photoId": "6b176bc84f2bda00950a2499",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M99QT0WRTVVMY3PPZHJY3QV5/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d2a",
      "photoId": "6b352e74c9b3950013392ec9",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3VTWARY6Q93PVAH606ER34/v1"
     },
@@ -19866,21 +19951,6 @@
      "spaceId": "69d7ee686a66c9827e422d2a",
      "photoId": "6b352e74c9b3950013392eca",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3VTWQ7AHYPYZVGH5VJ8065/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d2b",
-     "photoId": "6a0cad7926159eb6779dbe3f",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRJY52S58GF83FZ7A3NJK/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d2b",
-     "photoId": "6a0cad7926159eb6779dbe35",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRJYD812S2WGBP3EDQYKS/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d2b",
-     "photoId": "6a0cad7926159eb6779dbe2d",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRJYBS46XH7G796H7BP09/v1"
     },
     {
      "spaceId": "69d7ee686a66c9827e422d2b",
@@ -19909,16 +19979,6 @@
     },
     {
      "spaceId": "69d7ee686a66c9827e422d2d",
-     "photoId": "6b176bc84f2bda00950a249b",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M99QT11PCM26X4VMH8JPAJVX/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d2d",
-     "photoId": "6b176bc84f2bda00950a249a",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M99QT0YKB89WWYXAA3CRKR6F/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d2d",
      "photoId": "6b352e74c9b3950013392ecb",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3VTWQ0VM4FH0VZP6FGZJ88/v1"
     },
@@ -19929,16 +19989,6 @@
     },
     {
      "spaceId": "69d7ee686a66c9827e422d2e",
-     "photoId": "6a0cad7b26159eb6779dbe6e",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRJZ9EXGM9GVVC72J7A7Z/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d2e",
-     "photoId": "6a0cad7b26159eb6779dbe50",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRJZ41T3T0J1PGB9YH5FT/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d2e",
      "photoId": "6b352e74c9b3950013392ed0",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3VTX661TFXPJHRC23PM342/v1"
     },
@@ -19946,21 +19996,6 @@
      "spaceId": "69d7ee686a66c9827e422d2e",
      "photoId": "6b352e74c9b3950013392ed1",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3VTX7FJCQM83Q8J4EJ7QWF/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d2f",
-     "photoId": "6b176bc84f2bda00950a248e",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M99QSZ7D96NNZ1NQEEA8Z4VS/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d2f",
-     "photoId": "6b176bc84f2bda00950a248d",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M99QSZ823E33EFN26NJHRZZF/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d2f",
-     "photoId": "6b176bc84f2bda00950a248f",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M99QSZDF778BJ9CGC9CDREYH/v1"
     },
     {
      "spaceId": "69d7ee686a66c9827e422d2f",
@@ -24211,8 +24246,8 @@
      "caption": "Brand new large hot tub"
     },
     {
-     "_id": "6b352be12c4a5300153e1932",
-     "original": "https://assets.guesty.com/f/A1SU01MB3V6S7SJWAS5P0JMYP08V11/v1",
+     "_id": "6b35462d26e8af0013aaa336",
+     "original": "https://assets.guesty.com/f/A1SU01MB41M7K9029D4S8K69RFG2B9/v1",
      "caption": "Primary bedroom with King bed and sliding door to a balcony"
     },
     {
@@ -24231,8 +24266,8 @@
      "caption": "Kitchen with peninsula counter and stainless steel appliances"
     },
     {
-     "_id": "6b352be12c4a5300153e1938",
-     "original": "https://assets.guesty.com/f/A1SU01MB3V6SSMHQXW58XMC304KCG8/v1",
+     "_id": "6b35462d26e8af0013aaa337",
+     "original": "https://assets.guesty.com/f/A1SU01MB41M7HDEXZPZYY1WYWBVZ21/v1",
      "caption": "Bedroom 3 with double and single bunk bed, and single trundle bed pulled out"
     },
     {
@@ -24241,8 +24276,8 @@
      "caption": "Living room with TV above the gas fireplace"
     },
     {
-     "_id": "6a1c3282abbb5c00156a8bd8",
-     "original": "https://assets.guesty.com/f/A1SU01MAFM17GZSBMXNB6KQZ27KZ86/v1",
+     "_id": "6b35462d26e8af0013aaa338",
+     "original": "https://assets.guesty.com/f/A1SU01MB41M81DXFB44D4NB74R73VH/v1",
      "caption": "Covered balcony with two chairs and snowy forest views"
     },
     {
@@ -24276,23 +24311,23 @@
      "caption": "Dining table with framed ski photographs"
     },
     {
-     "_id": "6a131eeba6c1a800101bac01",
-     "original": "https://assets.guesty.com/f/A1SU01MAFM17QACN1S74TYGVZH9H3J/v1",
+     "_id": "6b35462d26e8af0013aaa339",
+     "original": "https://assets.guesty.com/f/A1SU01MB41M833CN51FPXERJFR2VNT/v1",
      "caption": "Balcony with BBQ and bar-height chairs"
     },
     {
-     "_id": "6a131eeba6c1a800101bac02",
-     "original": "https://assets.guesty.com/f/A1SU01MAFM17NSE7KBS5CC4VH2PD69/v1",
+     "_id": "6b35462d26e8af0013aaa33a",
+     "original": "https://assets.guesty.com/f/A1SU01MB41M88H72NFX2TM06MKY476/v1",
      "caption": "Balcony with outdoor chair and tree views"
     },
     {
-     "_id": "6b352be12c4a5300153e1934",
-     "original": "https://assets.guesty.com/f/A1SU01MB3V6S2GZ18E1NEK1QC9A0QV/v1",
+     "_id": "6b35462d26e8af0013aaa33b",
+     "original": "https://assets.guesty.com/f/A1SU01MB41M83JDBJR6YF8AS666GXW/v1",
      "caption": "Primary bedroom with King bed, TV and closet"
     },
     {
-     "_id": "6b352be12c4a5300153e1933",
-     "original": "https://assets.guesty.com/f/A1SU01MB3V6S3VTSBJE6A4PVD0SJ1S/v1",
+     "_id": "6b35462d26e8af0013aaa33c",
+     "original": "https://assets.guesty.com/f/A1SU01MB41M8DQFFGZVNNKV0KZAYBC/v1",
      "caption": "Primary bedroom with King bed, TV, ceiling fan and balcony access"
     },
     {
@@ -24301,8 +24336,8 @@
      "caption": "Bedroom 3 with double and single bunk bed, and closet"
     },
     {
-     "_id": "6b352be12c4a5300153e1937",
-     "original": "https://assets.guesty.com/f/A1SU01MB3V6SQPE41RXXG1EX1NBGV4/v1",
+     "_id": "6b35462d26e8af0013aaa33d",
+     "original": "https://assets.guesty.com/f/A1SU01MB41M8HCY1YSHNPMJDW128X4/v1",
      "caption": "Bedroom 3 with double and single bunk bed, bean bag chair and sliding door"
     },
     {
@@ -24311,13 +24346,13 @@
      "caption": "Primary ensuite bathroom with double sinks"
     },
     {
-     "_id": "6b352be12c4a5300153e1936",
-     "original": "https://assets.guesty.com/f/A1SU01MB3V6SNGHVCP9MCZ9BKN2NYG/v1",
+     "_id": "6b35462d26e8af0013aaa33e",
+     "original": "https://assets.guesty.com/f/A1SU01MB41M8HJWWAHYJ4Z654DM149/v1",
      "caption": "Bedroom 2 with Queen bed, ceiling fan and snowy tree views"
     },
     {
-     "_id": "6b352be12c4a5300153e1935",
-     "original": "https://assets.guesty.com/f/A1SU01MB3V6S75TXGRW1EWQ3DAR29K/v1",
+     "_id": "6b35462d26e8af0013aaa33f",
+     "original": "https://assets.guesty.com/f/A1SU01MB41M8JEGM957E3MJ4K0XCF4/v1",
      "caption": "Bedroom 2 with Queen bed, TV and closet"
     },
     {
@@ -24631,21 +24666,6 @@
    "roomPhotos": [
     {
      "spaceId": "6a131eecf2a01ce70af566af",
-     "photoId": "6ae0d80fbe84c10062ba037a",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAFM17FMEP4TXTTBEFF5K0YH/v1"
-    },
-    {
-     "spaceId": "6a131eecf2a01ce70af566af",
-     "photoId": "6a1c199aa996f80015e838ee",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAFM17NKMABM29VCK6MND86T/v1"
-    },
-    {
-     "spaceId": "6a131eecf2a01ce70af566af",
-     "photoId": "6ae0d80fbe84c10062ba0377",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAFM17NSB02GPB1HQBNXG04B/v1"
-    },
-    {
-     "spaceId": "6a131eecf2a01ce70af566af",
      "photoId": "6b352be12c4a5300153e1932",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3V6S7SJWAS5P0JMYP08V11/v1"
     },
@@ -24660,14 +24680,19 @@
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3V6S3VTSBJE6A4PVD0SJ1S/v1"
     },
     {
-     "spaceId": "6a16c87aa547166606f402df",
-     "photoId": "6ae0d80fbe84c10062ba0376",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAFM17Q19ABJXQYT5R4XDN5Z/v1"
+     "spaceId": "6a131eecf2a01ce70af566af",
+     "photoId": "6b35462d26e8af0013aaa336",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB41M7K9029D4S8K69RFG2B9/v1"
     },
     {
-     "spaceId": "6a16c87aa547166606f402df",
-     "photoId": "6ae0d80fbe84c10062ba0378",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAFM17Q51EM2RHEZD4W9QRSQ/v1"
+     "spaceId": "6a131eecf2a01ce70af566af",
+     "photoId": "6b35462d26e8af0013aaa33b",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB41M83JDBJR6YF8AS666GXW/v1"
+    },
+    {
+     "spaceId": "6a131eecf2a01ce70af566af",
+     "photoId": "6b35462d26e8af0013aaa33c",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB41M8DQFFGZVNNKV0KZAYBC/v1"
     },
     {
      "spaceId": "6a16c87aa547166606f402df",
@@ -24680,19 +24705,14 @@
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3V6S75TXGRW1EWQ3DAR29K/v1"
     },
     {
-     "spaceId": "6a16c87aa547166606f402e1",
-     "photoId": "6ae0d80fbe84c10062ba0375",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAFM17FWWRRT20X3E39F5F2W/v1"
+     "spaceId": "6a16c87aa547166606f402df",
+     "photoId": "6b35462d26e8af0013aaa33e",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB41M8HJWWAHYJ4Z654DM149/v1"
     },
     {
-     "spaceId": "6a16c87aa547166606f402e1",
-     "photoId": "6a1c199aa996f80015e838ed",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAFM17RCEBYYC84NF96K6VBN/v1"
-    },
-    {
-     "spaceId": "6a16c87aa547166606f402e1",
-     "photoId": "6ae0d80fbe84c10062ba0379",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAFM17MTAYG595C0XM0CCHET/v1"
+     "spaceId": "6a16c87aa547166606f402df",
+     "photoId": "6b35462d26e8af0013aaa33f",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB41M8JEGM957E3MJ4K0XCF4/v1"
     },
     {
      "spaceId": "6a16c87aa547166606f402e1",
@@ -24701,13 +24721,23 @@
     },
     {
      "spaceId": "6a16c87aa547166606f402e1",
+     "photoId": "6b352be12c4a5300153e1937",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3V6SQPE41RXXG1EX1NBGV4/v1"
+    },
+    {
+     "spaceId": "6a16c87aa547166606f402e1",
+     "photoId": "6b35462d26e8af0013aaa337",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB41M7HDEXZPZYY1WYWBVZ21/v1"
+    },
+    {
+     "spaceId": "6a16c87aa547166606f402e1",
      "photoId": "6b352be12c4a5300153e1939",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3V6SSW55JPSHXCTD1AVEMG/v1"
     },
     {
      "spaceId": "6a16c87aa547166606f402e1",
-     "photoId": "6b352be12c4a5300153e1937",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3V6SQPE41RXXG1EX1NBGV4/v1"
+     "photoId": "6b35462d26e8af0013aaa33d",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB41M8HCY1YSHNPMJDW128X4/v1"
     },
     {
      "spaceId": "6a16c87aa547166606f402e5",
@@ -24793,6 +24823,21 @@
      "spaceId": "6a16c87aa547166606f402ed",
      "photoId": "6a131eeba6c1a800101bac02",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAFM17NSE7KBS5CC4VH2PD69/v1"
+    },
+    {
+     "spaceId": "6a16c87aa547166606f402ed",
+     "photoId": "6b35462d26e8af0013aaa338",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB41M81DXFB44D4NB74R73VH/v1"
+    },
+    {
+     "spaceId": "6a16c87aa547166606f402ed",
+     "photoId": "6b35462d26e8af0013aaa339",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB41M833CN51FPXERJFR2VNT/v1"
+    },
+    {
+     "spaceId": "6a16c87aa547166606f402ed",
+     "photoId": "6b35462d26e8af0013aaa33a",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB41M88H72NFX2TM06MKY476/v1"
     },
     {
      "spaceId": "6a16c9193ffbc43473ac6ca1",
