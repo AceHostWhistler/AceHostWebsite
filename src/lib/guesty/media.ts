@@ -420,9 +420,14 @@ function assignGuestySpacePhotos<T extends SpaceWithPhoto>(
         ...(preferred.caption ? { photoCaption: preferred.caption } : {}),
       };
     }
-    const assigned = room.spaceId
-      ? (roomPhotos ?? []).find((p) => p.spaceId === room.spaceId && (p.photoId || p.photoUrl))
-      : undefined;
+    // Guesty keeps a room's link to a photo after that photo is replaced in
+    // the gallery (the old file stays online), so skip links whose photo is
+    // no longer in the listing and use the room's current photo instead.
+    const links = room.spaceId
+      ? (roomPhotos ?? []).filter((p) => p.spaceId === room.spaceId && (p.photoId || p.photoUrl))
+      : [];
+    const live = (p: GuestyRawRoomPhoto) => !p.photoId || byId.size === 0 || byId.has(p.photoId);
+    const assigned = links.find(live) ?? (byId.size === 0 ? links[0] : undefined);
     if (!assigned) return room;
     const gallery = assigned.photoId ? byId.get(assigned.photoId) : undefined;
     const url = gallery?.url ?? assigned.photoUrl;
