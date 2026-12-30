@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-30T22:03:17.708Z",
+ "fetchedAt": "2026-12-30T22:20:07.371Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -6843,8 +6843,8 @@
      "caption": "Living room with fireplace, TV, vaulted ceiling and forest views"
     },
     {
-     "_id": "6adb96ce25f9ba0011782c86",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNRFAB0HQQCXDFGZR98TYT/v1",
+     "_id": "6b3582cd3905a7001313d33b",
+     "original": "https://assets.guesty.com/f/A1SU01MB4GDWPXZYX6M532R0DE5AFM/v1",
      "caption": "Covered balcony with Adirondack chairs, BBQ and snowy forest views"
     },
     {
@@ -6868,8 +6868,8 @@
      "caption": "Dining table set below framed Whistler prints"
     },
     {
-     "_id": "6a0cad5a26159eb6779dbc8a",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNRFBGCDBTBRQHBM713BYG/v1",
+     "_id": "6b3582cd3905a7001313d33c",
+     "original": "https://assets.guesty.com/f/A1SU01MB4GDWK9K8BKWAX8WX8CE6KZ/v1",
      "caption": "Exterior view of the balcony with BBQ and seating"
     },
     {
@@ -6878,8 +6878,8 @@
      "caption": "Kitchen with island seating for two and stainless steel fridge"
     },
     {
-     "_id": "6adb96ce25f9ba0011782cb3",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNRFC48EZ5B119WYCSS28A/v1",
+     "_id": "6b3582cd3905a7001313d33d",
+     "original": "https://assets.guesty.com/f/A1SU01MB4GDWK9064Q49F76B89BPP2/v1",
      "caption": "Covered balcony with BBQ, overlooking snow-covered trees"
     },
     {
@@ -6891,11 +6891,6 @@
      "_id": "6b3577a62e5fcf0014894e87",
      "original": "https://assets.guesty.com/f/A1SU01MB4DPR14EDDM4KGZ79QTAFXQ/v1",
      "caption": "Living room opening to the dining area, kitchen and balcony"
-    },
-    {
-     "_id": "6a0cad5a26159eb6779dbc82",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNRFC3ZK7DV5478AV3RPTC/v1",
-     "caption": "BBQ and Adirondack chairs on the balcony"
     },
     {
      "_id": "6af77da300c5bc0011fdf648",
@@ -7304,11 +7299,6 @@
    "roomPhotos": [
     {
      "spaceId": "69d7ee4a89faf1f4b42d93a0",
-     "photoId": "6b04adcbca488b0013f8b1ae",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M854DR4F46Y52QWHSCVFHSQH/v1"
-    },
-    {
-     "spaceId": "69d7ee4a89faf1f4b42d93a0",
      "photoId": "6b357caeb309df00fc400d74",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB4EY1NPPW3A0C95B6RYEYC6/v1"
     },
@@ -7461,6 +7451,21 @@
      "spaceId": "69d7ee4a89faf1f4b42d93ab",
      "photoId": "6a0cad5a26159eb6779dbc82",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRFC3ZK7DV5478AV3RPTC/v1"
+    },
+    {
+     "spaceId": "69d7ee4a89faf1f4b42d93ab",
+     "photoId": "6b3582cd3905a7001313d33b",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4GDWPXZYX6M532R0DE5AFM/v1"
+    },
+    {
+     "spaceId": "69d7ee4a89faf1f4b42d93ab",
+     "photoId": "6b3582cd3905a7001313d33c",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4GDWK9K8BKWAX8WX8CE6KZ/v1"
+    },
+    {
+     "spaceId": "69d7ee4a89faf1f4b42d93ab",
+     "photoId": "6b3582cd3905a7001313d33d",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4GDWK9064Q49F76B89BPP2/v1"
     },
     {
      "spaceId": "69d7ee4a89faf1f4b42d93ac",
@@ -19110,11 +19115,6 @@
      "caption": "Living room with TV, fireplace and dining area beyond"
     },
     {
-     "_id": "6a0cad7926159eb6779dbe41",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNRJYF8MXWF8YDDKP7Q70H/v1",
-     "caption": "Glass-walled wine room beside the hallway"
-    },
-    {
      "_id": "6a0cad7926159eb6779dbe27",
      "original": "https://assets.guesty.com/f/A1SU01MAHNRJXS9Z0WJZYCXVDYDZ4R/v1",
      "caption": "Bedroom 4 with King bed, armchair and forest view"
@@ -19887,31 +19887,6 @@
     }
    ],
    "roomPhotos": [
-    {
-     "spaceId": "69d7ee686a66c9827e422d29",
-     "photoId": "6b176bc84f2bda00950a2441",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M99QSYDQ466KWR5NM82CBSQ1/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d29",
-     "photoId": "6b176bc84f2bda00950a2449",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M99QSYF38FX5JJ7R02N7172Q/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d29",
-     "photoId": "6b176bc84f2bda00950a244a",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M99QSYBSZVKEDD11BA4JST8K/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d29",
-     "photoId": "6b176bc84f2bda00950a244b",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M99QSYG2XFE86P35149EHN0Q/v1"
-    },
-    {
-     "spaceId": "69d7ee686a66c9827e422d29",
-     "photoId": "6b176bc84f2bda00950a244c",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M99QSYNCK9S4PMMS94H713FR/v1"
-    },
     {
      "spaceId": "69d7ee686a66c9827e422d29",
      "photoId": "6b355047c4f48600142f09b4",
