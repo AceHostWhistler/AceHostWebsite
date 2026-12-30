@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-30T23:32:16.263Z",
+ "fetchedAt": "2026-12-30T23:54:20.362Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -11,8 +11,8 @@
      "caption": "Open-plan dining and living area with live-edge table and snowy forest views"
     },
     {
-     "_id": "6b352aef26e8af0013a9a964",
-     "original": "https://assets.guesty.com/f/A1SU01MB3TZCXEY0G84FZ8K1VZ0CV5/v1",
+     "_id": "6b35968b0594ec0013303543",
+     "original": "https://assets.guesty.com/f/A1SU01MB4N8432GG25ZPZ35SDA7W35/v1",
      "caption": "Cozy living room with crackling stone fireplace, TV and snowy balcony views"
     },
     {
@@ -41,8 +41,8 @@
      "caption": "Fully equipped kitchen with full-size fridge, range, microwave and coffee maker"
     },
     {
-     "_id": "6b352aef26e8af0013a9a965",
-     "original": "https://assets.guesty.com/f/A1SU01MB3TZDHV7JD830YCTW1YD5RA/v1",
+     "_id": "6b35968b0594ec0013303544",
+     "original": "https://assets.guesty.com/f/A1SU01MB4N843P4GBTX6TNN6R5PFJA/v1",
      "caption": "Master bedroom with Queen bed, reading chair and snowy forest views"
     },
     {
@@ -71,13 +71,13 @@
      "caption": "Living room with the sofa bed pulled out by the fireplace"
     },
     {
-     "_id": "6aea583c0fd49d00116371d6",
-     "original": "https://assets.guesty.com/f/A1SU01MAGQZ3MTT0M9C85V5KW11R4X/v1",
+     "_id": "6b35968b0594ec0013303545",
+     "original": "https://assets.guesty.com/f/A1SU01MB4N8424XXEZET5Z75Z8K77M/v1",
      "caption": "Private balcony with snowy forest views"
     },
     {
-     "_id": "6aea583c0fd49d00116371d8",
-     "original": "https://assets.guesty.com/f/A1SU01MAGQZ3MBYR2GAMYYPB2ANSAF/v1",
+     "_id": "6b35968b0594ec0013303546",
+     "original": "https://assets.guesty.com/f/A1SU01MB4N841X7BDSFR0Z81SHGCWS/v1",
      "caption": "Balcony with BBQ and snowy forest views"
     },
     {
@@ -337,13 +337,13 @@
    "roomPhotos": [
     {
      "spaceId": "6aea4655a1f46a070bd568d8",
-     "photoId": "6b33f0c3f2da8200fd7a0ec4",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB1E8YQRAR9RR2J8C70F6N7Z/v1"
+     "photoId": "6b352aef26e8af0013a9a965",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3TZDHV7JD830YCTW1YD5RA/v1"
     },
     {
      "spaceId": "6aea4655a1f46a070bd568d8",
-     "photoId": "6b352aef26e8af0013a9a965",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3TZDHV7JD830YCTW1YD5RA/v1"
+     "photoId": "6b35968b0594ec0013303544",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4N843P4GBTX6TNN6R5PFJA/v1"
     },
     {
      "spaceId": "6aea4655a1f46a070bd568d9",
@@ -362,18 +362,8 @@
     },
     {
      "spaceId": "6aea4655a1f46a070bd568dc",
-     "photoId": "6b33f0c3f2da8200fd7a0ec5",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB1E8YTZ7011EV70J7K3YVFC/v1"
-    },
-    {
-     "spaceId": "6aea4655a1f46a070bd568dc",
      "photoId": "6b352aef26e8af0013a9a966",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3TZDK41YKWTDSYPQHK5T5N/v1"
-    },
-    {
-     "spaceId": "6aea4655a1f46a070bd568dd",
-     "photoId": "6b3290e8147c1d004516d812",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYRC2F8PX26106S6MYFVE8Y/v1"
     },
     {
      "spaceId": "6aea4655a1f46a070bd568dd",
@@ -407,13 +397,13 @@
     },
     {
      "spaceId": "6aea4655a1f46a070bd568e0",
-     "photoId": "6b3290be2fb490001d847761",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYRASMG0B2KTCF2JMAZVX79/v1"
+     "photoId": "6b352aef26e8af0013a9a964",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3TZCXEY0G84FZ8K1VZ0CV5/v1"
     },
     {
      "spaceId": "6aea4655a1f46a070bd568e0",
-     "photoId": "6b352aef26e8af0013a9a964",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3TZCXEY0G84FZ8K1VZ0CV5/v1"
+     "photoId": "6b35968b0594ec0013303543",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4N8432GG25ZPZ35SDA7W35/v1"
     },
     {
      "spaceId": "6aea4655a1f46a070bd568e0",
@@ -434,6 +424,16 @@
      "spaceId": "6aea47803c042acd9b8dc7f4",
      "photoId": "6aea583c0fd49d00116371d8",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAGQZ3MBYR2GAMYYPB2ANSAF/v1"
+    },
+    {
+     "spaceId": "6aea47803c042acd9b8dc7f4",
+     "photoId": "6b35968b0594ec0013303545",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4N8424XXEZET5Z75Z8K77M/v1"
+    },
+    {
+     "spaceId": "6aea47803c042acd9b8dc7f4",
+     "photoId": "6b35968b0594ec0013303546",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4N841X7BDSFR0Z81SHGCWS/v1"
     }
    ]
   },
@@ -26537,8 +26537,8 @@
    "title": "Whistler Village | Walk to Lifts | Free Parking",
    "pictures": [
     {
-     "_id": "6b33ecf3bb4e8600fc166ccc",
-     "original": "https://assets.guesty.com/f/A1SU01MB1DB1M1PY4B09GETQ017Y0X/v1",
+     "_id": "6b3598fb4a76b1001c471621",
+     "original": "https://assets.guesty.com/f/A1SU01MB4NV450ZRRPVYWJ5VZRJEDD/v1",
      "caption": "Living room with stone gas fireplace, TV and sectional sofa"
     },
     {
@@ -26557,8 +26557,8 @@
      "caption": "Living room with sectional sofa, armchair and gas fireplace"
     },
     {
-     "_id": "6b33ecf3bb4e8600fc166cd0",
-     "original": "https://assets.guesty.com/f/A1SU01MB1DB3D281V0E3MAVNGW12SC/v1",
+     "_id": "6b3598fb4a76b1001c471622",
+     "original": "https://assets.guesty.com/f/A1SU01MB4NV4ADXZMF7309Z5GAZQRF/v1",
      "caption": "Private balcony with chair and mountain views"
     },
     {
@@ -26587,8 +26587,8 @@
      "caption": "Kitchen island with double sink overlooking the living room"
     },
     {
-     "_id": "6b330ea1b49202000fe59d0c",
-     "original": "https://assets.guesty.com/f/A1SU01MAZQ24KKE6XGCVQNWKCDVDDK/v1",
+     "_id": "6b3598fb4a76b1001c471623",
+     "original": "https://assets.guesty.com/f/A1SU01MB4NV4B3KKDF2F59BE7BXPZV/v1",
      "caption": "Balcony view of the mountains and ski runs"
     },
     {
@@ -26642,13 +26642,13 @@
      "caption": "In-suite stacked washer and dryer"
     },
     {
-     "_id": "6b330ea1b49202000fe59d1b",
-     "original": "https://assets.guesty.com/f/A1SU01MAZQ27VEYAHQ2AKSA3FTE5R3/v1",
+     "_id": "6b3598fb4a76b1001c471624",
+     "original": "https://assets.guesty.com/f/A1SU01MB4NV4AN89AHV43RT3JKJX84/v1",
      "caption": "Mountain views of the ski runs from the window"
     },
     {
-     "_id": "6b330ea1b49202000fe59d1c",
-     "original": "https://assets.guesty.com/f/A1SU01MAZQ28PPSCTQG4HFGBNCKTM3/v1",
+     "_id": "6b3598fb4a76b1001c471625",
+     "original": "https://assets.guesty.com/f/A1SU01MB4NV4NK2WW877A2B4SXWZC6/v1",
      "caption": "Mountain views of the ski runs"
     },
     {
@@ -26662,8 +26662,8 @@
      "caption": "Aerial view of Whistler Village and the mountains"
     },
     {
-     "_id": "6b330ea1b49202000fe59d08",
-     "original": "https://assets.guesty.com/f/A1SU01MAZQ22K0NGTWKMJ1RBQ5EF4C/v1",
+     "_id": "6b3598fb4a76b1001c471626",
+     "original": "https://assets.guesty.com/f/A1SU01MB4NV4SP03HZ16YQHVDV4SAG/v1",
      "caption": "Living room window with mountain views"
     },
     {
@@ -26934,6 +26934,16 @@
     },
     {
      "spaceId": "6aac20916bee35a9c47fb5fa",
+     "photoId": "6b330ea1b49202000fe59d08",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MAZQ22K0NGTWKMJ1RBQ5EF4C/v1"
+    },
+    {
+     "spaceId": "6aac20916bee35a9c47fb5fa",
+     "photoId": "6b3598fb4a76b1001c471621",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4NV450ZRRPVYWJ5VZRJEDD/v1"
+    },
+    {
+     "spaceId": "6aac20916bee35a9c47fb5fa",
      "photoId": "6b33ecf3bb4e8600fc166ccd",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB1DB1HGNTSW1HRDSE7ZT021/v1"
     },
@@ -26949,8 +26959,8 @@
     },
     {
      "spaceId": "6aac20916bee35a9c47fb5fa",
-     "photoId": "6b330ea1b49202000fe59d08",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAZQ22K0NGTWKMJ1RBQ5EF4C/v1"
+     "photoId": "6b3598fb4a76b1001c471626",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4NV4SP03HZ16YQHVDV4SAG/v1"
     },
     {
      "spaceId": "6aac20916bee35a9c47fb5fd",
@@ -26961,6 +26971,16 @@
      "spaceId": "6aac20916bee35a9c47fb5fd",
      "photoId": "6b330ea1b49202000fe59d0c",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAZQ24KKE6XGCVQNWKCDVDDK/v1"
+    },
+    {
+     "spaceId": "6aac20916bee35a9c47fb5fd",
+     "photoId": "6b3598fb4a76b1001c471622",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4NV4ADXZMF7309Z5GAZQRF/v1"
+    },
+    {
+     "spaceId": "6aac20916bee35a9c47fb5fd",
+     "photoId": "6b3598fb4a76b1001c471623",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4NV4B3KKDF2F59BE7BXPZV/v1"
     },
     {
      "spaceId": "6aac20916bee35a9c47fb5ff",
@@ -26994,11 +27014,6 @@
     },
     {
      "spaceId": "6aac20916bee35a9c47fb607",
-     "photoId": "6b330ea1b49202000fe59d05",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAZQ22T9KK0HW4CPJTAMHK8G/v1"
-    },
-    {
-     "spaceId": "6aac20916bee35a9c47fb607",
      "photoId": "6b330ea1b49202000fe59d1b",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAZQ27VEYAHQ2AKSA3FTE5R3/v1"
     },
@@ -27006,6 +27021,21 @@
      "spaceId": "6aac20916bee35a9c47fb607",
      "photoId": "6b330ea1b49202000fe59d1c",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAZQ28PPSCTQG4HFGBNCKTM3/v1"
+    },
+    {
+     "spaceId": "6aac20916bee35a9c47fb607",
+     "photoId": "6b330ea1b49202000fe59d05",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MAZQ22T9KK0HW4CPJTAMHK8G/v1"
+    },
+    {
+     "spaceId": "6aac20916bee35a9c47fb607",
+     "photoId": "6b3598fb4a76b1001c471624",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4NV4AN89AHV43RT3JKJX84/v1"
+    },
+    {
+     "spaceId": "6aac20916bee35a9c47fb607",
+     "photoId": "6b3598fb4a76b1001c471625",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4NV4NK2WW877A2B4SXWZC6/v1"
     },
     {
      "spaceId": "6aac20916bee35a9c47fb607",
