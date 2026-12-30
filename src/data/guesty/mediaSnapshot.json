@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-30T22:20:07.371Z",
+ "fetchedAt": "2026-12-30T22:57:49.807Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -23726,8 +23726,8 @@
      "caption": "Outdoor pool and hot tub"
     },
     {
-     "_id": "6a0cac8c39a3acae77711a16",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNQYJXEZR73B7XDMC593GX/v1",
+     "_id": "6b358bcd7d0f330014f7b328",
+     "original": "https://assets.guesty.com/f/A1SU01MB4JM5F4J8BMYQAE7ZVVEEJY/v1",
      "caption": "The living room features a gas fireplace, split system AC unit, a sofa bed and access to the dining area and kitchen. Views of the Olympic Plaza can be seen from the living room"
     },
     {
@@ -23741,13 +23741,13 @@
      "caption": "Master bedroom with a king bed and views of Whistler Olympic Plaza."
     },
     {
-     "_id": "6b03307d281b220014a80c26",
-     "original": "https://assets.guesty.com/f/A1SU01M827ASTDXA9XNCZ5JJKG5DW9/v1",
+     "_id": "6b358bcd7d0f330014f7b329",
+     "original": "https://assets.guesty.com/f/A1SU01MB4JM5ERA3BHP15F9JXNSS9V/v1",
      "caption": "Bedroom 2 bunk bed with Queen and Single beds"
     },
     {
-     "_id": "6a0cac8c39a3acae77711a18",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNQYHSB1KYTSXVTW1ZW9R0/v1",
+     "_id": "6b358bcd7d0f330014f7b32a",
+     "original": "https://assets.guesty.com/f/A1SU01MB4JM5ENR3KCM6JPMCFTRW5E/v1",
      "caption": "Living room with TV, A/C and balcony access, open to the kitchen"
     },
     {
@@ -23821,18 +23821,18 @@
      "caption": "Patio views"
     },
     {
-     "_id": "6a0cac8e39a3acae77711a56",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNQYQFD2NPFB2MBA7TWCN4/v1",
+     "_id": "6b358bcd7d0f330014f7b32b",
+     "original": "https://assets.guesty.com/f/A1SU01MB4JM5FB743M86Y9XZSRWJH9/v1",
      "caption": "Dining table with bench seating, open to the living room"
     },
     {
-     "_id": "6a0cac8e39a3acae77711a3c",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNQYPDDT0GGAANDDJTSXSP/v1",
+     "_id": "6b358bcd7d0f330014f7b32c",
+     "original": "https://assets.guesty.com/f/A1SU01MB4JM5WXTE32M6VV1H1HKRRD/v1",
      "caption": "Living room with grey sofas, gas fireplace and A/C"
     },
     {
-     "_id": "6a0cac8e39a3acae77711a40",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNQYPT3CY58RNZTJ976B9F/v1",
+     "_id": "6b358bcd7d0f330014f7b32d",
+     "original": "https://assets.guesty.com/f/A1SU01MB4JM5Z1RVYHHG00XC745D04/v1",
      "caption": "Living room with sofa, ottoman and fireplace"
     },
     {
@@ -24150,6 +24150,11 @@
      "photoUrl": "https://assets.guesty.com/f/A1SU01M827ASTDXA9XNCZ5JJKG5DW9/v1"
     },
     {
+     "spaceId": "69d7edc789faf1f4b42d8630",
+     "photoId": "6b358bcd7d0f330014f7b329",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4JM5ERA3BHP15F9JXNSS9V/v1"
+    },
+    {
      "spaceId": "69d7edc789faf1f4b42d8631",
      "photoId": "6a0cac8c39a3acae77711a16",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQYJXEZR73B7XDMC593GX/v1"
@@ -24173,6 +24178,31 @@
      "spaceId": "69d7edc789faf1f4b42d8631",
      "photoId": "6a0cac8e39a3acae77711a40",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQYPT3CY58RNZTJ976B9F/v1"
+    },
+    {
+     "spaceId": "69d7edc789faf1f4b42d8631",
+     "photoId": "6b358bcd7d0f330014f7b328",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4JM5F4J8BMYQAE7ZVVEEJY/v1"
+    },
+    {
+     "spaceId": "69d7edc789faf1f4b42d8631",
+     "photoId": "6b358bcd7d0f330014f7b32a",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4JM5ENR3KCM6JPMCFTRW5E/v1"
+    },
+    {
+     "spaceId": "69d7edc789faf1f4b42d8631",
+     "photoId": "6b358bcd7d0f330014f7b32b",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4JM5FB743M86Y9XZSRWJH9/v1"
+    },
+    {
+     "spaceId": "69d7edc789faf1f4b42d8631",
+     "photoId": "6b358bcd7d0f330014f7b32c",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4JM5WXTE32M6VV1H1HKRRD/v1"
+    },
+    {
+     "spaceId": "69d7edc789faf1f4b42d8631",
+     "photoId": "6b358bcd7d0f330014f7b32d",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4JM5Z1RVYHHG00XC745D04/v1"
     },
     {
      "spaceId": "69d7edc789faf1f4b42d8632",
