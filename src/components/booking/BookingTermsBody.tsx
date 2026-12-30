@@ -1,29 +1,8 @@
-import { depositHoldDate as depositFrom, depositReleaseDate as depositTo } from "@/data/listings/damageDeposits";
-import { BOOKING_TERMS_INTRO, bookingTerms, longDate, money, termsClock, type TermsHome } from "@/data/bookingTerms";
+import { BOOKING_TERMS_INTRO, bookingTerms, rentalDetailRows, type TermsHome } from "@/data/bookingTerms";
 
 /** The Booking Terms, filled in with the guest's home and stay when known. */
 export default function BookingTermsBody({ home }: { home?: TermsHome }) {
-  const rows: [string, string][] = home
-    ? [
-        ...(home.guestName ? ([["Guest", home.guestName]] as [string, string][]) : []),
-        ["Home", home.name],
-        ...(home.location ? ([["Location", home.location]] as [string, string][]) : []),
-        ["Arrival", `${longDate(home.checkIn)}, from ${termsClock(home.checkInTime)}`],
-        ["Departure", `${longDate(home.checkOut)}, by ${termsClock(home.checkOutTime)}`],
-        ["Guests", `${home.guests}${home.maxGuests ? ` (maximum ${home.maxGuests})` : ""}`],
-        ["Total price", `${money(home.total, home.currency)}, including cleaning and taxes`],
-        ...home.taxes.map((t) => [`  ${t.title}`, money(t.amount, home.currency)] as [string, string]),
-        [
-          "Payment",
-          home.balance && home.balanceDueDate
-            ? `${money(home.dueNow, home.currency)} today, ${money(home.balance, home.currency)} on ${longDate(home.balanceDueDate)}`
-            : `${money(home.dueNow, home.currency)} today`,
-        ],
-        ...(home.damageDeposit
-          ? ([["Damage deposit", `${money(home.damageDeposit, home.currency)} card hold from ${longDate(depositFrom(home.checkIn))}, released ${longDate(depositTo(home.checkOut))}`]] as [string, string][])
-          : []),
-      ]
-    : [];
+  const rows = home ? rentalDetailRows(home) : [];
   return (
     <div className="text-gray-700">
       {home && (

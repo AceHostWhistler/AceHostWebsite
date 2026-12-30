@@ -6,6 +6,8 @@
  * Bump BOOKING_TERMS_VERSION whenever the wording changes: it is stored on
  * every Stripe payment so we can show which version a guest agreed to.
  */
+import { depositHoldDate, depositReleaseDate } from "@/data/listings/damageDeposits";
+
 export const BOOKING_TERMS_VERSION = "2026-12-21";
 export const BOOKING_TERMS_PATH = "/booking-terms";
 
@@ -54,6 +56,29 @@ export function money(n: number, currency: string) {
 }
 
 export { clock as termsClock };
+
+/** The "Rental details" rows shown above the terms (website and signed agreement PDF). Indented keys are sub-rows. */
+export function rentalDetailRows(home: TermsHome): [string, string][] {
+  return [
+    ...(home.guestName ? ([["Guest", home.guestName]] as [string, string][]) : []),
+    ["Home", home.name],
+    ...(home.location ? ([["Location", home.location]] as [string, string][]) : []),
+    ["Arrival", `${longDate(home.checkIn)}, from ${clock(home.checkInTime)}`],
+    ["Departure", `${longDate(home.checkOut)}, by ${clock(home.checkOutTime)}`],
+    ["Guests", `${home.guests}${home.maxGuests ? ` (maximum ${home.maxGuests})` : ""}`],
+    ["Total price", `${money(home.total, home.currency)}, including cleaning and taxes`],
+    ...home.taxes.map((t) => [`  ${t.title}`, money(t.amount, home.currency)] as [string, string]),
+    [
+      "Payment",
+      home.balance && home.balanceDueDate
+        ? `${money(home.dueNow, home.currency)} today, ${money(home.balance, home.currency)} on ${longDate(home.balanceDueDate)}`
+        : `${money(home.dueNow, home.currency)} today`,
+    ],
+    ...(home.damageDeposit
+      ? ([["Damage deposit", `${money(home.damageDeposit, home.currency)} card hold from ${longDate(depositHoldDate(home.checkIn))}, released ${longDate(depositReleaseDate(home.checkOut))}`]] as [string, string][])
+      : []),
+  ];
+}
 
 export function bookingTerms(home?: TermsHome): TermsSection[] {
   const times = home ? `Check-in is from ${clock(home.checkInTime)} and check-out is by ${clock(home.checkOutTime)}` : "Check-in is usually from 4:00 pm and check-out by 10:00 am";

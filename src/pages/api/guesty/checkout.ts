@@ -1,7 +1,8 @@
 import { sweepExpiredHolds } from "@/lib/guesty/holds";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
-import { createQuote, nightsBetween, WEBSITE_SOURCE } from "@/lib/guesty/booking";
+import { createQuote, listingTermsDetails, nightsBetween, WEBSITE_SOURCE } from "@/lib/guesty/booking";
+import { agreementMetadata } from "@/lib/bookingAgreement";
 import {
   secretOfferCoupon,
   secretOfferForPath,
@@ -109,6 +110,16 @@ async function create(req: NextApiRequest, res: NextApiResponse) {
     phone: metaValue(body.phone, 30),
     guestEmail: metaValue(body.email, 120),
     acceptedTerms: `yes, version ${metaValue(body.termsVersion || BOOKING_TERMS_VERSION, 40)}`,
+    // When, from where and for what home the guest ticked the terms box (for the signed agreement PDF).
+    agreement: agreementMetadata({
+      acceptedAt: new Date().toISOString(),
+      ip: clientIp(req),
+      home: direct
+        ? { location: "Whistler, BC, Canada", checkInTime: "16:00", checkOutTime: "10:00", maxGuests: direct.guests }
+        : await listingTermsDetails(listing!.guestyId).catch(() => null),
+      taxes: quote.lines.filter((l) => l.isTax).map((l) => ({ title: l.title, amount: l.amount })),
+      total: grand,
+    }),
     ...depositMetadata(body.path, body.checkIn, body.checkOut),
     stayTotal: rawQuote.total.toFixed(2),
     stayNow: stayNow.toFixed(2),

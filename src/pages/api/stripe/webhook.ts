@@ -1,4 +1,5 @@
 import { placeDepositIfDue } from "@/lib/damageDeposit";
+import { createAgreement, type Agreement } from "@/lib/bookingAgreement";
 import type { NextApiRequest, NextApiResponse } from "next";
 import type Stripe from "stripe";
 import {
@@ -236,6 +237,7 @@ async function recordWebsiteDirectPayment(
   const plan = m.paymentPlan === "deposit" ? "deposit" : "full";
 
   if (!pi.metadata?.websitePaymentEmailed) {
+    const agreement = agreementParts(await createAgreement({ session, pi, meta: m }));
     await emailTeam(
       `Website-only booking PAID - ${m.property} - ${m.checkIn} to ${m.checkOut}`,
       `<h2>Card payment received (website only, not in Guesty)</h2>
@@ -245,8 +247,10 @@ async function recordWebsiteDirectPayment(
        <strong>Dates:</strong> ${esc(m.checkIn ?? "")} to ${esc(m.checkOut ?? "")}, ${esc(m.guests ?? "")} guests<br/>
        <strong>Plan:</strong> ${plan === "deposit" ? `49% today, 51% on ${esc(m.balanceDueDate || "scheduled date")}` : "paid in full"}<br/>
        <strong>Paid today:</strong> ${money(paid, currency)}<br/>
-       <strong>Guest:</strong> ${esc(session.customer_details?.name ?? "")} ${esc(session.customer_details?.email ?? "")}</p>`,
-      session.customer_details?.email ?? undefined
+       <strong>Guest:</strong> ${esc(session.customer_details?.name ?? "")} ${esc(session.customer_details?.email ?? "")}</p>
+       ${agreement.html}`,
+      session.customer_details?.email ?? undefined,
+      agreement.attachments
     );
     await stripe.paymentIntents.update(pi.id, { metadata: { websitePaymentEmailed: "1" } });
   }
@@ -438,6 +442,21 @@ async function emailOfferUsed(session: Stripe.Checkout.Session, pi: Stripe.Payme
   await getStripe().paymentIntents.update(pi.id, { metadata: { offerEmailed: "1" } });
 }
 
+
+/** The signed agreement line + attachment for a "booking PAID" email. */
+function agreementParts(a: Agreement | null) {
+  if (!a) {
+    return {
+      html: `<p><strong>Signed booking agreement:</strong> could not be created automatically. The guest accepted the Booking Terms at checkout (see acceptedTerms on the Stripe payment).</p>`,
+      attachments: undefined,
+    };
+  }
+  return {
+    html: `<p><strong>Signed booking agreement:</strong> attached (${esc(a.filename)}).${a.url ? ` A copy is also saved in Stripe: <a href="${esc(a.url)}">open the PDF</a>.` : ""}</p>`,
+    attachments: [{ filename: a.filename, content: a.content, contentType: "application/pdf" }],
+  };
+}
+
 async function voidOrRefund(pi: Stripe.PaymentIntent) {
   const stripe = getStripe();
   if (pi.status === "requires_capture") {
@@ -476,6 +495,7 @@ async function recordStayPayment(
     });
     await stripe.paymentIntents.update(pi.id, { metadata: { guestyPaymentRecorded: "1" } });
 
+    const agreement = agreementParts(await createAgreement({ session, pi, meta: m }));
     await emailTeam(
       `Website booking PAID - ${m.property} - ${m.checkIn} to ${m.checkOut}`,
       `<h2>Card payment received</h2>
@@ -485,8 +505,10 @@ async function recordStayPayment(
        <strong>Dates:</strong> ${esc(m.checkIn ?? "")} to ${esc(m.checkOut ?? "")}, ${esc(m.guests ?? "")} guests<br/>
        <strong>Plan:</strong> ${plan === "deposit" ? `49% today, 51% on ${esc(m.balanceDueDate || "scheduled date")}` : "paid in full"}<br/>
        <strong>Paid today:</strong> ${money(paid, currency)}<br/>
-       <strong>Guest:</strong> ${esc(session.customer_details?.name ?? "")} ${esc(session.customer_details?.email ?? "")}</p>`,
-      session.customer_details?.email ?? undefined
+       <strong>Guest:</strong> ${esc(session.customer_details?.name ?? "")} ${esc(session.customer_details?.email ?? "")}</p>
+       ${agreement.html}`,
+      session.customer_details?.email ?? undefined,
+      agreement.attachments
     );
   }
 

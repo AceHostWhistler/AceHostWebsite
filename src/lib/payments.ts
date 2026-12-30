@@ -165,7 +165,12 @@ export const esc = (s: string) =>
   );
 
 /** Email the AceHost team. Never throws: the booking is already in Guesty. */
-export async function emailTeam(subject: string, html: string, replyTo?: string) {
+export async function emailTeam(
+  subject: string,
+  html: string,
+  replyTo?: string,
+  attachments?: { filename: string; content: Buffer; contentType?: string }[]
+) {
   if (!process.env.SMTP_USER || !process.env.SMTP_PASSWORD) return;
   try {
     const transporter = nodemailer.createTransport({
@@ -178,6 +183,7 @@ export async function emailTeam(subject: string, html: string, replyTo?: string)
       replyTo,
       subject,
       html,
+      ...(attachments?.length ? { attachments } : {}),
     });
   } catch (err) {
     console.error("[payments] team email failed", err);
