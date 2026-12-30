@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-30T23:25:18.879Z",
+ "fetchedAt": "2026-12-30T23:32:16.263Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -6888,8 +6888,8 @@
      "caption": "Bedroom 4 with two Queen beds, skylight and office desk"
     },
     {
-     "_id": "6b3577a62e5fcf0014894e87",
-     "original": "https://assets.guesty.com/f/A1SU01MB4DPR14EDDM4KGZ79QTAFXQ/v1",
+     "_id": "6b3593bbbf5d870013da01f7",
+     "original": "https://assets.guesty.com/f/A1SU01MB4MJ4B8R4KC6H6Q7NH84Y7W/v1",
      "caption": "Living room opening to the dining area, kitchen and balcony"
     },
     {
@@ -7384,6 +7384,11 @@
     },
     {
      "spaceId": "69d7ee4a89faf1f4b42d93a9",
+     "photoId": "6b3577a62e5fcf0014894e87",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4DPR14EDDM4KGZ79QTAFXQ/v1"
+    },
+    {
+     "spaceId": "69d7ee4a89faf1f4b42d93a9",
      "photoId": "6b3577a62e5fcf0014894e83",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB4DPPH28HNN2PV2XHRQA4C2/v1"
     },
@@ -7399,8 +7404,8 @@
     },
     {
      "spaceId": "69d7ee4a89faf1f4b42d93a9",
-     "photoId": "6b3577a62e5fcf0014894e87",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4DPR14EDDM4KGZ79QTAFXQ/v1"
+     "photoId": "6b3593bbbf5d870013da01f7",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4MJ4B8R4KC6H6Q7NH84Y7W/v1"
     },
     {
      "spaceId": "69d7ee4a89faf1f4b42d93a9",
@@ -7431,26 +7436,6 @@
      "spaceId": "69d7ee4a89faf1f4b42d93aa",
      "photoId": "6af77da300c5bc0011fdf649",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRFKF9WHB57ETQ3A0CGK6/v1"
-    },
-    {
-     "spaceId": "69d7ee4a89faf1f4b42d93ab",
-     "photoId": "6adb96ce25f9ba0011782c86",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRFAB0HQQCXDFGZR98TYT/v1"
-    },
-    {
-     "spaceId": "69d7ee4a89faf1f4b42d93ab",
-     "photoId": "6a0cad5a26159eb6779dbc8a",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRFBGCDBTBRQHBM713BYG/v1"
-    },
-    {
-     "spaceId": "69d7ee4a89faf1f4b42d93ab",
-     "photoId": "6adb96ce25f9ba0011782cb3",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRFC48EZ5B119WYCSS28A/v1"
-    },
-    {
-     "spaceId": "69d7ee4a89faf1f4b42d93ab",
-     "photoId": "6a0cad5a26159eb6779dbc82",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRFC3ZK7DV5478AV3RPTC/v1"
     },
     {
      "spaceId": "69d7ee4a89faf1f4b42d93ab",
