@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-30T20:24:19.889Z",
+ "fetchedAt": "2026-12-30T22:03:17.708Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -1526,18 +1526,18 @@
    "title": "Bluffs Penthouse - Luxe 3 Bedroom - Ski in Ski out",
    "pictures": [
     {
-     "_id": "6b352b996b26590012ebcea5",
-     "original": "https://assets.guesty.com/f/A1SU01MB3V4J6WF24HKTREMQ2HWB94/v1",
+     "_id": "6b35699f26e8af0013abc7fc",
+     "original": "https://assets.guesty.com/f/A1SU01MB4A95GZF32VFPDFB3XE7TMV/v1",
      "caption": "Open-plan dining and living area with vaulted ceilings and wall-to-wall mountain views"
     },
     {
-     "_id": "6b352b996b26590012ebce9d",
-     "original": "https://assets.guesty.com/f/A1SU01MB3V4HDFEVAFQGME863JB627/v1",
+     "_id": "6b35699f26e8af0013abc7fd",
+     "original": "https://assets.guesty.com/f/A1SU01MB4A95QN8VWM2AKJGM5865M1/v1",
      "caption": "Living room with stone gas fireplace, wall-mounted TV and forest views"
     },
     {
-     "_id": "6b352b996b26590012ebce9e",
-     "original": "https://assets.guesty.com/f/A1SU01MB3V4HD4BB58Q6DPDPKB374Q/v1",
+     "_id": "6b35699f26e8af0013abc7fe",
+     "original": "https://assets.guesty.com/f/A1SU01MB4A95DVCMJPX1TZ3WYN0X74/v1",
      "caption": "Living room with sofa, gas fireplace and vintage wooden skis"
     },
     {
@@ -1671,8 +1671,8 @@
      "caption": "Bunk room with large built-in wood wardrobe and drawers"
     },
     {
-     "_id": "6b3297a5714b71004bb1ad7b",
-     "original": "https://assets.guesty.com/f/A1SU01MAYT0QQRBHCTV92YW1YQ6QKT/v1",
+     "_id": "6b35699f26e8af0013abc7ff",
+     "original": "https://assets.guesty.com/f/A1SU01MB4A911C7PQ2SKFDY936PY2H/v1",
      "caption": "Living room sofa bed made up for extra guests beside the fireplace"
     },
     {
@@ -1979,16 +1979,6 @@
    "roomPhotos": [
     {
      "spaceId": "6a7769e1d52970a0a663fe6e",
-     "photoId": "6a7769e38963cc52517d6667",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAF626Q9F4BM06AHNEH2TF21/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe6e",
-     "photoId": "6a7769e48963cc52517d6672",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAF626WHM944ME1VT8T5856H/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe6e",
      "photoId": "6b352b996b26590012ebceaa",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3V4JKXZ2CSQ758DEVCW2JK/v1"
     },
@@ -2009,21 +1999,6 @@
     },
     {
      "spaceId": "6a7769e1d52970a0a663fe6f",
-     "photoId": "6a7769e38963cc52517d665f",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAF626R8PRPVNTJ7ETBX0MBQ/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe6f",
-     "photoId": "6a7769e48963cc52517d6670",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAF626WG85W2QRREG47VEXSQ/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe6f",
-     "photoId": "6a7769e48963cc52517d6674",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAF626WJ63A6XG78PMBMFCEV/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe6f",
      "photoId": "6b352b996b26590012ebceac",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3V4JZE55QC3F3XH6JZDZAM/v1"
     },
@@ -2036,21 +2011,6 @@
      "spaceId": "6a7769e1d52970a0a663fe6f",
      "photoId": "6b352b996b26590012ebceae",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3V4K14PP7WHV7RM109XTHS/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe70",
-     "photoId": "6a7769e38963cc52517d6669",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAF626QHABYXCJHYQEXCRD6V/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe70",
-     "photoId": "6a7769e48963cc52517d667c",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAF626XNBN1FXD4GEMG1ZPB5/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe70",
-     "photoId": "6a7769e48963cc52517d667a",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAF626X42N3V5AZET4ZKTHT7/v1"
     },
     {
      "spaceId": "6a7769e1d52970a0a663fe70",
@@ -2104,63 +2064,18 @@
     },
     {
      "spaceId": "6a7769e1d52970a0a663fe76",
-     "photoId": "6b328d75a2137600218c2f56",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQH3AQ4ES8BVYZP45Y4XVH/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe76",
-     "photoId": "6b328d75a2137600218c2f55",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQH3757C5GDKNY6EV161HH/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe76",
      "photoId": "6b352b996b26590012ebcea5",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3V4J6WF24HKTREMQ2HWB94/v1"
     },
     {
      "spaceId": "6a7769e1d52970a0a663fe76",
+     "photoId": "6b35699f26e8af0013abc7fc",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4A95GZF32VFPDFB3XE7TMV/v1"
+    },
+    {
+     "spaceId": "6a7769e1d52970a0a663fe76",
      "photoId": "6b352b996b26590012ebcea4",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3V4J44XWZ8BP45CR9G5JVM/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe77",
-     "photoId": "6b328d75a2137600218c2f4e",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQH274XQPH5K0A15P34A89/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe77",
-     "photoId": "6b328d75a2137600218c2f4f",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQH26A6C4KG22KMAW5X611/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe77",
-     "photoId": "6b328d75a2137600218c2f4d",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQH27ZP2AN7CH64G7HAKGV/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe77",
-     "photoId": "6b328d75a2137600218c2f54",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQH2VMMB25ER4E7E9H9R2K/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe77",
-     "photoId": "6b328d75a2137600218c2f50",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQH27PJCCJAYTYJWPJQ3P7/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe77",
-     "photoId": "6b328d75a2137600218c2f53",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQH340H8VNXD69AEC1V5DA/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe77",
-     "photoId": "6b328d75a2137600218c2f51",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQH2KZJ00M46DNXDZSNN2A/v1"
-    },
-    {
-     "spaceId": "6a7769e1d52970a0a663fe77",
-     "photoId": "6b328d75a2137600218c2f52",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQH37V735JC5SM8A10JXV1/v1"
     },
     {
      "spaceId": "6a7769e1d52970a0a663fe77",
@@ -2171,6 +2086,21 @@
      "spaceId": "6a7769e1d52970a0a663fe77",
      "photoId": "6b352b996b26590012ebce9e",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3V4HD4BB58Q6DPDPKB374Q/v1"
+    },
+    {
+     "spaceId": "6a7769e1d52970a0a663fe77",
+     "photoId": "6b3297a5714b71004bb1ad7b",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYT0QQRBHCTV92YW1YQ6QKT/v1"
+    },
+    {
+     "spaceId": "6a7769e1d52970a0a663fe77",
+     "photoId": "6b35699f26e8af0013abc7fd",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4A95QN8VWM2AKJGM5865M1/v1"
+    },
+    {
+     "spaceId": "6a7769e1d52970a0a663fe77",
+     "photoId": "6b35699f26e8af0013abc7fe",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4A95DVCMJPX1TZ3WYN0X74/v1"
     },
     {
      "spaceId": "6a7769e1d52970a0a663fe77",
@@ -2194,8 +2124,8 @@
     },
     {
      "spaceId": "6a7769e1d52970a0a663fe77",
-     "photoId": "6b3297a5714b71004bb1ad7b",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYT0QQRBHCTV92YW1YQ6QKT/v1"
+     "photoId": "6b35699f26e8af0013abc7ff",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4A911C7PQ2SKFDY936PY2H/v1"
     },
     {
      "spaceId": "6a7769e1d52970a0a663fe77",
@@ -2206,26 +2136,6 @@
      "spaceId": "6a7769e1d52970a0a663fe77",
      "photoId": "6b352b996b26590012ebcea1",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3V4HQ1F7P356DXG3NZMNPT/v1"
-    },
-    {
-     "spaceId": "6a9b59e3c42fc12082e47aa6",
-     "photoId": "6b328d75a2137600218c2f58",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQH3XPYW95GZEWFSFSQAVA/v1"
-    },
-    {
-     "spaceId": "6a9b59e3c42fc12082e47aa6",
-     "photoId": "6b328d75a2137600218c2f57",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQH3KVX0YA2HBDYWGS6GHK/v1"
-    },
-    {
-     "spaceId": "6a9b59e3c42fc12082e47aa6",
-     "photoId": "6b328d75a2137600218c2f5a",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQH3ZAGMR02PPZ2K42KENX/v1"
-    },
-    {
-     "spaceId": "6a9b59e3c42fc12082e47aa6",
-     "photoId": "6b328d75a2137600218c2f59",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAYQH3X8PVHSXJDF62XCD291/v1"
     },
     {
      "spaceId": "6a9b59e3c42fc12082e47aa6",
@@ -6908,8 +6818,8 @@
    "title": "Luxury 4 Bedroom - Whistler Village - Blueberry",
    "pictures": [
     {
-     "_id": "6b0a26f163dbf2003d19a527",
-     "original": "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1",
+     "_id": "6b3577a62e5fcf0014894e83",
+     "original": "https://assets.guesty.com/f/A1SU01MB4DPPH28HNN2PV2XHRQA4C2/v1",
      "caption": "Dining table set for a meal, open to the living room fireplace"
     },
     {
@@ -6918,8 +6828,8 @@
      "caption": "Aerial view of the building, forest and mountains in winter"
     },
     {
-     "_id": "6af8e0ae54dbcd001221e6fc",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNRFD7H0CYQJ2351HRFYP5/v1",
+     "_id": "6b3577a62e5fcf0014894e84",
+     "original": "https://assets.guesty.com/f/A1SU01MB4DPPEXWDRWD8G7TQXJX9YD/v1",
      "caption": "Kitchen with island, opening to the dining and living areas"
     },
     {
@@ -6928,8 +6838,8 @@
      "caption": "Dining table with pendant light, looking toward the kitchen"
     },
     {
-     "_id": "6af77da300c5bc0011fdf643",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNRFACR9F3QP52DQ1E6JAS/v1",
+     "_id": "6b3577a62e5fcf0014894e85",
+     "original": "https://assets.guesty.com/f/A1SU01MB4DPPHR1CE7HQFCFEQRW9VN/v1",
      "caption": "Living room with fireplace, TV, vaulted ceiling and forest views"
     },
     {
@@ -6938,8 +6848,8 @@
      "caption": "Covered balcony with Adirondack chairs, BBQ and snowy forest views"
     },
     {
-     "_id": "6b04adcbca488b0013f8b1ae",
-     "original": "https://assets.guesty.com/f/A1SU01M854DR4F46Y52QWHSCVFHSQH/v1",
+     "_id": "6b357caeb309df00fc400d74",
+     "original": "https://assets.guesty.com/f/A1SU01MB4EY1NPPW3A0C95B6RYEYC6/v1",
      "caption": "Primary bedroom with King bed, wall-mounted TV and navy curtains"
     },
     {
@@ -6948,8 +6858,8 @@
      "caption": "Bedroom 2 with King bed, hardwood floor and balcony view"
     },
     {
-     "_id": "6af77da300c5bc0011fdf644",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNRFAQ917FTK5MSKKSR21C/v1",
+     "_id": "6b3577a62e5fcf0014894e86",
+     "original": "https://assets.guesty.com/f/A1SU01MB4DPPJ7E4V9960X38AQVPMA/v1",
      "caption": "Living room with tall windows, stone fireplace and two sofas"
     },
     {
@@ -6978,8 +6888,8 @@
      "caption": "Bedroom 4 with two Queen beds, skylight and office desk"
     },
     {
-     "_id": "6af77da300c5bc0011fdf647",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNRFD3NKSWP2M6J8XDVB6M/v1",
+     "_id": "6b3577a62e5fcf0014894e87",
+     "original": "https://assets.guesty.com/f/A1SU01MB4DPR14EDDM4KGZ79QTAFXQ/v1",
      "caption": "Living room opening to the dining area, kitchen and balcony"
     },
     {
@@ -6998,13 +6908,13 @@
      "caption": "Kitchen with electric range, microwave, toaster and coffee maker"
     },
     {
-     "_id": "6af77da300c5bc0011fdf646",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNRFBP142THHBFQ5NRJ1X3/v1",
+     "_id": "6b3577a62e5fcf0014894e88",
+     "original": "https://assets.guesty.com/f/A1SU01MB4DPRG33ZZ9AXMF2X66VRR6/v1",
      "caption": "Living room with sectional sofa, fireplace and TV, beside the dining area"
     },
     {
-     "_id": "6af77da300c5bc0011fdf645",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNRFEXE8PM9XWYPM3VA8XB/v1",
+     "_id": "6b3577a62e5fcf0014894e89",
+     "original": "https://assets.guesty.com/f/A1SU01MB4DPRDA2A062XKV54F4499V/v1",
      "caption": "Living room with vaulted ceiling, armchair and sectional sofa by the fireplace"
     },
     {
@@ -7282,12 +7192,12 @@
    ],
    "publicDescription": {
     "summary": "Welcome to this beautifully renovated 4-bedroom retreat in Whistler’s peaceful Blueberry Hill neighbourhood. Designed with Restoration Hardware and Rove Concepts furnishings, the home sleeps 10 across 5 beds and offers forest views, premium Puffy mattresses, ski and bike storage, summer A/C, and free EV charging. Whistler Village, the ski lifts and nearby lakes are only a 3-4 minute drive away, combining a quiet residential setting with exceptionally convenient access for families and groups.",
-    "space": "Step into a bright and inviting alpine-inspired retreat where every detail has been curated for relaxation and style. The open-concept living room features a cozy fireplace, plush seating, and large windows framing lush forest views. The fully equipped kitchen is ideal for group dining, complete with a brand-new fridge, oven, and BBQ, plus all the cookware you need for family meals or après-ski dinners.\n\nAcross multiple levels, the home offers ample space for gathering and privacy, making it ideal for multi-family getaways or larger groups wanting a true Whistler experience. \n\nSleeping arrangements:\nLower/main level Level\n• Primary Bedroom: King bed, ensuite bathroom with shower/tub combo, Smart TV\n• Bedroom 2: King bed\n\nUpper Level\n• Bedroom 3: King bed\n• Bedroom 4: Two Queen beds, large office desk with forest views, perfect for remote work\n\nEach of the 3 full bathrooms includes both a shower and a bathtub, providing convenience and comfort for all groups.\n\n\nParking & Transportation:\n• 2 Parking spots included in the garage. 1 being a Private parking spot (fits vehicles 6'6\" and under). Free EV charger included (we pay for the charging), one of the few in the building. And 1 visitor spot available. 2 spots total (rare find in Whistler)!\n\n• Roughly a 4-minute taxi or Uber ride to the main Whistler Village\n• Recommended: Arrive in one or 2 large vehicles, shuttle, or bus from airport. \nExtra vehicles can park nearby in the village if required. \n• Bus stop right outside the front door! Whistler Transit Route 6 (Tapley's/Blueberry) gets you to Whistler Village and the gondolas in about 4 to 5 minutes. It runs roughly every 30 minutes from about 6am until late at night, so you can leave the car parked and ride to the lifts, dinner and après. $2.75 a ride or $5.50 for a day pass, and kids 12 and under ride free.\n\nLocation:\nSet in the prestigious Blueberry Hill neighbourhood, this home combines tranquility and proximity. You’re just a few minutes from both Whistler Village and Creekside, while surrounded by nature and scenic trails. The Valley Trail and Whistler Golf Course Loop are right at your doorstep, perfect for morning walks or bike rides in summer.\n\nIn winter, the slopes are a quick drive away, and you’ll appreciate coming home to your peaceful retreat away from the busy village. In summer, Alta Lake is within walking distance for paddle boarding, picnics, or ice skating, depending on the season.\n\nWalking distance to the village: Optional and a bit long with skis/boots, but possible! About a 20 minute walk with boots in the winter months, and about a 15 minute walk to the village in summer months.\n\n*Yes we have Air Conditioning for the summer months! Available May 1-November 1.*\n\nAdditional Features:\n• Fully renovated luxury condo with Restoration Hardware and Rove Concepts furnishings\n• 5 beds / 4 bedrooms / 3 full bathrooms\n• High end Puffy luxury mattresses throughout\n• Ski and bike storage included, no need to bring gear inside the unit\n• Brand-new BBQ, fridge, and stove/oven\n• High-speed Wi-Fi and Smart TVs\n• Level 2 J1772 EV charging (free of charge)\n• Forest-view balcony for morning coffee or evening wine\n• Steps to Valley Trail and golf course loop\n• Fully functional brand new washer + dryer in the unit. Private for guest usage.\n• Pack and play included and always at the condo.\nAll beds are fully prepared with fresh linens, sheets, pillows, and towels for every guest. A Pack 'n Play is also provided for infants, but guests using it are kindly asked to bring their own crib sheets.\n\n• *AC | Air Conditioning for summer rentals, we have AC units in the living room & bedroom 3. AC units cool the entire house comfortably, for those hot summer days.*",
-    "access": "Guests have private access to the home during their stay.\n\nThis includes:\n• 4 bedrooms and 3 full bathrooms\n• 2 free underground parking spots\n• Complimentary Level 2 EV charging\n• Ski and bike storage\n• Private washer and dryer\n• Balcony and BBQ\n• Fully equipped kitchen\n• High-speed Wi-Fi\n• Smart TVs\n• Seasonal AC\n\nSelf check-in is available for an easy arrival.",
+    "space": "Step into a bright and inviting alpine-inspired retreat where every detail has been curated for relaxation and style. The open-concept living room features a cozy fireplace, plush seating, and large windows framing lush forest views. The fully equipped kitchen is ideal for group dining, complete with a brand-new fridge, oven, and BBQ, plus all the cookware you need for family meals or après-ski dinners.\n\nAcross multiple levels, the home offers ample space for gathering and privacy, making it ideal for multi-family getaways or larger groups wanting a true Whistler experience. \n\nSleeping arrangements:\nLower/main level Level\n• Primary Bedroom: King bed, ensuite bathroom with shower/tub combo, Smart TV\n• Bedroom 2: King bed\n\nUpper Level\n• Bedroom 3: King bed\n• Bedroom 4: Two Queen beds, large office desk with forest views, perfect for remote work\n\nEach of the 3 full bathrooms includes both a shower and a bathtub, providing convenience and comfort for all groups.\n\n\nParking & Transportation:\n• 2 Parking spots included in the garage. 1 being a Private parking spot (fits vehicles 6'6\" and under). Free EV charger included (we pay for the charging), one of the few in the building. And 1 visitor spot available. 2 spots total (rare find in Whistler)!\n\n• Bonus: a free parking spot in Whistler Village for one vehicle, at the Marquise in Upper Village, right across the street from the slopes. No hunting for parking on the busiest ski days. Please reach out for details.\n\n• Roughly a 4-minute taxi or Uber ride to the main Whistler Village\n• Recommended: Arrive in one or 2 large vehicles, shuttle, or bus from airport. \nExtra vehicles can park nearby in the village if required. \n• Bus stop right outside the front door! Whistler Transit Route 6 (Tapley's/Blueberry) gets you to Whistler Village and the gondolas in about 4 to 5 minutes. It runs roughly every 30 minutes from about 6am until late at night, so you can leave the car parked and ride to the lifts, dinner and après. $2.75 a ride or $5.50 for a day pass, and kids 12 and under ride free.\n\nLocation:\nSet in the prestigious Blueberry Hill neighbourhood, this home combines tranquility and proximity. You’re just a few minutes from both Whistler Village and Creekside, while surrounded by nature and scenic trails. The Valley Trail and Whistler Golf Course Loop are right at your doorstep, perfect for morning walks or bike rides in summer.\n\nIn winter, the slopes are a quick drive away, and you’ll appreciate coming home to your peaceful retreat away from the busy village. In summer, Alta Lake is within walking distance for paddle boarding, picnics, or ice skating, depending on the season.\n\nWalking distance to the village: Optional and a bit long with skis/boots, but possible! About a 20 minute walk with boots in the winter months, and about a 15 minute walk to the village in summer months.\n\n*Yes we have Air Conditioning for the summer months! Available May 1-November 1.*\n\nAdditional Features:\n• Fully renovated luxury condo with Restoration Hardware and Rove Concepts furnishings\n• 5 beds / 4 bedrooms / 3 full bathrooms\n• High end Puffy luxury mattresses throughout\n• Ski and bike storage included, no need to bring gear inside the unit\n• Brand-new BBQ, fridge, and stove/oven\n• Brand-new Nespresso Vertuo machine (uses Vertuo pods) plus a drip coffee maker\n• High-speed Wi-Fi and Smart TVs\n• Level 2 J1772 EV charging (free of charge)\n• Forest-view balcony for morning coffee or evening wine\n• Steps to Valley Trail and golf course loop\n• Fully functional brand new washer + dryer in the unit. Private for guest usage.\n• Pack and play included and always at the condo.\nAll beds are fully prepared with fresh linens, sheets, pillows, and towels for every guest. A Pack 'n Play is also provided for infants, but guests using it are kindly asked to bring their own crib sheets.\n\n• *AC | Air Conditioning for summer rentals, we have AC units in the living room & bedroom 3. AC units cool the entire house comfortably, for those hot summer days.*",
+    "access": "Guests have private access to the home during their stay.\n\nThis includes:\n• 4 bedrooms and 3 full bathrooms\n• 2 free underground parking spots\n• 1 free parking spot at the Marquise in Upper Village, across the street from the slopes (please reach out for details)\n• Complimentary Level 2 EV charging\n• Ski and bike storage\n• Private washer and dryer\n• Balcony and BBQ\n• Fully equipped kitchen\n• High-speed Wi-Fi\n• Smart TVs\n• Seasonal AC\n\nSelf check-in is available for an easy arrival.",
     "houseRules": "-No parties. While there is the option to sleep a lot of guests, we ask that you are respectful of quiet hours and neighbours.\n\n-No smoking inside the unit.\n\n-No pets, only service animals are welcome. Please declare/let us know. Thank you!",
     "neighborhood": "Blueberry Hill is one of Whistler's most desirable residential neighbourhoods, offering a peaceful setting while remaining extremely close to the Village.\n\nWhistler Village and the main gondolas are approximately 3-4 minutes away by car, taxi or Uber.\n\nThe Valley Trail is easily accessible from the neighbourhood, providing a beautiful walking and biking route into Whistler Village and around the surrounding lakes and golf course.\n\nAlta Lake, Whistler Golf Club, Creekside and the Village are all nearby.\n\nIt is a great location for guests who want to be close to everything while enjoying a quieter place to return to at the end of the day.",
     "interactionWithGuests": "The home is completely private during your stay, but the AceHost Whistler team is based locally and available if you need anything.\n\nWe are happy to help with local recommendations, transportation, ski rentals, lift passes, restaurants, and other Whistler activity recommendations before or during your stay.",
-    "transit": "Driving: Whistler Village and the main gondolas are approximately 3-4 minutes away. The home includes 2 free underground parking spots.\n\nWalking: Whistler Village is approximately a 15-20 minute walk, with easy access to the Valley Trail.\n\nPublic Transit: The bus stops right outside the front door. Whistler Transit Route 6 (Tapley's/Blueberry) reaches Whistler Village and the gondolas in about 4 to 5 minutes and runs roughly every 30 minutes from about 6am until late at night, so ski days, dinners and après are easy without worrying about parking. $2.75 a ride or $5.50 for a day pass, and kids 12 and under ride free.\n\nTaxi & Uber: Both are available throughout Whistler and provide a quick ride to the Village, Creekside and the ski lifts.\n\nA vehicle is convenient but not necessary for staying here",
+    "transit": "Driving: Whistler Village and the main gondolas are approximately 3-4 minutes away. The home includes 2 free underground parking spots. You also get a free parking spot for one vehicle at the Marquise in Upper Village, right across the street from the slopes, so there is no hunting for parking on the busiest days. Please reach out for details.\n\nWalking: Whistler Village is approximately a 15-20 minute walk, with easy access to the Valley Trail.\n\nPublic Transit: The bus stops right outside the front door. Whistler Transit Route 6 (Tapley's/Blueberry) reaches Whistler Village and the gondolas in about 4 to 5 minutes and runs roughly every 30 minutes from about 6am until late at night, so ski days, dinners and après are easy without worrying about parking. $2.75 a ride or $5.50 for a day pass, and kids 12 and under ride free.\n\nTaxi & Uber: Both are available throughout Whistler and provide a quick ride to the Village, Creekside and the ski lifts.\n\nA vehicle is convenient but not necessary for staying here",
     "notes": "Ski lift pass booking & delivery: One of the perks of booking with us is complimentary ski pass delivery directly to your door. We can arrange day passes, multi-day passes, season passes and more, helping you skip the ticket office, paperwork and extra stop upon arrival. Please reach out to us before purchasing your passes, as the booking will need to be made through our team in order for us to arrange delivery. We’re happy to guide you through the process and make it as easy as possible.\nPasses are booked through our team at Vail's standard most discounted rates, and delivery to your door is on us.\n\nSki lessons: We can also help book ski lessons for kids and adults, including private instructors."
    },
    "spaces": [
@@ -7399,6 +7309,11 @@
     },
     {
      "spaceId": "69d7ee4a89faf1f4b42d93a0",
+     "photoId": "6b357caeb309df00fc400d74",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4EY1NPPW3A0C95B6RYEYC6/v1"
+    },
+    {
+     "spaceId": "69d7ee4a89faf1f4b42d93a0",
      "photoId": "6b04adcbca488b0013f8b1d6",
      "photoUrl": "https://assets.guesty.com/f/A1SU01M854DR40B435T9KAM4XXQWVP/v1"
     },
@@ -7479,38 +7394,38 @@
     },
     {
      "spaceId": "69d7ee4a89faf1f4b42d93a9",
-     "photoId": "6b0a26f163dbf2003d19a527",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M8FTG7KNX6YX7J8DQB0NQJDN/v1"
+     "photoId": "6b3577a62e5fcf0014894e83",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4DPPH28HNN2PV2XHRQA4C2/v1"
     },
     {
      "spaceId": "69d7ee4a89faf1f4b42d93a9",
-     "photoId": "6af77da300c5bc0011fdf643",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRFACR9F3QP52DQ1E6JAS/v1"
+     "photoId": "6b3577a62e5fcf0014894e85",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4DPPHR1CE7HQFCFEQRW9VN/v1"
     },
     {
      "spaceId": "69d7ee4a89faf1f4b42d93a9",
-     "photoId": "6af77da300c5bc0011fdf644",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRFAQ917FTK5MSKKSR21C/v1"
+     "photoId": "6b3577a62e5fcf0014894e86",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4DPPJ7E4V9960X38AQVPMA/v1"
     },
     {
      "spaceId": "69d7ee4a89faf1f4b42d93a9",
-     "photoId": "6af77da300c5bc0011fdf647",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRFD3NKSWP2M6J8XDVB6M/v1"
+     "photoId": "6b3577a62e5fcf0014894e87",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4DPR14EDDM4KGZ79QTAFXQ/v1"
     },
     {
      "spaceId": "69d7ee4a89faf1f4b42d93a9",
-     "photoId": "6af77da300c5bc0011fdf646",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRFBP142THHBFQ5NRJ1X3/v1"
+     "photoId": "6b3577a62e5fcf0014894e88",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4DPRG33ZZ9AXMF2X66VRR6/v1"
     },
     {
      "spaceId": "69d7ee4a89faf1f4b42d93a9",
-     "photoId": "6af77da300c5bc0011fdf645",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRFEXE8PM9XWYPM3VA8XB/v1"
+     "photoId": "6b3577a62e5fcf0014894e89",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4DPRDA2A062XKV54F4499V/v1"
     },
     {
      "spaceId": "69d7ee4a89faf1f4b42d93aa",
-     "photoId": "6af8e0ae54dbcd001221e6fc",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRFD7H0CYQJ2351HRFYP5/v1"
+     "photoId": "6b3577a62e5fcf0014894e84",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4DPPEXWDRWD8G7TQXJX9YD/v1"
     },
     {
      "spaceId": "69d7ee4a89faf1f4b42d93aa",
@@ -13785,6 +13700,11 @@
      "caption": "Pinnacle Ridge homes in winter with a gondola passing above"
     },
     {
+     "_id": "6b3548a46da5c100f14d6747",
+     "original": "https://assets.guesty.com/f/A1SU01MB427F6R1BK6Q337ETX62T5Y/v1",
+     "caption": "Open-plan living, dining and kitchen area with vaulted ceiling"
+    },
+    {
      "_id": "6b3548a46da5c100f14d6746",
      "original": "https://assets.guesty.com/f/A1SU01MB427F7E1HPB2BV4GGWJGATF/v1",
      "caption": "Living room with leather sofas, open to the kitchen"
@@ -13798,11 +13718,6 @@
      "_id": "6ac51622eab51d1d72566de2",
      "original": "https://assets.guesty.com/f/A1SU01MAG8QCVFR4H4R6095XJKF527/v1",
      "caption": "Private outdoor hot tub on the covered deck in winter"
-    },
-    {
-     "_id": "6b3548a46da5c100f14d6747",
-     "original": "https://assets.guesty.com/f/A1SU01MB427F6R1BK6Q337ETX62T5Y/v1",
-     "caption": "Open-plan living, dining and kitchen area with vaulted ceiling"
     },
     {
      "_id": "6ac51622eab51d1d72566de4",
@@ -14542,13 +14457,13 @@
     },
     {
      "spaceId": "6ac516206752f0f4fc9d9307",
-     "photoId": "6b3548a46da5c100f14d6746",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427F7E1HPB2BV4GGWJGATF/v1"
+     "photoId": "6b3548a46da5c100f14d6747",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427F6R1BK6Q337ETX62T5Y/v1"
     },
     {
      "spaceId": "6ac516206752f0f4fc9d9307",
-     "photoId": "6b3548a46da5c100f14d6747",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427F6R1BK6Q337ETX62T5Y/v1"
+     "photoId": "6b3548a46da5c100f14d6746",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB427F7E1HPB2BV4GGWJGATF/v1"
     },
     {
      "spaceId": "6ac516206752f0f4fc9d9307",
@@ -18995,11 +18910,6 @@
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374307",
-     "photoId": "6ace9e1630739500326631a0",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNR68YJ1E85ZWFTZSZKH0C/v1"
-    },
-    {
-     "spaceId": "69d7edfc1dbb5c33f7374307",
      "photoId": "6a0cace726159eb6779db791",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNR66KK6SD1KVD8Q36B2W0/v1"
     },
@@ -19022,6 +18932,11 @@
      "spaceId": "69d7edfc1dbb5c33f7374307",
      "photoId": "6a0caceb26159eb6779db7b9",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNR6ECJR8N5VZ8GEF9Y0XJ/v1"
+    },
+    {
+     "spaceId": "69d7edfc1dbb5c33f7374307",
+     "photoId": "6ace9e1630739500326631a0",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNR68YJ1E85ZWFTZSZKH0C/v1"
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374308",
