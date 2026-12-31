@@ -30,6 +30,7 @@ import {
   FaVideo,
   FaTicketAlt,
 } from "react-icons/fa";
+import { buildFaqPageSchema } from "@/lib/seo/schema";
 import { BiSpa, BiDrink, BiHomeAlt, BiInjection } from "react-icons/bi";
 import {
   GiDogHouse,
@@ -50,6 +51,13 @@ import {
 
 const CONCIERGE_FAQS: { question: string; paragraphs: string[] }[] = [
   {
+    question: "Is concierge included with my stay?",
+    paragraphs: [
+      "VIP concierge planning is included with our six Kadenwood homes and Raven's Nest. Ski lift pass ordering and delivery is free with every Whistler stay. Staying in another home? Tell us what you need and we'll let you know how we can help.",
+      "Chefs, drivers, lessons, rentals, and other services are billed separately.",
+    ],
+  },
+  {
     question: "What are the advantages of using AceHost concierge service?",
     paragraphs: [
       "AceHost offers personalized, all-in-one concierge services that take care of every aspect of your vacation. With our local connections and expertise, we can secure priority access to the best experiences in Whistler. Our team goes above and beyond to ensure you get the best tables, service, and time slots, making your stay memorable and seamless.",
@@ -67,8 +75,8 @@ const CONCIERGE_FAQS: { question: string; paragraphs: string[] }[] = [
     paragraphs: [
       "While our Heli Glacier Meal experience, a private chef-prepared meal atop a glacier with breathtaking views, is one of our most unique and talked-about offerings, the most frequently booked services tend to be the essentials that enhance daily comfort and convenience.",
       "Most of our guests use AceHost to arrange airport transfers, daily cleanings, and a combination of restaurant reservations and in-home private chef dinners. Many opt for daily breakfast prepared by a chef, one of our most popular offerings, allowing guests to wake up at their own pace to a fresh spread of hot dishes, pastries, and fruit.",
-      "For activities, it's common for each trip to include one or two standout experiences, such as snowmobiling, ziplining, or the Vallea Lumina light walk. In the winter, private ski instructors are highly requested for their ability to provide tailored instruction while helping guests skip the lift lines.",
-      "We also frequently coordinate last-minute transportation, as Whistler's local taxi system doesn't offer scheduling and can be unreliable, especially in peak season. Another popular service is ski rental delivery, which is booked by nearly all of our winter guests. It's a seamless process, and the delivery fee is included.",
+      "For activities, it's common for each trip to include one or two standout experiences, such as snowmobiling, ziplining, or the Vallea Lumina light walk. In the winter, private ski instructors are highly requested for lessons built around your group.",
+      "We also arrange private drivers. Taxis and Uber both run in Whistler, but waits can be long in peak season, so many groups book their rides ahead with us. Ski rental delivery is another favourite with our winter guests.",
       "And for our more adventurous travelers, heli-skiing remains a bucket-list favourite, with many of our groups including it as part of their winter escape.",
       "Whether it's the basics or something extraordinary, we're here to take care of it all.",
     ],
@@ -76,6 +84,7 @@ const CONCIERGE_FAQS: { question: string; paragraphs: string[] }[] = [
   {
     question: "What does the host/butler service include?",
     paragraphs: [
+      "Chalet La Forja and Two Cedars include a daily private butler from December 1 to April 30.",
       "Our host/butler service enhances your luxury stay by serving specialty coffees in the morning and cocktails at night. They manage fireplaces, house cleanliness, and setup of lighting, temperature, and music to your preferences. When paired with our private chef service, they'll also set, serve, and clean meals, creating a complete 5-star dining experience.",
     ],
   },
@@ -87,6 +96,13 @@ const CONCIERGE_FAQS: { question: string; paragraphs: string[] }[] = [
     ],
   },
 ];
+
+const conciergeFaqSchema = buildFaqPageSchema(
+  CONCIERGE_FAQS.map((faq) => ({
+    question: faq.question,
+    answer: faq.paragraphs.join(" "),
+  }))
+);
 
 const ConciergeService = () => {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
@@ -270,6 +286,10 @@ const ConciergeService = () => {
         <meta
           name="description"
           content="Personalized luxury concierge services for your Whistler vacation. From private chefs to heli-skiing, we take care of every detail."
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(conciergeFaqSchema) }}
         />
       </Head>
 

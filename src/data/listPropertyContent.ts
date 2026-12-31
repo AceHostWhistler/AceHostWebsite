@@ -215,7 +215,7 @@ export const LIST_PROPERTY_FAQS: FaqItem[] = [
     question:
       "What makes AceHost different from other Airbnb property management companies in Whistler?",
     answer:
-      "AceHost specializes exclusively in luxury vacation homes and high-end clientele. We don't just manage your listing, we elevate your property into a 5-star guest experience. Our white-glove service includes professional branding, curated guest experiences, luxury concierge services, and hands-on local support. With a strong reputation and global partnerships, we consistently outperform traditional property managers.",
+      "We're a Whistler-based team that looks after a hand-picked group of homes, from ski condos to large Kadenwood estates. You deal with people who know your home in person. We review pricing daily, run our own concierge for guests, and take direct bookings on acehost.ca as well as Airbnb, Vrbo, and Booking.com. We're an Airbnb Superhost with a 4.92 rating from more than 1,205 reviews, and a Vrbo Premier Host.",
   },
   {
     question: "How much does Whistler property management cost?",
@@ -230,7 +230,7 @@ export const LIST_PROPERTY_FAQS: FaqItem[] = [
   {
     question: "Which booking platforms do you use?",
     answer:
-      "We distribute properties across Airbnb, Vrbo, Booking.com, Expedia, AceHost.ca, direct booking channels, returning guests, and luxury travel-agent relationships, not a single platform alone.",
+      "We distribute properties across Airbnb, Vrbo, Booking.com, and AceHost.ca, where guests can check live dates and book direct. Returning guests and luxury travel agents bring us bookings too, so you never depend on one platform.",
   },
   {
     question: "Can owners still use their property?",
@@ -250,12 +250,12 @@ export const LIST_PROPERTY_FAQS: FaqItem[] = [
   {
     question: "Do you manage Airbnb listings?",
     answer:
-      "Yes. AceHost offers full-service Airbnb property management in Whistler, alongside Vrbo, Booking.com, Expedia, AceHost.ca, direct bookings, and travel-agent distribution.",
+      "Yes. AceHost offers full-service Airbnb property management in Whistler, alongside Vrbo, Booking.com, direct bookings on AceHost.ca, and travel-agent bookings.",
   },
   {
     question: "What areas of Whistler do you manage?",
     answer:
-      "We manage luxury vacation rentals across Whistler, including Kadenwood, Blueberry Hill, Whistler Village, Creekside, Upper Village, and surrounding neighbourhoods. Send us your address and we can confirm zoning and fit.",
+      "We manage luxury vacation rentals across Whistler, including Kadenwood, Blueberry Hill, Whistler Village, the Upper Village and Blackcomb Benchlands, Creekside, Taluswood, and Nicklaus North. Send us your address and we can confirm zoning and fit.",
   },
   {
     question: "How much could my property earn?",
@@ -266,6 +266,16 @@ export const LIST_PROPERTY_FAQS: FaqItem[] = [
     question: "Can I rent my property with AceHost?",
     answer:
       "Yes, if your property is zoned for nightly rentals and meets our quality standards for luxury vacation rentals. We'll help you determine if your property qualifies during our initial consultation.",
+  },
+  {
+    question: "What licences do I need to rent my Whistler home nightly?",
+    answer:
+      "Your property must be zoned for nightly rentals. You also need a tourist accommodation business licence from the Resort Municipality of Whistler and a B.C. short-term rental registration number, and both numbers must appear on your listings. Rules change, so confirm the current requirements with the municipality and the province. Our zoning and licence guide (acehost.ca/post/can-you-airbnb-your-whistler-home-zoning-licensing-nightly-rental-rules) explains each step.",
+  },
+  {
+    question: "What happens if a guest damages something?",
+    answer:
+      "We document it, follow up with the guest or booking platform, and arrange the repair or replacement. Bookings made on our website also have a damage deposit held on the guest's card.",
   },
   {
     question:

@@ -24,6 +24,68 @@ export interface Article {
 // All blog articles data with proper image paths
 export const allArticles: Article[] = [
   {
+    title: "Whistler Vacation Rentals Compared: 30 Homes Side by Side | AceHost",
+    category: "Whistler Guides, Luxury Properties",
+    description:
+      "Compare 30 Whistler vacation rentals by bedrooms, guests, ski access, hot tub, parking, pets and nightly price, from ski condos to Kadenwood chalets.",
+    excerpt:
+      "Bedrooms, ski access, hot tubs, parking, pets and prices for 30 Whistler homes, all in one place.",
+    readTime: "6 min read",
+    link: "/post/whistler-vacation-rentals-compared",
+    coverImage:
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1780584893/production/69c579abb700542380959599/evvycvrtnnm9vp9ulrnh.jpg",
+    imageAlt: "Front of Two Cedars in Kadenwood lit up on a winter evening",
+    publishedAt: "2026-12-31T12:00:00-08:00",
+    headline: "Whistler Vacation Rentals Compared: 30 Homes Side by Side",
+    keywords: [
+      "Whistler vacation rentals compared",
+      "Whistler rentals for large groups",
+      "ski-in ski-out Whistler rentals",
+      "Whistler private hot tub rental",
+    ],
+  },
+  {
+    title: "Whistler Vacation Rental Prices 2027 by Season | AceHost",
+    category: "Whistler Guides, Prices",
+    description:
+      "What a Whistler condo or chalet costs in 2027: typical nightly prices by season and size, Christmas rates and how early homes fill up, from 30 live calendars.",
+    excerpt:
+      "Typical nightly prices by season and home size, plus how early Christmas and spring break fill up.",
+    readTime: "6 min read",
+    link: "/post/whistler-vacation-rental-prices-by-season",
+    coverImage:
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1790728085/production/69c579abb700542380959599/egvokpumezccn3gehaok.jpg",
+    imageAlt: "The Mountaintop in Kadenwood at dusk with its hot tub and barrel sauna",
+    publishedAt: "2026-12-31T11:00:00-08:00",
+    headline: "What a Whistler Vacation Rental Costs in 2027: Real Prices by Season",
+    keywords: [
+      "Whistler vacation rental prices",
+      "Whistler chalet cost",
+      "Whistler Christmas chalet price",
+      "cheapest time to visit Whistler",
+    ],
+  },
+  {
+    title: "Kadenwood vs. Blackcomb Benchlands, Whistler | AceHost",
+    category: "Whistler Guides, Neighbourhoods",
+    description:
+      "Kadenwood or the Blackcomb Benchlands? An honest comparison of ski access, walkability, privacy, group size and price, with the downsides of each.",
+    excerpt:
+      "An honest look at ski access, walkability, privacy and price, including the downsides of each.",
+    readTime: "5 min read",
+    link: "/post/kadenwood-vs-blackcomb-benchlands",
+    coverImage:
+      "https://assets.guesty.com/image/upload/w_1600,q_auto/v1792197239/production/69c579abb700542380959599/zecifomcygkc4cfnxtcn.jpg",
+    imageAlt: "Pinnacle Ridge townhomes in the Blackcomb Benchlands covered in snow",
+    publishedAt: "2026-12-31T10:00:00-08:00",
+    headline: "Kadenwood vs. Blackcomb Benchlands: Which Is Better for Your Group?",
+    keywords: [
+      "Kadenwood vs Blackcomb Benchlands",
+      "best area to stay in Whistler for skiing",
+      "ski-in ski-out Whistler neighbourhoods",
+    ],
+  },
+  {
     title: "Whistler Discounts 2026-27: Ski Rentals, Lift Tickets & Shopping | AceHost",
     category: "Whistler Guides, Deals",
     description:

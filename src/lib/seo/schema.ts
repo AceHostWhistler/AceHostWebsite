@@ -8,7 +8,7 @@ import { getPropertyListingPath } from "@/data/properties/listingPath";
 export function buildLocalBusinessSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
+    "@type": ["LodgingBusiness", "RealEstateAgent"],
     "@id": `${SITE_URL}/#localbusiness`,
     name: businessInfo.legalName,
     description: businessInfo.description,
@@ -52,7 +52,6 @@ export function buildOrganizationSchema() {
       "@type": "AggregateOffer",
       description: "Luxury Vacation Rental Properties in Whistler Canada",
       areaServed: "Whistler, British Columbia",
-      offerCount: "15+",
       priceCurrency: "CAD",
     },
     openingHours: businessInfo.openingHours,

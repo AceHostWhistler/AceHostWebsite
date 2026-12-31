@@ -36,7 +36,6 @@ import {
   getGalleryPhotoSrc,
 } from "@/lib/optimizedPropertyPhotos";
 import { getPropertyGeoBySlug } from "@/data/seo/propertyGeo";
-import { buildVacationRentalSchema } from "@/lib/seo/schema";
 import { SITE_URL } from "@/data/seo/business";
 import {
   getPropertyCardCoverImage,
@@ -195,27 +194,6 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
   );
 
   const listingGeo = getPropertyGeoBySlug(listing.slug);
-  const guestCount =
-    typeof header.guests === "number"
-      ? header.guests
-      : Number(String(header.guests).match(/\d+/)?.[0]);
-  const bedroomCount =
-    typeof header.bedrooms === "number"
-      ? header.bedrooms
-      : Number(String(header.bedrooms).match(/\d+/)?.[0]);
-
-  const fallbackVacationRentalSchema =
-    !structuredData
-      ? buildVacationRentalSchema({
-          title: header.title,
-          url: `${SITE_URL}/listings/${listing.slug}`,
-          geo: listingGeo,
-          bedroomCount: Number.isFinite(bedroomCount) ? bedroomCount : undefined,
-          guestCount: Number.isFinite(guestCount) ? guestCount : undefined,
-          images: coverShareUrl ? [coverShareUrl] : undefined,
-        })
-      : null;
-
   return (
     <>
       <Head>
@@ -256,14 +234,6 @@ const PropertyListingLayout: React.FC<PropertyListingLayoutProps> = ({
                 image: coverShareUrl ?? structuredData.image,
                 ...(guestyTitle ? { name: guestyTitle } : {}),
               }),
-            }}
-          />
-        )}
-        {fallbackVacationRentalSchema && !offer && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(fallbackVacationRentalSchema),
             }}
           />
         )}

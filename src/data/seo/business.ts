@@ -45,6 +45,8 @@ export const businessInfo = {
   sameAs: [
     "https://www.instagram.com/acehost_whistler/",
     "https://www.youtube.com/@acehost_Whistler/videos",
+    "https://www.airbnb.ca/users/show/425922828",
+    "https://g.co/kgs/EjNxVSa",
   ],
   twitterHandle: "@acehost_whistler",
 } as const;

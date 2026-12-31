@@ -7,6 +7,7 @@ const OUTPUT_PATH = path.join(process.cwd(), 'public', 'sitemap.xml');
 const PAGES_DIR = path.join(process.cwd(), 'src', 'pages');
 const LISTINGS_INDEX = path.join(process.cwd(), 'src', 'data', 'listings', 'index.ts');
 const POST_DIR = path.join(process.cwd(), 'src', 'pages', 'post');
+const BLOG_ARTICLES = path.join(process.cwd(), 'src', 'utils', 'blogArticles.ts');
 
 const EXCLUDED_PATHS = [
   '_app.tsx',
@@ -19,6 +20,7 @@ const EXCLUDED_PATHS = [
 
 const EXCLUDED_ROUTES = new Set([
   '/upload',
+  '/llms.txt',
   '/services',
   '/services/drywall',
   '/services/flooring',
@@ -41,6 +43,23 @@ function getListingSlugs() {
     .filter(Boolean);
 }
 
+/**
+ * Real publish/update dates from blogArticles.ts. File times can't be used:
+ * every file gets the build date on Vercel, so all pages looked changed daily.
+ */
+function getArticleDates() {
+  const dates = new Map();
+  const content = fs.readFileSync(BLOG_ARTICLES, 'utf8');
+  for (const block of content.split(/\n  \{\n/).slice(1)) {
+    const link = block.match(/link:\s*"([^"]+)"/)?.[1];
+    const date =
+      block.match(/modifiedAt:\s*"(\d{4}-\d{2}-\d{2})/)?.[1] ??
+      block.match(/publishedAt:\s*"(\d{4}-\d{2}-\d{2})/)?.[1];
+    if (link && date) dates.set(link, date);
+  }
+  return dates;
+}
+
 function getBlogPostRoutes() {
   if (!fs.existsSync(POST_DIR)) return [];
 
@@ -50,22 +69,8 @@ function getBlogPostRoutes() {
     .filter((entry) =>
       fs.existsSync(path.join(POST_DIR, entry.name, 'index.tsx'))
     )
-    .filter((entry) => !EXCLUDED_ROUTES.has(`/post/${entry.name}`))
-    .map((entry) => {
-      const indexPath = path.join(POST_DIR, entry.name, 'index.tsx');
-      let lastmod = new Date().toISOString().split('T')[0];
-      try {
-        if (fs.existsSync(indexPath)) {
-          lastmod = fs.statSync(indexPath).mtime.toISOString().split('T')[0];
-        }
-      } catch {
-        // keep default
-      }
-      return {
-        route: `/post/${entry.name}`,
-        lastmod,
-      };
-    });
+    .map((entry) => ({ route: `/post/${entry.name}` }))
+    .filter(({ route }) => !EXCLUDED_ROUTES.has(route));
 }
 
 function getAllPages() {
@@ -79,25 +84,17 @@ function getAllPages() {
         .replace(/\.(tsx|jsx|ts|js)$/, '')
         .replace(/\/index$/, '');
 
-      const route = url === 'index' ? '/' : `/${url}`;
-      const absolutePath = path.join(PAGES_DIR, file);
-      const lastmod = fs.statSync(absolutePath).mtime.toISOString().split('T')[0];
-
-      return { route, lastmod };
+      return { route: url === 'index' ? '/' : `/${url}` };
     })
     .filter(({ route }) => !EXCLUDED_ROUTES.has(route))
     .filter(({ route }) => !route.includes('.backup'));
 }
 
 function getListingRoutes() {
-  const today = new Date().toISOString().split('T')[0];
   return getListingSlugs()
     .map((slug) => `/listings/${slug}`)
     .filter((route) => !EXCLUDED_ROUTES.has(route))
-    .map((route) => ({
-      route,
-      lastmod: today,
-    }));
+    .map((route) => ({ route }));
 }
 
 function dedupePages(pages) {
@@ -115,8 +112,7 @@ function generateUrlEntry(route, lastmod) {
   const { priority, changefreq } = getRoutePriority(route);
 
   return `  <url>
-    <loc>${url}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${url}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`;
@@ -174,9 +170,10 @@ function generateSitemap() {
     (a, b) => routeRank(a.route) - routeRank(b.route) || a.route.localeCompare(b.route)
   );
 
+  const articleDates = getArticleDates();
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((page) => generateUrlEntry(page.route, page.lastmod)).join('\n')}
+${pages.map((page) => generateUrlEntry(page.route, articleDates.get(page.route))).join('\n')}
 </urlset>`;
 
   fs.writeFileSync(OUTPUT_PATH, sitemap);

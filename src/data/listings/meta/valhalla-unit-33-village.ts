@@ -69,8 +69,8 @@ const listing: ListingData = {
     },
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: "4.88",
-      reviewCount: "17",
+      ratingValue: "4.89",
+      reviewCount: "18",
     },
   },
 };
