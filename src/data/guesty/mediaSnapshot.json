@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-31T01:37:10.067Z",
+ "fetchedAt": "2026-12-31T02:30:35.145Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -2289,8 +2289,8 @@
      "caption": "View from parking lot"
     },
     {
-     "_id": "6b35a4f26da5c100f1502add",
-     "original": "https://assets.guesty.com/f/A1SU01MB4RRMHTDKK81HMC2Q7VKY48/v1",
+     "_id": "6b35bdc24a76b1001c48559c",
+     "original": "https://assets.guesty.com/f/A1SU01MB4YTF7WYXY04Y3H2V7MC7BA/v1",
      "caption": "Basement"
     },
     {
@@ -3299,11 +3299,6 @@
     },
     {
      "spaceId": "69d7edcd1dbb5c33f7373e15",
-     "photoId": "6a0cac9726159eb6779db39c",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQZH97M90WZMDPC4ZNCNX/v1"
-    },
-    {
-     "spaceId": "69d7edcd1dbb5c33f7373e15",
      "photoId": "6b35a4f26da5c100f1502ade",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB4RRMF5XQSMEPHX2GVJ9FGK/v1"
     },
@@ -3324,13 +3319,8 @@
     },
     {
      "spaceId": "6a3573ad80e3fed500e61116",
-     "photoId": "6a0cac9526159eb6779db362",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQZ697GQZ8DVMDQW8YCHA/v1"
-    },
-    {
-     "spaceId": "6a3573ad80e3fed500e61116",
-     "photoId": "6a0cac9726159eb6779db3a4",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQZGGK7HN843VC1HVP5E1/v1"
+     "photoId": "6b35ba63ba8251001beb9a74",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4Y04H28J4MSRPQ6FQXZNKH/v1"
     },
     {
      "spaceId": "6a3573ad80e3fed500e61116",
@@ -3339,8 +3329,8 @@
     },
     {
      "spaceId": "6a3573ad80e3fed500e61116",
-     "photoId": "6b35a4f26da5c100f1502add",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4RRMHTDKK81HMC2Q7VKY48/v1"
+     "photoId": "6b35bdc24a76b1001c48559c",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4YTF7WYXY04Y3H2V7MC7BA/v1"
     },
     {
      "spaceId": "6a3573ad80e3fed500e61116",
