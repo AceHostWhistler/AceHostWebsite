@@ -164,13 +164,14 @@ export async function getAllGuestyMedia(): Promise<MediaById> {
 // photos assigned to each room in Guesty's bedroom layout
 // ---------------------------------------------------------------------------
 // Two Guesty requests per listing, so they are cached per listing for longer
-// than photos (rooms rarely change; the webhook clears them at once) and
-// fetched only for the page being rendered.
+// than photos and fetched only for the page being rendered. Linking a photo to
+// a room in Guesty sends no webhook, so keep this short: about 5 requests a
+// minute for all homes, against Guesty's limit of 120.
 
-const SPACES_KEY = (id: string) => `guesty:rooms:v2:${id}`;
-const SPACES_LAST_GOOD_KEY = (id: string) => `guesty:rooms:v2:last-good:${id}`;
-const SPACES_TTL_SEC = 6 * 60 * 60;
-const SPACES_MEMORY_TTL_MS = 15 * 60 * 1000;
+const SPACES_KEY = (id: string) => `guesty:rooms:v3:${id}`;
+const SPACES_LAST_GOOD_KEY = (id: string) => `guesty:rooms:v3:last-good:${id}`;
+const SPACES_TTL_SEC = 15 * 60;
+const SPACES_MEMORY_TTL_MS = 5 * 60 * 1000;
 /** At most 4 spaces requests a second per instance: Guesty allows 15/s, 120/min. */
 const SPACES_MIN_GAP_MS = 250;
 
