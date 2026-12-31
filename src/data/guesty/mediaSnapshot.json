@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-31T00:45:37.773Z",
+ "fetchedAt": "2026-12-31T00:57:28.787Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -23831,8 +23831,8 @@
      "caption": "Tyndall Stone Lodge exterior on a winter evening"
     },
     {
-     "_id": "6a0cac8c39a3acae77711a26",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNQYK3N0XD3S51V1TVC2HE/v1",
+     "_id": "6b35a7fa2c4a5300154338da",
+     "original": "https://assets.guesty.com/f/A1SU01MB4SG9WMANH36AM2WA9WC5X6/v1",
      "caption": "Master bedroom with a king bed and views of Whistler Olympic Plaza."
     },
     {
@@ -23941,8 +23941,8 @@
      "caption": "Master bedroom with King bed, opening to the dining area"
     },
     {
-     "_id": "6a0cac8e39a3acae77711a46",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNQYQRGW9ZZEK6NZFHVXZ0/v1",
+     "_id": "6b35a7fa2c4a5300154338db",
+     "original": "https://assets.guesty.com/f/A1SU01MB4SG9S0W2NXZGGTAZ4G85FN/v1",
      "caption": "Master bedroom with King bed, TV and closet"
     },
     {
@@ -24221,13 +24221,23 @@
     },
     {
      "spaceId": "69d7edc789faf1f4b42d862c",
+     "photoId": "6a0cac8e39a3acae77711a46",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQYQRGW9ZZEK6NZFHVXZ0/v1"
+    },
+    {
+     "spaceId": "69d7edc789faf1f4b42d862c",
+     "photoId": "6b35a7fa2c4a5300154338da",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4SG9WMANH36AM2WA9WC5X6/v1"
+    },
+    {
+     "spaceId": "69d7edc789faf1f4b42d862c",
      "photoId": "6a0cac8e39a3acae77711a42",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQYQN2YD4DVW2SWCG1YYE/v1"
     },
     {
      "spaceId": "69d7edc789faf1f4b42d862c",
-     "photoId": "6a0cac8e39a3acae77711a46",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQYQRGW9ZZEK6NZFHVXZ0/v1"
+     "photoId": "6b35a7fa2c4a5300154338db",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4SG9S0W2NXZGGTAZ4G85FN/v1"
     },
     {
      "spaceId": "69d7edc789faf1f4b42d862d",
@@ -24241,38 +24251,8 @@
     },
     {
      "spaceId": "69d7edc789faf1f4b42d8630",
-     "photoId": "6b03307d281b220014a80c26",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01M827ASTDXA9XNCZ5JJKG5DW9/v1"
-    },
-    {
-     "spaceId": "69d7edc789faf1f4b42d8630",
      "photoId": "6b358bcd7d0f330014f7b329",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB4JM5ERA3BHP15F9JXNSS9V/v1"
-    },
-    {
-     "spaceId": "69d7edc789faf1f4b42d8631",
-     "photoId": "6a0cac8c39a3acae77711a16",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQYJXEZR73B7XDMC593GX/v1"
-    },
-    {
-     "spaceId": "69d7edc789faf1f4b42d8631",
-     "photoId": "6a0cac8c39a3acae77711a18",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQYHSB1KYTSXVTW1ZW9R0/v1"
-    },
-    {
-     "spaceId": "69d7edc789faf1f4b42d8631",
-     "photoId": "6a0cac8e39a3acae77711a56",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQYQFD2NPFB2MBA7TWCN4/v1"
-    },
-    {
-     "spaceId": "69d7edc789faf1f4b42d8631",
-     "photoId": "6a0cac8e39a3acae77711a3c",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQYPDDT0GGAANDDJTSXSP/v1"
-    },
-    {
-     "spaceId": "69d7edc789faf1f4b42d8631",
-     "photoId": "6a0cac8e39a3acae77711a40",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQYPT3CY58RNZTJ976B9F/v1"
     },
     {
      "spaceId": "69d7edc789faf1f4b42d8631",
