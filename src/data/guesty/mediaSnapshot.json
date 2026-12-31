@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-31T00:23:47.285Z",
+ "fetchedAt": "2026-12-31T00:45:37.773Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -2219,8 +2219,8 @@
      "caption": "Bedroom 2 with King bed, TV and mountain views"
     },
     {
-     "_id": "6a0cac9526159eb6779db362",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNQZ697GQZ8DVMDQW8YCHA/v1",
+     "_id": "6b35a4f26da5c100f1502adc",
+     "original": "https://assets.guesty.com/f/A1SU01MB4RRMCFQ1MBKE88MR0350NY/v1",
      "caption": "Basement: Gym, TV and couch, Pool table, access to backyard with hot tub and pool"
     },
     {
@@ -2289,8 +2289,8 @@
      "caption": "View from parking lot"
     },
     {
-     "_id": "6a0cac9726159eb6779db3a4",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNQZGGK7HN843VC1HVP5E1/v1",
+     "_id": "6b35a4f26da5c100f1502add",
+     "original": "https://assets.guesty.com/f/A1SU01MB4RRMHTDKK81HMC2Q7VKY48/v1",
      "caption": "Basement"
     },
     {
@@ -2334,8 +2334,8 @@
      "caption": "Bedroom 6 with two twin beds and a king bed. Shares a bathroom with Bedroom 8"
     },
     {
-     "_id": "6a0cac9726159eb6779db39c",
-     "original": "https://assets.guesty.com/f/A1SU01MAHNQZH97M90WZMDPC4ZNCNX/v1",
+     "_id": "6b35a4f26da5c100f1502ade",
+     "original": "https://assets.guesty.com/f/A1SU01MB4RRMF5XQSMEPHX2GVJ9FGK/v1",
      "caption": "Lower-level Bedroom 8 with King bed. Shares a bathroom with Bedroom 6"
     },
     {
@@ -3303,6 +3303,11 @@
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQZH97M90WZMDPC4ZNCNX/v1"
     },
     {
+     "spaceId": "69d7edcd1dbb5c33f7373e15",
+     "photoId": "6b35a4f26da5c100f1502ade",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4RRMF5XQSMEPHX2GVJ9FGK/v1"
+    },
+    {
      "spaceId": "69d7edcd1dbb5c33f7373e17",
      "photoId": "6a0cac9526159eb6779db36e",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQZ8CVDADEZED3HYGY4B5/v1"
@@ -3326,6 +3331,16 @@
      "spaceId": "6a3573ad80e3fed500e61116",
      "photoId": "6a0cac9726159eb6779db3a4",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNQZGGK7HN843VC1HVP5E1/v1"
+    },
+    {
+     "spaceId": "6a3573ad80e3fed500e61116",
+     "photoId": "6b35a4f26da5c100f1502adc",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4RRMCFQ1MBKE88MR0350NY/v1"
+    },
+    {
+     "spaceId": "6a3573ad80e3fed500e61116",
+     "photoId": "6b35a4f26da5c100f1502add",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4RRMHTDKK81HMC2Q7VKY48/v1"
     },
     {
      "spaceId": "6a3573ad80e3fed500e61116",
@@ -18930,6 +18945,11 @@
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374301",
+     "photoId": "6b3538b4ba8251001be75832",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAZHPARCFXH888HVEZDQY/v1"
+    },
+    {
+     "spaceId": "69d7edfc1dbb5c33f7374301",
      "photoId": "6a0cace726159eb6779db782",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNR66RTZQ0T2KD0WPDSS2D/v1"
     },
@@ -18939,19 +18959,14 @@
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNR6AZF7RQCVC07CQPP3Y5/v1"
     },
     {
-     "spaceId": "69d7edfc1dbb5c33f7374301",
-     "photoId": "6b3538b4ba8251001be75832",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAZHPARCFXH888HVEZDQY/v1"
-    },
-    {
      "spaceId": "69d7edfc1dbb5c33f7374302",
      "photoId": "6a0cace726159eb6779db794",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNR67T2GQD2P02ZS6M5NV7/v1"
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374302",
-     "photoId": "6a0cace926159eb6779db7a6",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNR6BJA8D0M484R37AAM6H/v1"
+     "photoId": "6b3538b4ba8251001be75830",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAYYWBAR5YH03QDVGH76P/v1"
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374302",
@@ -18960,8 +18975,8 @@
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374302",
-     "photoId": "6b3538b4ba8251001be75830",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAYYWBAR5YH03QDVGH76P/v1"
+     "photoId": "6a0cace926159eb6779db7a6",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNR6BJA8D0M484R37AAM6H/v1"
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374303",
@@ -19040,6 +19055,11 @@
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374308",
+     "photoId": "6b3538b4ba8251001be7582f",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAYZ72E9J0MVGAMQM5F81/v1"
+    },
+    {
+     "spaceId": "69d7edfc1dbb5c33f7374308",
      "photoId": "6b3538b4ba8251001be75833",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAZJX6HSNZN9HY5CZEAT8/v1"
     },
@@ -19057,11 +19077,6 @@
      "spaceId": "69d7edfc1dbb5c33f7374308",
      "photoId": "6b3538b4ba8251001be75834",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAZKB7MXRKR7XHQH500DC/v1"
-    },
-    {
-     "spaceId": "69d7edfc1dbb5c33f7374308",
-     "photoId": "6b3538b4ba8251001be7582f",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAYZ72E9J0MVGAMQM5F81/v1"
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374309",
@@ -26692,8 +26707,8 @@
      "caption": "Living room window with mountain views"
     },
     {
-     "_id": "6b33f2f208935d00ff037996",
-     "original": "https://assets.guesty.com/f/A1SU01MB1ET0TYQECA23C5HYAWY427/v1",
+     "_id": "6b35a3b3448b6800142bae73",
+     "original": "https://assets.guesty.com/f/A1SU01MB4REWAPHJ1D7PZVK4RGGQ2B/v1",
      "caption": "Shared indoor hot tub"
     },
     {
@@ -26954,16 +26969,6 @@
     },
     {
      "spaceId": "6aac20916bee35a9c47fb5fa",
-     "photoId": "6b33ecf3bb4e8600fc166ccc",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB1DB1M1PY4B09GETQ017Y0X/v1"
-    },
-    {
-     "spaceId": "6aac20916bee35a9c47fb5fa",
-     "photoId": "6b330ea1b49202000fe59d08",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAZQ22K0NGTWKMJ1RBQ5EF4C/v1"
-    },
-    {
-     "spaceId": "6aac20916bee35a9c47fb5fa",
      "photoId": "6b3598fb4a76b1001c471621",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB4NV450ZRRPVYWJ5VZRJEDD/v1"
     },
@@ -26986,16 +26991,6 @@
      "spaceId": "6aac20916bee35a9c47fb5fa",
      "photoId": "6b3598fb4a76b1001c471626",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB4NV4SP03HZ16YQHVDV4SAG/v1"
-    },
-    {
-     "spaceId": "6aac20916bee35a9c47fb5fd",
-     "photoId": "6b33ecf3bb4e8600fc166cd0",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB1DB3D281V0E3MAVNGW12SC/v1"
-    },
-    {
-     "spaceId": "6aac20916bee35a9c47fb5fd",
-     "photoId": "6b330ea1b49202000fe59d0c",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAZQ24KKE6XGCVQNWKCDVDDK/v1"
     },
     {
      "spaceId": "6aac20916bee35a9c47fb5fd",
@@ -27023,6 +27018,11 @@
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB1ET0TYQECA23C5HYAWY427/v1"
     },
     {
+     "spaceId": "6aac20916bee35a9c47fb601",
+     "photoId": "6b35a3b3448b6800142bae73",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4REWAPHJ1D7PZVK4RGGQ2B/v1"
+    },
+    {
      "spaceId": "6aac20916bee35a9c47fb603",
      "photoId": "6b33f2f208935d00ff037997",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB1ET0S5ZA1ZMEA4CJBQERNV/v1"
@@ -27036,16 +27036,6 @@
      "spaceId": "6aac20916bee35a9c47fb605",
      "photoId": "6b33ecf3bb4e8600fc166cd9",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB1DB5YPDCYWKNZBWHSKE0JB/v1"
-    },
-    {
-     "spaceId": "6aac20916bee35a9c47fb607",
-     "photoId": "6b330ea1b49202000fe59d1b",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAZQ27VEYAHQ2AKSA3FTE5R3/v1"
-    },
-    {
-     "spaceId": "6aac20916bee35a9c47fb607",
-     "photoId": "6b330ea1b49202000fe59d1c",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAZQ28PPSCTQG4HFGBNCKTM3/v1"
     },
     {
      "spaceId": "6aac20916bee35a9c47fb607",
