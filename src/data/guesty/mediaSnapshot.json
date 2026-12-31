@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-30T23:54:20.362Z",
+ "fetchedAt": "2026-12-31T00:23:47.285Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -41,8 +41,8 @@
      "caption": "Fully equipped kitchen with full-size fridge, range, microwave and coffee maker"
     },
     {
-     "_id": "6b35968b0594ec0013303544",
-     "original": "https://assets.guesty.com/f/A1SU01MB4N843P4GBTX6TNN6R5PFJA/v1",
+     "_id": "6b359b60b41dd500f3c62bd1",
+     "original": "https://assets.guesty.com/f/A1SU01MB4PDW7ZMH5FM1WAQ3M75W1B/v1",
      "caption": "Master bedroom with Queen bed, reading chair and snowy forest views"
     },
     {
@@ -337,13 +337,13 @@
    "roomPhotos": [
     {
      "spaceId": "6aea4655a1f46a070bd568d8",
-     "photoId": "6b352aef26e8af0013a9a965",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3TZDHV7JD830YCTW1YD5RA/v1"
+     "photoId": "6b35968b0594ec0013303544",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4N843P4GBTX6TNN6R5PFJA/v1"
     },
     {
      "spaceId": "6aea4655a1f46a070bd568d8",
-     "photoId": "6b35968b0594ec0013303544",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4N843P4GBTX6TNN6R5PFJA/v1"
+     "photoId": "6b359b60b41dd500f3c62bd1",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB4PDW7ZMH5FM1WAQ3M75W1B/v1"
     },
     {
      "spaceId": "6aea4655a1f46a070bd568d9",
@@ -397,11 +397,6 @@
     },
     {
      "spaceId": "6aea4655a1f46a070bd568e0",
-     "photoId": "6b352aef26e8af0013a9a964",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3TZCXEY0G84FZ8K1VZ0CV5/v1"
-    },
-    {
-     "spaceId": "6aea4655a1f46a070bd568e0",
      "photoId": "6b35968b0594ec0013303543",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB4N8432GG25ZPZ35SDA7W35/v1"
     },
@@ -414,16 +409,6 @@
      "spaceId": "6aea4655a1f46a070bd568e0",
      "photoId": "6aea58f585ef3f007aa6db0a",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAGQZ3KSE0XRYEATGZ1W7K30/v1"
-    },
-    {
-     "spaceId": "6aea47803c042acd9b8dc7f4",
-     "photoId": "6aea583c0fd49d00116371d6",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAGQZ3MTT0M9C85V5KW11R4X/v1"
-    },
-    {
-     "spaceId": "6aea47803c042acd9b8dc7f4",
-     "photoId": "6aea583c0fd49d00116371d8",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAGQZ3MBYR2GAMYYPB2ANSAF/v1"
     },
     {
      "spaceId": "6aea47803c042acd9b8dc7f4",
@@ -11617,6 +11602,16 @@
      "photoUrl": "https://assets.guesty.com/f/A1SU01M99DV3WC9ZNAEXVWT9M8Y4H4/v1"
     },
     {
+     "spaceId": "6b0b3afe4278e3d685f1f32c",
+     "photoId": "6b3530ae6b26590012ec261e",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3WCAEF69FQ7ZQ7BHEZ4FQ6/v1"
+    },
+    {
+     "spaceId": "6b0b3afe4278e3d685f1f32c",
+     "photoId": "6b3530ae6b26590012ec261f",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3WCABEGWSDTQFR4NEM4G9Y/v1"
+    },
+    {
      "spaceId": "6b0b3afe4278e3d685f1f32d",
      "photoId": "6b174307534b1000a3963bc1",
      "photoUrl": "https://assets.guesty.com/f/A1SU01M99DVKZPD1YGQ5G2KKVTCWQQ/v1"
@@ -11648,8 +11643,28 @@
     },
     {
      "spaceId": "6b0b3afe4278e3d685f1f32f",
+     "photoId": "6b3530ae6b26590012ec2618",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3WC9Z2K34N9C30KHFPV4DT/v1"
+    },
+    {
+     "spaceId": "6b0b3afe4278e3d685f1f32f",
+     "photoId": "6b3530ae6b26590012ec2619",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3WC9ZGCGTZ3P1WERM21KW2/v1"
+    },
+    {
+     "spaceId": "6b0b3afe4278e3d685f1f32f",
+     "photoId": "6b3530ae6b26590012ec261a",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3WCA0HG7ZRRSX0QRN75K9K/v1"
+    },
+    {
+     "spaceId": "6b0b3afe4278e3d685f1f32f",
      "photoId": "6b174307534b1000a3963bac",
      "photoUrl": "https://assets.guesty.com/f/A1SU01M99DV7RB657R6XGSGT1X0NN1/v1"
+    },
+    {
+     "spaceId": "6b0b3afe4278e3d685f1f32f",
+     "photoId": "6b3530ae6b26590012ec261d",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3WCAE88DFATDMCVVMG279Z/v1"
     },
     {
      "spaceId": "6b0b3afe4278e3d685f1f330",
@@ -11665,6 +11680,11 @@
      "spaceId": "6b0b3afe4278e3d685f1f331",
      "photoId": "6b174307534b1000a3963bb6",
      "photoUrl": "https://assets.guesty.com/f/A1SU01M99DVF8SY6X67W3Y8CDXB2ZB/v1"
+    },
+    {
+     "spaceId": "6b0b3afe4278e3d685f1f332",
+     "photoId": "6b3530ae6b26590012ec261b",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3WC9YAVCRV68Y47XG21J3G/v1"
     },
     {
      "spaceId": "6b0b3afe4278e3d685f1f332",
@@ -11695,6 +11715,11 @@
      "spaceId": "6b0b3afe4278e3d685f1f334",
      "photoId": "6b0b3aff9f6c20820dfb5d2e",
      "photoUrl": "https://assets.guesty.com/f/A1SU01M8HXWX04KJ8QPP9XQPQN0FS1/v1"
+    },
+    {
+     "spaceId": "6b17439bcf249c686273fa31",
+     "photoId": "6b3530ae6b26590012ec261c",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3WCAC0SKCV05X92MV25RNE/v1"
     },
     {
      "spaceId": "6b17439bcf249c686273fa31",
@@ -18905,11 +18930,6 @@
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374301",
-     "photoId": "6b3538b4ba8251001be75832",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAZHPARCFXH888HVEZDQY/v1"
-    },
-    {
-     "spaceId": "69d7edfc1dbb5c33f7374301",
      "photoId": "6a0cace726159eb6779db782",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNR66RTZQ0T2KD0WPDSS2D/v1"
     },
@@ -18919,14 +18939,19 @@
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNR6AZF7RQCVC07CQPP3Y5/v1"
     },
     {
+     "spaceId": "69d7edfc1dbb5c33f7374301",
+     "photoId": "6b3538b4ba8251001be75832",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAZHPARCFXH888HVEZDQY/v1"
+    },
+    {
      "spaceId": "69d7edfc1dbb5c33f7374302",
      "photoId": "6a0cace726159eb6779db794",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNR67T2GQD2P02ZS6M5NV7/v1"
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374302",
-     "photoId": "6b3538b4ba8251001be75830",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAYYWBAR5YH03QDVGH76P/v1"
+     "photoId": "6a0cace926159eb6779db7a6",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNR6BJA8D0M484R37AAM6H/v1"
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374302",
@@ -18935,8 +18960,8 @@
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374302",
-     "photoId": "6a0cace926159eb6779db7a6",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNR6BJA8D0M484R37AAM6H/v1"
+     "photoId": "6b3538b4ba8251001be75830",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAYYWBAR5YH03QDVGH76P/v1"
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374303",
@@ -19015,11 +19040,6 @@
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374308",
-     "photoId": "6b3538b4ba8251001be7582f",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAYZ72E9J0MVGAMQM5F81/v1"
-    },
-    {
-     "spaceId": "69d7edfc1dbb5c33f7374308",
      "photoId": "6b3538b4ba8251001be75833",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAZJX6HSNZN9HY5CZEAT8/v1"
     },
@@ -19037,6 +19057,11 @@
      "spaceId": "69d7edfc1dbb5c33f7374308",
      "photoId": "6b3538b4ba8251001be75834",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAZKB7MXRKR7XHQH500DC/v1"
+    },
+    {
+     "spaceId": "69d7edfc1dbb5c33f7374308",
+     "photoId": "6b3538b4ba8251001be7582f",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB3YAYZ72E9J0MVGAMQM5F81/v1"
     },
     {
      "spaceId": "69d7edfc1dbb5c33f7374309",
