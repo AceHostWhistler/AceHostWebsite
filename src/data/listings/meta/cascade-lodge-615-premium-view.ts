@@ -1,7 +1,7 @@
 import type { ListingData } from "../types";
 
 export const CASCADE_LODGE_615_COVER =
-  "/photos/properties/Cascade 615/615 snow 5.png";
+  "/photos/properties/Cascade 615/615 Winter 5.jpg";
 
 const AIRBNB_LINK =
   "https://www.airbnb.ca/rooms/1151559188640677466?guests=1&adults=1&s=67&unique_share_id=2e3dc34d-7ab2-4698-884c-11838031da54";
@@ -10,10 +10,10 @@ const listing: ListingData = {
   slug: "cascade-lodge-615-premium-view",
   photos: [
     CASCADE_LODGE_615_COVER,
-    "/photos/properties/Cascade 615/615 snow.png",
-    "/photos/properties/Cascade 615/615 snow 2.png",
-    "/photos/properties/Cascade 615/615 snow 3.png",
-    "/photos/properties/Cascade 615/615 snow 4.png",
+    "/photos/properties/Cascade 615/615 Winter.jpg",
+    "/photos/properties/Cascade 615/615 Winter 2.jpg",
+    "/photos/properties/Cascade 615/615 Winter 3.jpg",
+    "/photos/properties/Cascade 615/615 Winter 4.jpg",
     "/photos/properties/Cascade 615/615 snow 6.png",
     "/photos/properties/Cascade 615/615 snow 7.png",
     "/photos/properties/Cascade 615/20240621 A7M3 05 A1_02388.jpg",

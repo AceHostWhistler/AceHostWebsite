@@ -1,7 +1,7 @@
 import type { ListingData } from "../types";
 
 export const CASCADE_LODGE_514_COVER =
-  "/photos/properties/Cascade 514/514 Snow 3.png";
+  "/photos/properties/Cascade 514/514 Winter 3.jpg";
 
 const AIRBNB_LINK =
   "https://www.airbnb.ca/rooms/1698669698880515260?guests=1&adults=1&s=67&unique_share_id=c50ee5ca-2a60-44f8-98a9-dcce220de545";
@@ -10,10 +10,10 @@ const listing: ListingData = {
   slug: "cascade-lodge-514-luxe-mountain-view-studio",
   photos: [
     CASCADE_LODGE_514_COVER,
-    "/photos/properties/Cascade 514/514 Snow.png",
-    "/photos/properties/Cascade 514/514 Snow 1.png",
-    "/photos/properties/Cascade 514/514 Snow 2.png",
-    "/photos/properties/Cascade 514/514 Snow 4.png",
+    "/photos/properties/Cascade 514/514 Winter.jpg",
+    "/photos/properties/Cascade 514/514 Winter 1.jpg",
+    "/photos/properties/Cascade 514/514 Winter 2.jpg",
+    "/photos/properties/Cascade 514/514 Winter 4.jpg",
     "/photos/properties/Cascade 514/01 - 20260527 MM4P 01 0142-Edit.jpg",
     "/photos/properties/Cascade 514/05 - 20260527 A7M4 01 A1_08023.jpg",
     "/photos/properties/Cascade 514/06 - 20260527 A7M4 01 A1_08139.jpg",
