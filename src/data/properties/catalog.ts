@@ -157,7 +157,7 @@ const BEDORA_PLACE: PropertyFeature = {
 const COTSWOLDS_UK: PropertyFeature = {
   id: "cotswolds-uk-soho-farm-house",
   name: "Luxury Retreat Near Soho Farmhouse | Pool & Tennis · Brandy's Farmhouse",
-  images: ["https://assets.guesty.com/image/upload/w_1600,q_auto/v1784565170/production/69c579abb700542380959599/na2kg3eetec5s06qjs5a.jpg"],
+  images: ["https://assets.guesty.com/f/A1SU01MB781T8J304M0RXSBPFXM7CK/v1"],
   guests: 15,
   bedrooms: 8,
   beds: 8,

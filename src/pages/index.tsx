@@ -64,7 +64,7 @@ const Home = ({ guestyCards = {} }: { guestyCards?: GuestyCardMap }) => {
       property.id === "cotswolds-uk-soho-farm-house" &&
       !guestyCards[property.link];
     const coverSrc = isCotswolds
-      ? "https://assets.guesty.com/image/upload/w_1600,q_auto/v1784565170/production/69c579abb700542380959599/na2kg3eetec5s06qjs5a.jpg"
+      ? "https://assets.guesty.com/f/A1SU01MB781T8J304M0RXSBPFXM7CK/v1"
       : property.image;
     const locationLabel =
       property.locationFilter === "whistler"
