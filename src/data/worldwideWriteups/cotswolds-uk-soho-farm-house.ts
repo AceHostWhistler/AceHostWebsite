@@ -3,7 +3,7 @@ import type { ListingWriteupContent } from "@/components/listingWriteup";
 const cotswoldsWriteup: ListingWriteupContent = {
   intro: {
     paragraphs: [
-      "Brandy's Farmhouse is a private stone estate in the Cotswolds, just 4 minutes by car from Soho Farmhouse. Swim in the heated outdoor pool, play tennis on your private court, or unwind in the hot tub, sauna and cold plunge. Cook together in the deVOL kitchen or settle in by the fire. The estate sleeps up to 15 across 8 bedrooms, with 5 bathrooms. 6 bedrooms are in the main house and two are in a separate suite located between the main house and the tennis courts.",
+      "Brandy's Farmhouse is a private stone estate in the Cotswolds, just 4 minutes by car from Soho Farmhouse. Swim in the heated outdoor pool, play tennis on your private court, or unwind in the hot tub, sauna and cold plunge. Cook together in the deVOL kitchen or settle in by the fire. The estate sleeps up to 15 across 8 bedrooms, with 4 full bathrooms and 1 half bathroom. 6 bedrooms are in the main house and two are in a separate suite located between the main house and the tennis courts.",
     ],
     highlights: [
       "Heated outdoor pool, heating included",
@@ -18,7 +18,7 @@ const cotswoldsWriteup: ListingWriteupContent = {
   },
   bedrooms: {
     title: "Bedroom layout",
-    summary: "Entire Property | 8 Bedrooms | 5 Bathrooms",
+    summary: "Entire Property | 8 Bedrooms | 4.5 Bathrooms",
     floors: [
       {
         label: "Main House | 6 Bedrooms | 3.5 Bathrooms",
@@ -46,7 +46,7 @@ const cotswoldsWriteup: ListingWriteupContent = {
           },
           {
             name: "Bedroom 6",
-            details: "Queen bed on the main floor, with a bathroom right beside it. There is one step up to the main living level.",
+            details: "Queen bed on the main floor, with the half bathroom right beside it. There is one step up to the main living level.",
           },
         ],
       },
@@ -66,7 +66,7 @@ const cotswoldsWriteup: ListingWriteupContent = {
       },
     ],
     footnote:
-      "Two bedrooms boast spa-like ensuite bathrooms (Bedroom 1 + 2), while the remaining bedrooms share a large bathroom with a separate tub and a walk-in shower. A charming powder room is also conveniently located on the main floor. The two bedrooms in the separate suite share a full bathroom with a shower.",
+      "Two bedrooms boast spa-like ensuite bathrooms (Bedroom 1 + 2), while the remaining bedrooms share a large bathroom with a separate tub and a walk-in shower. A charming powder room (half bathroom with a sink and toilet, no shower) is also conveniently located on the main floor. The two bedrooms in the separate suite share a full bathroom with a shower, located inside the suite.",
   },
   residence: {
     title: "The space",
@@ -109,7 +109,7 @@ const cotswoldsWriteup: ListingWriteupContent = {
     guestAccess: [
       "Everything shown in the listing photos is private to your stay. You'll have exclusive use of the main house, the separate suite, the heated outdoor pool, the tennis court, and all the lawns and gardens. The hot tub, sauna, cold plunge and fire pit are also yours to enjoy, and you'll have your own private driveway and parking.",
       "The separate suite is located between the main house and the tennis courts. It has its own entrance, with step-free access to both bedrooms, the shower room and the kitchenette. It's a great option for anyone who prefers to avoid stairs or wants a little more privacy.",
-      "In the main house, one step leads up to the main living level, where there's a queen bedroom with a bathroom right beside it.",
+      "In the main house, one step leads up to the main living level, where there's a queen bedroom with a half bathroom right beside it.",
     ],
     notes: [
       "Brandy's Farmhouse is especially lovely for a multigenerational stay. The deVOL kitchen and its AGA are at the heart of the main house, with room to gather for meals and two sitting rooms for anyone who wants a quieter spot. The estate is comfortable for groups of 6 to 12 and sleeps up to 15 across 8 bedrooms. There are 6 bedrooms in the main house and 2 in the step-free separate suite.",

@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-31T23:59:12.677Z",
+ "fetchedAt": "2027-01-01T00:39:51.692Z",
  "listings": [
   {
    "_id": "6aea4654f9dffe005a3c2256",
@@ -8385,7 +8385,7 @@
     {
      "_id": "6b36eb3a6da5c100f1580675",
      "original": "https://assets.guesty.com/f/A1SU01MB78DN1P8P3EF18DAYQ2R2QC/v1",
-     "caption": "Gas fireplace"
+     "caption": "Gas fireplace and TV in the living room next to the kitchen"
     },
     {
      "_id": "6b36ead201f9a700152defb5",
@@ -8520,7 +8520,7 @@
     {
      "_id": "6b36ebb68808ec00f43dc3b9",
      "original": "https://assets.guesty.com/f/A1SU01MB78HD66R8BESWK1992XQ0QN/v1",
-     "caption": "Shared upstairs bathroom with clawfoot tub and walk-in shower"
+     "caption": "Shared upstairs full bathroom with clawfoot tub and walk-in shower"
     },
     {
      "_id": "6b36ebb68808ec00f43dc3ba",
@@ -8540,7 +8540,7 @@
     {
      "_id": "6b36ebb68808ec00f43dc3bc",
      "original": "https://assets.guesty.com/f/A1SU01MB78HDM18RZE8R38BPTH8DF5/v1",
-     "caption": "Laundry room with sink, counter space and exterior door"
+     "caption": "Laundry room with washer, dryer, sink and counter space"
     },
     {
      "_id": "6b36ebb68808ec00f43dc3bd",
@@ -8560,7 +8560,7 @@
     {
      "_id": "6b36ebb68808ec00f43dc3be",
      "original": "https://assets.guesty.com/f/A1SU01MB78HDZ9MRJF2YV6ZQTM1EE8/v1",
-     "caption": "Powder room with vanity sink and antique-style mirror"
+     "caption": "Half bathroom on the main floor with sink and toilet, no shower or bath"
     },
     {
      "_id": "6a0cad2926159eb6779dbae9",
@@ -8575,7 +8575,7 @@
     {
      "_id": "6b36ebb68808ec00f43dc3bf",
      "original": "https://assets.guesty.com/f/A1SU01MB78HDXJGZEQKM52KN70ZST1/v1",
-     "caption": "Bedroom 2 ensuite bathroom with walk-in shower"
+     "caption": "Bedroom 2 ensuite full bathroom with walk-in shower"
     },
     {
      "_id": "6b36ebb68808ec00f43dc3c0",
@@ -8590,7 +8590,7 @@
     {
      "_id": "6b36ebb68808ec00f43dc3c2",
      "original": "https://assets.guesty.com/f/A1SU01MB78HEDK431WT6YVKWETKQWX/v1",
-     "caption": "Master ensuite bathroom"
+     "caption": "Bedroom 1 ensuite full bathroom with walk-in shower and double vanity"
     },
     {
      "_id": "6b36ebb68808ec00f43dc3c3",
@@ -8640,22 +8640,22 @@
     {
      "_id": "6b36ebb68808ec00f43dc3c7",
      "original": "https://assets.guesty.com/f/A1SU01MB78HFG9E087F3JJDBHEMQQK/v1",
-     "caption": "Separate suite bedroom with kitchenette"
+     "caption": "Bedroom 7 in the separate annex suite with single bed and kitchenette"
     },
     {
      "_id": "6b36ebb68808ec00f43dc3c8",
      "original": "https://assets.guesty.com/f/A1SU01MB78HFN1FP7Z3K4MTM27QGBE/v1",
-     "caption": "Separate suite bedroom with round mirror and coffee table"
+     "caption": "Bedroom 7 in the separate annex suite with single bed and coffee table"
     },
     {
      "_id": "6b36ebb68808ec00f43dc3c9",
      "original": "https://assets.guesty.com/f/A1SU01MB78HFRH6704B69ENEHE26F0/v1",
-     "caption": "Separate suite bedroom with air conditioning and rocking chair"
+     "caption": "Bedroom 8 in the separate annex suite with King bed and air conditioning"
     },
     {
      "_id": "6b36ebb68808ec00f43dc3ca",
      "original": "https://assets.guesty.com/f/A1SU01MB78HG126QT2RRDX2XWPBFGQ/v1",
-     "caption": "Separate suite bathroom with vanity sink and robes"
+     "caption": "Full bathroom in the separate annex suite with shower, shared by Bedrooms 7 and 8"
     },
     {
      "_id": "6ad05f3c16a1650030d3bbea",
@@ -8763,11 +8763,11 @@
      "beds": []
     },
     {
-     "roomNumber": 17,
+     "roomNumber": 0,
      "beds": []
     },
     {
-     "roomNumber": 0,
+     "roomNumber": 18,
      "beds": []
     },
     {
@@ -8776,10 +8776,6 @@
     },
     {
      "roomNumber": 20,
-     "beds": []
-    },
-    {
-     "roomNumber": 21,
      "beds": [
       {
        "type": "SINGLE_BED",
@@ -8788,7 +8784,7 @@
      ]
     },
     {
-     "roomNumber": 22,
+     "roomNumber": 21,
      "beds": [
       {
        "type": "KING_BED",
@@ -8797,13 +8793,17 @@
      ]
     },
     {
-     "roomNumber": 23,
+     "roomNumber": 22,
+     "beds": []
+    },
+    {
+     "roomNumber": 24,
      "beds": []
     }
    ],
    "bedrooms": 8,
    "beds": 8,
-   "bathrooms": 5,
+   "bathrooms": 4.5,
    "accommodates": 15,
    "amenities": [
     "Air conditioning",
@@ -8916,9 +8916,9 @@
     "Wireless Internet"
    ],
    "publicDescription": {
-    "summary": "Brandy’s Farmhouse is a private stone estate in the Cotswolds, just 4 minutes by car from Soho Farmhouse. Swim in the heated outdoor pool, play tennis on your private court, or unwind in the hot tub, sauna and cold plunge. Cook together in the deVOL kitchen or settle in by the fire. The estate sleeps up to 15 across 8 bedrooms, with 5 bathrooms. 6 bedrooms are in the main house and two are in a separate suite located between the main house and the tennis courts.",
-    "space": "BEDROOM LAYOUT\nEntire Property | 8 Bedrooms | 5 Bathrooms\n\n*Main House | 6 Bedrooms | 3.5 Bathrooms*\nStep inside the heart of the estate, featuring 6 beautifully appointed bedrooms designed for comfort and relaxation.\n\nBedroom 1 has an Emperor-size King bed and a private ensuite bathroom.\nBedroom 2 has a California King bed and a private ensuite bathroom.\nBedroom 3 has a Double bed.\nBedroom 4 has a California King bed.\nBedroom 5 has a King bed that can be split into two singles on request.\nBedroom 6 has a Queen bed on the main floor, with a bathroom right beside it. There is one step up to the main living level.\n\nTwo bedrooms boast spa-like ensuite bathrooms (Bedroom 1 + 2), while the remaining bedrooms share a large bathroom with a separate tub and a walk-in shower. A charming powder room is also conveniently located on the main floor.\n\n*Separate suite | 2 bedrooms | 1 Full Bathroom*\nThe separate suite is located between the main house and the tennis courts. It has its own entrance, step-free access to both bedrooms and the bathroom, and a kitchenette for light meals and snacks.\nBedroom 7 has a single bed.\nBedroom 8 has a king-size bed.\n- The two bedrooms share a full bathroom with a shower.\n\n\nKITCHEN, DINING & LIVING AREAS\nThe gorgeous deVOL designer kitchen is a chef’s dream, equipped with an iconic AGA oven, a Bosch electric oven and stove, and two refrigerators. The extendable indoor dining table seats 12 to 14 comfortably, with 2 additional bar seats in the dining room for a total of 14 to 16.\n\nCoffee: The main house has an espresso machine, a drip coffee maker and a Nespresso Vertuo machine, and the stables (separate suite) has a Nespresso Original machine. Coffee beans, ground coffee and capsules are provided for your arrival.\n\nFor little ones: 2 Pack 'n Plays are available, with sheets provided.\n\nEnjoy two inviting living rooms, perfect for unwinding or enjoying movie nights. There are also 2 indoor fireplaces, one gas and one wood-burning, and two dedicated office spaces for remote work.\n\nWELLNESS & OUTDOOR LIVING\n- Heated outdoor pool: Enjoy a swim just outside the main house, with 4 lounge chairs by the pool. It’s a beautiful spot for photos, too. The pool is available year-round, and heating is included at no extra charge 😊\n- Hot tub: Unwind in the hot tub under the open sky.\n- Sauna: Enjoy a traditional sauna in the outdoor spa area.\n- Cold plunge pool: Refresh yourself with a cold plunge after the sauna.\n- Tennis court & lawn games: Enjoy the private tennis court, or spend the afternoon playing bocce ball or horseshoes.\n- Outdoor dining & BBQ: Available from April 1 to October 30.\n- Fire pit: Gather around the outdoor fire pit under the stars.\n\nAIR CONDITIONING & COOLING\nSplit A/C units serve the main living room, Bedroom 1 and the separate suite. Fans are also provided in every bedroom and in the main living spaces.\nThe home’s thick, castle-like stone walls help keep the interior naturally cool, and the Cotswolds cool down considerably in the evenings, especially compared to London.\n\nADDITIONAL AMENITIES\n- Aesop toiletries are thoughtfully placed in every bedroom, adding a touch of luxury to your stay.\n- High-speed Wi-Fi is available in both the main house and the separate suite.\n- Laundry: A brand-new washer and separate dryer.\n- Parking: Space for up to 6 vehicles, with an electric car charger included.\n\nPETS\nWe welcome a maximum of 2 dogs for a small fee. Please include them in your guest count 😊",
-    "access": "Everything shown in the listing photos is private to your stay. You’ll have exclusive use of the main house, the separate suite, the heated outdoor pool, the tennis court, and all the lawns and gardens. The hot tub, sauna, cold plunge and fire pit are also yours to enjoy, and you’ll have your own private driveway and parking.\n\nThe separate suite is located between the main house and the tennis courts. It has its own entrance, with step-free access to both bedrooms, the shower room and the kitchenette. It’s a great option for anyone who prefers to avoid stairs or wants a little more privacy.\n\nIn the main house, one step leads up to the main living level, where there’s a queen bedroom with a bathroom right beside it.",
+    "summary": "Brandy’s Farmhouse is a private stone estate in the Cotswolds, just 4 minutes by car from Soho Farmhouse. Swim in the heated outdoor pool, play tennis on your private court, or unwind in the hot tub, sauna and cold plunge. Cook together in the deVOL kitchen or settle in by the fire. The estate sleeps up to 15 across 8 bedrooms, with 4 full bathrooms and 1 half bathroom. 6 bedrooms are in the main house and two are in a separate suite located between the main house and the tennis courts.",
+    "space": "BEDROOM LAYOUT\nEntire Property | 8 Bedrooms | 4.5 Bathrooms\n\n*Main House | 6 Bedrooms | 3.5 Bathrooms*\nStep inside the heart of the estate, featuring 6 beautifully appointed bedrooms designed for comfort and relaxation.\n\nBedroom 1 has an Emperor-size King bed and a private ensuite bathroom.\nBedroom 2 has a California King bed and a private ensuite bathroom.\nBedroom 3 has a Double bed.\nBedroom 4 has a California King bed.\nBedroom 5 has a King bed that can be split into two singles on request.\nBedroom 6 has a Queen bed on the main floor, with the half bathroom right beside it. There is one step up to the main living level.\n\nTwo bedrooms boast spa-like ensuite bathrooms (Bedroom 1 + 2), while the remaining bedrooms share a large bathroom with a separate tub and a walk-in shower. A charming powder room (half bathroom with a sink and toilet, no shower) is also conveniently located on the main floor.\n\n*Separate suite | 2 bedrooms | 1 Full Bathroom*\nThe separate suite is located between the main house and the tennis courts. It has its own entrance, step-free access to both bedrooms and the bathroom, and a kitchenette for light meals and snacks.\nBedroom 7 has a single bed.\nBedroom 8 has a king-size bed.\n- The two bedrooms share a full bathroom with a shower, located inside the suite.\n\n\nKITCHEN, DINING & LIVING AREAS\nThe gorgeous deVOL designer kitchen is a chef’s dream, equipped with an iconic AGA oven, a Bosch electric oven and stove, and two refrigerators. The extendable indoor dining table seats 12 to 14 comfortably, with 2 additional bar seats in the dining room for a total of 14 to 16.\n\nCoffee: The main house has an espresso machine, a drip coffee maker and a Nespresso Vertuo machine, and the stables (separate suite) has a Nespresso Original machine. Coffee beans, ground coffee and capsules are provided for your arrival.\n\nFor little ones: 2 Pack 'n Plays are available, with sheets provided.\n\nEnjoy two inviting living rooms, perfect for unwinding or enjoying movie nights. There are also 2 indoor fireplaces, one gas and one wood-burning, and two dedicated office spaces for remote work.\n\nWELLNESS & OUTDOOR LIVING\n- Heated outdoor pool: Enjoy a swim just outside the main house, with 4 lounge chairs by the pool. It’s a beautiful spot for photos, too. The pool is available year-round, and heating is included at no extra charge 😊\n- Hot tub: Unwind in the hot tub under the open sky.\n- Sauna: Enjoy a traditional sauna in the outdoor spa area.\n- Cold plunge pool: Refresh yourself with a cold plunge after the sauna.\n- Tennis court & lawn games: Enjoy the private tennis court, or spend the afternoon playing bocce ball or horseshoes.\n- Outdoor dining & BBQ: Available from April 1 to October 30.\n- Fire pit: Gather around the outdoor fire pit under the stars.\n\nAIR CONDITIONING & COOLING\nSplit A/C units serve the main living room, Bedroom 1 and the separate suite. Fans are also provided in every bedroom and in the main living spaces.\nThe home’s thick, castle-like stone walls help keep the interior naturally cool, and the Cotswolds cool down considerably in the evenings, especially compared to London.\n\nADDITIONAL AMENITIES\n- Aesop toiletries are thoughtfully placed in every bedroom, adding a touch of luxury to your stay.\n- High-speed Wi-Fi is available in both the main house and the separate suite.\n- Laundry: A brand-new washer and separate dryer.\n- Parking: Space for up to 6 vehicles, with an electric car charger included.\n\nPETS\nWe welcome a maximum of 2 dogs for a small fee. Please include them in your guest count 😊",
+    "access": "Everything shown in the listing photos is private to your stay. You’ll have exclusive use of the main house, the separate suite, the heated outdoor pool, the tennis court, and all the lawns and gardens. The hot tub, sauna, cold plunge and fire pit are also yours to enjoy, and you’ll have your own private driveway and parking.\n\nThe separate suite is located between the main house and the tennis courts. It has its own entrance, with step-free access to both bedrooms, the shower room and the kitchenette. It’s a great option for anyone who prefers to avoid stairs or wants a little more privacy.\n\nIn the main house, one step leads up to the main living level, where there’s a queen bedroom with a half bathroom right beside it.",
     "interactionWithGuests": "Please reach out to us any time if you have any questions or issues. You’ll have the farmhouse, annex and grounds to yourselves, with our AceHost Cotswolds team just a message away. Before you arrive, tell us a little about your group. Whether you’re looking for a Sunday lunch worth booking, a country walk that finishes at a pub or somewhere special for a birthday dinner, we’d love to help you plan it.\n\nWe know the house well and are happy to talk through which bedrooms will suit your group best. Once you’ve settled in, reach out any time you have a question or need a hand. If you’re staying a little longer, we can also help arrange a mid-stay clean.",
     "notes": "Brandy’s Farmhouse is especially lovely for a multigenerational stay. The deVOL kitchen and its AGA are at the heart of the main house, with room to gather for meals and two sitting rooms for anyone who wants a quieter spot. The estate is comfortable for groups of 6 to 12 and sleeps up to 15 across 8 bedrooms. There are 6 bedrooms in the main house and 2 in the step-free separate suite.\n\nThe outdoor pool is heated year-round, and pool heating is included in your stay. The BBQ and outdoor dining area are available from 1 April to 30 October. Quiet hours are from 10 pm to 8 am, and the outdoor spa and tennis court are available from 8 am to 10 pm.\n\nA/C units serve the main sitting room, the primary bedroom and the separate suite. Every bedroom also has a fan. Up to 2 dogs are welcome for a small fee. Please include any dogs when booking.",
     "houseRules": "Guest Occupancy:\n\nPlease ensure your guest count is accurate. The home is designed to host 10 guests comfortably with many sleeping areas, with the option to sleep and add up to 15 to your stay. For larger groups, a small additional fee applies, which adjusts automatically on Airbnb based on the number of guests declared.\n\nPlease be honest and mindful when entering your total guest count. If your group size changes closer to the trip, updating your guest count in Airbnb may result in an adjusted fee, and this update is required.\n\n\n-No shoes on in house, no parties and no events. \n\n-Important pet rule:\nWe welcome a maximum of 2 dogs.\n\nSpa outdoor area is closed from 10 pm to 8 am. It is a sanctuary for relax and wellness, not a party area. Drinks in plastic glasses only and no food or sunscreen on your body allowed in the hot. Please follow additional spa rules on the welcome manual and also on the wall by the hot tub. :)",
@@ -9030,66 +9030,59 @@
      "beds": {}
     },
     {
-     "_id": "69d7ee230059b1b6106da035",
-     "name": "Full bathroom 4",
-     "type": "FULL_BATHROOM",
-     "roomNumber": 13,
-     "beds": {}
-    },
-    {
      "_id": "69d7ee230059b1b6106da036",
      "name": "Backyard",
      "type": "BACKYARD",
-     "roomNumber": 14,
+     "roomNumber": 13,
      "beds": {}
     },
     {
      "_id": "69d7ee230059b1b6106da037",
      "name": "Patio",
      "type": "PATIO",
-     "roomNumber": 15,
+     "roomNumber": 14,
      "beds": {}
     },
     {
      "_id": "69d7ee230059b1b6106da038",
      "name": "Hot tub",
      "type": "HOT_TUB",
-     "roomNumber": 16,
+     "roomNumber": 15,
      "beds": {}
     },
     {
      "_id": "69d7ee230059b1b6106da039",
      "name": "Laundry room",
      "type": "LAUNDRY_ROOM",
-     "roomNumber": 17,
+     "roomNumber": 16,
      "beds": {}
     },
     {
      "_id": "6a1dfe1cc5ea6e3a59a95914",
      "name": "Living room 2",
      "type": "SHARED_SPACE",
-     "roomNumber": 18,
+     "roomNumber": 17,
      "beds": {}
     },
     {
      "_id": "6a5543137cb6a0fd55cab7a9",
      "name": "Pool 1",
      "type": "POOL",
-     "roomNumber": 19,
+     "roomNumber": 18,
      "beds": {}
     },
     {
      "_id": "6a5e4ecedfdc438cb0f28be5",
      "name": "Garage 1",
      "type": "GARAGE",
-     "roomNumber": 20,
+     "roomNumber": 19,
      "beds": {}
     },
     {
      "_id": "6b119ab472aeb36777c7aba8",
      "name": "Bedroom 7",
      "type": "BEDROOM",
-     "roomNumber": 21,
+     "roomNumber": 20,
      "beds": {
       "SINGLE_BED": 1
      }
@@ -9098,7 +9091,7 @@
      "_id": "6b119ab472aeb36777c7abaa",
      "name": "Bedroom 8",
      "type": "BEDROOM",
-     "roomNumber": 22,
+     "roomNumber": 21,
      "beds": {
       "KING_BED": 1
      }
@@ -9107,7 +9100,14 @@
      "_id": "6b119ab472aeb36777c7abac",
      "name": "Full Suite bathroom 5",
      "type": "FULL_BATHROOM",
-     "roomNumber": 23,
+     "roomNumber": 22,
+     "beds": {}
+    },
+    {
+     "_id": "6b36f53f35eb4079b335023f",
+     "name": "Half bathroom 4",
+     "type": "HALF_BATHROOM",
+     "roomNumber": 24,
      "beds": {}
     }
    ],
@@ -9318,16 +9318,6 @@
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB78DN1P8P3EF18DAYQ2R2QC/v1"
     },
     {
-     "spaceId": "69d7ee230059b1b6106da035",
-     "photoId": "6a0cad2926159eb6779dbae5",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MAHNRC8Z6734GSMN78C3DV84/v1"
-    },
-    {
-     "spaceId": "69d7ee230059b1b6106da035",
-     "photoId": "6b36ebb68808ec00f43dc3be",
-     "photoUrl": "https://assets.guesty.com/f/A1SU01MB78HDZ9MRJF2YV6ZQTM1EE8/v1"
-    },
-    {
      "spaceId": "69d7ee230059b1b6106da036",
      "photoId": "6b36ea721e62e80014319a18",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB787GZ46506EFSYCCJV0E40/v1"
@@ -9536,6 +9526,11 @@
      "spaceId": "6b119ab472aeb36777c7abac",
      "photoId": "6b36ebb68808ec00f43dc3ca",
      "photoUrl": "https://assets.guesty.com/f/A1SU01MB78HG126QT2RRDX2XWPBFGQ/v1"
+    },
+    {
+     "spaceId": "6b36f53f35eb4079b335023f",
+     "photoId": "6b36ebb68808ec00f43dc3be",
+     "photoUrl": "https://assets.guesty.com/f/A1SU01MB78HDZ9MRJF2YV6ZQTM1EE8/v1"
     }
    ]
   },
