@@ -24,6 +24,28 @@ export interface Article {
 // All blog articles data with proper image paths
 export const allArticles: Article[] = [
   {
+    title: "What to Order in Whistler: Best Dishes & Drinks | AceHost",
+    category: "Dining, Whistler Guides",
+    description:
+      "What to order at 23 Whistler restaurants, bars and cafés: carpaccio at Il Caminetto, cocktails at Wild Blue and Bar Oso, breakfast at Provisions and more.",
+    excerpt:
+      "Exactly what to order at 23 Whistler restaurants, bars and cafés, from the carpaccio to the champagne gun.",
+    readTime: "8 min read",
+    link: "/post/what-to-order-whistler-best-dishes-drinks",
+    coverImage:
+      "/photos/post/what-to-order-whistler-best-dishes-drinks/steak-and-lobster.jpg",
+    imageAlt: "Filet steak with a broiled lobster tail and asparagus on a white plate",
+    publishedAt: "2027-01-01T12:00:00-08:00",
+    headline: "What to Order in Whistler: The Best Dishes, Drinks and Coffee in Town",
+    keywords: [
+      "what to order in Whistler",
+      "best food in Whistler",
+      "best cocktails Whistler",
+      "best breakfast Whistler",
+      "best coffee Whistler",
+    ],
+  },
+  {
     title: "Whistler Vacation Rentals Compared: 30 Homes Side by Side | AceHost",
     category: "Whistler Guides, Luxury Properties",
     description:

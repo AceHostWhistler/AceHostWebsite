@@ -412,6 +412,14 @@ export default function BestRestaurantsWhistlerNewOpeningsPost() {
               />
               <SpotList spots={COFFEE} />
 
+              <p>
+                Know where you&apos;re going but not what to get? See{" "}
+                <Link href="/post/what-to-order-whistler-best-dishes-drinks">
+                  what to order in Whistler
+                </Link>
+                , our favourite dishes, drinks and coffees in town.
+              </p>
+
               <BlogBookNowPanel
                 id="book-now-properties"
                 placement="properties"
